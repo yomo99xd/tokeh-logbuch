@@ -113,7 +113,7 @@ const SYM={
   links:'<path d="M15 5l-7 7 7 7"/>',rechts:'<path d="M9 5l7 7-7 7"/>',hoch:'<path d="M12 19V5M6 11l6-6 6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',mehr:'<path d="M12 5v14M5 12h14"/>',weniger:'<path d="M5 12h14"/>',
   weg:'<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>'};
 // Futtertier aus dem Bilderbogen
-const art=n=>`<i class="tb" style="--x:${n%4};--y:${n>>2}" aria-hidden="true"></i>`;
+const art=n=>`<i class="tb" style="--x:${n%4};--y:${n>>2}" aria-hidden="true"><img src="tiere.webp" width="896" height="896" alt="" decoding="sync" draggable="false"></i>`;
 const ico=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${SYM[n]}</svg>`;
 const punkt=g=>`<i class="pt" style="--g:${g.toFixed(1)}px"></i>`; // so groß, wie er viel bekommen hat
 const ART_={shed:['Häutung','haut'],poop:['Kot','kot'],call:['Ruf','ruf'],mood:['Zutrauen','auge'],weight:['Gewicht','gewicht'],length:['Länge','laenge'],climate:['Klima','klima'],moment:['Foto','foto'],note:['Notiz','notiz'],task:['Aufgabe','haken'],stock:['Vorrat','kiste'],feed:['Fütterung','futter']};

@@ -69,7 +69,9 @@ nav i{position:absolute;top:0;left:calc(50% + 11px);min-width:20px;height:20px;p
 .zunge{position:absolute;left:41.4%;top:-17.4%;width:17.2%;height:auto;aspect-ratio:1/2;transform:scaleY(0);transform-origin:50% 100%}
 .zunge.los{animation:lecken .9s ease-in-out}.zunge.da{transform:none}
 @keyframes lecken{0%,46%,100%{transform:scaleY(0)}16%,30%{transform:scaleY(1)}62%,76%{transform:scaleY(1) rotate(14deg)}}
-.tb{--p:calc(var(--x)*100%/3) calc(var(--y)*100%/3)/400% 400% no-repeat;position:relative;display:block;width:66px;height:66px;background:url(tiere.webp) var(--p)}
+.tb{position:relative;display:block;width:66px;height:66px;overflow:hidden}
+/* Als echtes Bild statt als Hintergrund: Erweiterungen wie Dark Reader verändern Hintergrundbilder, echte Bilder nicht */
+.tb img,.row .bild .tb img{position:absolute;left:calc(var(--x)*-100%);top:calc(var(--y)*-100%);display:block;width:400%;height:400%;max-width:none;object-fit:fill;border-radius:0;pointer-events:none}
 .fliegt{position:fixed;z-index:7;left:0;top:0;width:58px;height:58px;pointer-events:none;filter:drop-shadow(0 0 5px rgba(195,225,248,.8))}
 
 /* Woche. Davor die Schultern, die in den Hals übergehen */
