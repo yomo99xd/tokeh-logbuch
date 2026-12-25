@@ -153,6 +153,7 @@ function schreibe(ops){S.box.push(...ops);merken();alles();senden()}
 const pfad=t=>'log/'+t.slice(0,7);
 function sichere(e,alt){
   const id=alt?alt.id:neueId(),r={...e,u:Date.now()};
+  if(!alt){F_.eintrag=id;setTimeout(()=>{if(F_.eintrag===id)F_.eintrag=''},900)}
   if(alt)for(const k in alt)if(!(k in r)&&k!=='id'&&k!=='tag')r[k]=null;
   const ops=[{p:pfad(r.t),d:{e:{[id]:r}}}];
   if(alt&&pfad(alt.t)!==pfad(r.t))ops.push({p:pfad(alt.t),d:{e:{[alt.id]:null}}});
@@ -187,7 +188,7 @@ function verbinden(){
   const uhr=setTimeout(()=>{if(!S.bereit){S.fehler='lesen';netz()}},5000);
   const abo=(ref,ok,n=0)=>{const ab=ref.onSnapshot(ok,()=>{ab();S.fehler='lesen';netz();setTimeout(()=>abo(ref,ok,n+1),Math.min(60000,1500*2**n))})};
   abo(S.db.doc('config/app'),s=>{if(s.exists){S.cfg=s.data();alles()}});
-  abo(S.db.collection('log'),s=>{S.months=Object.fromEntries(s.docs.map(d=>['log/'+d.id,d.data()]));clearTimeout(uhr);S.bereit=true;if(S.fehler==='lesen')S.fehler='';alles();senden()});
+  abo(S.db.collection('log'),s=>{S.months=Object.fromEntries(s.docs.map(d=>['log/'+d.id,d.data()]));clearTimeout(uhr);const neu=!S.bereit;S.bereit=true;if(S.fehler==='lesen')S.fehler='';alles();if(neu)kommt(seite_());senden()});
 }
 
 /* ---------- Gerät: Hinweise zur Installation, Ablage für den Betrieb ohne Netz ---------- */
@@ -271,7 +272,7 @@ function titel(e){switch(e.k){
   case'stock':return e.set!=null?`${tier(e.f).p} gezählt: ${e.set}`:`${e.add} ${tier(e.f).p} nachgekauft`;
   default:return ART_[e.k][0]}}
 function unter(e){return e.k==='feed'?[e.dust.length?und(e.dust.map(i=>pulver(i).n)):'unbestäubt',WIE[e.via]].filter(Boolean).join(', '):{task:'Aufgabe erledigt',weight:'Gewicht',length:'Gesamtlänge',climate:'Klima',stock:'Vorrat',mood:'Zutrauen',moment:e.img?(e.n?'Foto':''):'Meilenstein'}[e.k]||''}
-const zeile=e=>`<button type="button" class="row" data-a="bearbeiten" data-id="${esc(e.id)}"><span class="bild${e.k==='feed'?' tier':''}">${e.k==='feed'?art(e.food[0]?tier(e.food[0].f).art:EIGEN):e.k==='moment'&&e.img?`${fotoBild(e.img,'alt=""')}`:ico(e.k==='mood'?(MUT[e.v]||MUT[1])[2]:e.k==='moment'?'fahne':ART_[e.k][1])}</span><span><b>${esc(titel(e))}</b>${unter(e)?`<small>${esc(unter(e))}</small>`:''}${e.note?`<small class="no">${esc(e.note)}</small>`:''}</span><time datetime="${esc(e.t)}">${esc(uhr(e.t))}</time></button>`;
+const zeile=e=>`<button type="button" class="row${e.id===F_.eintrag?' frisch':''}" data-a="bearbeiten" data-id="${esc(e.id)}"><span class="bild${e.k==='feed'?' tier':''}">${e.k==='feed'?art(e.food[0]?tier(e.food[0].f).art:EIGEN):e.k==='moment'&&e.img?`${fotoBild(e.img,'alt=""')}`:ico(e.k==='mood'?(MUT[e.v]||MUT[1])[2]:e.k==='moment'?'fahne':ART_[e.k][1])}</span><span><b>${esc(titel(e))}</b>${unter(e)?`<small>${esc(unter(e))}</small>`:''}${e.note?`<small class="no">${esc(e.note)}</small>`:''}</span><time datetime="${esc(e.t)}">${esc(uhr(e.t))}</time></button>`;
 
 /* ---------- Frühwarnung: nur Auffälliges in den eigenen Einträgen, keine Diagnose ---------- */
 function hinweise(){
@@ -363,9 +364,9 @@ function formZeigen(n){const w=$(`[data-form="${n}"]`);if(!w)return;const d=D[n]
   for(const b of $$('.chip',w)){const x=pulver(b.dataset.v),s=pulverStand(x),an=st.includes(x.id);b.setAttribute('aria-pressed',an);b.classList.toggle('due',!!s.due);$('small',b).textContent=s.t.replace(/^(in \d+ Tag\w*) dran$/,'$1');
     if(an&&s.frueh&&n==='home')hinweis=`${x.n} gab es ${vor(gepudert(x.id))}, dein Rhythmus ist ${rhythmus(x.d)}.`}
   q('hint').hidden=!hinweis;q('hint').textContent=hinweis;
-  setze(q('ate'),seg('ate',d.ate,[['all','Alles'],['part','Ein Teil'],['none','Nichts']]));
+  gleitend(q('ate'),()=>setze(q('ate'),seg('ate',d.ate,[['all','Alles'],['part','Ein Teil'],['none','Nichts']])));
   q('teil').hidden=d.ate!=='part';q('teilt').textContent=ges?`${gefr(d)} von ${ges} gefressen`:'Erst die Anzahl oben wählen';
-  setze(q('via'),seg('via',d.via,[['pinzette','Pinzette'],['frei','Frei laufend'],['napf','Napf']]));
+  gleitend(q('via'),()=>setze(q('via'),seg('via',d.via,[['pinzette','Pinzette'],['frei','Frei laufend'],['napf','Napf']])));
   if(n!=='home')return;
   const c=q('cta'),alt=wieder_(d),zt=zielTag(d),fuer=zt===heute()?'':` für ${seit(zt)===1?'gestern':tagName(zt)}`;
   c.disabled=!ges&&!alt;c.classList.toggle('wieder',!ges&&!!alt);
@@ -413,13 +414,13 @@ function wocheZeigen(){
   const h=heute(),geplant=summe(D.home),ziel=zielTag(D.home);
   setze($('#woche'),Array.from({length:7},(_,i)=>{
     const k=plus(h,i-6),s=tagSumme(k),heut=i===6,w=datum(k).getDay();
-    return`<button type="button" class="tag${heut?' heute':''}" data-a="tag" data-v="${k}" aria-label="${heut?'Heute':WTL[w]+', '+kurz(k)}: ${esc(s.text)}"><span>${heut?'Heute':WT[w]}</span>${wert_(s,k===ziel?geplant:0,k===neu.tag)}<small>${esc(s.staub.slice(0,2).join(' '))}</small></button>`}).join(''));
+    return`<button type="button" class="tag${heut?' heute':''}" style="--i:${i}" data-a="tag" data-v="${k}" aria-label="${heut?'Heute':WTL[w]+', '+kurz(k)}: ${esc(s.text)}"><span>${heut?'Heute':WT[w]}</span>${wert_(s,k===ziel?geplant:0,k===neu.tag)}<small>${esc(s.staub.slice(0,2).join(' '))}</small></button>`}).join(''));
 }
 const monatPlus=(vm,n)=>{const[y,m]=vm.split('-').map(Number);return tagKey(new Date(y,m-1+n,1,12)).slice(0,7)};
 const monatName=vm=>{const[y,m]=vm.split('-').map(Number);return`${MOL[m-1]}${y===new Date().getFullYear()?'':` <small>${y}</small>`}`};
 function monatHtml(vm){ // die Tage eines Monats, vorn mit Lücken bis zum richtigen Wochentag
   const[y,m]=vm.split('-').map(Number),h=heute(),r=V.art==='rufe'&&rufNaechte();
-  return'<span></span>'.repeat((new Date(y,m-1,1,12).getDay()+6)%7)+Array.from({length:new Date(y,m,0).getDate()},(_,i)=>{const k=`${vm}-${p2(i+1)}`,kopf=c=>`<button type="button" data-a="kaltag" data-v="${k}" class="${k===h?'heute':''}${c}" aria-pressed="${V.tag===k}"`;
+  return'<span></span>'.repeat((new Date(y,m-1,1,12).getDay()+6)%7)+Array.from({length:new Date(y,m,0).getDate()},(_,i)=>{const k=`${vm}-${p2(i+1)}`,kopf=c=>`<button type="button" style="--i:${i}" data-a="kaltag" data-v="${k}" class="${k===h?'heute':''}${c}" aria-pressed="${V.tag===k}"`;
     if(r){const n=r.get(k)||0;return`${kopf(n?' ja':'')}${k>h?' disabled':''} aria-label="${i+1}. ${MOL[m-1]}: ${n?`${n}-mal gerufen`:'kein Ruf'}, ${mondName(k)}"><span class="d">${i+1}</span>${mondBild(mond(nacht(k)))}<small>${n||''}</small></button>`}
     const s=tagSumme(k);
     return`${kopf('')}${k>h?' disabled':''} aria-label="${i+1}. ${MOL[m-1]}: ${esc(s.text)}"><span class="d">${i+1}</span><span class="m${s.g&&!s.f?' no':''}">${s.g?punkt(19+Math.min(s.g,8)*1.15)+`<span>${s.f||0}</span>`:''}</span><small>${esc(s.staub.slice(0,2).join(' '))}</small></button>`}).join('');
@@ -436,8 +437,8 @@ const ANSICHT={
     setze($('#kal'),monatHtml(V.m));
     const kz=C.dust.filter(x=>!x.gone&&x.d>1&&x.s).map(x=>`${x.s}\u00a0=\u00a0${x.n}`);
     let voll='';if(nachts)for(let i=0;i<31&&!voll;i++)if(mondWechsel(plus(h,i))==='Vollmond')voll=i?`Nächster Vollmond: ${kurz(plus(h,i))}`:'Heute Nacht ist Vollmond.';
-    setze($('#kalart'),seg('kalart',V.art,[['futter','Futter'],['rufe','Rufe und Mond']])+info('Kalender',nachts?'Die Zahl unter dem Mond zeigt, wie oft er in der Nacht gerufen hat.\nEinen Ruf trägst du unter „Füttern“ mit einem Tipp auf „Ruf“ ein.\nWisch zur Seite, um den Monat zu wechseln.':
-      `Die Zahl im Punkt zeigt, wie viele Insekten er gefressen hat.${kz.length?` Darunter steht das Pulver: ${kz.join(', ')}.`:''}\nBis ${WECHSEL} Uhr früh zählt alles zum Abend davor.\nTipp auf einen Tag, um ihn anzusehen oder etwas nachzutragen. Wisch zur Seite, um den Monat zu wechseln.\nIn der Liste darunter löschst du einen Eintrag, indem du ihn nach links wischst.`));
+    gleitend($('#kalart'),()=>setze($('#kalart'),seg('kalart',V.art,[['futter','Futter'],['rufe','Rufe und Mond']])+info('Kalender',nachts?'Die Zahl unter dem Mond zeigt, wie oft er in der Nacht gerufen hat.\nEinen Ruf trägst du unter „Füttern“ mit einem Tipp auf „Ruf“ ein.\nWisch zur Seite, um den Monat zu wechseln.':
+      `Die Zahl im Punkt zeigt, wie viele Insekten er gefressen hat.${kz.length?` Darunter steht das Pulver: ${kz.join(', ')}.`:''}\nBis ${WECHSEL} Uhr früh zählt alles zum Abend davor.\nTipp auf einen Tag, um ihn anzusehen oder etwas nachzutragen. Wisch zur Seite, um den Monat zu wechseln.\nIn der Liste darunter löschst du einen Eintrag, indem du ihn nach links ziehst und auf „Löschen“ tippst.`)));
     $('#legende').textContent=voll;
     setze($('#muster'),nachts?rufMuster(r):'');
     setze($('#filter'),FILTER.map(([v,t])=>`<button type="button" data-a="filter" data-v="${v}" aria-pressed="${V.f===v&&!V.tag}">${t}</button>`).join(''));
@@ -445,20 +446,20 @@ const ANSICHT={
 
   terrarium(){
     const auf=C.tasks.filter(a=>!a.gone).map(a=>({a,s:aufgabeStand(a)})).sort((x,y)=>x.s.rest-y.s.rest),U=2*Math.PI*21;
-    const kl=E.filter(e=>e.k==='climate'),jung=k=>kl.find(e=>e[k]!=null),w=k=>{const e=jung(k),z=C.goal[k]||[];if(!e)return'';const v=e[k];return z[0]!=null&&v<z[0]?`<em>unter Ziel (${de(z[0])})</em>`:z[1]!=null&&v>z[1]?`<em>über Ziel (${de(z[1])})</em>`:z[0]!=null||z[1]!=null?'im Zielbereich':vor(e.tag)};
-    const fig=(k,n,u)=>{const e=jung(k);return e?`<p>${n}<b>${de(e[k])+u}</b>${w(k)}</p>`:`<p>${n}<br>noch offen</p>`};
+    const kl=E.filter(e=>e.k==='climate'),jung=k=>kl.find(e=>e[k]!=null),w=k=>{const e=jung(k),z=C.goal[k]||[];if(!e)return'';const v=e[k];return z[0]!=null&&v<z[0]?`<em>unter Ziel (${de(z[0])})</em>`:z[1]!=null&&v>z[1]?`<em>über Ziel (${de(z[1])})</em>`:z[0]!=null||z[1]!=null?'im Ziel':vor(e.tag)};
+    const fig=(k,n,u)=>{const e=jung(k);return e?`<p class="himmel">${n}<b>${de(e[k])+u}</b>${w(k)}</p>`:`<p class="himmel">${n}<br>noch offen</p>`};
     const tiere=[...C.feeders.filter(f=>f.on&&!f.gone).map(f=>f.id),...Object.keys(ALT).filter(id=>vorrat(id)),...C.feeders.filter(f=>(!f.on||f.gone)&&vorrat(f.id)).map(f=>f.id)].map(tier);
-    setze($('#terra'),`<div class="inner"><div class="block" style="padding-top:4px"><header><h2>Aufgaben</h2><button type="button" class="link" data-a="blatt" data-v="aufgabe">Neue Aufgabe</button>${info('Aufgaben','Tipp auf den Haken, wenn es erledigt ist. Der Ring füllt sich, bis die Aufgabe wieder dran ist.\nTipp auf den Namen, um eine Aufgabe zu ändern.')}</header><div class="karte zeilen">
-      ${auf.map(({a,s})=>`<div class="aufg${s.due?' due':''}"><button type="button" data-a="aufgabe" data-id="${esc(a.id)}"><b>${esc(a.n)}</b><small>${esc(s.t)}, ${esc(rhythmus(a.d))}</small></button><button type="button" class="ring${s.done?' done':''}" data-a="erledigt" data-id="${esc(a.id)}" aria-label="${esc(a.n)}: als erledigt eintragen"><svg class="r" viewBox="0 0 46 46" aria-hidden="true"><circle class="bahn" cx="23" cy="23" r="21"/>${s.teil&&!s.done?`<circle class="voll" cx="23" cy="23" r="21" stroke-dasharray="${(U*s.teil).toFixed(1)} ${U.toFixed(1)}"/>`:''}</svg>${ico('haken')}</button></div>`).join('')||'<p class="mute leer">Noch keine Aufgaben</p>'}</div>
+    setze($('#terra'),`<div class="inner"><div class="block" style="padding-top:4px"><header><h2>Aufgaben</h2><button type="button" class="link" data-a="blatt" data-v="aufgabe">Neue Aufgabe</button>${info('Aufgaben','Tipp auf den Haken, wenn es erledigt ist. Der Ring füllt sich, bis die Aufgabe wieder dran ist.\nTipp auf den Namen, um eine Aufgabe zu ändern.')}</header><div class="karte himmel zeilen">
+      ${auf.map(({a,s})=>`<div class="aufg${s.due?' due':''}"><button type="button" data-a="aufgabe" data-id="${esc(a.id)}"><b>${esc(a.n)}</b><small>${s.due?`<em>${esc(s.t)}</em>`:esc(s.t)}, ${esc(rhythmus(a.d))}</small></button><button type="button" class="ring${s.done?' done':''}${a.id===F_.getan?' frisch':''}" data-a="erledigt" data-id="${esc(a.id)}" aria-label="${esc(a.n)}: als erledigt eintragen"><svg class="r" viewBox="0 0 46 46" aria-hidden="true"><circle class="bahn" cx="23" cy="23" r="21"/>${s.teil&&!s.done?`<circle class="voll" cx="23" cy="23" r="21" stroke-dasharray="${(U*s.teil).toFixed(1)} ${U.toFixed(1)}"/>`:''}</svg>${ico('haken')}</button></div>`).join('')||'<p class="mute leer">Noch keine Aufgaben</p>'}</div>
       <div class="klettert"><img src="tokeh-klettert.webp" width="718" height="518" alt=""></div></div></div>
       <div class="inner"><div class="block"><header><h2>Futtertiere im Vorrat</h2><button type="button" class="link" data-a="blatt" data-v="vorrat">Eintragen</button>${info('Futtertiere im Vorrat',`Einmal zählen genügt, jede Fütterung zieht danach ab. Reicht es nur noch ${KNAPP} Tage, kommt das Tier von allein auf die Tafel.`)}</header><div class="karte zeilen">
       ${tiere.map(f=>{const s=bestand(f.id);return`<button type="button" class="row${s&&s.knapp?' due':''}" data-a="vorrat" data-v="${esc(f.id)}"><span class="bild tier">${art(f.art)}</span><span><b>${esc(f.p)}</b><small>${!s?'noch nicht gezählt':s.v===0?'leer':s.r==null?'da':s.r>60?'reicht über 60 Tage':s.r<1?'reicht nur noch heute':`reicht noch etwa ${tage(s.r)}`}${s&&s.knapp&&Z.some(z=>!z.ok&&z.f===f.id)?', steht auf der Tafel':''}</small></span><span class="wert">${s?`<b>${s.v}</b>`:''}</span></button>`}).join('')}</div></div>
       <div class="block"><header><h2>Klima</h2><button type="button" class="link" data-a="blatt" data-v="ziele">Zielwerte</button>${info('Klima','Trag ab und zu Messwerte ein. Ab dem zweiten Eintrag siehst du hier den Verlauf.\nMit Zielwerten meldet sich die App, wenn ein Messwert danebenliegt.')}</header><div class="karte">
-      <div class="werte">${fig('warm','Warm',' °C')}${fig('cool','Kühl',' °C')}${fig('hum','Feuchte',' %')}</div>
+      <div class="werte felder">${fig('warm','Warm',' °C')}${fig('cool','Kühl',' °C')}${fig('hum','Feuchte',' %')}</div>
       ${kl.length>1?'<div id="kltemp"></div><div id="klhum"></div>':''}
       <div class="btns oben"><button type="button" class="btn" data-a="blatt" data-v="climate">${ico('mehr')}Messwerte</button></div></div></div></div>`);
     const reihe=(k,n,c)=>({n,c,p:kl.filter(e=>e[k]!=null).slice(0,40).reverse().map(e=>[+datum(e.t),e[k]])}),ziel=k=>{const z=C.goal[k]||[];return z[0]!=null&&z[1]!=null?z:null};
-    if(kl.length>1){linie($('#kltemp'),'Temperatur in °C',[reihe('warm','warm','#f8a684'),reihe('cool','kühl','#97cbf3')],' °C');linie($('#klhum'),'Luftfeuchte in %',[reihe('hum','Feuchte','#97cbf3')],' %',{band:ziel('hum')})}
+    if(kl.length>1){linie($('#kltemp'),'Temperatur in °C',[reihe('warm','warm','#f8a684'),reihe('cool','kühl','var(--n7)')],' °C');linie($('#klhum'),'Luftfeuchte in %',[reihe('hum','Feuchte','var(--n7)')],' %',{band:ziel('hum')})}
   },
 
   tokeh(){kopfTokeh();tokehZeigen()},
@@ -479,7 +480,7 @@ function rufMuster(r){
 
 /* ---------- Tafel: Besorgungen und Erledigungen ---------- */
 const ZWECK={tier:['Fürs Tier besorgen','Fürs Tier<br>besorgen','tokeh'],kauf:['Besorgen','Besorgen','korb'],tun:['Erledigen','Erledigen','haken']};
-const F_={w:'tier',neu:'',frisch:new Set(),nochmal:new Set()}; // zuletzt gewählter Zweck, eben Angeschriebenes, eben Abgehaktes, nach „Rückgängig“ wieder erlaubt
+const F_={w:'tier',neu:'',eintrag:'',getan:'',frisch:new Set(),nochmal:new Set()}; // zuletzt gewählter Zweck, eben Angeschriebenes, eben Abgehaktes, nach „Rückgängig“ wieder erlaubt
 try{const w=localStorage.getItem('tokeh.zweck');if(ZWECK[w])F_.w=w}catch{}
 const notiz=(id,z)=>({p:TAFEL,d:{e:{[id]:z?{k:'tafel',w:z.w,n:z.n,t:z.t,ok:z.ok||null,u:Date.now(),...(z.f?{f:z.f,auto:z.auto||null}:{})}:null}}});
 const zettel=()=>$('#zettel').value.trim();
@@ -540,17 +541,17 @@ function malen(f){
   let lo=Math.min(...ys),hi=Math.max(...ys);const pa=(hi-lo)*.12||Math.max(1,hi*.04);lo-=pa;hi+=pa;
   const ro=(hi-lo)/3,m=10**Math.floor(Math.log10(ro)),st=[1,2,5,10].map(k=>k*m).find(k=>k>=ro);lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;
   const X=v=>l+(v-x0)/(x1-x0)*(W-l-r),Y=v=>t+(hi-v)/(hi-lo)*(H-t-b);f._g={xs,X,Y};
-  let o='';for(let v=lo;v<=hi+st/2;v+=st)o+=`<path d="M${l} ${Y(v).toFixed(1)}H${W-r}" stroke="#97cbf3" stroke-opacity=".17"/><text x="${l-6}" y="${(Y(v)+4.5).toFixed(1)}" text-anchor="end">${de(v)}</text>`;
-  if(band)o+=`<rect x="${l}" y="${Y(band[1])}" width="${W-l-r}" height="${Y(band[0])-Y(band[1])}" fill="#97cbf3" fill-opacity=".14"/>`;
+  let o='';for(let v=lo;v<=hi+st/2;v+=st)o+=`<path d="M${l} ${Y(v).toFixed(1)}H${W-r}" stroke="var(--n7)" stroke-opacity=".17"/><text x="${l-6}" y="${(Y(v)+4.5).toFixed(1)}" text-anchor="end">${de(v)}</text>`;
+  if(band)o+=`<rect x="${l}" y="${Y(band[1])}" width="${W-l-r}" height="${Y(band[0])-Y(band[1])}" fill="var(--n7)" fill-opacity=".14"/>`;
   const dk=v=>{const d=new Date(v);return`${d.getDate()}. ${MO[d.getMonth()]}`};
   o+=`<text x="${l}" y="${H-4}">${dk(punkte[0])}</text>`+(punkte.length>1&&dk(punkte[0])!==dk(x1)?`<text x="${W-r}" y="${H-4}" text-anchor="end">${dk(x1)}</text>`:'');
   for(const q of mk)o+=`<path d="M${X(q[0]).toFixed(1)} ${t}V${H-b}" stroke="#f8a684" stroke-width="1.5" stroke-dasharray="2 4"/><circle cx="${X(q[0]).toFixed(1)}" cy="${H-b}" r="4" fill="#f07b52"/>`;
   const ende=reihen.map(q=>({q,y:Y(q.p[q.p.length-1][1])})).sort((a,b)=>a.y-b.y);
   if(ende[1]&&ende[1].y-ende[0].y<30){const mi=(ende[0].y+ende[1].y)/2;ende[0].y=mi-15;ende[1].y=mi+15}
   for(const{q,y}of ende){const e=q.p[q.p.length-1];
-    o+=`<path d="M${q.p.map(p=>`${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L')}" fill="none" stroke="${q.c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`+(q.p.length<25?q.p:[e]).map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4" fill="${q.c}" stroke="#1a3767" stroke-width="2"/>`).join('')+
-    `<text class="wert" x="${W-r+9}" y="${(y+(q.n&&reihen.length>1?-1:5)).toFixed(1)}">${de(e[1])}${einheit}</text>${q.n&&reihen.length>1?`<text x="${W-r+9}" y="${(y+13).toFixed(1)}">${esc(q.n)}</text>`:''}`}
-  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=o+`<path class="fadenkreuz" d="" stroke="#ebf5fd" stroke-width="1"/>`;
+    o+=`<g class="zug"><path d="M${q.p.map(p=>`${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L')}" fill="none" stroke="${q.c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`+(q.p.length<25?q.p:[e]).map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4" fill="${q.c}" stroke="#1a3767" stroke-width="2"/>`).join('')+
+    `</g><text class="wert" x="${W-r+9}" y="${(y+(q.n&&reihen.length>1?-1:5)).toFixed(1)}">${de(e[1])}${einheit}</text>${q.n&&reihen.length>1?`<text x="${W-r+9}" y="${(y+13).toFixed(1)}">${esc(q.n)}</text>`:''}`}
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=o+`<path class="fadenkreuz" d="" stroke="var(--text)" stroke-width="1"/>`;
 }
 function tipp(f,x){const k=$('.tipp',f),c=$('.fadenkreuz',f);if(x==null){k.hidden=true;c.setAttribute('d','');f._i=null;return}
   const{xs,X}=f._g,v=xs.reduce((a,b)=>Math.abs(X(b)-x)<Math.abs(X(a)-x)?b:a),d=new Date(v),mk=f._mk.find(m=>m[0]===v);
@@ -567,7 +568,7 @@ function kopfTokeh(){
 }
 const MUSTER='tokeh-haengt.webp'; // bis das erste eigene Foto da ist
 // Das i liegt über der Kachel, denn ein Knopf darf nicht in einem anderen stecken. Ohne Einträge steht statt der Zahl das große Symbol da.
-const kachel=(v,i,t,x,haupt,neben,mehr='',foto='')=>`<div class="kh"><button type="button" class="kachel${foto?' foto':''}${foto===MUSTER?' muster':''}" data-a="seite" data-v="${v}">${foto===MUSTER?`<img src="${MUSTER}" alt="">`:foto?`${fotoBild(foto,'alt=""')}`:''}<span class="kt">${ico(i)}${t}</span>${haupt||neben?`<span class="ku">${mehr}${haupt?`<b>${haupt}</b>`:''}${neben?`<small>${neben}</small>`:''}</span>`:foto?'':`<span class="gross">${ico(i)}</span>`}</button>${info(t,x)}</div>`;
+const kachel=(v,i,t,x,haupt,neben,mehr='',foto='',blau)=>`<div class="kh${blau?' himmel':''}"><button type="button" class="kachel${foto?' foto':''}${foto===MUSTER?' muster':''}" data-a="seite" data-v="${v}">${foto===MUSTER?`<img src="${MUSTER}" alt="">`:foto?`${fotoBild(foto,'alt=""')}`:''}<span class="kt">${ico(i)}${t}</span>${haupt||neben?`<span class="ku">${mehr}${haupt?`<b>${haupt}</b>`:''}${neben?`<small>${neben}</small>`:''}</span>`:foto?'':`<span class="gross">${ico(i)}</span>`}</button>${info(t,x)}</div>`;
 const reiheKl=(a,v,i,t,s,faellig)=>`<button type="button" class="row weiter${faellig?' due':''}" data-a="${a}" data-v="${v}"><span class="bild">${ico(i)}</span><span><b>${t}</b>${s?`<small>${esc(s)}</small>`:''}</span>${ico('rechts')}</button>`;
 function funke(p){if(p.length<2)return'';const lo=Math.min(...p),hi=Math.max(...p),h=hi-lo||1;return`<svg class="funke" viewBox="0 0 120 26" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M${p.map((v,i)=>`${(i/(p.length-1)*120).toFixed(1)} ${(23-(v-lo)/h*20).toFixed(1)}`).join('L')}"/></svg>`}
 function bilanz(){ // Futter der letzten 30 Tage
@@ -578,12 +579,12 @@ function bilanz(){ // Futter der letzten 30 Tage
 const beobachtung=k=>{const l=[...new Set(E.filter(e=>e.k===k).map(e=>e.tag))],n=Math.min(l.length-1,6);return{l,ab:n>0?Math.round((nr(l[0])-nr(l[n]))/n):null}};
 const beobText=k=>{const{l,ab}=beobachtung(k);return(l.length?`zuletzt ${vor(l[0])}`:'noch nicht eingetragen')+(ab?`, im Schnitt ${ab===1?'jeden Tag':`alle ${ab} Tage`}`:'')};
 function tokehZeigen(){
-  const g=E.filter(e=>e.k==='weight'),fo=E.filter(e=>e.k==='moment'),bi=fo.filter(e=>e.img),mu=E.filter(e=>e.k==='mood'),b=bilanz(),h=beobachtung('shed').l[0];
+  const g=E.filter(e=>e.k==='weight'),fo=E.filter(e=>e.k==='moment'),bi=fo.filter(e=>e.img),mu=E.filter(e=>e.k==='mood'),b=bilanz(),h=beobachtung('shed').l[0],tb=Array.from({length:14},(_,i)=>tagSumme(plus(heute(),i-13)).f),tm=Math.max(...tb,1);
   setze($('#tier'),`<div class="kacheln">${
     kachel('wachstum','wachstum','Wachstum','Trag ab und zu Gewicht und Länge ein. Ab dem zweiten Wiegen siehst du hier die Kurve.',g[0]?de(g[0].g)+' g':'',g[1]?`${g[0].g>=g[1].g?'+':'−'}${de(Math.abs(g[0].g-g[1].g))} g seit ${esc(kurz(echt(g[1])))}`:g[0]?`gewogen ${esc(vor(g[0].tag))}`:'',funke(g.slice(0,12).reverse().map(e=>e.g)))}${
     kachel('fotos','foto','Fotos','Halt fest, wie er wächst: mit Fotos und Tagen, die du nicht vergessen willst.',fo.length?esc(fo[0].n||(bi.length===1?'1 Foto':bi.length+' Fotos')):'',fo.length?esc(kurz(echt(fo[0]))):'','',bi[0]?bi[0].img:fo.length?'':MUSTER)}${
     kachel('zutrauen','auge','Zutrauen','Halt fest, wie zutraulich er ist. Mit der Zeit siehst du, ob er zutraulicher wird.',mu[0]?esc((MUT[mu[0].v]||MUT[1])[0]):'',mu[0]?esc(vor(mu[0].tag)):'',mu.length>1?`<span class="punkte">${mu.slice(0,9).reverse().map(e=>`<i style="height:${7+e.v*6}px;background:var(--m${e.v})"></i>`).join('')}</span>`:'')}${
-    kachel('bilanz','bilanz','Futterbilanz','Was und wie viel er in den letzten 30 Tagen gefressen hat. Das füllt sich mit jeder Fütterung.',b.tg?de(b.schnitt):'',b.tg?'Insekten je Futtertag':'')}${
+    kachel('bilanz','bilanz','Futterbilanz','Was und wie viel er in den letzten 30 Tagen gefressen hat. Das füllt sich mit jeder Fütterung.',b.tg?de(b.schnitt):'',b.tg?'Insekten je Futtertag':'',b.tg?`<span class="punkte fress">${tb.map(n=>`<i style="height:${n?6+n/tm*20:4}px"${n?'':' class="o"'}></i>`).join('')}</span>`:'','',1)}${
     kachel('beob','haut','Beobachtungen','Häutung, Kot und Rufe: wann zuletzt und in welchem Abstand.',h?'Häutung':'',h?esc(vor(h)):'')}${
     kachel('zettel','zettel','Zettel','Alles Wichtige als PDF: ein Zettel für den Tierarzt und ein Pflegeplan für die Urlaubsvertretung.')}</div>
     <div class="karte zeilen" style="margin-top:10px">${reiheKl('seite','einstellungen','regler','Einstellungen',sicherungFaellig()?'Eine neue Sicherung ist fällig':'',sicherungFaellig())}</div>`);
@@ -592,41 +593,41 @@ function tokehZeigen(){
 const SEITE={
   wachstum:{t:'Wachstum',i:()=>'Ab dem zweiten Wiegen siehst du hier die Gewichtskurve. Deine Meilensteine stehen darin als orange Punkte.',h(){
     const g=E.filter(e=>e.k==='weight'),c=E.filter(e=>e.k==='length'),d=(a,k,u)=>a.length>1?`${a[0][k]>a[1][k]?'+':a[0][k]<a[1][k]?'−':'±'}${de(Math.abs(a[0][k]-a[1][k]))} ${u} seit ${esc(kurz(echt(a[1])))}`:a[0]?esc(vor(a[0].tag)):'';
-    return`<div class="karte"><div class="werte zweier"><p>Gewicht${g[0]?`<b>${de(g[0].g)} g</b>${d(g,'g','g')}`:'<br>noch nicht gewogen'}</p><p>Länge${c[0]?`<b>${de(c[0].cm)} cm</b>${d(c,'cm','cm')}`:'<br>noch nicht gemessen'}</p></div>
-      ${g.length>1?'<div id="gwlinie"></div>':''}${c.length>1?'<div id="lalinie"></div>':''}
+    return`<div class="karte himmel"><div class="werte zweier"><p>Gewicht${g[0]?`<b>${de(g[0].g)} g</b>${d(g,'g','g')}`:'<br>noch nicht gewogen'}</p><p>Länge${c[0]?`<b>${de(c[0].cm)} cm</b>${d(c,'cm','cm')}`:'<br>noch nicht gemessen'}</p></div>
       <div class="btns oben"><button type="button" class="btn hell" data-a="blatt" data-v="weight">${ico('mehr')}Gewicht</button><button type="button" class="btn" data-a="blatt" data-v="length">${ico('mehr')}Länge</button></div></div>
+      ${g.length>1||c.length>1?`<div class="karte">${g.length>1?'<div id="gwlinie"></div>':''}${c.length>1?'<div id="lalinie"></div>':''}</div>`:''}
       ${g.length+c.length?`<div class="block"><header><h2>Alle Messungen</h2></header><div class="karte zeilen">${E.filter(e=>e.k==='weight'||e.k==='length').slice(0,40).map(e=>zeile(e).replace(/<time.*<\/time>/,`<time>${esc(kurz(echt(e)))}</time>`)).join('')}</div></div>`:''}`},
     nach(){const r=k=>E.filter(e=>e.k===k).slice(0,80).reverse(),mk=E.filter(e=>e.k==='moment'&&e.n).map(e=>[+datum(e.t),e.n]),g=r('weight'),c=r('length');
-      if(g.length>1)linie($('#gwlinie'),'Gewicht in Gramm',[{n:'Gewicht',c:'#97cbf3',p:g.map(e=>[+datum(e.t),e.g])}],' g',{marken:mk});
-      if(c.length>1)linie($('#lalinie'),'Länge in Zentimetern',[{n:'Länge',c:'#97cbf3',p:c.map(e=>[+datum(e.t),e.cm])}],' cm',{marken:mk})}},
+      if(g.length>1)linie($('#gwlinie'),'Gewicht in Gramm',[{n:'Gewicht',c:'var(--n7)',p:g.map(e=>[+datum(e.t),e.g])}],' g',{marken:mk});
+      if(c.length>1)linie($('#lalinie'),'Länge in Zentimetern',[{n:'Länge',c:'var(--n7)',p:c.map(e=>[+datum(e.t),e.cm])}],' cm',{marken:mk})}},
 
   fotos:{t:'Fotos und Meilensteine',i:()=>`Halt Tage fest, die du nicht vergessen willst, zum Beispiel den Einzug, das neue Terrarium oder die erste Häutung bei dir.\n${S.as?'Mit Foto siehst du später, wie er sich verändert hat. ':''}In der Gewichtskurve stehen sie als orange Punkte.`,h(){
     const l=E.filter(e=>e.k==='moment'),b=l.filter(e=>e.img);
     return`<div class="btns eng"><button type="button" class="btn hell" data-a="blatt" data-v="moment">${ico('mehr')}${S.as?'Foto oder Meilenstein':'Meilenstein'}</button>${b.length>1?`<button type="button" class="btn" data-a="blatt" data-v="vergleich">Vergleichen</button>`:''}</div>
-      ${l.length?`<div class="strahl">${l.slice(0,V.n).map(e=>{const a=alterIn(e.tag),g=E.find(x=>x.k==='weight'&&x.t<=e.t);return`<div class="moment${e.img?' bild':''}"><button type="button" data-a="bearbeiten" data-id="${esc(e.id)}">${e.img?`${fotoBild(e.img,`alt="${esc(titel(e))}"${e.iw&&e.ih?` width="${+e.iw}" height="${+e.ih}"`:''}`)}`:''}<p>${e.n?`<b>${esc(e.n)}</b>`:''}<small>${esc([lang(echt(e)),a&&`${a} alt`,g&&e.img&&de(g.g)+' g'].filter(Boolean).join(', '))}</small>${e.note?`<small class="no">${esc(e.note)}</small>`:''}</p></button></div>`}).join('')}</div>${l.length>V.n?`<div class="btns oben"><button type="button" class="btn" data-a="mehrzeigen">Ältere zeigen</button></div>`:''}`:
+      ${l.length?`<div class="strahl">${l.slice(0,V.n).map(e=>{const a=alterIn(e.tag),g=E.find(x=>x.k==='weight'&&x.t<=e.t);return`<div class="moment${e.img?' bild':''}"><button type="button" class="himmel" data-a="bearbeiten" data-id="${esc(e.id)}">${e.img?`${fotoBild(e.img,`alt="${esc(titel(e))}"${e.iw&&e.ih?` width="${+e.iw}" height="${+e.ih}"`:''}`)}`:''}<p>${e.n?`<b>${esc(e.n)}</b>`:''}<small>${esc([lang(echt(e)),a&&`${a} alt`,g&&e.img&&de(g.g)+' g'].filter(Boolean).join(', '))}</small>${e.note?`<small class="no">${esc(e.note)}</small>`:''}</p></button></div>`}).join('')}</div>${l.length>V.n?`<div class="btns oben"><button type="button" class="btn" data-a="mehrzeigen">Ältere zeigen</button></div>`:''}`:
       `<img class="haengt" src="${MUSTER}" width="1093" height="1206" alt="">`}`}},
 
   zutrauen:{t:'Zutrauen',i:()=>'Tipp an, wie er heute war. Nach jeder Fütterung geht das auch gleich unten im Hinweis.\nAb acht Einträgen steht hier, ob er zutraulicher wird.',h(){
     const l=E.filter(e=>e.k==='mood'),n=a=>summ(a,e=>e.v)/a.length,neu=l.slice(0,5),alt=l.slice(5,12),x=l.length>=8?n(neu)-n(alt):null;
-    return`<div class="karte"><h3 style="padding-bottom:10px">Wie war er heute?</h3>${mutKnoepfe()}</div>
+    return`<div class="karte himmel"><h3 style="padding-bottom:10px">Wie war er heute?</h3>${mutKnoepfe()}</div>
       ${l.length?`<div class="karte"><div id="skala"></div>${x!=null?`<p class="mute">${x>.35?'Zuletzt war er zutraulicher als davor.':x<-.35?'Zuletzt war er scheuer als davor. Nach einer Häutung oder Unruhe im Raum ist das normal.':'Er ist etwa so zutraulich wie vorher.'}</p>`:''}</div>
       <div class="block"><header><h2>Einträge</h2></header><div class="karte zeilen">${l.slice(0,30).map(e=>zeile(e).replace(/<time.*<\/time>/,`<time>${esc(kurz(e.tag))}</time>`)).join('')}</div></div>`:''}`},
     nach(){const f=$('#skala');if(!f)return;const l=E.filter(e=>e.k==='mood').slice(0,40).reverse(),W=f.clientWidth||320,H=176,lk=104,Y=v=>22+(3-v)*41,t0=+datum(l[0].t),t1=+datum(l[l.length-1].t),X=(e,i)=>l.length===1?W-16:lk+14+(t1-t0>2*864e5?(+datum(e.t)-t0)/(t1-t0):i/(l.length-1))*(W-lk-30);
       const g=l.map((e,i)=>[X(e,i),Y(summ(l.slice(Math.max(0,i-4),i+1),x=>x.v)/Math.min(5,i+1))]);
-      f.innerHTML=`<svg class="skala" viewBox="0 0 ${W} ${H}" role="img" aria-label="Zutrauen, ${l.length} Einträge">${MUT.map((m,i)=>`<path d="M${lk} ${Y(i)}H${W}" stroke="#97cbf3" stroke-opacity=".17"/><text x="0" y="${Y(i)+4.5}">${i===3?'<tspan x="0" dy="-8">Aß von der</tspan><tspan x="0" dy="16">Pinzette</tspan>':m[0]}</text>`).join('')}${l.length>2?`<path d="M${g.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="#f8a684" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".8"/>`:''}${l.map((e,i)=>`<circle cx="${X(e,i).toFixed(1)}" cy="${Y(e.v)}" r="5.5" fill="var(--m${e.v})" stroke="#1a3767" stroke-width="2"/>`).join('')}<text x="${lk}" y="${H-2}">${esc(kurz(l[0].tag))}</text>${l.length>1&&l[0].tag!==l[l.length-1].tag?`<text x="${W}" y="${H-2}" text-anchor="end">${esc(kurz(l[l.length-1].tag))}</text>`:''}</svg>`}},
+      f.innerHTML=`<svg class="skala" viewBox="0 0 ${W} ${H}" role="img" aria-label="Zutrauen, ${l.length} Einträge">${MUT.map((m,i)=>`<path d="M${lk} ${Y(i)}H${W}" stroke="var(--n7)" stroke-opacity=".17"/><text x="0" y="${Y(i)+4.5}">${i===3?'<tspan x="0" dy="-8">Aß von der</tspan><tspan x="0" dy="16">Pinzette</tspan>':m[0]}</text>`).join('')}<g class="zug">${l.length>2?`<path d="M${g.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="#f8a684" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".8"/>`:''}${l.map((e,i)=>`<circle cx="${X(e,i).toFixed(1)}" cy="${Y(e.v)}" r="5.5" fill="var(--m${e.v})" stroke="#1a3767" stroke-width="2"/>`).join('')}</g><text x="${lk}" y="${H-2}">${esc(kurz(l[0].tag))}</text>${l.length>1&&l[0].tag!==l[l.length-1].tag?`<text x="${W}" y="${H-2}" text-anchor="end">${esc(kurz(l[l.length-1].tag))}</text>`:''}</svg>`}},
 
   bilanz:{t:'Futterbilanz',i:()=>'Hier siehst du Menge, Futtertage und Abwechslung der letzten 30 Tage. Das füllt sich mit jeder Fütterung.',h(){const b=bilanz(),mx=b.top[0]?b.top[0][1]:1;
-    return b.f.length?`<div class="karte"><p class="mute" style="padding-bottom:12px">${b.erst<30?`Die letzten ${tage(b.erst)}`:'Die letzten 30 Tage'}</p><div class="trio"><p><b>${de(b.schnitt)}</b>Insekten je Futtertag</p><p><b>${b.tg}</b>${b.tg===1?'Futtertag':'Futtertage'}</p><p><b>${Math.round(b.rest)} %</b>liegen gelassen</p></div>
+    return b.f.length?`<div class="karte himmel"><p class="mute" style="padding-bottom:12px">${b.erst<30?`Die letzten ${tage(b.erst)}`:'Die letzten 30 Tage'}</p><div class="trio"><p><b>${de(b.schnitt)}</b>Insekten je Futtertag</p><p><b>${b.tg}</b>${b.tg===1?'Futtertag':'Futtertage'}</p><p><b>${Math.round(b.rest)} %</b>liegen gelassen</p></div>
       <div class="balken">${b.top.map(([k,v])=>`<div><span>${esc(tier(k).p)}</span><i style="width:${v/mx*100}%"></i><b>${v}</b></div>`).join('')}</div></div>
       ${b.pu.length?`<div class="block"><header><h2>Bestäubt</h2></header><div class="karte zeilen">${C.dust.filter(x=>b.pu.some(p=>p[0]===x.n)).map(x=>`<div class="row"><span class="bild">${ico('pulver')}</span><span><b>${esc(x.n)}</b><small>${esc(pulverStand(x).t)}${x.d>1?', '+esc(rhythmus(x.d)):''}</small></span><span class="wert"><b>${b.pu.find(p=>p[0]===x.n)[1]}</b>-mal</span></div>`).join('')}</div></div>`:''}`:'<p class="mute">Noch keine Fütterung</p>'}},
 
   beob:{t:'Beobachtungen',i:()=>'Hier steht, wann es zuletzt war und in welchem Abstand. Tipp auf eine Zeile, um alle Einträge dazu zu sehen.\nIm Kalender siehst du zu den Rufen auch den Mond.',h(){
     const r=rufNaechte(),n=Array.from({length:28},(_,i)=>plus(heute(),i-27)),z=n.filter(k=>r.has(k)).length;
-    return`<div class="karte zeilen">${reiheKl('zeige','shed','haut','Häutung',beobText('shed'))}${reiheKl('zeige','poop','kot','Kot',beobText('poop'))}${reiheKl('zeige','call','ruf','Rufe',beobText('call'))}</div>
-      ${r.size?`<div class="block"><header><h2>Rufe der letzten 28 Nächte</h2><button type="button" class="link" data-a="rufkalender">Kalender</button></header><div class="karte"><div class="naechte" role="img" aria-label="${esc(n.filter(k=>r.has(k)).map(k=>`${kurz(k)}: ${r.get(k)}`).join(', ')||'keine Rufe')}">${n.map(k=>`<i class="${r.has(k)?'ja':''}"></i>`).join('')}</div><p class="mute" style="padding-top:12px">In ${z} von 28 Nächten gerufen</p></div></div>`:''}`}},
+    return`<div class="karte himmel zeilen">${reiheKl('zeige','shed','haut','Häutung',beobText('shed'))}${reiheKl('zeige','poop','kot','Kot',beobText('poop'))}${reiheKl('zeige','call','ruf','Rufe',beobText('call'))}</div>
+      ${r.size?`<div class="block"><header><h2>Rufe der letzten 28 Nächte</h2><button type="button" class="link" data-a="rufkalender">Kalender</button></header><div class="karte"><div class="naechte" role="img" aria-label="${esc(n.filter(k=>r.has(k)).map(k=>`${kurz(k)}: ${r.get(k)}`).join(', ')||'keine Rufe')}">${n.map((k,i)=>`<i class="${r.has(k)?'ja':''}" style="--i:${i}"></i>`).join('')}</div><p class="mute" style="padding-top:12px">In ${z} von 28 Nächten gerufen</p></div></div>`:''}`}},
 
   zettel:{t:'Zettel',h(){
-    return`<div class="karte"><header><h2>Für den Tierarzt</h2>${info('Für den Tierarzt','Gewicht, Futter, Häutung, Kot, Klima und Auffälligkeiten auf einen Blick, fertig zum Ausdrucken oder Verschicken.')}</header>
+    return`<div class="karte himmel"><header><h2>Für den Tierarzt</h2>${info('Für den Tierarzt','Gewicht, Futter, Häutung, Kot, Klima und Auffälligkeiten auf einen Blick, fertig zum Ausdrucken oder Verschicken.')}</header>
       <label class="f"><span>Was du fragen oder zeigen willst</span><textarea data-u="arzt" rows="2" maxlength="600" placeholder="zum Beispiel: frisst seit zwei Wochen schlechter"></textarea></label>
       <div class="btns oben"><button type="button" class="btn hell" data-a="pdf" data-v="arzt">${ico('zettel')}PDF erstellen</button></div></div>
       <div class="karte"><header><h2>Für die Urlaubsvertretung</h2>${info('Für die Urlaubsvertretung','Ein Plan für jeden Tag: Futter, Pulver und Aufgaben zum Abhaken.')}</header>
@@ -639,7 +640,7 @@ const SEITE={
       <div class="btns oben"><button type="button" class="btn hell" data-a="pdf" data-v="urlaub">${ico('zettel')}PDF erstellen</button></div></div><p class="fehler" id="pdf-f" role="alert" hidden style="padding-top:12px"></p>`},
     nach(){const u=urlaub();for(const i of $$('#mehr [data-u]')){const k=i.dataset.u,v=k==='arzt'?C.arzt:u[k];if(document.activeElement!==i&&i.value!==String(v??''))i.value=v??''}vorratHinweis()}},
 
-  einstellungen:{t:'Einstellungen',i:()=>'*Profil:* Name, Geschlecht und Schlupf\n*Futtertiere:* was beim Füttern zur Auswahl steht\n*Bestäubung:* welches Pulver wie oft dran ist\n*Daten sichern:* alles als Datei speichern oder wieder einlesen',h(){const an=C.feeders.filter(f=>f.on&&!f.gone).length;return`<div class="karte zeilen">${
+  einstellungen:{t:'Einstellungen',i:()=>'*Profil:* Name, Geschlecht und Schlupf\n*Futtertiere:* was beim Füttern zur Auswahl steht\n*Bestäubung:* welches Pulver wie oft dran ist\n*Daten sichern:* alles als Datei speichern oder wieder einlesen',h(){const an=C.feeders.filter(f=>f.on&&!f.gone).length;return`<div class="karte himmel zeilen">${
     [['profil','tokeh','Profil',[C.name.trim(),{m:'Männchen',w:'Weibchen'}[C.sex],alter()].filter(Boolean).join(', ')||'noch leer'],['tiere','futter','Futtertiere',an?`${an===1?'1 Art':an+' Arten'} zur Auswahl`:'keine gewählt'],['pulver','pulver','Bestäubung und Rhythmus',C.dust.filter(x=>!x.gone).map(x=>x.n).join(', ')],['daten','kiste','Daten sichern',C.saved?`zuletzt gesichert ${vor(C.saved)}`:'noch keine Sicherung gespeichert',sicherungFaellig()]].map(a=>reiheKl('blatt',...a)).join('')}
     ${installieren?reiheKl('installieren','','terrarium','App installieren','mit eigenem Symbol und Fenster'):''}</div>`}}
 };
@@ -816,12 +817,12 @@ const ausgefuellt=b=>JSON.stringify([b.d,b.type==='feed'?D.sheet:0]);
 function auf(type,d={},alt=null){B={type,d,alt};zeigBlatt();B.leer=ausgefuellt(B)}
 function zeigBlatt(){blaseZu(true);const s=B.def=BLATT[B.type]();
   if(B.alt&&ART_[B.alt.k]&&!s.del)s.del=()=>{const e=B.alt;zu();eintragWeg(e)};
-  blatt.innerHTML=`<div class="blatt"><header><h2 id="blatt-t" tabindex="-1">${esc(s.t)}</h2>${s.i?info(s.t,s.i):''}<button type="button" class="rund" data-a="zu" aria-label="Schließen">${ico('x')}</button></header>${s.h}<p class="fehler" role="alert" hidden></p>${s.save||s.del?`<div class="fuss">${s.del?`<button type="button" class="btn" data-a="bdel" style="min-height:56px">${ico('weg')}Löschen</button>`:''}${s.save?`<button type="button" class="cta" data-a="bsave">${B.alt||['profil','ziele','pulver','aufgabe'].includes(B.type)?'Speichern':'Eintragen'}</button>`:''}</div>`:''}</div>`;
+  blatt.innerHTML=`<div class="blatt"><header class="himmel"><h2 id="blatt-t" tabindex="-1">${esc(s.t)}</h2>${s.i?info(s.t,s.i):''}<button type="button" class="rund" data-a="zu" aria-label="Schließen">${ico('x')}</button></header>${s.h}<p class="fehler" role="alert" hidden></p>${s.save||s.del?`<div class="fuss">${s.del?`<button type="button" class="btn" data-a="bdel" style="min-height:56px">${ico('weg')}Löschen</button>`:''}${s.save?`<button type="button" class="cta" data-a="bsave">${B.alt||['profil','ziele','pulver','aufgabe'].includes(B.type)?'Speichern':'Eintragen'}</button>`:''}</div>`:''}</div>`;
   if(!blatt.open){blatt.showModal();blatt.scrollTop=0;if(!$('[autofocus]',blatt))$('#blatt-t').focus({preventScroll:true})} // sonst umrahmt Safari den ersten Knopf
   if(B.type==='feed')formBauen('sheet');
   s.nach&&s.nach();
 }
-function zu(){B=null;if(blatt.open)blatt.close()}
+function zu(ohne){B=null;if(!blatt.open)return;if(ohne!==true)abtauchen(blatt);blatt.close()}
 blatt.addEventListener('close',()=>{B=null;blaseZu(true);blatt.innerHTML=''});
 blatt.addEventListener('click',e=>{if(e.target===blatt)zu()});
 blatt.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=checkbox],[type=file])')){e.preventDefault();B.type==='tiere'?A.tierneu():B.def.save&&A.bsave()}});
@@ -850,13 +851,14 @@ async function fotoWaehlen(file){const b=B;try{const[c,t]=await Promise.all([ver
 function muell(e){setTimeout(()=>{if(finde(e.id)||E.some(x=>x.img===e.img))return;S.as.delete(e.img).catch(()=>{})},12000)}
 
 /* ---------- Hinweis mit Rückgängig ---------- */
-let tzeit=0,tAb=0;
-function melde(text,zurueck,mehr,frage,eigen){const t=$('#toast'),ab=tAb=Date.now()+350;clearTimeout(tzeit);
+let tzeit=0,tAb=0,tWeg=null;
+function meldeWeg(){const t=$('#toast');if(t.hidden||tWeg)return;const a=tWeg=regt(t,[{opacity:1,translate:'0 0'},{opacity:0,translate:'0 24px'}],170,'ease-in');if(!a)return t.hidden=true;a.onfinish=()=>{if(tWeg===a){tWeg=null;t.hidden=true}}}
+function melde(text,zurueck,mehr,frage,eigen){const t=$('#toast'),ab=tAb=Date.now()+350;clearTimeout(tzeit);if(tWeg){tWeg.cancel();tWeg=null}
   t.innerHTML='<div class="zeile"><span></span></div>';const z=$('.zeile',t);$('span',z).textContent=text;
   const k=(n,f)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{if(Date.now()<ab)return;t.hidden=true;f()};z.append(b)};
   if(mehr)k('Ergänzen',mehr);if(zurueck)k('Rückgängig',zurueck);if(eigen)k(...eigen);
   if(frage)t.insertAdjacentHTML('beforeend',`<div class="frag"><p>Wie war er?</p>${mutKnoepfe()}</div>`);
-  t.hidden=true;void t.offsetWidth;t.hidden=false;tzeit=setTimeout(()=>t.hidden=true,eigen?eigen[2]||20000:frage?11000:zurueck||mehr?7000:2600);
+  t.hidden=true;void t.offsetWidth;t.hidden=false;tzeit=setTimeout(meldeWeg,eigen?eigen[2]||20000:frage?11000:zurueck||mehr?7000:2600);
 }
 
 /* ---------- Sprechblase am kleinen i ---------- */
@@ -873,12 +875,107 @@ function blaseAuf(b){
   blase={b,el,y:(B?blatt:$('#main')).scrollTop};
 }
 // Ein Tipp daneben schließt sie nur, wie in anderen Apps auch. So wird dabei nichts aus Versehen eingetragen.
-document.addEventListener('pointerdown',e=>{schluck=false;if(!blase||e.target.closest('.info'))return;schluck=!e.target.closest('#nav,#toast');blaseZu()},true);
+document.addEventListener('pointerdown',e=>{schluck=false;if(offen&&!e.target.closest('.wegfeld')){schluck=!e.target.closest('#nav,#toast');zeileZu()}if(!blase||e.target.closest('.info'))return;schluck=!e.target.closest('#nav,#toast');blaseZu()},true);
 document.addEventListener('click',e=>{if(schluck&&e.isTrusted){schluck=false;e.preventDefault();e.stopPropagation()}},true);
 for(const w of['pointerup','pointercancel'])document.addEventListener(w,()=>{if(schluck)setTimeout(()=>{schluck=false},400)},true); // iOS meldet nicht zu jedem Tipp einen Klick
 document.addEventListener('keydown',e=>{if(blase&&e.key==='Escape'){e.preventDefault();e.stopPropagation();blaseZu()}},true);
 for(const w of[$('#main'),blatt])w.addEventListener('scroll',()=>{if(blase&&Math.abs(w.scrollTop-blase.y)>30)blaseZu()},{passive:true});
 addEventListener('resize',()=>blaseZu(true));
+
+/* ---------- Effekte ---------- */
+// Knöpfe geben unter dem Finger nach und federn zurück, von der Berührung aus läuft ein Lichtkreis. Beim Scrollen und Wischen bleibt beides aus.
+let druck=null;
+function druckAn(d){clearTimeout(d.t);if(!d.an){d.an=Date.now();d.b.classList.add('druck');welle(d.b,d.x,d.y)}}
+function druckWeg(){const d=druck;druck=null;if(d){clearTimeout(d.t);d.b.classList.remove('druck')}}
+function welle(b,x,y){
+  if(RUHE.matches||b.matches('.kopf,.info,.link,.seg button,summary'))return;
+  const r=b.getBoundingClientRect(),w=document.createElement('s'),g=2*Math.hypot(Math.max(x-r.left,r.right-x),Math.max(y-r.top,r.bottom-y)); // reicht bis in die fernste Ecke
+  w.className='welle';w.style.cssText=`--x:${x-r.left}px;--y:${y-r.top}px;--g:${g}px`;b.append(w);b.classList.add('hell_');setTimeout(()=>{w.remove();if(!$('.welle',b))b.classList.remove('hell_')},650)}
+document.addEventListener('pointerdown',e=>{druckWeg();const b=e.button||schluck||e.target.closest('.wegfeld')?null:e.target.closest('button,summary,label.btn,label.row');if(!b||b.disabled)return;
+  const d=druck={b,x:e.clientX,y:e.clientY};d.t=setTimeout(()=>druckAn(d),e.pointerType==='touch'?55:0)});
+document.addEventListener('pointerup',()=>{const d=druck;if(!d)return;druckAn(d);setTimeout(()=>{if(druck===d)druck=null;d.b.classList.remove('druck')},Math.max(0,120-Date.now()+d.an))});
+document.addEventListener('pointercancel',druckWeg);
+const regt=(el,bilder,duration,easing='ease-out',o={})=>el&&!RUHE.matches&&el.animate?el.animate(bilder,{duration,easing,...o}):null;
+const auftauchen=el=>regt(el,[{opacity:.1,transform:'translateY(14px)'},{opacity:1,transform:'none'}],280);
+// Geschafft: Punkte in seinen Farben sprühen auseinander
+function funken(el,n=12){
+  if(RUHE.matches||!el||!el.animate)return;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  for(let i=0;i<n;i++){const s=document.createElement('s'),w=(i+Math.random()*.6)/n*2*Math.PI,l=r.width*.3+26+Math.random()*30,g=6+Math.random()*8,an=k=>`translate(${Math.cos(w)*l*k}px,${Math.sin(w)*l*k}px)`;
+    s.className='funke_';s.style.cssText=`left:${x-g/2}px;top:${y-g/2}px;width:${g}px;height:${g}px;background:${['#f07b52','#f8cc74',el.closest('.himmel')?'#123262':'#8fd0f4','#fff'][i%4]}`;document.body.append(s);
+    s.animate([{transform:an(.3)+' scale(.3)',opacity:1},{transform:an(.9)+' scale(1)',opacity:1,offset:.5},{transform:an(1.1)+' scale(0)',opacity:.4}],{duration:480+Math.random()*220,easing:'cubic-bezier(.15,.7,.35,1)'}).onfinish=()=>s.remove()}
+}
+// Auswahl aus zwei oder drei Feldern: Die Markierung gleitet von der alten zur neuen Stelle
+function gleitend(el,tu){const vor=$('.seg [aria-pressed=true]',el),x=vor&&vor.offsetLeft;tu();const n=$('.seg [aria-pressed=true]',el);
+  if(!vor||!n||!n.offsetWidth||n.offsetLeft===x)return;
+  n.classList.remove('gleit');void n.offsetWidth;n.style.setProperty('--von',x-n.offsetLeft+'px');n.classList.add('gleit');
+  const a=$$('.seg button',el).find(b=>b.offsetLeft===x),f=b=>getComputedStyle(b).color;if(a){const k=[f(a),f(n)];regt(n,[{color:k[0]},{color:k[1]}],260);regt(a,[{color:k[1]},{color:k[0]}],260)}}
+// Eine Liste wird neu sortiert: Jede Zeile gleitet an ihren neuen Platz
+function umordnen(sel,tu){const k=x=>$('[data-id]',x).dataset.id,vor=Object.fromEntries($$(sel).map(x=>[k(x),x.getBoundingClientRect().top]));tu();
+  for(const x of $$(sel)){const d=vor[k(x)]-x.getBoundingClientRect().top;if(d)regt(x,[{transform:`translateY(${d}px)`},{transform:'none'}],420,'cubic-bezier(.3,.8,.25,1)')}}
+// Mit den Pfeilen wechselt der Monat genauso wie mit einem Wisch
+function monatGleiten(r,html){const k=$('#kal'),m=$('#monat'),b=k.offsetWidth+16;if(RUHE.matches||!k.animate)return;
+  if(k._a)k._a();$$('.neben',k).forEach(n=>n.remove());
+  const h=k.offsetHeight,n=document.createElement('div');n.className='kal neben';n.inert=true;n.style.left=-r*b+'px';n.innerHTML=html;k.append(n);m.classList.add('wischt');
+  const a=k.animate([{transform:`translateX(${r*b}px)`,height:n.offsetHeight+'px'},{transform:'none',height:h+'px'}],{duration:340,easing:'cubic-bezier(.3,.75,.25,1)'});
+  const ende=k._a=a.onfinish=()=>{if(k._a!==ende)return;k._a=null;a.cancel();n.remove();m.classList.remove('wischt')}; // ein Wisch oder der nächste Pfeil kürzt ab
+  regt($('#mon'),[{opacity:0,transform:`translateX(${r*12}px)`},{opacity:1,transform:'none'}],260);auftauchen($('#liste'))}
+// Das Fenster ist schon zu, sein Abbild rutscht noch nach unten weg. So wartet die App nie auf eine Bewegung.
+function abtauchen(el){
+  if(RUHE.matches||!el.animate||!el.firstElementChild)return;
+  const r=el.getBoundingClientRect(),g=document.createElement('div'),d=document.createElement('div'),k=el.firstElementChild.cloneNode(true),alt=$$('input,textarea,select',el);
+  $$('input,textarea,select',k).forEach((x,i)=>{if(x.type!=='file')x.value=alt[i].value;x.checked=alt[i].checked});
+  const c=$$('canvas',el);$$('canvas',k).forEach((x,i)=>x.getContext('2d').drawImage(c[i],0,0));
+  for(const x of[k,...$$('*',k)])for(const n of['id','data-a','data-f','data-p','data-form','autofocus'])x.removeAttribute(n);
+  g.className='geist';d.className='geist grund';g.inert=d.inert=true;g.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;g.append(k);document.body.append(d,g);g.scrollTop=el.scrollTop;
+  d.animate([{opacity:1},{opacity:0}],{duration:240,fill:'both'});
+  g.animate([{transform:'none',opacity:1},innerWidth<900?{transform:'translateY(100%)',opacity:1}:{transform:'scale(.95)',opacity:0}],{duration:240,easing:'cubic-bezier(.4,.05,.7,.6)',fill:'both'}).onfinish=()=>{d.remove();g.remove()}
+}
+
+/* ---------- Seitenwechsel ---------- */
+// Die Seiten liegen nebeneinander: Füttern, Verlauf, Terrarium, Tokeh und dahinter seine Unterseiten. Beim Wechseln, getippt oder gewischt,
+// gleiten zwei Seiten zugleich. Umgeschaltet ist dabei sofort, die Bewegung kommt nur obendrauf und lässt sich jederzeit abkürzen.
+const REIHE=[...TABS.map(t=>t[0]),'mehr'],ort={}; // ort: wie weit eine Seite gescrollt war, als man sie verlassen hat
+const seite_=(t=T.tab)=>$('#v-'+t);
+let neben=null,lauf=null; // die zweite gerade sichtbare Seite und das vorzeitige Ende der laufenden Bewegung
+// Wo eine Seite steht: 0 = Mitte, -1 = links draußen, 1 = rechts draußen. Unterwegs ist sie etwas kleiner und blasser.
+const lage=p=>({transform:`translateX(${(p*100).toFixed(3)}%) scale(${(1-.08*Math.abs(p)).toFixed(4)})`,opacity:(1-.6*Math.abs(p)).toFixed(3)});
+const tiefe=p=>({transform:`scale(${(1-.07*p).toFixed(4)})`,opacity:(1-.65*p).toFixed(3)}); // Seite hinter der Tafel: 1 = ganz verdeckt, 0 = vorn
+const mitte=el=>{const m=$('#main');el.style.transformOrigin=`50% ${m.scrollTop+m.clientHeight/2-el.offsetTop}px`}; // Mitte des Bildschirms, die Seite selbst kann viel länger sein
+// Eine Seite kommt neu ins Bild: Ringe füllen sich, Linien ziehen sich auf (siehe .kommt in style.css)
+function kommt(el){clearTimeout(el._k);el.classList.remove('kommt');void el.offsetWidth;el.classList.add('kommt');el._k=setTimeout(()=>el.classList.remove('kommt'),1400)}
+function danebenlegen(el,oben){neben=el;el.hidden=false;el.inert=true;el.classList.add('daneben');el.style.top=oben+'px';$('#main').classList.add('wechselt');$('#oben').style.opacity=1}
+const nachVorn=el=>{el.classList.remove('daneben');el.inert=false;el.style.top='';neben=null};
+function aufraeumen(){
+  for(const el of $$('main>section')){el.inert=false;el.classList.remove('daneben');el.style.top=el.style.transform=el.style.opacity=el.style.transformOrigin='';el.hidden=el!==seite_()}
+  neben=null;$('#main').classList.remove('wechselt');deckel()}
+function bewege(wege,ms,easing){ // wege: [Seite, von, bis]
+  const a=wege.map(([el,...b])=>el.animate(b,{duration:ms,easing,fill:'both'}));
+  const ende=()=>{if(lauf!==ende)return;lauf=null;clearTimeout(uhr);a.forEach(x=>x.cancel());aufraeumen()},uhr=setTimeout(ende,ms+20);
+  lauf=ende}
+const danach=f=>lauf?setTimeout(f,400):f();
+// tu() schaltet um und zeichnet. Danach gleitet die neue Seite herein und die alte hinaus. Die Tafel rutscht nach unten weg, d Punkte weit ist sie schon gezogen.
+function wechsel(tu,d=0){
+  if(lauf)lauf();if(neben)nachVorn(neben);
+  const m=$('#main'),alt=seite_(),y=m.scrollTop,o=alt.offsetTop,i=REIHE.indexOf(T.tab),h=m.clientHeight;ort[T.tab]=y;tu();
+  const neu=seite_(),j=REIHE.indexOf(T.tab);if(neu===alt)return;if(RUHE.matches||!neu.animate)return aufraeumen();
+  if(!d)kommt(neu);if(j<0)return; // die Tafel bringt ihre eigene Bewegung mit
+  danebenlegen(alt,m.scrollTop+o-y);mitte(alt);mitte(neu);
+  if(i<0)return bewege([[alt,{transform:`translateY(${d}px)`},{transform:`translateY(${h}px)`}],[neu,tiefe(1-d/h),tiefe(0)]],d?240:320,d?'cubic-bezier(.3,.5,.5,1)':'cubic-bezier(.4,.05,.4,1)');
+  const r=Math.sign(j-i);bewege([[alt,lage(0),lage(-r)],[neu,lage(r),lage(0)]],380,'cubic-bezier(.3,.75,.25,1)');
+}
+// Leiste unten: Die himmelblaue Pille gleitet mit, beim Wischen folgt sie dem Finger
+const nav=$('#nav');
+nav.innerHTML='<s class="pille" aria-hidden="true"><s></s></s>'+TABS.map(([v,t])=>`<button type="button" data-a="tab" data-v="${v}">${ico(v)}<span>${t}</span></button>`).join('');
+function pille(i,frei){const alt=nav._i;nav._i=i;nav.classList.toggle('zieht',!!frei);nav.classList.toggle('ohne',i<0);
+  if(i>=0){nav.style.setProperty('--i',i);nav.style.setProperty('--z',frei?Math.abs(i-Math.round(i)).toFixed(3):0)}
+  $$('button',nav).forEach((b,k)=>b.classList.toggle('an',k===Math.round(i)));
+  if(!frei&&alt>=0&&i>=0&&Math.abs(alt-i)>.4&&!RUHE.matches)$('.pille s',nav).animate([{transform:'none'},{transform:'scale(1.5,.84)',offset:.35},{transform:'none'}],{duration:400,easing:'ease-out'})}
+function navZeigen(){
+  const wo=T.tab==='mehr'?'tokeh':T.tab,faellig=C.tasks.filter(a=>!a.gone&&aufgabeStand(a).due).length,marke={terrarium:faellig&&[faellig,faellig+' fällig'],tokeh:sicherungFaellig()&&['!','Sicherung fällig']};
+  for(const b of $$('button',nav)){const v=b.dataset.v,x=marke[v];v===wo?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+    let i=$('i',b);if(!x){i&&i.remove();continue}if(!i){i=document.createElement('i');b.append(i)}i.textContent=x[0];i.setAttribute('aria-label',x[1])}
+  if(!(zug&&zug.an===ZIEHEN.seite))pille(TABS.findIndex(t=>t[0]===wo));
+}
 
 /* ---------- Aktionen ---------- */
 const kontext=el=>{const f=el.closest('[data-form]');return f?[D[f.dataset.form],f.dataset.form]:[B?B.d:{},null]};
@@ -897,16 +994,19 @@ function zettelMerken(){const u={...(C.urlaub||{})},alt=urlaub();let neu=false,a
   if(neu||a!=null)einstellen({...(neu?{urlaub:u}:{}),...(a!=null?{arzt:a}:{})})}
 const A={
   info(b){const auf=blase&&blase.b===b;blaseZu();if(!auf)blaseAuf(b)},
-  tab(b){T.tab=b.dataset.v;F_.frisch.clear();if(T.tab==='verlauf'){V.tag=null;V.m=heute().slice(0,7)}V.n=60;$('#main').scrollTop=0;zeigen()},
-  seite(b){if(B)zu();T.tab='mehr';T.seite=b.dataset.v;V.n=60;$('#main').scrollTop=0;zeigen()},
-  zurueck(){T.tab='tokeh';$('#main').scrollTop=0;zeigen()},
-  tafel(){const m=$('#main');F_.frisch.clear();if(T.tab==='tafel')T.tab=T.vorher||'futter';else{T.vorher=T.tab;T.tab='tafel';m.classList.add('guck');setTimeout(()=>m.classList.remove('guck'),700)}m.scrollTop=0;zeigen()},
+  tab(b){const v=b.dataset.v,da=T.tab===v;wechsel(()=>{T.tab=v;F_.frisch.clear();if(v==='verlauf'){V.tag=null;V.m=heute().slice(0,7)}V.n=60;if(!da)$('#main').scrollTop=0;zeigen()});if(da)hoch()},
+  seite(b){if(B)zu();wechsel(()=>{T.tab='mehr';T.seite=b.dataset.v;V.n=60;$('#main').scrollTop=0;zeigen()})},
+  zurueck(){wechsel(()=>{T.tab='tokeh';zeigen();$('#main').scrollTop=ort.tokeh||0})},
+  tafel(b,d){const m=$('#main');F_.frisch.clear();
+    if(T.tab==='tafel')return wechsel(()=>{T.tab=T.vorher||'futter';zeigen();m.scrollTop=ort[T.tab]||0},d);
+    wechsel(()=>{T.vorher=T.tab;T.tab='tafel';m.scrollTop=0;zeigen()});m.classList.add('guck');setTimeout(()=>m.classList.remove('guck'),700)},
   zweck(b){anschreiben(b.dataset.v)},
-  zweckblatt(b){B.d.w=b.dataset.v;$('[data-p=zw]',blatt).innerHTML=zweckWahl()},
-  abhaken(b){const z=Z.find(z=>z.id===b.dataset.id);if(!z)return;F_.frisch.add(z.id);schreibe([notiz(z.id,{...z,ok:z.ok?null:jetzt()})]);if(z.ok)return;if(z.w==='tier')lecken();if(z.f&&vorrat(z.f)!=null)auf('vorrat',{f:z.f,art:'add',gekauft:1})},
+  zweckblatt(b){B.d.w=b.dataset.v;const w=$('[data-p=zw]',blatt);gleitend(w,()=>{w.innerHTML=zweckWahl()})},
+  abhaken(b){const z=Z.find(z=>z.id===b.dataset.id);if(!z)return;if(!z.ok)funken(b);F_.frisch.add(z.id);schreibe([notiz(z.id,{...z,ok:z.ok?null:jetzt()})]);if(z.ok)return;if(z.w==='tier')lecken();if(z.f&&vorrat(z.f)!=null)auf('vorrat',{f:z.f,art:'add',gekauft:1})},
   notiz(b){const z=Z.find(z=>z.id===b.dataset.id);z&&auf('notiz',{n:z.n,w:z.w},z)},
   wischen(){const l=Z.filter(z=>z.ok);if(!l.length)return;schreibe(l.map(z=>notiz(z.id,null)));melde(l.length===1?'1 Notiz gelöscht':`${l.length} Notizen gelöscht`,()=>schreibe(l.map(z=>notiz(z.id,z))))},
-  kachel(b){const[d,n]=kontext(b),v=b.dataset.v,war=aktuell(d)===v;d.cur=v;if(war||!d.food[v])d.food[v]=Math.min(99,(d.food[v]||0)+1);formZeigen(n)},
+  kachel(b){const[d,n]=kontext(b),v=b.dataset.v,war=aktuell(d)===v;d.cur=v;if(war||!d.food[v])d.food[v]=Math.min(99,(d.food[v]||0)+1);formZeigen(n);
+    regt($('.tb',b),[{transform:'none'},{transform:'translateY(-10px) rotate(-8deg) scale(1.07)',offset:.35},{transform:'translateY(1px) rotate(3deg)',offset:.7},{transform:'none'}],400);regt($('.zahl',b),[{transform:'scale(1.8)'},{transform:'none'}],300,'cubic-bezier(.3,1.6,.5,1)')},
   num(b){const[d,n]=kontext(b),c=aktuell(d),v=+b.dataset.v;d.cur=c;d.food[c]=d.food[c]===v?0:v;formZeigen(n)},
   inc(b){const[d,n]=kontext(b),c=aktuell(d);d.cur=c;d.food[c]=Math.min(99,(d.food[c]||0)+1);formZeigen(n)},
   dec(b){const[d,n]=kontext(b),c=aktuell(d);d.cur=c;d.food[c]=Math.max(0,(d.food[c]||0)-1);formZeigen(n)},
@@ -914,7 +1014,7 @@ const A={
   ate(b){const[d,n]=kontext(b);d.ate=b.dataset.v;formZeigen(n)},
   teil(b){const[d,n]=kontext(b);d.part=Math.max(0,Math.min(summe(d),gefr(d)+ +b.dataset.v));formZeigen(n)},
   via(b){const[d,n]=kontext(b);d.via=d.via===b.dataset.v?null:b.dataset.v;formZeigen(n)},
-  wann(b){const[d,n]=kontext(b),w=b.closest('[data-p=wann]'),i=$('input',w);d.when=b.dataset.v?d.when||jetzt():null;i.hidden=!d.when;i.value=d.when||'';$$('.seg button',w).forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===(d.when?'x':'')));n&&formZeigen(n)},
+  wann(b){const[d,n]=kontext(b),w=b.closest('[data-p=wann]'),i=$('input',w);d.when=b.dataset.v?d.when||jetzt():null;i.hidden=!d.when;i.value=d.when||'';gleitend(w,()=>$$('.seg button',w).forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===(d.when?'x':''))));n&&formZeigen(n)},
   fuettern(b){const d=D.home,alt=wieder_(d);if(!summe(d)&&!alt)return;
     if(alt)d.food=Object.fromEntries(alt.food.map(x=>[x.f,x.n]));
     const e=satzZuEintrag(d),tag=tagVon(e.t),heut=tag===heute(),start=heut&&e.eaten?startPunkte(e,b):null,text=`${fest(futterText(e.food))} ${mitPulver(d)} eingetragen`;
@@ -925,19 +1025,19 @@ const A={
   lecken(){if(!M.an)lecken()},
   mut(b){const v=+b.dataset.v;if(b.closest('#toast')&&Date.now()<tAb)return;
     if(B&&B.alt){B.d.v=v;$('[data-p=mut]',blatt).innerHTML=mutKnoepfe(v);return}
-    if(B)zu();const id=sichere({k:'mood',t:jetzt(),v,note:null}),f=v===3?letzte('feed'):null,auch=f&&f.tag===heute()&&!f.via; // „Aß von der Pinzette“ gilt auch für die Fütterung von heute
+    funken(b);if(B)zu();const id=sichere({k:'mood',t:jetzt(),v,note:null}),f=v===3?letzte('feed'):null,auch=f&&f.tag===heute()&&!f.via; // „Aß von der Pinzette“ gilt auch für die Fütterung von heute
     if(auch)sichere({...roh(f),via:'pinzette'},f);
     melde(`${MUT[v][1]}: eingetragen`,()=>{zurueckNehmen(id)();const x=auch&&finde(f.id);x&&sichere({...roh(x),via:null},x)},()=>{const x=finde(id);x&&bearbeiten(x)})},
-  tag(b){V.art='futter';V.tag=b.dataset.v;V.m=V.tag.slice(0,7);V.f='alles';V.q=$('#suche').value='';T.tab='verlauf';$('#main').scrollTop=0;zeigen();hinzurListe()},
-  kalart(b){V.art=b.dataset.v||'futter';V.tag=null;V.f=V.art==='rufe'?'call':'alles';V.n=60;zeigen()},
-  rufkalender(){V.art='rufe';V.tag=null;V.f='call';V.m=heute().slice(0,7);T.tab='verlauf';$('#main').scrollTop=0;zeigen()},
-  monat(b){V.m=monatPlus(V.m,+b.dataset.v);V.tag=null;V.n=60;zeigen()},
-  kaltag(b){V.tag=V.tag===b.dataset.v?null:b.dataset.v;V.f=V.art==='rufe'&&!V.tag?'call':'alles';V.q=$('#suche').value='';zeigen();if(V.tag)hinzurListe()},
-  filter(b){V.f=b.dataset.v;V.tag=null;V.n=60;zeigen()},
+  tag(b){wechsel(()=>{V.art='futter';V.tag=b.dataset.v;V.m=V.tag.slice(0,7);V.f='alles';V.q=$('#suche').value='';T.tab='verlauf';$('#main').scrollTop=0;zeigen()});danach(hinzurListe)},
+  kalart(b){V.art=b.dataset.v||'futter';V.tag=null;V.f=V.art==='rufe'?'call':'alles';V.n=60;zeigen();regt($('#kal'),[{opacity:0},{opacity:0,offset:.2},{opacity:1}],460);auftauchen($('#liste'))},
+  rufkalender(){wechsel(()=>{V.art='rufe';V.tag=null;V.f='call';V.m=heute().slice(0,7);T.tab='verlauf';$('#main').scrollTop=0;zeigen()})},
+  monat(b){const r=+b.dataset.v,k=$('#kal'),html=b.tagName&&k._h;V.m=monatPlus(V.m,r);V.tag=null;V.n=60;zeigen();if(html)monatGleiten(r,html)},
+  kaltag(b){V.tag=V.tag===b.dataset.v?null:b.dataset.v;V.f=V.art==='rufe'&&!V.tag?'call':'alles';V.q=$('#suche').value='';zeigen();auftauchen($('#liste'));if(V.tag)hinzurListe()},
+  filter(b){V.f=b.dataset.v;V.tag=null;V.n=60;zeigen();auftauchen($('#liste'));const l=$('#filter'),f=$('[aria-pressed=true]',l);if(f)l.scrollTo({left:f.offsetLeft-(l.clientWidth-f.offsetWidth)/2,behavior:sanft()})},
   mehrzeigen(){V.n+=60;zeigen()},
   nachtragen(b){const w=V.tag===heute()?null:V.tag+(b.dataset.v==='call'?'T23:00':'T21:00');if(b.dataset.v==='call')return auf('call',{when:w});D.sheet=entwurf({when:w});auf('feed')},
-  zeige(b){V.art=b.dataset.v==='call'?'rufe':'futter';V.f=b.dataset.v;V.tag=null;V.q=$('#suche').value='';T.tab='verlauf';zeigen();$('#filter').scrollIntoView({block:'start'});$('#main').scrollTop-=parseFloat(getComputedStyle($('#oben')).height)||0;const f=$('#filter [aria-pressed=true]');if(f)$('#filter').scrollLeft=f.offsetLeft-60},
-  ereignis(b){const k=b.dataset.v;if(!SOFORT.includes(k))return auf(k);const id=sichere(k==='call'?{k,t:jetzt(),c:1,note:null}:{k,t:jetzt(),note:null});
+  zeige(b){wechsel(()=>{V.art=b.dataset.v==='call'?'rufe':'futter';V.f=b.dataset.v;V.tag=null;V.q=$('#suche').value='';T.tab='verlauf';zeigen();$('#filter').scrollIntoView({block:'start'});$('#main').scrollTop-=parseFloat(getComputedStyle($('#oben')).height)||0;const f=$('#filter [aria-pressed=true]');if(f)$('#filter').scrollLeft=f.offsetLeft-60})},
+  ereignis(b){const k=b.dataset.v;if(!SOFORT.includes(k))return auf(k);funken(b);const id=sichere(k==='call'?{k,t:jetzt(),c:1,note:null}:{k,t:jetzt(),note:null});
     melde(ART_[k][0]+' eingetragen',zurueckNehmen(id),()=>{const x=finde(id);x&&bearbeiten(x)})},
   bearbeiten(b){const e=finde(b.dataset.id);e&&bearbeiten(e)},
   blatt(b){const v=b.dataset.v,d={};if(v==='profil')Object.assign(d,{name:C.name,sex:C.sex,by:String(C.born).slice(0,4),bm:String(C.born).slice(5,7)});
@@ -948,12 +1048,12 @@ const A={
   vorschlag(b){B.d.n=b.dataset.v;$('#f-n',blatt).value=b.dataset.v},
   still(b){const alt=C.hush||{},neu={};for(const k in alt)neu[k]=/^\d{4}-/.test(alt[k]||'')&&seit(alt[k])<30?alt[k]:null;neu[b.dataset.v]=heute();einstellen({hush:neu});hinweise().length?zeigBlatt():zu()},
   aufgabe(b){const a=C.tasks.find(x=>x.id===b.dataset.id);a&&auf('aufgabe',{n:a.n,d:a.d,note:a.note||''},a)},
-  erledigt(b){const a=C.tasks.find(x=>x.id===b.dataset.id);if(!a)return;const id=sichere({k:'task',t:jetzt(),ref:a.id,name:a.n,note:null});melde(a.n+': erledigt',zurueckNehmen(id))},
+  erledigt(b){const a=C.tasks.find(x=>x.id===b.dataset.id);if(!a)return;funken(b);F_.getan=a.id;setTimeout(()=>{if(F_.getan===a.id)F_.getan=''},900);let id;umordnen('#terra .aufg',()=>{id=sichere({k:'task',t:jetzt(),ref:a.id,name:a.n,note:null})});melde(a.n+': erledigt',zurueckNehmen(id))},
   zu,
   async bsave(){const m=await B.def.save();if(typeof m==='string')fehlerBlatt(m)},
   bdel(){B.def.del()},
-  sex(b){B.d.sex=b.dataset.v;$('[data-p=sex]',blatt).innerHTML=seg('sex',B.d.sex,[['m','Männchen'],['w','Weibchen'],['','unbekannt']])},
-  vorratart(b){B.d.art=b.dataset.v;$('[data-p=art]',blatt).innerHTML=seg('vorratart',B.d.art,[['add','Nachgekauft'],['set','Neu gezählt']])},
+  sex(b){B.d.sex=b.dataset.v;const w=$('[data-p=sex]',blatt);gleitend(w,()=>{w.innerHTML=seg('sex',B.d.sex,[['m','Männchen'],['w','Weibchen'],['','unbekannt']])})},
+  vorratart(b){B.d.art=b.dataset.v;const w=$('[data-p=art]',blatt);gleitend(w,()=>{w.innerHTML=seg('vorratart',B.d.art,[['add','Nachgekauft'],['set','Neu gezählt']])})},
   tierhoch(b){const l=[...C.feeders],i=l.findIndex(f=>f.id===b.dataset.v);let j=i-1;while(j>=0&&l[j].gone)j--;if(j<0)return;[l[i],l[j]]=[l[j],l[i]];einstellen({feeders:l});$('[data-p=tl]',blatt).innerHTML=tierListe()},
   tierweg(b){einstellen({feeders:C.feeders.map(f=>f.id===b.dataset.v?{...f,on:false,gone:true}:f)});$('[data-p=tl]',blatt).innerHTML=tierListe()},
   tierneu(){const i=$('#f-neu',blatt),n=i.value.trim();if(!n)return i.focus();einstellen({feeders:[...C.feeders,{id:'x'+neueId(),n,on:true}]});i.value=B.d.neu='';$('[data-p=tl]',blatt).innerHTML=tierListe()},
@@ -985,8 +1085,9 @@ function bearbeiten(e){
   auf(e.k,d,e);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]'),t=$('#toast');
-  if(!t.hidden&&Date.now()>tAb&&$('.frag',t)&&!t.contains(e.target))t.hidden=true;
-  if(b&&!b.disabled&&A[b.dataset.a])A[b.dataset.a](b)});
+  if(offen&&e.target.closest('.wegfeld')){const z=offen;offen=null;return ZIEHEN.weg.los(z,true)}
+  if(!t.hidden&&Date.now()>tAb&&$('.frag',t)&&!t.contains(e.target))meldeWeg();
+  if(b&&!b.disabled&&A[b.dataset.a]){seite_().classList.remove('kommt');A[b.dataset.a](b)}});
 document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='zettel')return zweckeZeigen();
   if(t.id==='suche'){V.q=t.value;V.tag=null;V.n=60;$$('#kal [aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));listeZeigen();return}
@@ -1003,7 +1104,8 @@ $('#zwecke').addEventListener('pointerdown',e=>{if(document.activeElement===$('#
 $('#zwecke').addEventListener('mousedown',e=>e.preventDefault());
 
 /* ---------- Wischen ---------- */
-// Eintrag oder Notiz nach links: löschen. Kalender zur Seite: anderer Monat. Fenster und Tafel nach unten: schließen.
+// Zur Seite: nächste oder vorige Seite, von einer Unterseite zurück. Im Kalender zur Seite: anderer Monat. Eintrag oder Notiz nach links: löschen.
+// Fenster und Tafel nach unten: schließen.
 // Alles geht weiterhin auch mit Tippen. Die Geste muss feststehen, bevor die Seite selbst zu scrollen beginnt (auf dem iPhone nach etwa 10 Punkten).
 let zug=null,gesperrt=0; // {ziel, x,y: Start, quer,runter: was hier geht, an: was es geworden ist, el, d: Weg, v: Tempo in Punkten je ms}
 const gleite=(el,css,ms)=>new Promise(ok=>{if(RUHE.matches)ms=0;gesperrt=Date.now()+ms;
@@ -1011,13 +1113,34 @@ const gleite=(el,css,ms)=>new Promise(ok=>{if(RUHE.matches)ms=0;gesperrt=Date.no
 const klappe=(el,ms)=>{el.style.height=el.offsetHeight+'px';el.style.minHeight=0;return gleite(el,{height:'0px',padding:'0px',opacity:0},ms)};
 // Weit genug gezogen und nicht zurückgezuckt, oder kurz und schnell
 const reicht=(z,s,weit,kurz,schnell)=>s*z.d>weit&&s*z.v>-.3||s*z.d>kurz&&s*z.v>schnell;
+let offen=null;const AUF=122; // die Zeile, deren „Löschen“ gerade offen steht, und wie weit
+const zeileZu=()=>{const z=offen;offen=null;if(z){z.ok=false;ZIEHEN.weg.los(z,false)}};
 const ZIEHEN={
+  seite:{
+    an(z){const m=$('#main');z.m=m;z.el=seite_();z.b=m.clientWidth;z.y=m.scrollTop;z.o=z.el.offsetTop;z.i=REIHE.indexOf(T.tab);z.r=0;m.classList.add('wechselt');mitte(z.el)},
+    zieh(z){if(!z.d)return;const r=z.d<0?1:-1;
+      if(r!==z.r){ // auf dieser Seite liegt der Nachbar schon daneben und kommt mit
+        if(z.n){nachVorn(z.n);z.n.hidden=true}
+        z.r=r;z.t=z.i>3?r<0&&'tokeh':(TABS[z.i+r]||[])[0];z.n=z.t?seite_(z.t):null;
+        if(z.n){danebenlegen(z.n,0);ANSICHT[z.t]();z.yn=Math.max(0,Math.min(ort[z.t]||0,z.n.offsetHeight+z.o-z.m.clientHeight));z.n.style.top=z.y+z.o-z.yn+'px';mitte(z.n);if(!RUHE.matches)kommt(z.n)}}
+      z.p=(z.n?z.d:z.d*.2)/z.b;Object.assign(z.el.style,lage(z.p));if(z.n)Object.assign(z.n.style,lage(z.p+r));if(z.i<4)pille(z.i-z.p,true)},
+    ja:z=>!!z.n&&reicht(z,-z.r,z.b*.33,28,.3),
+    los(z,ja){const{m,el:alt,n:neu,r,y,yn}=z,p=z.p||0,v=Math.abs(z.v),rest=(ja?1-Math.abs(p):Math.abs(p))*z.b,ms=Math.max(170,Math.min(380,ja?2.1*rest/Math.max(v,.55):160+rest));
+      const kurve=`cubic-bezier(.25,${Math.max(.1,Math.min(1,.25*v*ms/Math.max(rest,1))).toFixed(2)},.3,1)`; // beginnt so schnell, wie der Finger war
+      if(!ja){if(z.i<4)pille(z.i);if(RUHE.matches)return aufraeumen();return bewege([[alt,lage(p),lage(0)],...(neu?[[neu,lage(p+r),lage(r)]]:[])],ms,kurve)}
+      const a=document.activeElement;if(a&&alt.contains(a))a.blur();
+      ort[T.tab]=y;F_.frisch.clear();T.tab=z.t;nachVorn(neu);danebenlegen(alt,0);
+      zeigen();m.scrollTop=yn;alt.style.top=m.scrollTop+z.o-y+'px';mitte(alt);mitte(neu);
+      if(RUHE.matches)return aufraeumen();
+      bewege([[alt,lage(p),lage(-r)],[neu,lage(p+r),lage(0)]],ms,kurve)}},
   weg:{
     an(z){z.b=z.el.offsetWidth;z.k=z.el.closest('.karte,.tafel');z.k.classList.add('wischt');z.f=document.createElement('span');z.f.className='wegfeld';z.f.setAttribute('aria-hidden','true');z.f.innerHTML=ico('weg')+'Löschen';z.el.append(z.f)},
-    zieh(z){z.el.style.transform=`translateX(${Math.min(0,z.d)}px)`;z.f.classList.toggle('scharf',-z.d>z.b*.4)},
-    ja:z=>reicht(z,-1,z.b*.4,70,.5),
+    zieh(z){z.el.style.transform=`translateX(${Math.min(0,z.d)}px)`;z.f.classList.toggle('scharf',-z.d>z.b*.55)},
+    ja:z=>-z.d>z.b*.55&&z.v>-.45, // ganz durchgezogen und ruhig losgelassen. Ein schneller Wisch löscht nie, er könnte der Seite gegolten haben.
     async los(z,ja){const{el,k}=z,g=el.parentNode;
-      if(!ja){await gleite(el,{transform:'translateX(0px)'},240);el.style.transform='';z.f.remove();return k.classList.remove('wischt')}
+      if(!ja){z.f.classList.remove('scharf');
+        if(z.ok&&reicht(z,-1,54,24,.3)){offen=z;return gleite(el,{transform:`translateX(${-AUF}px)`},220)} // „Löschen“ bleibt offen stehen
+        await gleite(el,{transform:'translateX(0px)'},240);el.style.transform='';z.f.remove();return k.classList.remove('wischt')}
       z.f.classList.add('scharf');await gleite(el,{transform:`translateX(${-z.b-40}px)`},170);
       // Die Zeile klappt ein, die letzte ihrer Gruppe samt Überschrift
       const t=$$('.row,.notiz',g).length>1||V.tag&&g.closest('#liste')?null:g.matches('.gruppe')?$('h2',g):g.previousElementSibling;
@@ -1025,7 +1148,7 @@ const ZIEHEN={
       g.style.padding='';k.classList.remove('wischt');
       const id=(el.dataset.id?el:$('[data-id]',el)).dataset.id,e=finde(id),n=Z.find(n=>n.id===id);e?eintragWeg(e):n&&notizWeg(n)}},
   monat:{
-    an(z){z.b=z.el.offsetWidth+16;z.n={};$('#monat').classList.add('wischt')},
+    an(z){if(z.el._a)z.el._a();z.b=z.el.offsetWidth+16;z.n={};$('#monat').classList.add('wischt')},
     zieh(z){const r=z.d<0?1:-1; // der Nachbarmonat liegt schon daneben und kommt mit
       if(!(r in z.n)){z.n[r]=null;if(r<0||!$('#vor').disabled){const n=z.n[r]=document.createElement('div');n.className='kal neben';n.inert=true;n.style.left=r*z.b+'px';n.innerHTML=monatHtml(monatPlus(V.m,r));z.el.append(n)}}
       z.el.style.transform=`translateX(${z.n[r]?z.d:z.d*.22}px)`},
@@ -1035,35 +1158,45 @@ const ZIEHEN={
       s.transform=s.height='';$('#monat').classList.remove('wischt');for(const n of $$('.neben',z.el))n.remove();
       if(ja)A.monat({dataset:{v:r}})}},
   zu:{laengs:true,
-    an(){},
-    zieh(z){z.el.style.transform=`translateY(${Math.max(0,z.d)}px)`;z.el.style.setProperty('--zu',Math.min(1,Math.max(0,z.d/z.el.offsetHeight)).toFixed(3))},
+    an(z){const m=$('#main'),v=T.vorher||'futter';if(z.el===blatt)return; // hinter der Tafel liegt die Seite, auf die es zurückgeht
+      const n=z.n=seite_(v);z.h=m.clientHeight;danebenlegen(n,0);ANSICHT[v]();n.style.top=m.scrollTop+z.el.offsetTop-(ort[v]||0)+'px';mitte(n)},
+    zieh(z){const d=Math.max(0,z.d);z.el.style.transform=`translateY(${d}px)`;if(z.n)Object.assign(z.n.style,tiefe(Math.max(0,1-d/z.h)));else z.el.style.setProperty('--zu',Math.min(1,d/z.el.offsetHeight).toFixed(3))},
     ja:z=>reicht(z,1,Math.min(150,z.el.offsetHeight*.35),30,.45),
-    async los(z,ja){const{el}=z,b=B,d=D.sheet;el.style.setProperty('--zu',ja?1:0);
-      await gleite(el,ja?el===blatt?{transform:'translateY(100%)'}:{transform:'translateY(40%)',opacity:0}:{transform:'translateY(0px)'},ja?220:260);
-      if(ja){if(el!==blatt)A.tafel();else{zu(); // schon etwas ausgefüllt? Dann führt der Hinweis unten zurück
-        if(b&&b.def.save&&!b.laedt&&(b.neuBild||ausgefuellt(b)!==b.leer))melde(b.alt?'Änderung nicht gespeichert':'Nicht eingetragen',null,null,false,['Weiter ausfüllen',()=>{if(b.type==='feed')D.sheet=d;B=b;zeigBlatt()},9000])}}
-      el.style.transform=el.style.opacity='';el.style.removeProperty('--zu')}}
+    async los(z,ja){const{el,n}=z,b=B,e=D.sheet,d=Math.max(1,z.d);
+      if(n){if(ja)return A.tafel(null,d);if(RUHE.matches)return aufraeumen();
+        return bewege([[el,{transform:`translateY(${d}px)`},{transform:'none'}],[n,tiefe(1-d/z.h),tiefe(1)]],260,'cubic-bezier(.25,.8,.35,1)')}
+      el.style.setProperty('--zu',ja?1:0);await gleite(el,{transform:ja?'translateY(100%)':'translateY(0px)'},ja?220:260);
+      if(ja){zu(true); // schon etwas ausgefüllt? Dann führt der Hinweis unten zurück
+        if(b&&b.def.save&&!b.laedt&&(b.neuBild||ausgefuellt(b)!==b.leer))melde(b.alt?'Änderung nicht gespeichert':'Nicht eingetragen',null,null,false,['Weiter ausfüllen',()=>{if(b.type==='feed')D.sheet=e;B=b;zeigBlatt()},9000])}
+      el.style.transform='';el.style.removeProperty('--zu')}}
 };
 function greifen(e){
   if(zug)loslassen(); // ein zweiter Finger bricht ab
   if(e.touches.length>1||schluck||Date.now()<gesperrt)return;
-  const t=e.target,p=e.touches[0],z={ziel:t,x:p.clientX,y:p.clientY,t:e.timeStamp,d:0,v:0},m=$('#main'),fenster=blatt.open?blatt:T.tab==='tafel'?$('#v-tafel'):null;
+  if(lauf)lauf();
+  const t=e.target,p=e.touches[0],leiste=t.closest('.tiles,.filter'),z={ziel:t,x:p.clientX,y:p.clientY,t:e.timeStamp,d:0,v:0},m=$('#main'),fenster=blatt.open?blatt:T.tab==='tafel'?$('#v-tafel'):null;
   if(fenster&&innerWidth<900&&p.clientY>=fenster.getBoundingClientRect().top&&(t.closest('.blatt>header')||(blatt.open?blatt:m).scrollTop<=0&&!(t===document.activeElement&&t.matches('input,textarea'))))z.runter=['zu',fenster];
   if(!blatt.open){const r=t.closest('.row[data-a=bearbeiten],.notiz');if(r)z.quer=['weg',r];else if(t.closest('#monat'))z.quer=['monat',$('#kal')]}
-  if(z.quer||z.runter)zug=z;
+  // Nicht wechseln: in Leisten, die selbst zur Seite scrollen, in Diagrammen und Feldern, und in Safari am Rand, dort blättert der Browser
+  z.seite=!blatt.open&&T.tab!=='tafel'&&!t.closest('.chart,.skala,input,textarea,select')&&!(leiste&&leiste.scrollWidth>leiste.clientWidth+1)&&(ALS_APP||p.clientX>22&&p.clientX<innerWidth-22);
+  if(z.quer||z.runter||z.seite)zug=z;
 }
 function ziehen(e){
   const z=zug;if(!z)return;const p=e.touches[0],x=p.clientX-z.x,y=p.clientY-z.y;
   if(!z.an){const a=Math.abs(x),b=Math.abs(y);if(Math.max(a,b)<5)return;
-    const w=a>b*1.3?z.quer:y>0&&b>a?z.runter:null;
-    if(!w||w[0]==='weg'&&x>0||!e.cancelable){zug=null;return}
-    z.an=ZIEHEN[w[0]];z.el=w[1];z.x+=5*Math.sign(x);z.y+=5*Math.sign(y);z.an.an(z)} // ohne Ruck anfassen
+    let w=y>0&&b>a?z.runter:null,s=5;
+    if(a>b*1.3){const q=z.quer&&z.quer[0];
+      // Eine Zeile geht nur nach links, und nach dem neuesten Monat kommt keiner mehr: Dann gilt der Wisch der Seite
+      if(q&&!(q==='weg'&&x>0||q==='monat'&&x<0&&$('#vor').disabled))w=z.quer;
+      else if(z.seite){if(a<9&&e.cancelable)return;if(a>b*1.6){w=['seite'];s=9}}} // erst, wenn die Richtung eindeutig ist
+    if(!w||!e.cancelable){zug=null;return}
+    druckWeg();z.an=ZIEHEN[w[0]];z.el=w[1];z.x+=s*Math.sign(x);z.y+=s*Math.sign(y);z.an.an(z)} // ohne Ruck anfassen
   if(e.cancelable)e.preventDefault();
   const d=z.an.laengs?p.clientY-z.y:p.clientX-z.x,dt=e.timeStamp-z.t;if(dt>0){z.v=z.v*.3+(d-z.d)/dt*.7;z.t=e.timeStamp}
   z.d=d;z.an.zieh(z);
 }
-function loslassen(e){const z=zug;zug=null;if(!z||!z.an)return;if(e&&e.timeStamp-z.t>90)z.v=0;z.an.los(z,!!e&&e.type==='touchend'&&z.an.ja(z))}
-for(const w of[$('#neu'),$('#liste'),$('#mehr'),$('#monat'),$('#v-tafel'),blatt]){
+function loslassen(e){const z=zug;zug=null;if(!z||!z.an)return;if(e&&e.timeStamp-z.t>90)z.v=0;z.ok=!!e&&e.type==='touchend';z.an.los(z,z.ok&&z.an.ja(z))}
+for(const w of[$('#main'),blatt]){
   w.addEventListener('touchstart',greifen,{passive:true});w.addEventListener('touchmove',ziehen,{passive:false});
   for(const n of['touchend','touchcancel'])w.addEventListener(n,loslassen,{passive:true})}
 
@@ -1095,21 +1228,21 @@ async function einlesen(txt){
 
 /* ---------- Zeichnen und Start ---------- */
 // Unter der Statusleiste: Beim Scrollen blendet dort eine Abdeckung ein
-function deckel(){$('#oben').style.opacity=Math.min(1,Math.max(0,($('#main').scrollTop-4)/36))}
+function deckel(){$('#oben').style.opacity=neben?1:Math.min(1,Math.max(0,($('#main').scrollTop-4)/36))}
 $('#main').addEventListener('scroll',deckel,{passive:true});
 function homeNeu(){$('#home').innerHTML=formular('home');$('#home [data-p=tiles]')._h=null}
 function zeigen(){
-  const faellig=C.tasks.filter(a=>!a.gone&&aufgabeStand(a).due).length,wo=T.tab==='mehr'?'tokeh':T.tab;
-  setze($('#nav'),TABS.map(([v,t])=>`<button type="button" data-a="tab" data-v="${v}"${wo===v?' aria-current="page"':''}>${ico(v)}<span>${t}</span>${v==='terrarium'&&faellig?`<i aria-label="${faellig} fällig">${faellig}</i>`:v==='tokeh'&&sicherungFaellig()?'<i aria-label="Sicherung fällig">!</i>':''}</button>`).join(''));
-  for(const s of $$('main>section'))s.hidden=s.id!=='v-'+T.tab;
+  navZeigen();
+  for(const s of $$('main>section'))s.hidden=s.id!=='v-'+T.tab&&s!==neben;
   ANSICHT[T.tab]();knopfZeigen();netz();deckel();if(blase&&!blase.b.offsetParent)blaseZu(true);
+  if(offen&&!offen.el.isConnected){offen.k.classList.remove('wischt');offen=null}
   if(zug&&!zug.ziel.isConnected)loslassen();
 }
 function alles(){rechne();zeigen()}
 setze($('#evs'),['shed','poop','call','mood','weight','climate','moment','note'].map(k=>`<button type="button" data-a="ereignis" data-v="${k}">${ico(ART_[k][1])}<span>${ART_[k][0]}</span></button>`).join(''));
 
 const ziel_=h=>{if(h==='tafel'||TABS.some(t=>t[0]===h)){T.tab=h;return true}if(SEITE[h]){T.tab='mehr';T.seite=h;return true}return false};
-addEventListener('hashchange',()=>{if(ziel_(location.hash.slice(1)))zeigen()});
+addEventListener('hashchange',()=>wechsel(()=>{if(ziel_(location.hash.slice(1)))zeigen()}));
 // Angefangene Eingabe behalten, falls iOS die App im Hintergrund beendet
 const ENT='tokeh.entwurf';
 const entwurfMerken=()=>{try{const d=D.home;summe(d)||d.note?localStorage.setItem(ENT,JSON.stringify({z:Date.now(),d,mehr:!!($('#home details')||{}).open})):localStorage.removeItem(ENT)}catch{}};
