@@ -187,6 +187,14 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--leise) 50%),
 .row .bild.tier{background:var(--himmel)}.row .tb{width:40px;height:40px}
 .row time,.row .wert{color:var(--leise);font-size:15px;font-variant-numeric:tabular-nums;text-align:end}
 .row .wert b{display:inline;color:var(--text);font-size:20px}
+.row,.notiz{position:relative}
+/* Wischen: Die Zeile folgt dem Finger nach links, vom Rand der Karte kommt das rote Feld nach */
+.row[data-a=bearbeiten],.notiz,.monat{touch-action:pan-y pinch-zoom}
+.wischt{overflow:hidden}
+.wegfeld{position:absolute;top:-1px;bottom:0;left:calc(100% + 14px);width:100vw;display:flex;align-items:center;gap:8px;padding-left:18px;overflow:hidden;background:#a93434;color:#fff;font-size:15.5px;font-weight:700;transition:background .15s}
+.wegfeld .ico{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.wegfeld.scharf{background:#d23b3b}.wegfeld.scharf .ico{transform:scale(1.22)}
+.row:first-child .wegfeld{top:-4px}.row:last-child .wegfeld{bottom:-4px}.notiz .wegfeld{left:calc(100% + 16px)}
 .weiter .ico:last-child{width:18px;height:18px;color:var(--leise)}
 .tagk{font-size:15px;font-weight:700;color:var(--leise);padding:18px 0 6px}
 .tagk:first-child{padding-top:4px}
@@ -194,6 +202,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--leise) 50%),
 /* Verlauf */
 .monat{width:calc(100% - 20px);max-width:600px;margin:12px auto 0;padding:14px 8px 15px;border-radius:26px;background:var(--flaeche)}
 .wt,.kal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.kal{position:relative;align-content:start}.neben{position:absolute;top:0;width:100%}
 .wt{font-size:13px;color:var(--leise);text-align:center;padding-bottom:5px}
 .kal button{display:grid;grid-template-rows:22px 29px 15px;justify-items:center;align-items:center;border-radius:15px;padding:2px 0;font-size:13.5px;color:var(--leise)}
 .kal .d{min-width:24px;border-radius:12px;line-height:22px;text-align:center}
@@ -340,7 +349,7 @@ figcaption{font-size:14px;color:var(--leise);padding-bottom:2px}
 
 /* Blatt von unten, Hinweis */
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:580px;max-height:min(90%,820px);color:var(--text);background:#19335f;border-radius:30px 30px 0 0;overflow:hidden auto;overscroll-behavior:contain;--grund:#19335f;--n1:#0e2145;--n3:#26508a;--n4:#33639f}
-dialog::backdrop{background:rgba(4,9,20,.72)}
+dialog::backdrop{background:rgba(4,9,20,.72);opacity:calc(1 - var(--zu,0));transition:opacity .2s}
 dialog[open]{animation:hoch .22s cubic-bezier(.2,.9,.3,1)}@keyframes hoch{from{transform:translateY(40px);opacity:.4}}
 .blatt{display:grid;gap:16px;padding:14px var(--rand) max(18px,env(safe-area-inset-bottom,0px))}
 .blatt>header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--grund);z-index:3;margin:-14px calc(var(--rand)*-1) 0;padding:14px calc(var(--rand) - 6px) 4px var(--rand)}
@@ -360,6 +369,9 @@ dialog[open]{animation:hoch .22s cubic-bezier(.2,.9,.3,1)}@keyframes hoch{from{t
 #netz{background:var(--n3);font-size:15px;line-height:1.35;padding:calc(var(--st) + 10px) 8px 10px var(--rand)}
 #netz:not([hidden]){display:flex;align-items:center;justify-content:center;gap:6px}#netz .rund{flex:none}
 #netz:not([hidden])~section{--st:0px}
+
+/* Griff: Fenster und Tafel lassen sich nach unten wegziehen */
+@media(max-width:899px) and (hover:none){.blatt>header::before,.tafel::before{content:"";position:absolute;top:6px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--n7);opacity:.38}}
 
 /* Breite Fenster: Leiste links, zwei Spalten */
 @media(min-width:900px){

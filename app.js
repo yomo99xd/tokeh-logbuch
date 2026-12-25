@@ -415,23 +415,29 @@ function wocheZeigen(){
     const k=plus(h,i-6),s=tagSumme(k),heut=i===6,w=datum(k).getDay();
     return`<button type="button" class="tag${heut?' heute':''}" data-a="tag" data-v="${k}" aria-label="${heut?'Heute':WTL[w]+', '+kurz(k)}: ${esc(s.text)}"><span>${heut?'Heute':WT[w]}</span>${wert_(s,k===ziel?geplant:0,k===neu.tag)}<small>${esc(s.staub.slice(0,2).join(' '))}</small></button>`}).join(''));
 }
+const monatPlus=(vm,n)=>{const[y,m]=vm.split('-').map(Number);return tagKey(new Date(y,m-1+n,1,12)).slice(0,7)};
+const monatName=vm=>{const[y,m]=vm.split('-').map(Number);return`${MOL[m-1]}${y===new Date().getFullYear()?'':` <small>${y}</small>`}`};
+function monatHtml(vm){ // die Tage eines Monats, vorn mit Lücken bis zum richtigen Wochentag
+  const[y,m]=vm.split('-').map(Number),h=heute(),r=V.art==='rufe'&&rufNaechte();
+  return'<span></span>'.repeat((new Date(y,m-1,1,12).getDay()+6)%7)+Array.from({length:new Date(y,m,0).getDate()},(_,i)=>{const k=`${vm}-${p2(i+1)}`,kopf=c=>`<button type="button" data-a="kaltag" data-v="${k}" class="${k===h?'heute':''}${c}" aria-pressed="${V.tag===k}"`;
+    if(r){const n=r.get(k)||0;return`${kopf(n?' ja':'')}${k>h?' disabled':''} aria-label="${i+1}. ${MOL[m-1]}: ${n?`${n}-mal gerufen`:'kein Ruf'}, ${mondName(k)}"><span class="d">${i+1}</span>${mondBild(mond(nacht(k)))}<small>${n||''}</small></button>`}
+    const s=tagSumme(k);
+    return`${kopf('')}${k>h?' disabled':''} aria-label="${i+1}. ${MOL[m-1]}: ${esc(s.text)}"><span class="d">${i+1}</span><span class="m${s.g&&!s.f?' no':''}">${s.g?punkt(19+Math.min(s.g,8)*1.15)+`<span>${s.f||0}</span>`:''}</span><small>${esc(s.staub.slice(0,2).join(' '))}</small></button>`}).join('');
+}
 const ANSICHT={
   futter(){kopfZeigen();formBauen('home');wocheZeigen();
     const w=hinweise();setze($('#hinweise'),w.length?`<button type="button" class="warn" data-a="blatt" data-v="hinweise">${ico('achtung')}<span>${esc(w[0].t)}${w.length>1?` und ${w.length-1} ${w.length===2?'weiterer Hinweis':'weitere Hinweise'}`:''}</span>${ico('rechts')}</button>`:S.bereit&&!E.length&&!Z.length?`<button type="button" class="warn mit" data-a="blatt" data-v="daten">${ico('kiste')}<span>Schon Einträge? Hier liest du deine Sicherung ein.</span>${ico('rechts')}</button>`:'');
     const l=E.slice(0,5);setze($('#neu'),l.length?l.map(e=>zeile(e).replace('</time>',seit(e.tag)?`<br>${esc(seit(e.tag)===1?'gestern':kurz(['weight','length','moment'].includes(e.k)?echt(e):e.tag))}</time>`:'</time>')).join(''):`<p class="mute leer">${S.bereit?'Noch nichts eingetragen. Tipp oben ein Futtertier an, dann auf den großen Knopf.':'Einträge werden geladen.'}</p>`)},
 
   verlauf(){
-    const[y,m]=V.m.split('-').map(Number),h=heute(),erst=new Date(y,m-1,1,12),vorl=(erst.getDay()+6)%7,anz=new Date(y,m,0).getDate(),nachts=V.art==='rufe',r=rufNaechte();
-    setze($('#mon'),`${MOL[m-1]}${y===new Date().getFullYear()?'':` <small>${y}</small>`}`);$('#vor').disabled=V.m>=h.slice(0,7);$('#vor').style.opacity=$('#vor').disabled?.3:1;
+    const h=heute(),nachts=V.art==='rufe',r=rufNaechte();
+    setze($('#mon'),monatName(V.m));$('#vor').disabled=V.m>=h.slice(0,7);$('#vor').style.opacity=$('#vor').disabled?.3:1;
     $('#monat').classList.toggle('nacht',nachts);
-    setze($('#kal'),'<span></span>'.repeat(vorl)+Array.from({length:anz},(_,i)=>{const k=`${V.m}-${p2(i+1)}`,kopf=c=>`<button type="button" data-a="kaltag" data-v="${k}" class="${k===h?'heute':''}${c}" aria-pressed="${V.tag===k}"`;
-      if(nachts){const n=r.get(k)||0;return`${kopf(n?' ja':'')}${k>h?' disabled':''} aria-label="${i+1}. ${MOL[m-1]}: ${n?`${n}-mal gerufen`:'kein Ruf'}, ${mondName(k)}"><span class="d">${i+1}</span>${mondBild(mond(nacht(k)))}<small>${n||''}</small></button>`}
-      const s=tagSumme(k);
-      return`${kopf('')}${k>h?' disabled':''} aria-label="${i+1}. ${MOL[m-1]}: ${esc(s.text)}"><span class="d">${i+1}</span><span class="m${s.g&&!s.f?' no':''}">${s.g?punkt(19+Math.min(s.g,8)*1.15)+`<span>${s.f||0}</span>`:''}</span><small>${esc(s.staub.slice(0,2).join(' '))}</small></button>`}).join(''));
+    setze($('#kal'),monatHtml(V.m));
     const kz=C.dust.filter(x=>!x.gone&&x.d>1&&x.s).map(x=>`${x.s}\u00a0=\u00a0${x.n}`);
     let voll='';if(nachts)for(let i=0;i<31&&!voll;i++)if(mondWechsel(plus(h,i))==='Vollmond')voll=i?`Nächster Vollmond: ${kurz(plus(h,i))}`:'Heute Nacht ist Vollmond.';
-    setze($('#kalart'),seg('kalart',V.art,[['futter','Futter'],['rufe','Rufe und Mond']])+info('Kalender',nachts?'Die Zahl unter dem Mond zeigt, wie oft er in der Nacht gerufen hat.\nEinen Ruf trägst du unter „Füttern“ mit einem Tipp auf „Ruf“ ein.':
-      `Die Zahl im Punkt zeigt, wie viele Insekten er gefressen hat.${kz.length?` Darunter steht das Pulver: ${kz.join(', ')}.`:''}\nBis ${WECHSEL} Uhr früh zählt alles zum Abend davor.\nTipp auf einen Tag, um ihn anzusehen oder etwas nachzutragen.`));
+    setze($('#kalart'),seg('kalart',V.art,[['futter','Futter'],['rufe','Rufe und Mond']])+info('Kalender',nachts?'Die Zahl unter dem Mond zeigt, wie oft er in der Nacht gerufen hat.\nEinen Ruf trägst du unter „Füttern“ mit einem Tipp auf „Ruf“ ein.\nWisch zur Seite, um den Monat zu wechseln.':
+      `Die Zahl im Punkt zeigt, wie viele Insekten er gefressen hat.${kz.length?` Darunter steht das Pulver: ${kz.join(', ')}.`:''}\nBis ${WECHSEL} Uhr früh zählt alles zum Abend davor.\nTipp auf einen Tag, um ihn anzusehen oder etwas nachzutragen. Wisch zur Seite, um den Monat zu wechseln.\nIn der Liste darunter löschst du einen Eintrag, indem du ihn nach links wischst.`));
     $('#legende').textContent=voll;
     setze($('#muster'),nachts?rufMuster(r):'');
     setze($('#filter'),FILTER.map(([v,t])=>`<button type="button" data-a="filter" data-v="${v}" aria-pressed="${V.f===v&&!V.tag}">${t}</button>`).join(''));
@@ -789,7 +795,7 @@ const BLATT={
     save(){const n=zahl(B.d.z);if(!(n>=0&&n<100000)||(B.d.art==='add'&&!n))return'Gib die Anzahl ein, zum Beispiel 50.';fertig({k:'stock',t:zeit(),f:B.d.f,add:B.d.art==='add'?Math.round(n):null,set:B.d.art==='set'?Math.round(n):null},'Vorrat eingetragen');einkauf()}}},
   notiz:()=>({t:'Notiz ändern',h:`<label class="f"><span>Was steht an?</span><textarea data-f="n" id="f-n" rows="2" maxlength="200">${esc(B.d.n)}</textarea></label><div class="f"><span>Wofür</span><div data-p="zw">${zweckWahl()}</div></div>`,
     save(){const n=(B.d.n||'').trim();if(!n)return'Schreib kurz auf, was ansteht.';schreibe([notiz(B.alt.id,{...B.alt,n,w:B.d.w})]);zu();melde('Notiz geändert')},
-    del(){const z=B.alt;schreibe([notiz(z.id,null)]);zu();melde('Notiz gelöscht',()=>schreibe([notiz(z.id,z)]))}}),
+    del(){const z=B.alt;zu();notizWeg(z)}}),
   aufgabe:()=>({t:B.alt?'Aufgabe ändern':'Neue Aufgabe',h:textfeld('n','Was ist zu tun?','zum Beispiel: Moos besprühen')+feld('d','Alle wie viele Tage?','Tage','inputmode="numeric"')+notizfeld('Hinweis, der beim Öffnen hier steht'),
     save(){const n=(B.d.n||'').trim(),d=Math.round(zahl(B.d.d)||0);if(!n)return'Gib der Aufgabe einen Namen.';if(!(d>=1&&d<=3650))return'Gib den Abstand in Tagen ein, zum Beispiel 14.';const a={id:B.alt?B.alt.id:neueId(),n,d,note:(B.d.note||'').trim()};einstellen({tasks:B.alt?C.tasks.map(x=>x.id===a.id?a:x):[...C.tasks,a]});zu();melde('Aufgabe gespeichert')},
     del:B.alt?()=>{const vorher=C.tasks;einstellen({tasks:C.tasks.map(x=>x.id===B.alt.id?{...x,gone:true}:x)});zu();melde('Aufgabe gelöscht',()=>einstellen({tasks:vorher}))}:null}),
@@ -804,11 +810,14 @@ const BLATT={
   daten:()=>({t:'Daten sichern',i:'Löschst du die App, sind alle Einträge weg. Leg deshalb ab und zu eine Sicherung ab, zum Beispiel in iCloud Drive. Darin stecken Einträge, Tafel, Einstellungen und Fotos.\nBeim Einlesen kommt nur dazu, was hier noch fehlt.\nDie Tabelle öffnest du mit Excel oder Numbers.',h:`<p class="mute">${E.length?`${E.length===1?'1 Eintrag':E.length+' Einträge'} seit dem ${esc(lang(E[E.length-1].tag))}, nur`:'Alles liegt nur'} auf diesem Gerät</p><div class="karte zeilen"><button type="button" class="row weiter${sicherungFaellig()?' due':''}" data-a="json"><span class="bild">${ico('kiste')}</span><span><b>Sicherung speichern</b><small>${C.saved?`zuletzt ${esc(vor(C.saved))}`:'noch nie gespeichert'}</small></span>${ico('rechts')}</button><label class="row weiter" style="cursor:pointer"><span class="bild">${ico('hoch')}</span><span><b>Sicherung einlesen</b></span><input type="file" accept=".json,application/json" id="einlesen" class="sr">${ico('rechts')}</label><button type="button" class="row weiter" data-a="csv"><span class="bild">${ico('verlauf')}</span><span><b>Als Tabelle speichern</b></span>${ico('rechts')}</button></div>`})};
 const tierListe=()=>C.feeders.filter(f=>!f.gone).map((f,i)=>{const x=tier(f.id);return`<div class="row" style="grid-template-columns:44px minmax(0,1fr) auto auto auto"><span class="bild tier">${art(x.art)}</span><b>${esc(x.p)}</b>${KAT[f.id]?'<span></span>':`<button type="button" class="rund" data-a="tierweg" data-v="${esc(f.id)}" aria-label="${esc(x.p)} entfernen">${ico('weg')}</button>`}<button type="button" class="rund" data-a="tierhoch" data-v="${esc(f.id)}" aria-label="${esc(x.p)} nach vorn"${i?'':' style="visibility:hidden"'}>${ico('hoch')}</button><label class="schalter"><input type="checkbox" data-tier="${esc(f.id)}" aria-label="${esc(x.p)} anbieten"${f.on?' checked':''}><i></i></label></div>`}).join('');
 const zweckWahl=()=>seg('zweckblatt',B.d.w,[['tier','Fürs Tier besorgen'],['kauf','Besorgen'],['tun','Erledigen']]);
-function auf(type,d={},alt=null){B={type,d,alt};zeigBlatt()}
+const eintragWeg=e=>{loesche(e);if(e.img&&S.as)muell(e);melde('Gelöscht',()=>sichere(roh(e),e))};
+const notizWeg=z=>{schreibe([notiz(z.id,null)]);melde('Notiz gelöscht',()=>schreibe([notiz(z.id,z)]))};
+const ausgefuellt=b=>JSON.stringify([b.d,b.type==='feed'?D.sheet:0]);
+function auf(type,d={},alt=null){B={type,d,alt};zeigBlatt();B.leer=ausgefuellt(B)}
 function zeigBlatt(){blaseZu(true);const s=B.def=BLATT[B.type]();
-  if(B.alt&&ART_[B.alt.k]&&!s.del)s.del=()=>{const e=B.alt;loesche(e);zu();if(e.img&&S.as)muell(e);melde('Gelöscht',()=>sichere(roh(e),e))};
+  if(B.alt&&ART_[B.alt.k]&&!s.del)s.del=()=>{const e=B.alt;zu();eintragWeg(e)};
   blatt.innerHTML=`<div class="blatt"><header><h2 id="blatt-t" tabindex="-1">${esc(s.t)}</h2>${s.i?info(s.t,s.i):''}<button type="button" class="rund" data-a="zu" aria-label="Schließen">${ico('x')}</button></header>${s.h}<p class="fehler" role="alert" hidden></p>${s.save||s.del?`<div class="fuss">${s.del?`<button type="button" class="btn" data-a="bdel" style="min-height:56px">${ico('weg')}Löschen</button>`:''}${s.save?`<button type="button" class="cta" data-a="bsave">${B.alt||['profil','ziele','pulver','aufgabe'].includes(B.type)?'Speichern':'Eintragen'}</button>`:''}</div>`:''}</div>`;
-  if(!blatt.open){blatt.showModal();if(!$('[autofocus]',blatt))$('#blatt-t').focus({preventScroll:true})} // sonst umrahmt Safari den ersten Knopf
+  if(!blatt.open){blatt.showModal();blatt.scrollTop=0;if(!$('[autofocus]',blatt))$('#blatt-t').focus({preventScroll:true})} // sonst umrahmt Safari den ersten Knopf
   if(B.type==='feed')formBauen('sheet');
   s.nach&&s.nach();
 }
@@ -847,7 +856,7 @@ function melde(text,zurueck,mehr,frage,eigen){const t=$('#toast'),ab=tAb=Date.no
   const k=(n,f)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{if(Date.now()<ab)return;t.hidden=true;f()};z.append(b)};
   if(mehr)k('Ergänzen',mehr);if(zurueck)k('Rückgängig',zurueck);if(eigen)k(...eigen);
   if(frage)t.insertAdjacentHTML('beforeend',`<div class="frag"><p>Wie war er?</p>${mutKnoepfe()}</div>`);
-  t.hidden=true;void t.offsetWidth;t.hidden=false;tzeit=setTimeout(()=>t.hidden=true,eigen?20000:frage?11000:zurueck||mehr?7000:2600);
+  t.hidden=true;void t.offsetWidth;t.hidden=false;tzeit=setTimeout(()=>t.hidden=true,eigen?eigen[2]||20000:frage?11000:zurueck||mehr?7000:2600);
 }
 
 /* ---------- Sprechblase am kleinen i ---------- */
@@ -922,7 +931,7 @@ const A={
   tag(b){V.art='futter';V.tag=b.dataset.v;V.m=V.tag.slice(0,7);V.f='alles';V.q=$('#suche').value='';T.tab='verlauf';$('#main').scrollTop=0;zeigen();hinzurListe()},
   kalart(b){V.art=b.dataset.v||'futter';V.tag=null;V.f=V.art==='rufe'?'call':'alles';V.n=60;zeigen()},
   rufkalender(){V.art='rufe';V.tag=null;V.f='call';V.m=heute().slice(0,7);T.tab='verlauf';$('#main').scrollTop=0;zeigen()},
-  monat(b){const[y,m]=V.m.split('-').map(Number),d=new Date(y,m-1+ +b.dataset.v,1,12);V.m=tagKey(d).slice(0,7);V.tag=null;V.n=60;zeigen()},
+  monat(b){V.m=monatPlus(V.m,+b.dataset.v);V.tag=null;V.n=60;zeigen()},
   kaltag(b){V.tag=V.tag===b.dataset.v?null:b.dataset.v;V.f=V.art==='rufe'&&!V.tag?'call':'alles';V.q=$('#suche').value='';zeigen();if(V.tag)hinzurListe()},
   filter(b){V.f=b.dataset.v;V.tag=null;V.n=60;zeigen()},
   mehrzeigen(){V.n+=60;zeigen()},
@@ -993,6 +1002,71 @@ $('#zettel').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){
 $('#zwecke').addEventListener('pointerdown',e=>{if(document.activeElement===$('#zettel'))e.preventDefault()});
 $('#zwecke').addEventListener('mousedown',e=>e.preventDefault());
 
+/* ---------- Wischen ---------- */
+// Eintrag oder Notiz nach links: löschen. Kalender zur Seite: anderer Monat. Fenster und Tafel nach unten: schließen.
+// Alles geht weiterhin auch mit Tippen. Die Geste muss feststehen, bevor die Seite selbst zu scrollen beginnt (auf dem iPhone nach etwa 10 Punkten).
+let zug=null,gesperrt=0; // {ziel, x,y: Start, quer,runter: was hier geht, an: was es geworden ist, el, d: Weg, v: Tempo in Punkten je ms}
+const gleite=(el,css,ms)=>new Promise(ok=>{if(RUHE.matches)ms=0;gesperrt=Date.now()+ms;
+  el.style.transition=ms?Object.keys(css).map(k=>`${k} ${ms}ms cubic-bezier(.25,.8,.35,1)`).join():'';void el.offsetWidth;Object.assign(el.style,css);setTimeout(()=>{el.style.transition='';ok()},ms)});
+const klappe=(el,ms)=>{el.style.height=el.offsetHeight+'px';el.style.minHeight=0;return gleite(el,{height:'0px',padding:'0px',opacity:0},ms)};
+// Weit genug gezogen und nicht zurückgezuckt, oder kurz und schnell
+const reicht=(z,s,weit,kurz,schnell)=>s*z.d>weit&&s*z.v>-.3||s*z.d>kurz&&s*z.v>schnell;
+const ZIEHEN={
+  weg:{
+    an(z){z.b=z.el.offsetWidth;z.k=z.el.closest('.karte,.tafel');z.k.classList.add('wischt');z.f=document.createElement('span');z.f.className='wegfeld';z.f.setAttribute('aria-hidden','true');z.f.innerHTML=ico('weg')+'Löschen';z.el.append(z.f)},
+    zieh(z){z.el.style.transform=`translateX(${Math.min(0,z.d)}px)`;z.f.classList.toggle('scharf',-z.d>z.b*.4)},
+    ja:z=>reicht(z,-1,z.b*.4,70,.5),
+    async los(z,ja){const{el,k}=z,g=el.parentNode;
+      if(!ja){await gleite(el,{transform:'translateX(0px)'},240);el.style.transform='';z.f.remove();return k.classList.remove('wischt')}
+      z.f.classList.add('scharf');await gleite(el,{transform:`translateX(${-z.b-40}px)`},170);
+      // Die Zeile klappt ein, die letzte ihrer Gruppe samt Überschrift
+      const t=$$('.row,.notiz',g).length>1||V.tag&&g.closest('#liste')?null:g.matches('.gruppe')?$('h2',g):g.previousElementSibling;
+      await Promise.all([klappe(el,200),...(t&&t.matches('.tagk,h2')?[klappe(t,200),gleite(g,{padding:'0px'},200)]:[])]);
+      g.style.padding='';k.classList.remove('wischt');
+      const id=(el.dataset.id?el:$('[data-id]',el)).dataset.id,e=finde(id),n=Z.find(n=>n.id===id);e?eintragWeg(e):n&&notizWeg(n)}},
+  monat:{
+    an(z){z.b=z.el.offsetWidth+16;z.n={};$('#monat').classList.add('wischt')},
+    zieh(z){const r=z.d<0?1:-1; // der Nachbarmonat liegt schon daneben und kommt mit
+      if(!(r in z.n)){z.n[r]=null;if(r<0||!$('#vor').disabled){const n=z.n[r]=document.createElement('div');n.className='kal neben';n.inert=true;n.style.left=r*z.b+'px';n.innerHTML=monatHtml(monatPlus(V.m,r));z.el.append(n)}}
+      z.el.style.transform=`translateX(${z.n[r]?z.d:z.d*.22}px)`},
+    ja:z=>!!z.n[z.d<0?1:-1]&&reicht(z,Math.sign(z.d),z.b*.28,24,.3),
+    async los(z,ja){const r=z.d<0?1:-1,s=z.el.style;
+      if(ja){setze($('#mon'),monatName(monatPlus(V.m,r)));s.height=z.el.offsetHeight+'px';await gleite(z.el,{transform:`translateX(${-r*z.b}px)`,height:z.n[r].offsetHeight+'px'},260)}else await gleite(z.el,{transform:'translateX(0px)'},240);
+      s.transform=s.height='';$('#monat').classList.remove('wischt');for(const n of $$('.neben',z.el))n.remove();
+      if(ja)A.monat({dataset:{v:r}})}},
+  zu:{laengs:true,
+    an(){},
+    zieh(z){z.el.style.transform=`translateY(${Math.max(0,z.d)}px)`;z.el.style.setProperty('--zu',Math.min(1,Math.max(0,z.d/z.el.offsetHeight)).toFixed(3))},
+    ja:z=>reicht(z,1,Math.min(150,z.el.offsetHeight*.35),30,.45),
+    async los(z,ja){const{el}=z,b=B,d=D.sheet;el.style.setProperty('--zu',ja?1:0);
+      await gleite(el,ja?el===blatt?{transform:'translateY(100%)'}:{transform:'translateY(40%)',opacity:0}:{transform:'translateY(0px)'},ja?220:260);
+      if(ja){if(el!==blatt)A.tafel();else{zu(); // schon etwas ausgefüllt? Dann führt der Hinweis unten zurück
+        if(b&&b.def.save&&!b.laedt&&(b.neuBild||ausgefuellt(b)!==b.leer))melde(b.alt?'Änderung nicht gespeichert':'Nicht eingetragen',null,null,false,['Weiter ausfüllen',()=>{if(b.type==='feed')D.sheet=d;B=b;zeigBlatt()},9000])}}
+      el.style.transform=el.style.opacity='';el.style.removeProperty('--zu')}}
+};
+function greifen(e){
+  if(zug)loslassen(); // ein zweiter Finger bricht ab
+  if(e.touches.length>1||schluck||Date.now()<gesperrt)return;
+  const t=e.target,p=e.touches[0],z={ziel:t,x:p.clientX,y:p.clientY,t:e.timeStamp,d:0,v:0},m=$('#main'),fenster=blatt.open?blatt:T.tab==='tafel'?$('#v-tafel'):null;
+  if(fenster&&innerWidth<900&&p.clientY>=fenster.getBoundingClientRect().top&&(t.closest('.blatt>header')||(blatt.open?blatt:m).scrollTop<=0&&!(t===document.activeElement&&t.matches('input,textarea'))))z.runter=['zu',fenster];
+  if(!blatt.open){const r=t.closest('.row[data-a=bearbeiten],.notiz');if(r)z.quer=['weg',r];else if(t.closest('#monat'))z.quer=['monat',$('#kal')]}
+  if(z.quer||z.runter)zug=z;
+}
+function ziehen(e){
+  const z=zug;if(!z)return;const p=e.touches[0],x=p.clientX-z.x,y=p.clientY-z.y;
+  if(!z.an){const a=Math.abs(x),b=Math.abs(y);if(Math.max(a,b)<5)return;
+    const w=a>b*1.3?z.quer:y>0&&b>a?z.runter:null;
+    if(!w||w[0]==='weg'&&x>0||!e.cancelable){zug=null;return}
+    z.an=ZIEHEN[w[0]];z.el=w[1];z.x+=5*Math.sign(x);z.y+=5*Math.sign(y);z.an.an(z)} // ohne Ruck anfassen
+  if(e.cancelable)e.preventDefault();
+  const d=z.an.laengs?p.clientY-z.y:p.clientX-z.x,dt=e.timeStamp-z.t;if(dt>0){z.v=z.v*.3+(d-z.d)/dt*.7;z.t=e.timeStamp}
+  z.d=d;z.an.zieh(z);
+}
+function loslassen(e){const z=zug;zug=null;if(!z||!z.an)return;if(e&&e.timeStamp-z.t>90)z.v=0;z.an.los(z,!!e&&e.type==='touchend'&&z.an.ja(z))}
+for(const w of[$('#neu'),$('#liste'),$('#mehr'),$('#monat'),$('#v-tafel'),blatt]){
+  w.addEventListener('touchstart',greifen,{passive:true});w.addEventListener('touchmove',ziehen,{passive:false});
+  for(const n of['touchend','touchcancel'])w.addEventListener(n,loslassen,{passive:true})}
+
 /* ---------- Dateien ---------- */
 const fehlerBlatt=m=>{const f=$('.fehler',blatt);if(f){f.hidden=false;f.textContent=m;f.scrollIntoView({block:'nearest'})}};
 function datei(filename,data,text,danach){
@@ -1029,6 +1103,7 @@ function zeigen(){
   setze($('#nav'),TABS.map(([v,t])=>`<button type="button" data-a="tab" data-v="${v}"${wo===v?' aria-current="page"':''}>${ico(v)}<span>${t}</span>${v==='terrarium'&&faellig?`<i aria-label="${faellig} fällig">${faellig}</i>`:v==='tokeh'&&sicherungFaellig()?'<i aria-label="Sicherung fällig">!</i>':''}</button>`).join(''));
   for(const s of $$('main>section'))s.hidden=s.id!=='v-'+T.tab;
   ANSICHT[T.tab]();knopfZeigen();netz();deckel();if(blase&&!blase.b.offsetParent)blaseZu(true);
+  if(zug&&!zug.ziel.isConnected)loslassen();
 }
 function alles(){rechne();zeigen()}
 setze($('#evs'),['shed','poop','call','mood','weight','climate','moment','note'].map(k=>`<button type="button" data-a="ereignis" data-v="${k}">${ico(ART_[k][1])}<span>${ART_[k][0]}</span></button>`).join(''));
