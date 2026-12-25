@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Tokeh-Logbuch</title>
+<meta name="description" content="Fütterung, Bestäubung und Pflege eines Tokeh-Geckos festhalten.">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1831">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tokeh">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preload" as="image" href="kopf-oben.webp">
+<link rel="preload" as="image" href="tiere.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="oben"></div>
+<div id="app">
+<main id="main">
+  <div id="netz" role="status" hidden></div>
+
+  <section id="v-futter" aria-label="Füttern">
+    <header class="hunger">
+      <div class="lage"><h1 id="l0">Moment</h1><p id="l1"></p></div>
+      <button type="button" class="kopf" data-a="lecken" aria-label="Kopf des Tokeh, antippen und er streckt die Zunge heraus"><svg class="zunge" viewBox="0 0 22 44" aria-hidden="true"><path d="M7 44C7 29 3 21 3 11a8 8 0 0 1 16 0C19 21 15 29 15 44Z" fill="#e8939a"/><path d="M11 42V13" fill="none" stroke="#c46d74" stroke-width="1.600" stroke-linecap="round"/></svg><img src="kopf-oben.webp" width="480" height="640" alt=""></button>
+      <button type="button" class="tafelknopf" data-a="tafel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.800 6.600l1.700 1.700 3-3.200M3.800 13.200l1.700 1.700 3-3.200M12.500 6.800h7.700M12.500 13.400h7.700M4.800 19.600h.01M12.500 19.600h7.700"/></svg>Tafel<b hidden></b></button>
+    </header>
+    <div class="woche" id="woche"></div>
+    <div class="inner" id="hinweise"></div>
+    <div class="spalten">
+      <div class="inner" id="home"></div>
+      <div class="inner">
+        <div class="block"><header><h2>Sonst etwas beobachtet?</h2></header><div class="evs" id="evs"></div></div>
+        <div class="block"><header><h2>Zuletzt eingetragen</h2><button type="button" class="link" data-a="tab" data-v="verlauf">Alle ansehen</button></header><div class="karte zeilen" id="neu"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-verlauf" aria-label="Verlauf" hidden>
+    <header class="inner titel"><div class="blaettern"><button type="button" class="rund" data-a="monat" data-v="-1" aria-label="Vorheriger Monat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="mon"></h1><button type="button" class="rund" data-a="monat" data-v="1" id="vor" aria-label="Nächster Monat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="tafelknopf" data-a="tafel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.800 6.600l1.700 1.700 3-3.200M3.800 13.200l1.700 1.700 3-3.200M12.500 6.800h7.700M12.500 13.400h7.700M4.800 19.600h.01M12.500 19.600h7.700"/></svg>Tafel<b hidden></b></button></header>
+    <div class="inner" id="kalart"></div>
+    <div class="monat" id="monat"><div class="wt" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div><div class="kal" id="kal"></div><p class="legende" id="legende"></p></div>
+    <div class="inner" id="muster"></div>
+    <div class="inner">
+      <div class="filter" id="filter" role="group" aria-label="Einträge filtern"></div>
+      <label class="sr" for="suche">Einträge durchsuchen</label>
+      <input id="suche" type="search" placeholder="Einträge und Notizen durchsuchen" autocomplete="off" enterkeyhint="search">
+      <div id="liste"></div>
+    </div>
+  </section>
+
+  <section id="v-terrarium" aria-label="Terrarium" hidden>
+    <header class="inner titel"><h1>Terrarium</h1><button type="button" class="tafelknopf" data-a="tafel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.800 6.600l1.700 1.700 3-3.200M3.800 13.200l1.700 1.700 3-3.200M12.500 6.800h7.700M12.500 13.400h7.700M4.800 19.600h.01M12.500 19.600h7.700"/></svg>Tafel<b hidden></b></button></header>
+    <div class="spalten" id="terra"></div>
+  </section>
+
+  <section id="v-tokeh" aria-label="Tokeh" hidden>
+    <header class="ganz">
+      <img src="tokeh-ganz.webp" width="1155" height="749" alt="Dein Tokeh von oben: blaugraue Haut mit orangen Punkten, hellblauen Flecken und kleinen Stacheln">
+      <button type="button" class="tafelknopf" data-a="tafel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.800 6.600l1.700 1.700 3-3.200M3.800 13.200l1.700 1.700 3-3.200M12.500 6.800h7.700M12.500 13.400h7.700M4.800 19.600h.01M12.500 19.600h7.700"/></svg>Tafel<b hidden></b></button>
+      <div class="steckbrief"><h1 data-t="name">Tokeh</h1><button type="button" class="link" data-a="blatt" data-v="profil">Profil ändern</button><p data-t="wer"></p></div>
+    </header>
+    <div class="inner" id="tier"></div>
+  </section>
+
+  <section id="v-mehr" aria-labelledby="mehr-t" hidden>
+    <header class="inner titel zurueck"><button type="button" class="rund" data-a="zurueck" aria-label="Zurück zu Tokeh"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="mehr-t"></h1></header>
+    <div class="inner" id="mehr"></div>
+  </section>
+
+  <section id="v-tafel" aria-label="Tafel" hidden>
+    <header class="halter"><button type="button" class="kopf" data-a="lecken" aria-label="Kopf des Tokeh, antippen und er streckt die Zunge heraus"><svg class="zunge" viewBox="0 0 22 44" aria-hidden="true"><path d="M7 44C7 29 3 21 3 11a8 8 0 0 1 16 0C19 21 15 29 15 44Z" fill="#e8939a"/><path d="M11 42V13" fill="none" stroke="#c46d74" stroke-width="1.600" stroke-linecap="round"/></svg><img src="kopf-oben.webp" width="480" height="640" alt=""></button></header>
+    <div class="tafel">
+        <header><h1>Tafel</h1><button type="button" class="rund" data-a="tafel" aria-label="Tafel schließen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+        <label class="sr" for="zettel">Neue Notiz</label>
+        <input id="zettel" type="text" maxlength="200" autocomplete="off" enterkeyhint="done" placeholder="Was steht an?">
+        <div class="zwecke" id="zwecke" role="group" aria-label="Als was anschreiben?"></div>
+        <div id="notizen"></div>
+    </div>
+  </section>
+</main>
+<nav id="nav" aria-label="Bereiche"></nav>
+</div>
+<dialog id="blatt" aria-labelledby="blatt-t"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="geraet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

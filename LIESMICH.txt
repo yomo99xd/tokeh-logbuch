@@ -1,0 +1,80 @@
+TOKEH-LOGBUCH, EIGENSTÄNDIGE FASSUNG
+
+Diese App läuft ohne Claude, ohne Konto und ohne Server.
+Einträge und Fotos liegen nur auf deinem Gerät und werden nirgendwohin übertragen.
+
+
+AUFS IPHONE, OHNE COMPUTER UND OHNE KONTO
+
+Ein iPhone kann so eine App nicht direkt aus der ZIP installieren. Sie muss
+einmal von einer Internetadresse kommen, danach braucht sie die nicht mehr.
+
+1. Die ZIP in der App "Dateien" sichern. Entpacken ist nicht nötig.
+2. In Safari cloudflare.com/drop öffnen, auf "Browse files" tippen
+   und die ZIP auswählen.
+3. Du bekommst eine Adresse, die auf workers.dev endet. Öffne sie in Safari.
+   Zeigt sie anfangs einen Fehler, warte kurz und lade neu.
+4. Auf Teilen tippen (je nach iOS unter "..."), dann "Zum Home-Bildschirm".
+   Den Schalter "Als Web-App öffnen" anlassen, falls er erscheint.
+5. Gleich danach Tokeh vom Home-Bildschirm öffnen und warten,
+   bis oben "Fertig" steht.
+
+Ohne Konto löscht Cloudflare die Seite nach 60 Minuten. Die App auf deinem
+Home-Bildschirm läuft weiter, auch ohne Internet.
+
+Wer die zufällige Adresse in dieser Stunde kennt, könnte dort die leere App
+öffnen. Deine Einträge sieht niemand, sie werden nie hochgeladen.
+
+
+EINTRÄGE MITNEHMEN
+
+Beim ersten Start steht unter der Woche "Schon Einträge? Hier liest du deine
+Sicherung ein." Später findest du das unter
+Tokeh > Einstellungen > Daten sichern > Sicherung einlesen.
+Einlesen ergänzt nur und überschreibt nichts Neueres.
+
+
+SICHERN
+
+Löschst du die App vom Home-Bildschirm, sind Einträge und Fotos weg. Speichere
+deshalb ab und zu eine Sicherung, zum Beispiel in iCloud Drive. Fotos sind
+darin enthalten. Nach 30 Tagen ohne Sicherung erscheint am Reiter "Tokeh"
+ein Ausrufezeichen.
+
+
+AM COMPUTER
+
+ZIP entpacken und index.html doppelt anklicken (getestet in Chrome).
+Gespeichert wird dann in diesem Browser. Von selbst abgeglichen wird nichts,
+Einträge überträgst du mit einer Sicherung.
+
+
+AUF EIGENEM WEBSPACE
+
+Alle Dateien zusammen in einen Ordner legen, die Adresse muss mit https
+beginnen. Vorteil: Änderungen kommen dann von selbst in der installierten App
+an. Dafür nach jeder Änderung in sw.js die VERSION hochzählen, sonst zeigt die
+App weiter die alte Fassung.
+
+Ohne eigenen Webspace ist jede neue Fassung eine neue App mit leerem Speicher:
+in der alten eine Sicherung speichern, die neue einrichten, dort einlesen und
+erst dann die alte löschen.
+
+
+DATEIEN
+
+index.html             Grundgerüst
+style.css              Aussehen, Farben ganz oben als Variablen
+app.js                 Logik; Vorgaben für Futtertiere, Pulver und Aufgaben
+                       im Abschnitt "Vorgaben"
+geraet.js              Speicher, Fotos und Dateien auf dem Gerät
+sw.js                  Betrieb ohne Internet
+manifest.webmanifest   Name, Symbole und Farben der installierten App
+schrift-*.woff         Instrument Sans, SIL Open Font License 1.1,
+                       siehe schrift-lizenz.txt
+
+
+NICHT DABEI
+
+Das Widget für den Home-Bildschirm gehört zur Claude-App und geht nur dort.
+Von selbst erinnern kann die App nicht.
