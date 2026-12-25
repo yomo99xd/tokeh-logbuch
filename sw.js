@@ -2,14 +2,14 @@
    Das geht auch weiter, wenn es die Internetadresse nicht mehr gibt.
    WICHTIG: Nach jeder Änderung an einer Datei VERSION hochzählen, sonst zeigt die App weiter die alte Fassung.
    Einträge und Fotos liegen in der IndexedDB und bleiben davon unberührt. */
-const VERSION = '4';
+const VERSION = '5';
 const LAGER = 'tokeh-dateien-' + VERSION;
 const SEITE = './';
 const DATEIEN = [
   'style.css', 'geraet.js', 'app.js', 'manifest.webmanifest',
   'kopf-oben.webp', 'tiere.webp', 'tokeh-ganz.webp', 'tokeh-haengt.webp', 'tokeh-klettert.webp',
   'schrift-400.woff', 'schrift-700.woff',
-  'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png'
+  'icon-blau-180.png', 'icon-blau-192.png', 'icon-blau-512.png', 'icon-blau-maskable.png'
 ];
 
 async function ablegen() {
