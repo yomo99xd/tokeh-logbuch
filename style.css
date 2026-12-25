@@ -22,7 +22,7 @@ h2{font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
 h3{font-size:16px;line-height:1.2;font-weight:700}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-:focus{outline:none}:focus-visible{outline:3px solid var(--n9);outline-offset:2px}
+:focus{outline:none}:focus-visible{outline:3px solid var(--n9);outline-offset:2px}#blatt-t:focus-visible{outline:none}
 .woche :focus-visible,#toast :focus-visible{outline-color:var(--tinte)}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -47,15 +47,31 @@ nav i{position:absolute;top:0;left:calc(50% + 11px);min-width:20px;height:20px;p
 .inner{max-width:620px;margin-inline:auto;padding-inline:var(--rand)}
 .titel{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:calc(var(--st) + 14px);padding-bottom:12px;min-height:44px}
 .titel h1{font-size:28px}
-.zurueck{justify-content:flex-start;gap:4px;padding-left:calc(var(--rand) - 12px)}
+.zurueck{justify-content:flex-start;gap:4px;padding-left:calc(var(--rand) - 12px)}.zurueck h1{font-size:clamp(20px,6.3vw,28px)}
 .blaettern{display:flex;align-items:center;margin-left:-10px}
 .blaettern h1{font-size:clamp(20px,6vw,25px);text-align:center;overflow-wrap:normal;padding-inline:2px}.blaettern small{font-size:.72em;font-weight:400;color:var(--leise)}
 .block{padding-top:24px}
 .block>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.block>header h2,.karte>header h2,.blatt>header h2,.tafel>header h1{margin-right:auto}
 .karte{border-radius:24px;background:var(--flaeche);padding:16px}
 .karte+.karte,.btns+.karte,.karte+.btns{margin-top:12px}
-.karte>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.karte>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .zeilen{padding:4px 14px}
+
+/* Kleines i mit der Erklärung dahinter: Tippfläche 44 Pixel, zu sehen ist nur der Kreis */
+.info{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;margin:-10px -10px -10px -14px;color:var(--leise)}
+.info .ico{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.info .k{transition:fill .15s,stroke .15s}
+.info:active .ico{transform:scale(.86)}
+.info[aria-expanded=true]{color:var(--tinte)}.info[aria-expanded=true] .k{fill:var(--n9);stroke:var(--n9)}.info[aria-expanded=true] .ico{transform:scale(1.12)}
+.mitinfo{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.mitinfo .info{margin:0 -10px 0 2px}
+#mehr-i{flex:none;margin-left:auto}#mehr-i .info{margin:0 -10px 0 -6px}
+.blase{position:fixed;z-index:5;width:max-content;max-width:min(312px,calc(100vw - 24px));padding:12px 16px 13px;border-radius:20px;background:var(--n9);color:var(--tinte);font-size:15px;font-weight:400;line-height:1.38;text-align:start;text-wrap:pretty;box-shadow:0 12px 30px rgba(3,9,22,.5);transform-origin:var(--p) -8px;animation:blase .3s cubic-bezier(.3,1.5,.5,1)}
+.blase::before{content:"";position:absolute;left:var(--p);top:-5px;width:14px;height:14px;margin-left:-7px;border-radius:3px;background:inherit;rotate:45deg}
+.blase.ueber{transform-origin:var(--p) calc(100% + 8px)}.blase.ueber::before{top:auto;bottom:-5px}
+.blase p+p{margin-top:8px}
+.blase.zu{animation:blasezu .13s ease-in forwards}
+@keyframes blase{from{transform:scale(.4);opacity:0}}@keyframes blasezu{to{transform:scale(.8);opacity:0}}
 
 /* Füttern: Der Tokeh schaut über den Rand, sein Rücken ist die Woche */
 #v-futter{--kw:clamp(76px,24.2vw,98px)}
@@ -188,12 +204,13 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--leise) 50%),
 .kal .m span{position:relative}
 .kal small{font-size:13px;font-weight:700;color:var(--n7);line-height:16px;letter-spacing:-.01em;white-space:nowrap}
 .kal button:disabled{opacity:.42;cursor:default}
-.legende{font-size:14px;line-height:1.35;color:var(--leise);padding:10px 10px 0;text-wrap:pretty}
+.legende{font-size:14px;line-height:1.35;color:var(--leise);padding:10px 10px 0;text-wrap:pretty}.legende:empty{display:none}
 /* Rufe: der Mond statt der Punkte */
 .nacht .kal small{min-width:26px;height:18px;border-radius:9px;line-height:18px;text-align:center}
 .nacht .kal .ja small{background:var(--n7);color:var(--n1)}
 .mond{width:23px;height:23px;display:block}.mond .dunkel{fill:#1d3c72}.mond .licht{fill:#dcecfb}
 .phasen{display:grid;gap:10px;padding-top:4px}
+.fehlt{display:flex;align-items:center;gap:7px;color:var(--leise);font-size:15px}.fehlt span{margin-left:7px}
 .phasen div{display:grid;grid-template-columns:23px 96px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:15px}
 .phasen i{display:block;height:14px;border-radius:7px;background:var(--n3);overflow:hidden}.phasen i::before{content:"";display:block;height:100%;width:var(--w);border-radius:7px;background:var(--n7)}
 .jahr{display:grid;gap:4px;padding-top:4px}
@@ -234,15 +251,17 @@ figcaption{font-size:14px;color:var(--leise);padding-bottom:2px}
 .steckbrief p{grid-column:1/-1;color:var(--leise);font-size:15.5px;line-height:1.3;padding-top:3px}
 .steckbrief .link{margin:-8px 0}
 .kacheln{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:12px}
+.kh{position:relative;display:grid}.kh .info{position:absolute;z-index:2;top:1px;right:-5px;margin:0}.kh .info .ico{width:22px;height:22px}
+.gross{position:absolute;right:-8px;bottom:-12px;color:var(--n6);opacity:.2}.gross .ico{display:block;width:92px;height:92px;stroke-width:1.3}
 .kachel{position:relative;display:grid;align-content:space-between;gap:10px;min-height:124px;padding:13px 14px 14px;border-radius:24px;background:var(--flaeche);text-align:start;overflow:hidden}
 .kachel:active{transform:scale(.98)}
-.kt{display:flex;align-items:center;gap:7px;font-size:clamp(12.5px,3.75vw,14.5px);color:var(--leise);line-height:1.15}.kt .ico{width:20px;height:20px;color:var(--n7)}.ku{display:block}
+.kt{display:flex;align-items:center;gap:6px;font-size:clamp(12.5px,3.5vw,14.5px);letter-spacing:-.01em;color:var(--leise);line-height:1.15}.kt .ico{width:20px;height:20px;color:var(--n7)}.ku{display:block}
 .kachel b{display:block;font-size:22px;line-height:1.1;letter-spacing:-.02em}.kachel small{display:block;font-size:14px;line-height:1.25;color:var(--leise);padding-top:3px}
 .kachel.foto{color:#fff}.kachel.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.kachel.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,26,.72),rgba(5,12,26,.1) 42%,rgba(5,12,26,.12) 55%,rgba(5,12,26,.85))}.kachel.foto b{font-size:16px;line-height:1.2;letter-spacing:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.kachel.foto>span{position:relative;z-index:1}.kachel.foto .kt,.kachel.foto .kt .ico,.kachel.foto small{color:#fff}
 .kachel.muster{background:var(--n1)}.kachel.muster img{inset:0 auto auto -94%;width:193%;height:auto;object-fit:fill;transform:translateY(-22%)}
 .haengt{display:block;width:calc(100% + var(--rand)*2 - 46px);max-width:440px;height:auto;margin:16px 0 -14px calc(var(--rand)*-1);pointer-events:none}
 /* Terrarium: Er klettert vom rechten Rand herunter und schaut nach den Futtertieren */
-.klettert{display:grid;grid-template-columns:minmax(0,1fr) 53%;gap:0 14px;align-items:start;margin:0 calc(var(--rand)*-1) -40px 0}.klettert .mute{padding-top:14px}
+.klettert{display:grid;grid-template-columns:53%;justify-content:end;margin:0 calc(var(--rand)*-1) -40px 0}
 .klettert img{position:relative;display:block;width:calc(100% + 2px);max-width:none;height:auto;margin:3px 0 0 10px;pointer-events:none}
 .funke{width:100%;height:26px;overflow:visible;fill:none;stroke:var(--n7);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .punkte{display:flex;gap:4px;align-items:flex-end;height:26px;margin-bottom:8px}.punkte i{width:8px;border-radius:4px;background:var(--n6)}
@@ -356,6 +375,6 @@ dialog[open]{animation:hoch .22s cubic-bezier(.2,.9,.3,1)}@keyframes hoch{from{t
   #toast{bottom:24px}
 }
 @media(min-width:621px){.klettert{margin-right:0}.klettert img{width:100%;margin-left:0;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}.haengt{margin-left:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%);mask-image:linear-gradient(90deg,transparent,#000 8%)}}
-@media(max-width:374px){.klettert{margin-bottom:-14px}}
+@media(max-width:374px){.klettert{margin-bottom:-14px}.kt .ico{display:none}}
 @media(max-width:359px){.nums{gap:4px}.nums button{border-radius:12px}.steckbrief h1{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
