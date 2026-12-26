@@ -807,11 +807,11 @@ function pdf(titel,bild){
   return p.seite();
 }
 async function tokehJpg(){ // sein Foto auf weißem Grund
-  try{const i=new Image();i.src='tokeh-ganz.webp';await i.decode();const c=document.createElement('canvas');c.width=760;c.height=Math.round(760*i.naturalHeight/i.naturalWidth);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
+  try{const i=new Image();i.src='tokeh-ganz.webp';await i.decode();const c=document.createElement('canvas');c.width=600;c.height=Math.round(600*i.naturalHeight/i.naturalWidth);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
     return{w:c.width,h:c.height,d:atob(c.toDataURL('image/jpeg',.86).split(',')[1])}}catch{return null}
 }
 const derName=()=>C.name.trim()||'der Tokeh';
-function kopfPdf(p,t,u){p.foto(p.R-178,30,178);p.y=62;p.text(t,{g:23,b:1,w:310,h:1.2,nach:3});p.text(u,{g:11.5,c:'#3d5a80',w:300})}
+function kopfPdf(p,t,u){p.foto(p.R-112,26,112);p.y=62;p.text(t,{g:23,b:1,w:310,h:1.2,nach:3});p.text(u,{g:11.5,c:'#3d5a80',w:300})}
 function pdfArzt(bild){
   const n=C.name.trim(),p=pdf(`${n||'Tokeh'}: Übersicht für den Tierarzt`,bild),g=E.filter(e=>e.k==='weight'),c=letzte('length'),b=bilanz(),kl=letzte('climate'),l=letzte('feed',e=>gefressen(e)>0);
   kopfPdf(p,n||'Tokeh',`Übersicht für den Tierarzt, ${lang(heute())}`);p.y+=8;

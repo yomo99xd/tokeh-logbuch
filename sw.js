@@ -2,7 +2,7 @@
    Das geht auch weiter, wenn es die Internetadresse nicht mehr gibt.
    WICHTIG: Nach jeder Änderung an einer Datei VERSION hochzählen, sonst zeigt die App weiter die alte Fassung.
    Einträge und Fotos liegen in der IndexedDB und bleiben davon unberührt. */
-const VERSION = '9';
+const VERSION = '10';
 const LAGER = 'tokeh-dateien-' + VERSION;
 const SEITE = './';
 const DATEIEN = [

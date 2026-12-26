@@ -326,11 +326,11 @@ figcaption{font-size:14px;color:var(--leise);padding-bottom:2px}
 .chart .wert{font-weight:700;font-size:14px;fill:var(--text)}
 .tipp{position:absolute;bottom:calc(100% - 28px);width:max-content;max-width:100%;z-index:1;pointer-events:none;background:var(--n9);color:var(--tinte);border-radius:11px;padding:5px 10px;font-size:14px;line-height:1.3}
 
-/* Tokeh: sein Foto über die ganze Breite */
-.ganz{position:relative;width:calc(100% - 20px);max-width:600px;margin:calc(var(--st) + 8px) auto 0;border-radius:30px;overflow:hidden}
-.ganz img{display:block;width:calc(100% - 5px);height:auto}
+/* Tokeh: Er hält sich oben an der Karte fest, links hängt der Schwanz herunter. Daneben stehen Name und Daten. --g ist die Breite des Bilds */
+.ganz{--g:min(100% - 22px,440px);display:grid;align-items:end;position:relative;width:calc(100% - 20px);max-width:600px;margin:calc(var(--st) + 8px) auto 0;border-radius:30px;overflow:hidden}
+.ganz>*{grid-area:1/1}.ganz img{display:block;width:var(--g);height:auto;margin:8px 0 7px 4px}
 .ganz .tafelknopf{position:absolute;right:10px;top:10px}
-.steckbrief{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:8px 16px 15px}
+.steckbrief{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:0 16px 22px calc(var(--g)*.141 + 20px)}
 .steckbrief p{grid-column:1/-1;color:var(--leise);font-size:15.5px;line-height:1.3;padding-top:3px}
 .steckbrief .link{margin:-8px 0}
 .kacheln{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:12px}
@@ -510,7 +510,7 @@ dialog:has([autofocus]){--her:36px} /* hier kommt gleichzeitig die Tastatur */
 @media(min-width:621px){.oberteil{max-width:620px;border-radius:0 0 28px 28px}.woche{margin-top:10px;border-radius:28px}.klettert{margin-right:0}.klettert img{width:100%;margin-left:0;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}}
 @media(min-width:900px){.oberteil{max-width:760px}}
 @media(max-width:374px){.klettert{margin-bottom:-14px}.kt .ico{display:none}.firmament{top:-8px}.w1{width:52px}}
-@media(max-width:359px){.warn{font-size:14px;gap:8px;padding-inline:10px}.ringe .info{top:-4px;right:-7px}.wahl{gap:7px}.wahl button{font-size:13px}.wahl .feed_{font-size:15.5px;gap:0}.wahl .feed_ .tb{width:52px;height:52px}.stimmung{gap:5px}.stimmung button{font-size:12.5px}.hoehen{margin-inline:-8px}.spk,.hoehe{grid-template-columns:90px minmax(0,.94fr) minmax(0,1.06fr);gap:5px;padding-inline:10px 6px}.spk{white-space:normal}.hoehe b{font-size:14px}.hoehe .mw b{font-size:19px}.hoehe em{padding-inline:4px;font-size:12.5px}.messen>b .ico{display:none}.nums{gap:4px}.nums button{border-radius:12px}.steckbrief h1{font-size:26px}}
+@media(max-width:359px){.ganz{--g:calc(100% - 46px)}.warn{font-size:14px;gap:8px;padding-inline:10px}.ringe .info{top:-4px;right:-7px}.wahl{gap:7px}.wahl button{font-size:13px}.wahl .feed_{font-size:15.5px;gap:0}.wahl .feed_ .tb{width:52px;height:52px}.stimmung{gap:5px}.stimmung button{font-size:12.5px}.hoehen{margin-inline:-8px}.spk,.hoehe{grid-template-columns:90px minmax(0,.94fr) minmax(0,1.06fr);gap:5px;padding-inline:10px 6px}.spk{white-space:normal}.hoehe b{font-size:14px}.hoehe .mw b{font-size:19px}.hoehe em{padding-inline:4px;font-size:12.5px}.messen>b .ico{display:none}.nums{gap:4px}.nums button{border-radius:12px}.steckbrief h1{font-size:26px}}
 @media(prefers-reduced-transparency:reduce){nav{background:#1a3768;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav{background:rgba(24,52,102,.96)}}
 @media(max-width:359px){nav{--mitte:58px;padding-inline:5px}nav button{font-size:12px;letter-spacing:-.02em}.pille{left:5px;width:calc((100% - 10px - var(--mitte))/4)}}
