@@ -14,16 +14,19 @@
   --blau:linear-gradient(165deg,#b3e2fa,#83c9f1 62%,#74bdea);--hell:linear-gradient(#d3eefc,#9ed7f6);
   --feder:transform .4s cubic-bezier(.3,1.9,.45,1);--schwung:cubic-bezier(.3,1.6,.5,1);--gleiten:cubic-bezier(.2,.85,.25,1);--welle:rgba(255,255,255,.3);
   --rand:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
-*{box-sizing:border-box;min-width:0}
+/* Nichts in der App lässt sich größer oder kleiner ziehen, auch nicht durch doppeltes Tippen: Erlaubt ist nur Verschieben.
+   Langes Drücken hebt keine Bilder an und wählt keinen Text aus, außer in Feldern, Notizen und großen Fotos */
+*{box-sizing:border-box;min-width:0;touch-action:pan-x pan-y}
 html,body{height:100%;background:var(--n1)}
-body{margin:0;background:var(--n2);color:var(--text);font:16px/1.4 Schrift,-apple-system,"Segoe UI",system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--n2);color:var(--text);font:16px/1.4 Schrift,-apple-system,"Segoe UI",system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}.vorschau,figure img{-webkit-touch-callout:default}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{text-wrap:balance}
 h1{font-size:30px;line-height:1.05;font-weight:700;letter-spacing:-.015em;overflow-wrap:anywhere}
 h2{font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
 h3{font-size:16px;line-height:1.2;font-weight:700}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
-button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button{background:none;border:0;padding:0;cursor:pointer}
 button,label.btn,label.row{position:relative;transition:var(--feder)}button,label,summary{-webkit-tap-highlight-color:transparent}
 :focus{outline:none}:focus-visible{outline:3px solid var(--fokus,var(--n9));outline-offset:2px}#blatt-t:focus-visible{outline:none}
 .woche,#toast{--fokus:var(--tinte)}
@@ -41,8 +44,7 @@ button,label.btn,label.row{position:relative;transition:var(--feder)}button,labe
 /* Gerüst */
 #app{height:100%;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
 /* Zur Seite wischt man die ganze Seite, deshalb überlässt nichts darin diese Richtung dem Browser. Ausnahme: Leisten, die selbst zur Seite scrollen */
-main,main button{touch-action:pan-y pinch-zoom}.tiles,.filter,.tiles button,.filter button{touch-action:manipulation}
-main{position:relative;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--n4) transparent;background:linear-gradient(var(--n1),var(--n1)) top/100% 50% no-repeat var(--n2)}
+main{position:relative;touch-action:pan-y;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--n4) transparent;background:linear-gradient(var(--n1),var(--n1)) top/100% 50% no-repeat var(--n2)}
 /* --st ist die Höhe der Statusleiste, wenn die Seite darunter beginnt. Oben hat der Grund dieselbe Farbe wie sie. */
 main>section{min-height:100%;padding-bottom:28px;background:linear-gradient(var(--n1) calc(var(--st) + 20px),var(--n2) calc(var(--st) + 360px))}
 .wechselt{background:var(--n1)}.wechselt>section{will-change:transform,opacity}.wechselt>#v-tafel{border-radius:34px 34px 0 0;box-shadow:0 -10px 34px rgba(3,9,22,.6)}.daneben{position:absolute;left:0;width:100%}
@@ -88,25 +90,26 @@ nav i{position:absolute;top:0;left:calc(50% + 11px);min-width:20px;height:20px;p
 .blase.zu{animation:blasezu .13s ease-in forwards}
 @keyframes blase{from{transform:scale(.4);opacity:0}}@keyframes blasezu{to{transform:scale(.8);opacity:0}}
 
-/* Füttern: Der Tokeh schaut über den Rand, sein Rücken ist die Woche */
+/* Füttern: Der Tokeh hängt kopfüber ins Bild, eine Pfote neben sich. Sein Hals verschwindet hinter der Statusleiste */
 #v-futter{--kw:clamp(76px,24.2vw,98px)}
-.hunger{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--kw) minmax(0,1fr);column-gap:8px;align-items:end;max-width:620px;margin-inline:auto;padding:calc(var(--st) + 24px) var(--rand) 0}
+.hunger{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) var(--kw) minmax(0,1fr);column-gap:8px;align-items:end;max-width:620px;margin-inline:auto;padding:calc(var(--st) + 24px) var(--rand) 0}
 .lage{position:relative;padding-bottom:13px}
 .lage h1{font-size:clamp(21px,6.2vw,25px)}
 .lage p{color:var(--leise);font-size:14px;line-height:1.25;margin-top:2px;text-wrap:balance}
 .hunger .tafelknopf{justify-self:end;margin-bottom:15px}
-.kopf{position:relative;display:block;width:var(--kw);height:calc(var(--kw)*4/3);margin-bottom:20px}
-.kopf img{position:relative;z-index:2;display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}
-.zunge{position:absolute;left:41.4%;top:-17.4%;width:17.2%;height:auto;aspect-ratio:1/2;transform:scaleY(0);transform-origin:50% 100%}
-.kopf{transform-origin:50% 100%}.zunge.los{animation:lecken .9s ease-in-out}.zunge.da{transform:none}
+.kopf{position:relative;display:block;width:var(--kw);height:calc(var(--kw)*4/3);margin-bottom:20px;transform-origin:50% -34px}
+/* Das Bild ist breiter als der Knopf, weil die Pfote übersteht. Es beginnt 10 Pixel hoch in der Statusleiste und endet knapp über der Woche */
+.kopf>span{--h:calc(var(--kw)*4/3 + 46px);position:absolute;top:-34px;left:calc(50% - var(--h)*.2755);height:var(--h);aspect-ratio:660/638;pointer-events:none}
+.kopf img{position:relative;display:block;width:100%;height:100%;transform-origin:27% 0;-webkit-mask:linear-gradient(transparent 3%,#000 19%);mask:linear-gradient(transparent 3%,#000 19%)}
+.zunge{position:absolute;left:30.4%;top:96%;width:9.2%;height:auto;aspect-ratio:1/2;translate:-50%;transform:scaleY(0);transform-origin:50% 0}
+.zunge.los{animation:lecken .9s ease-in-out}.zunge.da{transform:none}
 @keyframes lecken{0%,46%,100%{transform:scaleY(0)}16%,30%{transform:scaleY(1)}62%,76%{transform:scaleY(1) rotate(14deg)}}
 .tb{position:relative;display:block;width:66px;height:66px;overflow:hidden}
 /* Als echtes Bild statt als Hintergrund: Erweiterungen wie Dark Reader verändern Hintergrundbilder, echte Bilder nicht */
 .tb img,.row .bild .tb img{position:absolute;left:calc(var(--x)*-100%);top:calc(var(--y)*-100%);display:block;width:400%;height:400%;max-width:none;object-fit:fill;border-radius:0;pointer-events:none}
 .fliegt{position:fixed;z-index:7;left:0;top:0;width:58px;height:58px;pointer-events:none;filter:drop-shadow(0 0 5px rgba(195,225,248,.8))}
 
-/* Woche. Davor die Schultern, die in den Hals übergehen */
-.woche::before{content:"";position:absolute;left:50%;bottom:calc(100% - 1px);width:calc(var(--kw)*3.08);height:calc(var(--kw)*.44);translate:-50%;background:#8fd0f4;--form:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='34' preserveAspectRatio='none' viewBox='0 0 240 34'%3E%3Cpath d='M0 34C62 33.500 93 29.200 95.200 9V0H144.800V9C147 29.200 178 33.500 240 34Z'/%3E%3C/svg%3E");-webkit-mask:var(--form) 0 0/100% 100% no-repeat;mask:var(--form) 0 0/100% 100% no-repeat;pointer-events:none}
+/* Woche */
 .woche{position:relative;z-index:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-width:620px;margin-inline:auto;padding:6px max(9px,env(safe-area-inset-left,0px)) 7px;border-radius:0 0 28px 28px;background:linear-gradient(#8fd0f4,#8fd0f4 40%,#7cc4ee);color:var(--tinte)}
 .tag{display:grid;grid-template-rows:17px 36px 15px;justify-items:center;align-items:center;border-radius:18px;padding:3px 0;font-size:13.5px;line-height:1;color:var(--tinte2)}
 .tag.heute{background:rgba(255,255,255,.44);color:var(--tinte);font-weight:700}
@@ -176,6 +179,12 @@ input::-webkit-date-and-time-value{text-align:start}
 select{background-image:linear-gradient(45deg,transparent 50%,var(--leise) 50%),linear-gradient(-45deg,transparent 50%,var(--leise) 50%);background-position:right 19px center,right 13px center;background-size:6px 6px;background-repeat:no-repeat;padding-inline-end:36px}
 .mit{position:relative}.mit input{padding-inline-end:52px}.mit em{position:absolute;right:15px;top:0;bottom:0;display:grid;place-items:center;font-style:normal;color:var(--leise)}
 .zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+/* Zahlen je Höhe: links steht, wo oder was, daneben zwei Felder */
+.messen{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.messen>b{display:flex;align-items:center;gap:7px;font-size:15.5px}.messen>b .ico{width:22px;height:22px;color:var(--n7)}
+.messen>small,.messen>span:not(.mit){font-size:14px;line-height:1.15;color:var(--leise)}.messen>small{align-self:end}
+.messen .mit input{padding-inline:12px 38px}.messen .mit em{right:12px}
+.messen+.messen{padding-top:14px;border-top:1px solid var(--linie)}
 .schritt{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .schritt button{width:48px;height:48px;border-radius:16px;background:var(--n4);font-size:22px;font-weight:700}
 .fehler{color:var(--gold);font-weight:700}
@@ -257,14 +266,24 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--leise) 50%),
 .ring .ico{position:relative;stroke-width:2.4}
 .werte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .werte p{font-size:14px;color:var(--leise);line-height:1.25}.werte b{display:block;font-size:25px;line-height:1.15;color:var(--text);font-weight:700;letter-spacing:-.02em}
-.felder{gap:7px}.felder p{padding:9px 9px 11px;border-radius:17px}.felder b{font-size:clamp(19px,5.6vw,24px)}
+/* Klima: drei Schichten wie im Terrarium, oben hell unter der Lampe, am Boden dunkel */
+.hoehen{display:grid;gap:3px}
+.spk,.hoehe{display:grid;grid-template-columns:99px minmax(0,.88fr) minmax(0,1.12fr);gap:8px;align-items:center;width:100%;padding-inline:12px 8px;text-align:start}
+.spk{align-items:end;padding-bottom:4px;font-size:13.5px;line-height:1.15;color:var(--leise);white-space:nowrap}
+.hoehe{--s:.975;min-height:66px;padding-block:9px;border-radius:7px;background:linear-gradient(#70bce7,#5cabdc);color:var(--tinte);line-height:1.2}
+.hoehe:nth-child(2){border-radius:20px 20px 7px 7px;background:linear-gradient(#cdecfc,#a5daf8)}
+.hoehe:last-child{border-radius:7px 7px 20px 20px;background:linear-gradient(#2a5590,#1f4377);color:var(--n9)}
+.hoehe>.ico{grid-column:3;justify-self:end;width:22px;height:22px;margin-right:4px}
+.hoehe b{display:block;font-size:15.5px}.hoehe small{display:block;font-size:13.5px;line-height:1.35}
+.mw b{font-size:clamp(19px,5.6vw,23px);line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+.hoehe em{font-style:normal;font-weight:700;white-space:nowrap;color:#3a2503;background:#f8cc74;border-radius:7px;padding:1px 7px 2px}
 .zweier{grid-template-columns:repeat(2,minmax(0,1fr))}.zweier b{font-size:32px}
 figure{margin:0;position:relative;padding-top:14px}.karte>div:first-child>figure{padding-top:0}
 figcaption{font-size:14px;color:var(--leise);padding-bottom:2px}
-.chart{display:block;width:100%;height:150px;touch-action:pan-y;overflow:visible}
+.chart{display:block;width:100%;height:150px;overflow:visible}
 .chart text{font:13px Schrift,sans-serif;fill:var(--leise)}
 .chart .wert{font-weight:700;font-size:14px;fill:var(--text)}
-.tipp{position:absolute;top:28px;pointer-events:none;background:var(--n9);color:var(--tinte);border-radius:11px;padding:5px 10px;font-size:14px;line-height:1.3;white-space:nowrap}
+.tipp{position:absolute;bottom:calc(100% - 28px);width:max-content;max-width:100%;z-index:1;pointer-events:none;background:var(--n9);color:var(--tinte);border-radius:11px;padding:5px 10px;font-size:14px;line-height:1.3}
 
 /* Tokeh: sein Foto über die ganze Breite */
 #v-tokeh{padding-top:calc(var(--st) + 8px)}
@@ -283,6 +302,13 @@ figcaption{font-size:14px;color:var(--leise);padding-bottom:2px}
 .kachel.foto{color:#fff}.kachel.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.kachel.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,26,.72),rgba(5,12,26,.1) 42%,rgba(5,12,26,.12) 55%,rgba(5,12,26,.85))}.kachel.foto b{font-size:16px;line-height:1.2;letter-spacing:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.kachel.foto>span{position:relative;z-index:1}.kachel.foto .kt,.kachel.foto .kt .ico,.kachel.foto small{color:#fff}
 .kachel.muster{background:var(--n1)}.kachel.muster img{inset:0 auto auto -94%;width:193%;height:auto;object-fit:fill;transform:translateY(-22%)}
 .haengt{display:block;width:calc(100% + var(--rand)*2 - 46px);max-width:440px;height:auto;margin:16px 0 -14px calc(var(--rand)*-1);pointer-events:none}
+/* Ganz unten auf „Füttern“: Von links kommt sein Rumpf ins Bild, der Fuß steigt oben über die blaue Fläche hinaus.
+   Körper und Schwanz sind zwei Bilder, die zusammen wieder eins ergeben. So kann der Schwanz wedeln */
+.rumpf{--s:1;display:block;width:100%;max-width:620px;margin:16px auto -28px;padding-bottom:12px;overflow:hidden;text-align:start}
+.rumpf::before{content:"";position:absolute;inset:64px 0 0;border-radius:28px 28px 0 0;background:linear-gradient(#a9dcf8,#7cc4ee)}
+.rumpf span{position:relative;display:block;height:320px;aspect-ratio:713/1050}
+.rumpf img{position:absolute;left:0;top:0;width:87.38%;height:auto}
+.rumpf .schwanz{left:.14%;top:29.43%;width:99.86%;transform-origin:51.1% 8.2%}
 /* Terrarium: Er klettert vom rechten Rand herunter und schaut nach den Futtertieren */
 .klettert{display:grid;grid-template-columns:53%;justify-content:end;margin:0 calc(var(--rand)*-1) -40px 0}
 .klettert img{position:relative;display:block;width:calc(100% + 2px);max-width:none;height:auto;margin:3px 0 0 10px;pointer-events:none}
@@ -331,8 +357,9 @@ figcaption{font-size:14px;color:var(--leise);padding-bottom:2px}
 .tafelknopf .ico{width:20px;height:20px;color:#8fd0f4;stroke-width:2}
 .tafelknopf b{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--koralle);color:#2a0f05;font-size:13px;line-height:20px;text-align:center}
 #v-tafel:not([hidden]){display:flex;flex-direction:column;padding-bottom:14px}
-.halter{--kw:88px;display:grid;justify-items:center;height:calc(var(--st) + 104px);padding-top:calc(var(--st) + 22px);overflow:visible}
-.halter .kopf{margin:0}
+/* Hier hängt der Kopf links neben dem Griff bis über die Tafel */
+.halter{--kw:72px;position:relative;z-index:3;width:100%;max-width:620px;height:calc(var(--st) + 104px);margin-inline:auto;padding-top:calc(var(--st) + 24px)}
+.halter .kopf{margin:0 0 0 24%}
 .tafel{position:relative;z-index:2;flex:1;display:grid;align-content:start;width:calc(100% - 20px);max-width:620px;margin-inline:auto;padding:0 16px 20px;border-radius:28px;background:#19335f}
 .schreib{position:relative;margin:0 -16px;padding:12px 16px 16px;border-radius:28px}
 .schreib>header{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-right:-10px}
@@ -358,7 +385,7 @@ figcaption{font-size:14px;color:var(--leise);padding-bottom:2px}
 .wischen{display:flex;align-items:center;justify-self:start;gap:8px;min-height:46px;margin-top:16px;padding:8px 15px 8px 11px;border-radius:16px;background:rgba(143,208,244,.12);font-size:15px}.wischen .ico{width:20px;height:20px}
 .guck .halter .kopf{animation:guck .46s .17s cubic-bezier(.3,1.35,.5,1) backwards}
 .guck .tafel{animation:heb .4s var(--gleiten)}
-@keyframes guck{from{transform:translateY(90px);opacity:0}1%{opacity:1}}@keyframes heb{from{translate:0 45vh;opacity:.4}}
+@keyframes guck{from{transform:translateY(-150px)}}@keyframes heb{from{translate:0 45vh;opacity:.4}}
 
 /* Blatt von unten, Hinweis */
 dialog,.geist{border:0;padding:0;color:var(--text);background:#19335f;border-radius:30px 30px 0 0;overflow:hidden auto;overscroll-behavior:contain;--n1:#0e2145;--n3:#26508a;--n4:#33639f}
@@ -423,7 +450,7 @@ dialog:has([autofocus]){--her:36px} /* hier kommt gleichzeitig die Tastatur */
   #app{grid-template:minmax(0,1fr)/104px minmax(0,1fr)}
   nav{order:-1;grid-template:repeat(4,72px)/1fr;align-content:start;gap:6px;padding:24px 10px}
   .pille{left:10px;top:24px;width:calc(100% - 20px);height:72px;transform:translateY(calc(var(--i,0)*78px))}
-  .hunger,.woche,.monat{max-width:760px}.woche{border-radius:28px}
+  .hunger,.woche,.monat,.rumpf{max-width:760px}.woche{border-radius:28px}
   .spalten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;max-width:1120px;margin-inline:auto;padding-inline:24px;align-items:start}
   .spalten>.inner{max-width:none;padding-inline:0;width:100%}
   .spalten .tiles{margin-inline:-6px;padding-inline:6px}.cta-w{background:none}#terra>.inner>.block:first-child{padding-top:4px!important}
@@ -432,7 +459,7 @@ dialog:has([autofocus]){--her:36px} /* hier kommt gleichzeitig die Tastatur */
   dialog{margin:auto}dialog,.geist:not(.grund){border-radius:30px}@keyframes hoch{from{transform:scale(.92);opacity:0}}
   #toast{bottom:24px}
 }
-@media(min-width:621px){.klettert{margin-right:0}.klettert img{width:100%;margin-left:0;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}.haengt{margin-left:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%);mask-image:linear-gradient(90deg,transparent,#000 8%)}}
+@media(min-width:621px){.rumpf{margin-bottom:0}.rumpf::before{border-radius:28px}.klettert{margin-right:0}.klettert img{width:100%;margin-left:0;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}.haengt{margin-left:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%);mask-image:linear-gradient(90deg,transparent,#000 8%)}}
 @media(max-width:374px){.klettert{margin-bottom:-14px}.kt .ico{display:none}}
-@media(max-width:359px){.stimmung{gap:5px}.stimmung button{font-size:12.5px}.felder{gap:5px}.felder p{padding-inline:8px 5px;font-size:13px}.nums{gap:4px}.nums button{border-radius:12px}.steckbrief h1{font-size:26px}}
+@media(max-width:359px){.stimmung{gap:5px}.stimmung button{font-size:12.5px}.hoehen{margin-inline:-8px}.spk,.hoehe{grid-template-columns:90px minmax(0,.94fr) minmax(0,1.06fr);gap:5px;padding-inline:10px 6px}.spk{white-space:normal}.hoehe b{font-size:14px}.hoehe .mw b{font-size:19px}.hoehe em{padding-inline:4px;font-size:12.5px}.messen>b .ico{display:none}.nums{gap:4px}.nums button{border-radius:12px}.steckbrief h1{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}.druck{transform:none!important;opacity:.75}}

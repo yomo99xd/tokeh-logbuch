@@ -6,7 +6,7 @@
 <meta name="description" content="Fütterung, Bestäubung und Pflege eines Tokeh-Geckos festhalten.">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0a1831">
 <!-- Die App hat eigene dunkle Farben. Ohne die nächste Zeile färbt die Erweiterung Dark Reader sie um, dann sind die Futtertiere schlecht oder gar nicht zu sehen -->
 <meta name="darkreader-lock">
@@ -15,9 +15,9 @@
 <meta name="apple-mobile-web-app-title" content="Tokeh">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-blau-180.png">
-<link rel="icon" type="image/png" href="icon-blau-192.png">
-<link rel="preload" as="image" href="kopf-oben.webp">
+<link rel="apple-touch-icon" href="icon-kopf-180.png">
+<link rel="icon" type="image/png" href="icon-kopf-192.png">
+<link rel="preload" as="image" href="kopf.webp">
 <link rel="preload" as="image" href="tiere.webp">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -30,7 +30,7 @@
   <section id="v-futter" aria-label="Füttern">
     <header class="hunger">
       <div class="lage"><h1 id="l0">Moment</h1><p id="l1"></p></div>
-      <button type="button" class="kopf" data-a="lecken" aria-label="Kopf des Tokeh, antippen und er streckt die Zunge heraus"><svg class="zunge" viewBox="0 0 22 44" aria-hidden="true"><path d="M7 44C7 29 3 21 3 11a8 8 0 0 1 16 0C19 21 15 29 15 44Z" fill="#e8939a"/><path d="M11 42V13" fill="none" stroke="#c46d74" stroke-width="1.600" stroke-linecap="round"/></svg><img src="kopf-oben.webp" width="480" height="640" alt=""></button>
+      <button type="button" class="kopf" data-a="lecken" aria-label="Kopf des Tokeh, antippen und er streckt die Zunge heraus"><span><svg class="zunge" viewBox="0 0 22 44" aria-hidden="true"><path d="M7 0C7 15 3 23 3 33a8 8 0 0 0 16 0C19 23 15 15 15 0Z" fill="#e8939a"/><path d="M11 2V31" fill="none" stroke="#c46d74" stroke-width="1.600" stroke-linecap="round"/></svg><img src="kopf.webp" width="660" height="638" alt=""></span></button>
       <button type="button" class="tafelknopf" data-a="tafel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.800 6.600l1.700 1.700 3-3.200M3.800 13.200l1.700 1.700 3-3.200M12.500 6.800h7.700M12.500 13.400h7.700M4.800 19.600h.01M12.500 19.600h7.700"/></svg>Tafel<b hidden></b></button>
     </header>
     <div class="woche" id="woche"></div>
@@ -42,6 +42,7 @@
         <div class="block"><header><h2>Zuletzt eingetragen</h2><button type="button" class="link" data-a="tab" data-v="verlauf">Alle ansehen</button></header><div class="karte zeilen" id="neu"></div></div>
       </div>
     </div>
+    <button type="button" class="rumpf" data-a="wedeln" aria-label="Hinterbeine und Schwanz des Tokeh, antippen und er wedelt"><span><img src="rumpf.webp" width="623" height="616" alt=""><img class="schwanz" src="schwanz.webp" width="712" height="740" alt=""></span></button>
   </section>
 
   <section id="v-verlauf" aria-label="Verlauf" hidden>
@@ -77,7 +78,7 @@
   </section>
 
   <section id="v-tafel" aria-label="Tafel" hidden>
-    <header class="halter"><button type="button" class="kopf" data-a="lecken" aria-label="Kopf des Tokeh, antippen und er streckt die Zunge heraus"><svg class="zunge" viewBox="0 0 22 44" aria-hidden="true"><path d="M7 44C7 29 3 21 3 11a8 8 0 0 1 16 0C19 21 15 29 15 44Z" fill="#e8939a"/><path d="M11 42V13" fill="none" stroke="#c46d74" stroke-width="1.600" stroke-linecap="round"/></svg><img src="kopf-oben.webp" width="480" height="640" alt=""></button></header>
+    <header class="halter"><button type="button" class="kopf" data-a="lecken" aria-label="Kopf des Tokeh, antippen und er streckt die Zunge heraus"><span><svg class="zunge" viewBox="0 0 22 44" aria-hidden="true"><path d="M7 0C7 15 3 23 3 33a8 8 0 0 0 16 0C19 23 15 15 15 0Z" fill="#e8939a"/><path d="M11 2V31" fill="none" stroke="#c46d74" stroke-width="1.600" stroke-linecap="round"/></svg><img src="kopf.webp" width="660" height="638" alt=""></span></button></header>
     <div class="tafel">
       <div class="schreib himmel">
         <header><h1>Tafel</h1><button type="button" class="info" data-a="info" data-x="Tipp ein, was ansteht, und dann, wofür es ist.

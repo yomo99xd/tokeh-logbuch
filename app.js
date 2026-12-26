@@ -43,6 +43,7 @@ const nr=k=>{const[y,m,d]=k.split('-').map(Number);return Math.round(Date.UTC(y,
 const plus=(k,n)=>{const[y,m,d]=k.split('-').map(Number);return tagKey(new Date(y,m-1,d+n,12))};
 const uhr=t=>String(t).slice(11,16);
 const kurz=k=>{const d=datum(k),y=d.getFullYear();return`${d.getDate()}. ${MO[d.getMonth()]}${y!==new Date().getFullYear()?' '+y:''}`};
+const gross=s=>s[0].toUpperCase()+s.slice(1);
 const lang=k=>{const d=datum(k);return`${d.getDate()}. ${MOL[d.getMonth()]} ${d.getFullYear()}`};
 const seit=k=>nr(heute())-nr(k);
 const tagName=k=>{const n=seit(k);return n===0?'Heute':n===1?'Gestern':`${WT[datum(k).getDay()]}, ${kurz(k)}`};
@@ -117,6 +118,7 @@ const SYM={
 const art=n=>`<i class="tb" style="--x:${n%4};--y:${n>>2}" aria-hidden="true"><img src="tiere.webp" width="896" height="896" alt="" decoding="sync" draggable="false"></i>`;
 const ico=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${SYM[n]}</svg>`;
 // Erklärungen stehen nicht im Weg, sondern hinter einem kleinen i. Ein Zeilenumbruch im Text wird zum Absatz.
+const schicht=h=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><rect class="v" x="6.300" y="${{o:6.3,m:10.3,b:14.3}[h]}" width="11.400" height="3.400" rx="1.300"/></svg>`; // Terrarium mit der Höhe, um die es geht
 const info=(t,x)=>`<button type="button" class="info" data-a="info" data-x="${esc(x)}" aria-expanded="false" aria-label="Erklärung: ${esc(t)}">${ico('info')}</button>`;
 const punkt=g=>`<i class="pt" style="--g:${g.toFixed(1)}px"></i>`; // so groß, wie er viel bekommen hat
 const ART_={shed:['Häutung','haut'],poop:['Kot','kot'],call:['Ruf','ruf'],mood:['Zutrauen','auge'],weight:['Gewicht','gewicht'],length:['Länge','laenge'],climate:['Klima','klima'],moment:['Foto','foto'],note:['Notiz','notiz'],task:['Aufgabe','haken'],stock:['Vorrat','kiste'],feed:['Fütterung','futter']};
@@ -130,7 +132,11 @@ const LS='tokeh.box';
 try{const b=JSON.parse(localStorage.getItem(LS)||'[]');if(Array.isArray(b))S.box=b.filter(o=>o&&typeof o.p==='string'&&o.d)}catch{}
 const merken=()=>{try{S.box.length?localStorage.setItem(LS,JSON.stringify(S.box)):localStorage.removeItem(LS)}catch{}};
 
-const ZAHLEN=['eaten','c','g','cm','warm','cool','hum','add','set','v'];
+// Klima in drei Höhen, je Temperatur (t) und Luftfeuchtigkeit (h). Bis Dezember 2026 gab es nur warm, cool und hum:
+// Solche Einträge bleiben, wie sie sind, und alte Zielwerte gelten weiter, bis neue gespeichert werden
+const HOEHEN=[['o','Oben','oben'],['m','Mitte','in der Mitte'],['b','Bodengrund','am Bodengrund']];
+const KLIMA=HOEHEN.flatMap(([h])=>[h+'t',h+'h']),ALTKLIMA=['warm','cool','hum'],ALTZIEL={ot:'warm',bt:'cool',oh:'hum',mh:'hum',bh:'hum'};
+const ZAHLEN=['eaten','c','g','cm','add','set','v',...KLIMA,...ALTKLIMA];
 const bildId=x=>typeof x==='string'&&/^[\w-]{8,80}$/.test(x)?x:null;
 function rechne(){
   const docs={};
@@ -261,10 +267,16 @@ function einkauf(){
   if(ops.length)schreibe(ops);
   return neu;
 }
+const mass=(k,v)=>de(v)+(k[1]==='t'?' °C':' %');
+const klimaText=e=>HOEHEN.map(([h,n])=>[n,[h+'t',h+'h'].filter(k=>e[k]!=null).map(k=>mass(k,e[k])).join(', ')]).filter(x=>x[1]).map(x=>x.join(' '));
+// Letzter Messwert zu einem Feld und wie er zum Ziel liegt: '' ohne Ziel, 'im Ziel' oder zum Beispiel 'zu warm'
+const zielwert=k=>C.goal[k]||C.goal[ALTZIEL[k]]||[];
+function messwert(k){const e=letzte('climate',e=>e[k]!=null);if(!e)return null;const v=e[k],[a,b]=zielwert(k),f=k[1]==='t'?['zu kühl','zu warm']:['zu trocken','zu feucht'],zu=a!=null&&v<a?f[0]:b!=null&&v>b?f[1]:'';
+  return{v,tag:e.tag,t:e.t,text:mass(k,v),zu,lage:zu||(a!=null||b!=null?'im Ziel':''),ziel:a!=null&&b!=null?`${de(a)} bis ${mass(k,b)}`:a!=null?'ab '+mass(k,a):b!=null?'bis '+mass(k,b):''}}
 function titel(e){switch(e.k){
   case'feed':{const g=gegeben(e),f=gefressen(e),t=futterText(e.food)||'Fütterung';return f===0?t+', nichts gefressen':f<g?`${t}, ${f} gefressen`:t}
   case'weight':return de(e.g)+' g';case'length':return de(e.cm)+' cm lang';
-  case'climate':return[e.warm!=null&&de(e.warm)+' °C warm',e.cool!=null&&de(e.cool)+' °C kühl',e.hum!=null&&de(e.hum)+' % Feuchte'].filter(Boolean).join(', ');
+  case'climate':return klimaText(e).join('; ')||[e.warm!=null&&de(e.warm)+' °C warm',e.cool!=null&&de(e.cool)+' °C kühl',e.hum!=null&&de(e.hum)+' % Feuchte'].filter(Boolean).join(', ');
   case'call':return e.c>1?`${e.c}-mal gerufen`:'Hat gerufen';
   case'mood':return(MUT[e.v]||MUT[1])[1];
   case'moment':return e.n||(e.img?'Foto':'Meilenstein');
@@ -272,7 +284,7 @@ function titel(e){switch(e.k){
   case'stock':return e.set!=null?`${tier(e.f).p} gezählt: ${e.set}`:`${e.add} ${tier(e.f).p} nachgekauft`;
   default:return ART_[e.k][0]}}
 function unter(e){return e.k==='feed'?[e.dust.length?und(e.dust.map(i=>pulver(i).n)):'unbestäubt',WIE[e.via]].filter(Boolean).join(', '):{task:'Aufgabe erledigt',weight:'Gewicht',length:'Gesamtlänge',climate:'Klima',stock:'Vorrat',mood:'Zutrauen',moment:e.img?(e.n?'Foto':''):'Meilenstein'}[e.k]||''}
-const zeile=e=>`<button type="button" class="row${e.id===F_.eintrag?' frisch':''}" data-a="bearbeiten" data-id="${esc(e.id)}"><span class="bild${e.k==='feed'?' tier':''}">${e.k==='feed'?art(e.food[0]?tier(e.food[0].f).art:EIGEN):e.k==='moment'&&e.img?`${fotoBild(e.img,'alt=""')}`:ico(e.k==='mood'?(MUT[e.v]||MUT[1])[2]:e.k==='moment'?'fahne':ART_[e.k][1])}</span><span><b>${esc(titel(e))}</b>${unter(e)?`<small>${esc(unter(e))}</small>`:''}${e.note?`<small class="no">${esc(e.note)}</small>`:''}</span><time datetime="${esc(e.t)}">${esc(uhr(e.t))}</time></button>`;
+const zeile=e=>{const kl=e.k==='climate'?klimaText(e):[];return`<button type="button" class="row${e.id===F_.eintrag?' frisch':''}" data-a="bearbeiten" data-id="${esc(e.id)}"><span class="bild${e.k==='feed'?' tier':''}">${e.k==='feed'?art(e.food[0]?tier(e.food[0].f).art:EIGEN):e.k==='moment'&&e.img?`${fotoBild(e.img,'alt=""')}`:ico(e.k==='mood'?(MUT[e.v]||MUT[1])[2]:e.k==='moment'?'fahne':ART_[e.k][1])}</span><span><b>${esc(kl.length>1?'Klima':fest(titel(e)))}</b>${kl.length>1?`<small>${kl.map(x=>esc(fest(x))).join('<br>')}</small>`:unter(e)?`<small>${esc(unter(e))}</small>`:''}${e.note?`<small class="no">${esc(e.note)}</small>`:''}</span><time datetime="${esc(e.t)}">${esc(uhr(e.t))}</time></button>`};
 
 /* ---------- Frühwarnung: nur Auffälliges in den eigenen Einträgen, keine Diagnose ---------- */
 function hinweise(){
@@ -288,7 +300,9 @@ function hinweise(){
   if(g.length>1){const m=g.slice(1).filter(e=>nr(g[0].tag)-nr(e.tag)<=180).reduce((a,e)=>!a||e.g>a.g?e:a,null);if(m&&g[0].g<=m.g*.95)l.push({id:'gewicht',i:'gewicht',t:`${Math.round((1-g[0].g/m.g)*100)} % leichter als am ${kurz(echt(m))}`,x:`Damals waren es ${de(m.g)} g, am ${kurz(echt(g[0]))} noch ${de(g[0].g)} g. Wieg ihn am besten noch einmal, möglichst zur gleichen Tageszeit.`})}
   for(const x of C.dust)if(!x.gone&&x.d>1){const n=tageVon(f.filter(e=>gefressen(e)>0&&e.dust.includes(x.id)&&seit(e.tag)<2*x.d)).length;if(n>=4)l.push({id:'pulver'+x.id,i:'pulver',t:`${x.n} öfter als eingestellt`,x:`In den letzten ${2*x.d} Tagen gab es das an ${n} Tagen, eingestellt ist ${rhythmus(x.d)}. Den Rhythmus änderst du unter Tokeh, Einstellungen.`})}
   const k=tageVon(E.filter(e=>e.k==='poop'));if(k.length>=5){const a=abstand(k),s=seit(k[0]);if(s>=Math.max(7,a*3))l.push({id:'kot',i:'kot',t:`Seit ${s} Tagen kein Kot eingetragen`,x:`Sonst trägst du ihn etwa ${a===1?'jeden Tag':`alle ${a} Tage`} ein.`})}
-  const c=letzte('climate');if(c&&seit(c.tag)<=2)for(const[q,n,u]of[['warm','Warme Seite',' °C'],['cool','Kühle Seite',' °C'],['hum','Luftfeuchte',' %']]){const z=C.goal[q]||[],v=c[q];if(v==null)continue;const zu=z[0]!=null&&v<z[0]?`unter deinem Ziel von ${de(z[0])+u}`:z[1]!=null&&v>z[1]?`über deinem Ziel von ${de(z[1])+u}`:'';if(zu)l.push({id:'klima'+q,i:'klima',t:`${n}: ${de(v)+u}`,x:`Das liegt ${zu}, gemessen ${vor(c.tag)}.`})}
+  const n=HOEHEN.flatMap(([h,,wo])=>[h+'t',h+'h'].map(k=>({k,wo,...messwert(k)}))).filter(x=>x.zu&&seit(x.tag)<=2);
+  if(n.length)l.push({id:'klima'+n.map(x=>x.k).join(''),i:'klima',t:n.length>1?`Klima: ${n.length} Werte neben dem Ziel`:`${gross(n[0].wo)} ${n[0].zu}: ${n[0].text}`,
+    x:n.length>1?n.map(x=>`${gross(x.wo)} ${x.zu}: ${x.text}, Ziel ${x.ziel}.`).join(' '):`Dein Ziel ist ${n[0].ziel}, gemessen ${vor(n[0].tag)}.`});
   return l.filter(h=>{const t=C.hush&&C.hush[h.id];return!t||!/^\d{4}-\d\d-\d\d$/.test(t)||seit(t)>=7||seit(t)<0});
 }
 
@@ -388,22 +402,28 @@ function kopfZeigen(){
   $('#l0').textContent=!S.bereit?'Moment':satt?'Satt':he.length?'Mag nicht':'Hunger?';
   $('#l1').textContent=!S.bereit?'lädt':satt?`${n} ${n===1?'Insekt':'Insekten'}, ${uhr(l.t)}`:he.length?'ließ alles liegen':l?`zuletzt ${vor(l.tag)}`:'noch kein Futter';
 }
-// Die eingetragenen Tiere fliegen ihm vor die Nase, er holt sie einzeln mit der Zunge und leckt sich danach das Maul
+// Die eingetragenen Tiere fliegen ihm von unten vor die Nase, er holt sie einzeln mit der Zunge und leckt sich danach das Maul
 async function schnapp(start=[]){
   M.an=true;$('#main').scrollTop=0;
-  const k=$('#v-futter .kopf'),z=$('.zunge',k),bild=$('img',k),r=k.getBoundingClientRect(),X=r.left+r.width/2-29,Y=r.top-29,vorn=Y-r.width*.2,n=Math.min(6,start.length),takt=150;
+  const k=$('#v-futter .kopf'),z=$('.zunge',k),bild=$('img',k),r=bild.getBoundingClientRect(),X=r.left+r.width*.304-29,Y=r.bottom-29,vorn=Y+r.width*.12,n=Math.min(6,start.length),takt=150;
   if(!n||!bild.animate){M.an=false;kopfZeigen();lecken();return}
   z.classList.remove('los');
   start.slice(0,6).forEach((s,i)=>{const f=document.createElement('div');f.className='fliegt';f.innerHTML=art(s.art);document.body.append(f);
     const x=s.x-29,y=s.y-29,d=i%2?1:-1;
-    f.animate([{transform:`translate(${x}px,${y}px) scale(.9)`},{transform:`translate(${x+(X-x)*.6+d*30}px,${y+(vorn-y)*.6}px) scale(.95) rotate(${d*60}deg)`,offset:.5},{transform:`translate(${X}px,${vorn}px) scale(.56) rotate(${d*110}deg)`,opacity:1,offset:.8},{transform:`translate(${X}px,${Y+12}px) scale(.3) rotate(${d*110}deg)`,opacity:0}],{duration:450,delay:i*takt,easing:'cubic-bezier(.4,.1,.7,.8)',fill:'both'});
+    f.animate([{transform:`translate(${x}px,${y}px) scale(.9)`},{transform:`translate(${x+(X-x)*.6+d*30}px,${y+(vorn-y)*.6}px) scale(.95) rotate(${d*60}deg)`,offset:.5},{transform:`translate(${X}px,${vorn}px) scale(.56) rotate(${d*110}deg)`,opacity:1,offset:.8},{transform:`translate(${X}px,${Y-12}px) scale(.3) rotate(${d*110}deg)`,opacity:0}],{duration:450,delay:i*takt,easing:'cubic-bezier(.4,.1,.7,.8)',fill:'both'});
     setTimeout(()=>f.remove(),470+i*takt)});
   z.animate([{transform:'scaleY(0)'},{transform:'scaleY(1.06)',offset:.45},{transform:'scaleY(0)'}],{duration:takt,iterations:n,delay:360-takt*.45,easing:'ease-out'});
   await warte(450+(n-1)*takt);
   M.an=false;kopfZeigen();
-  bild.animate([{transform:'none'},{transform:'scale(1.05,.97)'},{transform:'none'}],{duration:190});
+  bild.animate([{transform:'none'},{transform:'scale(1.03,.97)'},{transform:'none'}],{duration:190});
   await warte(160);if(!M.an)lecken();
 }
+
+/* ---------- Rumpf am Ende der Seite ---------- */
+// Er wedelt, sobald er ins Bild kommt, und noch einmal bei jedem Tipp
+function wedeln(){const s=$('.schwanz');if(RUHE.matches||!s.animate)return;if(s._a)s._a.cancel();
+  s._a=s.animate([0,4,-3.4,2.6,-1.6,.7,0].map(w=>({transform:`rotate(${w}deg)`})),{duration:1700,easing:'ease-in-out'})}
+if(window.IntersectionObserver)new IntersectionObserver(l=>{if(l.some(e=>e.isIntersecting))wedeln()},{threshold:.7}).observe($('.rumpf'));
 
 /* ---------- Ansicht: Füttern ---------- */
 function tagSumme(k){const l=(TAG.get(k)||[]).filter(e=>e.k==='feed'),s=new Set();let g=0,f=0;for(const e of l){g+=gegeben(e);f+=gefressen(e);if(gefressen(e)>0)e.dust.forEach(x=>s.add(x))}
@@ -446,20 +466,24 @@ const ANSICHT={
 
   terrarium(){
     const auf=C.tasks.filter(a=>!a.gone).map(a=>({a,s:aufgabeStand(a)})).sort((x,y)=>x.s.rest-y.s.rest),U=2*Math.PI*21;
-    const kl=E.filter(e=>e.k==='climate'),jung=k=>kl.find(e=>e[k]!=null),w=k=>{const e=jung(k),z=C.goal[k]||[];if(!e)return'';const v=e[k];return z[0]!=null&&v<z[0]?`<em>unter Ziel (${de(z[0])})</em>`:z[1]!=null&&v>z[1]?`<em>über Ziel (${de(z[1])})</em>`:z[0]!=null||z[1]!=null?'im Ziel':vor(e.tag)};
-    const fig=(k,n,u)=>{const e=jung(k);return e?`<p class="himmel">${n}<b>${de(e[k])+u}</b>${w(k)}</p>`:`<p class="himmel">${n}<br>noch offen</p>`};
+    const kl=E.filter(e=>e.k==='climate'),mess=k=>kl.filter(e=>e[k]!=null),alt=!kl.some(e=>klimaText(e).length)&&kl[0];
+    // Eine Schicht je Höhe, wie sie im Terrarium übereinanderliegen. Ist ein Wert älter als der andere, steht sein Tag dabei
+    const hoehe=([h,n])=>{const w=[messwert(h+'t'),messwert(h+'h')],tag=w.filter(Boolean).map(x=>x.tag).sort().pop(),neben=x=>[x.zu?`<em>${x.zu}</em>`:x.lage,x.tag!==tag&&vor(x.tag)].filter(Boolean).join(', ');
+      return`<button type="button" class="hoehe" data-a="klima" data-v="${h}" aria-label="${esc(`${n}: ${tag?w.map((x,i)=>x&&`${i?'Luftfeuchtigkeit':'Temperatur'} ${x.text}${x.lage?' '+x.lage:''}`).filter(Boolean).join(', ')+', '+vor(tag):'noch nichts gemessen'}. Messwerte eintragen`)}"><span><b>${n}</b><small>${tag?vor(tag):'noch offen'}</small></span>${!tag?ico('mehr'):w.map(x=>x?`<span class="mw"><b>${esc(x.text)}</b>${neben(x)?`<small>${neben(x)}</small>`:''}</span>`:'<span></span>').join('')}</button>`};
     const tiere=[...C.feeders.filter(f=>f.on&&!f.gone).map(f=>f.id),...Object.keys(ALT).filter(id=>vorrat(id)),...C.feeders.filter(f=>(!f.on||f.gone)&&vorrat(f.id)).map(f=>f.id)].map(tier);
     setze($('#terra'),`<div class="inner"><div class="block" style="padding-top:4px"><header><h2>Aufgaben</h2><button type="button" class="link" data-a="blatt" data-v="aufgabe">Neue Aufgabe</button>${info('Aufgaben','Tipp auf den Haken, wenn es erledigt ist. Der Ring füllt sich, bis die Aufgabe wieder dran ist.\nTipp auf den Namen, um eine Aufgabe zu ändern.')}</header><div class="karte himmel zeilen">
       ${auf.map(({a,s})=>`<div class="aufg${s.due?' due':''}"><button type="button" data-a="aufgabe" data-id="${esc(a.id)}"><b>${esc(a.n)}</b><small>${s.due?`<em>${esc(s.t)}</em>`:esc(s.t)}, ${esc(rhythmus(a.d))}</small></button><button type="button" class="ring${s.done?' done':''}${a.id===F_.getan?' frisch':''}" data-a="erledigt" data-id="${esc(a.id)}" aria-label="${esc(a.n)}: als erledigt eintragen"><svg class="r" viewBox="0 0 46 46" aria-hidden="true"><circle class="bahn" cx="23" cy="23" r="21"/>${s.teil&&!s.done?`<circle class="voll" cx="23" cy="23" r="21" stroke-dasharray="${(U*s.teil).toFixed(1)} ${U.toFixed(1)}"/>`:''}</svg>${ico('haken')}</button></div>`).join('')||'<p class="mute leer">Noch keine Aufgaben</p>'}</div>
       <div class="klettert"><img src="tokeh-klettert.webp" width="718" height="518" alt=""></div></div></div>
       <div class="inner"><div class="block"><header><h2>Futtertiere im Vorrat</h2><button type="button" class="link" data-a="blatt" data-v="vorrat">Eintragen</button>${info('Futtertiere im Vorrat',`Einmal zählen genügt, jede Fütterung zieht danach ab. Reicht es nur noch ${KNAPP} Tage, kommt das Tier von allein auf die Tafel.`)}</header><div class="karte zeilen">
       ${tiere.map(f=>{const s=bestand(f.id);return`<button type="button" class="row${s&&s.knapp?' due':''}" data-a="vorrat" data-v="${esc(f.id)}"><span class="bild tier">${art(f.art)}</span><span><b>${esc(f.p)}</b><small>${!s?'noch nicht gezählt':s.v===0?'leer':s.r==null?'da':s.r>60?'reicht über 60 Tage':s.r<1?'reicht nur noch heute':`reicht noch etwa ${tage(s.r)}`}${s&&s.knapp&&Z.some(z=>!z.ok&&z.f===f.id)?', steht auf der Tafel':''}</small></span><span class="wert">${s?`<b>${s.v}</b>`:''}</span></button>`}).join('')}</div></div>
-      <div class="block"><header><h2>Klima</h2><button type="button" class="link" data-a="blatt" data-v="ziele">Zielwerte</button>${info('Klima','Trag ab und zu Messwerte ein. Ab dem zweiten Eintrag siehst du hier den Verlauf.\nMit Zielwerten meldet sich die App, wenn ein Messwert danebenliegt.')}</header><div class="karte">
-      <div class="werte felder">${fig('warm','Warm',' °C')}${fig('cool','Kühl',' °C')}${fig('hum','Feuchte',' %')}</div>
-      ${kl.length>1?'<div id="kltemp"></div><div id="klhum"></div>':''}
-      <div class="btns oben"><button type="button" class="btn" data-a="blatt" data-v="climate">${ico('mehr')}Messwerte</button></div></div></div></div>`);
-    const reihe=(k,n,c)=>({n,c,p:kl.filter(e=>e[k]!=null).slice(0,40).reverse().map(e=>[+datum(e.t),e[k]])}),ziel=k=>{const z=C.goal[k]||[];return z[0]!=null&&z[1]!=null?z:null};
-    if(kl.length>1){linie($('#kltemp'),'Temperatur in °C',[reihe('warm','warm','#f8a684'),reihe('cool','kühl','var(--n7)')],' °C');linie($('#klhum'),'Luftfeuchte in %',[reihe('hum','Feuchte','var(--n7)')],' %',{band:ziel('hum')})}
+      <div class="block"><header><h2>Klima</h2><button type="button" class="link" data-a="blatt" data-v="ziele">Zielwerte</button>${info('Klima','Miss oben, in der Mitte und am Bodengrund. Tipp auf eine Höhe, um Werte einzutragen. Es müssen nicht alle auf einmal sein.\nAb dem zweiten Eintrag siehst du hier den Verlauf.\nMit Zielwerten meldet sich die App, wenn ein Messwert danebenliegt.')}</header><div class="karte">
+      <div class="hoehen"><div class="spk" aria-hidden="true"><span></span><span>Temperatur</span><span>Luft­feuchtigkeit</span></div>${HOEHEN.map(hoehe).join('')}</div>
+      ${alt?`<p class="mute oben">${esc(gross(vor(alt.tag)))} noch ohne Höhe gemessen: ${esc(nb(titel(alt)))}</p>`:''}
+      <div class="btns oben"><button type="button" class="btn" data-a="blatt" data-v="climate">${ico('mehr')}Messwerte</button></div>
+      <div id="kltemp"></div><div id="klhum"></div></div></div></div>`);
+    // Linien: oben Koralle, Mitte fast weiß, Boden blau. Die Zielfläche gibt es nur, wenn für alle drei Höhen dasselbe gilt
+    for(const[q,f,t_,u]of[['t','#kltemp','Temperatur in °C',' °C'],['h','#klhum','Luftfeuchtigkeit in %',' %']]){const z=HOEHEN.map(([h])=>zielwert(h+q)),gleich=z.every(x=>x[0]!=null&&x[1]!=null&&x+''===z[0]+'');
+      linie($(f),t_,HOEHEN.some(([h])=>mess(h+q).length>1)?[['o','Oben','#f07b52'],['m','Mitte','#eaf7fe'],['b','Boden','#5fb1e2']].map(([h,n,c])=>({n,c,p:mess(h+q).slice(0,40).reverse().map(e=>[+datum(e.t),e[h+q]])})):[],u,{band:gleich?z[0]:null})}
   },
 
   tokeh(){kopfTokeh();tokehZeigen()},
@@ -534,7 +558,7 @@ function linie(f,titel,reihen,einheit,o={}){
   malen(f);beob.observe(f);
 }
 function malen(f){
-  const{reihen,einheit,band,marken}=f._d,s=$('svg',f),W=f._w=f.clientWidth||320,H=150,l=32,r=60,t=12,b=22;
+  const{reihen,einheit,band,marken}=f._d,s=$('svg',f),W=f._w=f.clientWidth||320,H=150,l=32,r=reihen.length>1?66:60,t=12,b=22;
   const punkte=[...new Set(reihen.flatMap(q=>q.p.map(p=>p[0])))].sort((a,b)=>a-b),ys=reihen.flatMap(q=>q.p.map(p=>p[1])).concat(band||[]);
   let x0=punkte[0],x1=punkte[punkte.length-1];if(x0===x1){x0-=864e5;x1+=864e5}
   const mk=marken.filter(m=>m[0]>=x0&&m[0]<=x1),xs=[...new Set([...punkte,...mk.map(m=>m[0])])].sort((a,b)=>a-b);f._mk=mk;
@@ -547,15 +571,17 @@ function malen(f){
   o+=`<text x="${l}" y="${H-4}">${dk(punkte[0])}</text>`+(punkte.length>1&&dk(punkte[0])!==dk(x1)?`<text x="${W-r}" y="${H-4}" text-anchor="end">${dk(x1)}</text>`:'');
   for(const q of mk)o+=`<path d="M${X(q[0]).toFixed(1)} ${t}V${H-b}" stroke="#f8a684" stroke-width="1.5" stroke-dasharray="2 4"/><circle cx="${X(q[0]).toFixed(1)}" cy="${H-b}" r="4" fill="#f07b52"/>`;
   const ende=reihen.map(q=>({q,y:Y(q.p[q.p.length-1][1])})).sort((a,b)=>a.y-b.y);
-  if(ende[1]&&ende[1].y-ende[0].y<30){const mi=(ende[0].y+ende[1].y)/2;ende[0].y=mi-15;ende[1].y=mi+15}
+  if(ende.length>1)for(let k=0;k<20;k++){for(let i=1;i<ende.length;i++){const d=(30-ende[i].y+ende[i-1].y)/2;if(d>0){ende[i-1].y-=d;ende[i].y+=d}}ende[0].y=Math.max(ende[0].y,t+4);ende[ende.length-1].y=Math.min(ende[ende.length-1].y,H-b-4)}
   for(const{q,y}of ende){const e=q.p[q.p.length-1];
     o+=`<g class="zug"><path d="M${q.p.map(p=>`${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L')}" fill="none" stroke="${q.c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`+(q.p.length<25?q.p:[e]).map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4" fill="${q.c}" stroke="#1a3767" stroke-width="2"/>`).join('')+
-    `</g><text class="wert" x="${W-r+9}" y="${(y+(q.n&&reihen.length>1?-1:5)).toFixed(1)}">${de(e[1])}${einheit}</text>${q.n&&reihen.length>1?`<text x="${W-r+9}" y="${(y+13).toFixed(1)}">${esc(q.n)}</text>`:''}`}
+    `</g>`+(q.n&&reihen.length>1?`<path d="M${W-r+10} ${(y-10).toFixed(1)}v21" stroke="${q.c}" stroke-width="3" stroke-linecap="round"/><text class="wert" x="${W-r+16}" y="${(y-1).toFixed(1)}">${de(e[1])}${einheit}</text><text x="${W-r+16}" y="${(y+13).toFixed(1)}">${esc(q.n)}</text>`:`<text class="wert" x="${W-r+9}" y="${(y+5).toFixed(1)}">${de(e[1])}${einheit}</text>`)}
   s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=o+`<path class="fadenkreuz" d="" stroke="var(--text)" stroke-width="1"/>`;
 }
 function tipp(f,x){const k=$('.tipp',f),c=$('.fadenkreuz',f);if(x==null){k.hidden=true;c.setAttribute('d','');f._i=null;return}
   const{xs,X}=f._g,v=xs.reduce((a,b)=>Math.abs(X(b)-x)<Math.abs(X(a)-x)?b:a),d=new Date(v),mk=f._mk.find(m=>m[0]===v);
-  c.setAttribute('d',`M${X(v)} 8V128`);k.textContent=`${d.getDate()}. ${MO[d.getMonth()]}: `+[...f._d.reihen.map(q=>{const p=q.p.find(p=>p[0]===v);return p?`${de(p[1])}${f._d.einheit}${f._d.reihen.length>1?' '+q.n:''}`:null}),mk&&mk[1]].filter(Boolean).join(', ');
+  c.setAttribute('d',`M${X(v)} 8V128`);
+  const w=f._d.reihen.map(q=>{const p=q.p.find(p=>p[0]===v);return p&&(f._d.reihen.length>1?q.n+'\u00a0':'')+de(p[1])}).filter(Boolean).join(', ');
+  k.textContent=`${d.getDate()}. ${MO[d.getMonth()]}: `+[w&&w+f._d.einheit.replace(' ','\u00a0'),mk&&mk[1]].filter(Boolean).join(', ');
   k.hidden=false;k.style.left=Math.max(0,Math.min(f.clientWidth-k.offsetWidth,X(v)-k.offsetWidth/2))+'px';
 }
 
@@ -721,11 +747,13 @@ function pdfArzt(bild){
   kv('Tier','Tokeh (Gekko gecko)'+({m:', Männchen',w:', Weibchen'}[C.sex]||''));kv('Alter',alter()&&`etwa ${alter()}`);kv('Gewicht',g[0]&&`${de(g[0].g)} g, gewogen am ${lang(echt(g[0]))}`);kv('Länge',c&&`${de(c.cm)} cm, gemessen am ${lang(echt(c))}`);
   p.y=Math.max(p.y,166);
   if(C.arzt.trim()){p.titel('Darum geht es');p.text(C.arzt.trim())}
-  const hi=hinweise();if(hi.length){p.titel('Auffällig in den Einträgen');for(const h of hi)p.text(`${h.t.replace(/\.$/,'')}. ${h.x.replace(/ Den Rhythmus änderst.*$/,'').replace(/ Vielleicht fehlt.*$/,'').replace(/ Wieg ihn.*$/,'')}`,{nach:2})}
+  const hi=hinweise();if(hi.length){p.titel('Auffällig in den Einträgen');for(const h of hi)p.text(nb(`${h.t.replace(/\.$/,'')}. ${h.x.replace(/ Den Rhythmus änderst.*$/,'').replace(/ Vielleicht fehlt.*$/,'').replace(/ Wieg ihn.*$/,'')}`),{nach:2})}
   p.titel('Fütterung, letzte 30 Tage');
   if(b.f.length){kv('Gefüttert',`an ${b.tg} von ${Math.min(30,b.erst)} Tagen, im Schnitt ${de(b.schnitt)} Insekten je Futtertag`);kv('Übrig gelassen',`${Math.round(b.rest)} %`);kv('Futtertiere',fest(b.top.map(([k,v])=>`${v} ${tier(k).p}`).join(', ')));kv('Bestäubt mit',b.pu.map(([a,z])=>`${a} (${z}-mal)`).join(', ')||'nichts');if(l)kv('Zuletzt',`${lang(l.tag)}: ${titel(l)}`)}else p.text('Keine Fütterung eingetragen.');
   p.titel('Häutung, Kot, Rufe');for(const[k,a]of[['shed','Häutung'],['poop','Kot'],['call','Rufe']]){const{l:t,ab}=beobachtung(k);kv(a,t.length?`zuletzt am ${lang(t[0])}${ab?`, im Schnitt ${ab===1?'jeden Tag':`alle ${ab} Tage`}`:''}`:'nicht eingetragen')}
-  if(kl||C.goal.warm){p.titel('Haltung');if(kl)kv('Klima',`${titel(kl)}, gemessen am ${lang(echt(kl))}`);const uv=letzte('task',e=>e.ref==='uvb');if(uv)kv('UVB-Lampe',`zuletzt gemessen oder getauscht am ${lang(uv.tag)}`)}
+  const uv=letzte('task',e=>e.ref==='uvb'),kh=HOEHEN.map(([h,,wo])=>[wo,[h+'t',h+'h'].map(k=>{const w=messwert(k);return w&&[w.text+(k[1]==='h'?' Luftfeuchtigkeit':''),lang(w.t.slice(0,10))]}).filter(Boolean)]).filter(x=>x[1].length);
+  if(kl||uv){p.titel('Haltung');if(!kh.length&&kl)kv('Klima',`${titel(kl)}, gemessen am ${lang(echt(kl))}`);
+    for(const[wo,w]of kh)kv('Klima '+wo,w.every(x=>x[1]===w[0][1])?`${w.map(x=>x[0]).join(', ')}, gemessen am ${w[0][1]}`:w.map(x=>`${x[0]} am ${x[1]}`).join(', '));if(uv)kv('UVB-Lampe',`zuletzt gemessen oder getauscht am ${lang(uv.tag)}`)}
   if(g.length>1){p.titel('Gewicht');const a=g.slice(0,24).reverse(),t0=+datum(a[0].t),t1=+datum(a[a.length-1].t),w=a.map(e=>e.g),lo=Math.min(...w),hi_=Math.max(...w),dh=hi_-lo||1;
     if(!p.passt(112))p.seite();const y0=p.y+12,X=e=>p.L+36+(+datum(e.t)-t0)/((t1-t0)||1)*250,Y=e=>y0+74-(e.g-lo)/dh*66;
     p.strich(p.L+36,y0+82,p.L+290,y0+82);p.zug(a.map(e=>[X(e),Y(e)]),'#23497f',1.6);for(const e of a)p.feld(X(e)-2.2,Y(e)-2.2,4.4,4.4,'#0f2347');
@@ -755,6 +783,7 @@ function pdfUrlaub(bild){
 
 /* ---------- Blätter (Eingaben von unten) ---------- */
 const feld=(id,t,ein,o='')=>`<label class="f"><span>${t}</span><span class="${ein?'mit':''}"><input data-f="${id}" id="f-${id}" inputmode="decimal" autocomplete="off" value="${esc(B.d[id]??'')}" ${o}>${ein?`<em>${ein}</em>`:''}</span></label>`;
+const messfeld=(id,t,ein,o='')=>`<span class="mit"><input data-f="${id}" id="f-${id}" inputmode="decimal" autocomplete="off" aria-label="${t}" value="${esc(B.d[id]??'')}" ${o}><em>${ein}</em></span>`;
 const textfeld=(id,t,ph='',max=60)=>`<label class="f"><span>${t}</span><input type="text" data-f="${id}" id="f-${id}" autocomplete="off" maxlength="${max}" placeholder="${esc(ph)}" value="${esc(B.d[id]??'')}"></label>`;
 const notizfeld=(ph='')=>`<label class="f"><span>Notiz</span><textarea data-f="note" rows="2" placeholder="${esc(ph)}">${esc(B.d.note??'')}</textarea></label>`;
 const wann=()=>B.alt?`<label class="f"><span>Wann</span><input type="datetime-local" data-f="when" value="${esc(B.d.when||'')}"></label>`:wannFeld(B.d);
@@ -774,7 +803,11 @@ const BLATT={
   call:()=>({t:'Ruf',h:feld('c','Wie oft','-mal')+wann()+notizfeld('zum Beispiel: Ruf mit sechs Silben'),save(){const c=zahl(B.d.c)||1;fertig({k:'call',t:zeit(),c:Math.max(1,Math.min(99,Math.round(c))),note:dazu()},'Ruf eingetragen')}}),
   weight:()=>({t:'Gewicht',h:feld('g','Wie schwer?','g','autofocus '+zuletztWert('weight','g'))+wann()+notizfeld(),save(){const g=zahl(B.d.g);if(!(g>0&&g<2000))return'Gib das Gewicht in Gramm ein, zum Beispiel 180.';const t=anders('weight','g',g,'g');fertig({k:'weight',t:zeit(),g,note:dazu()},`${de(g)} g eingetragen${B.d.when?'':t}`)}}),
   length:()=>({t:'Länge',h:feld('cm','Von der Schnauze bis zur Schwanzspitze','cm','autofocus '+zuletztWert('length','cm'))+wann()+notizfeld(),save(){const c=zahl(B.d.cm);if(!(c>0&&c<100))return'Gib die Länge in Zentimetern ein, zum Beispiel 27.';const t=anders('length','cm',c,'cm');fertig({k:'length',t:zeit(),cm:c,note:dazu()},`${de(c)} cm eingetragen${B.d.when?'':t}`)}}),
-  climate:()=>({t:'Klima',h:`<div class="drei">${feld('warm','Warm','°C')}${feld('cool','Kühl','°C')}${feld('hum','Feuchte','%')}</div>`+wann()+notizfeld('zum Beispiel: nach dem Beregnen'),save(){const[w,c,h]=['warm','cool','hum'].map(k=>zahl(B.d[k]));if(w==null&&c==null&&h==null)return'Gib mindestens einen Messwert ein.';if((h!=null&&(h<0||h>100))||[w,c].some(v=>v!=null&&(v<-20||v>80)))return'Ein Wert passt nicht: Temperatur in °C, Feuchte von 0 bis 100 %.';fertig({k:'climate',t:zeit(),warm:w,cool:c,hum:h,note:dazu()},'Messwerte eingetragen')}}),
+  climate:()=>{const alt=B.alt&&!klimaText(B.alt).length; // ein Eintrag von früher, ohne Höhen
+    return{t:'Klima',h:(alt?`<div class="drei">${feld('warm','Warm','°C')}${feld('cool','Kühl','°C')}${feld('hum','Feuchte','%')}</div>`:
+      `<div class="messen"><i></i><small>Temperatur</small><small>Luft­feuchtigkeit</small>${HOEHEN.map(([h,n])=>`<b>${schicht(h)}${n}</b>${messfeld(h+'t',n+', Temperatur in °C','°C',B.d.hoehe===h?'autofocus':'')}${messfeld(h+'h',n+', Luftfeuchtigkeit in %','%')}`).join('')}</div>`)+wann()+notizfeld('zum Beispiel: nach dem Beregnen'),
+    save(){const e={k:'climate',t:zeit(),note:dazu()},l=alt?ALTKLIMA:KLIMA,feucht=k=>k==='hum'||k[1]==='h';for(const k of l){const v=zahl(B.d[k]);if(v==null)continue;if(feucht(k)?v<0||v>100:v<-20||v>80)return'Ein Wert passt nicht: Temperatur in °C, Luftfeuchtigkeit von 0 bis 100 %.';e[k]=v}
+      if(!l.some(k=>e[k]!=null))return'Gib mindestens einen Messwert ein.';fertig(e,'Messwerte eingetragen')}}},
   task:()=>({t:B.alt?B.alt.name||'Aufgabe':'Aufgabe',h:wann()+notizfeld(),save(){fertig({k:'task',t:zeit(),ref:B.alt.ref,name:B.alt.name,note:dazu()},'Eingetragen')}}),
   moment:()=>({t:B.alt?(B.alt.img?'Foto ändern':'Meilenstein ändern'):S.as?'Foto oder Meilenstein':'Meilenstein',
     h:`${S.as||B.d.img?`<div class="fotofeld" data-p="foto"></div>`:''}${S.as?`<label class="btn${B.d.img||B.neuBild?'':' hell'}" style="cursor:pointer">${ico('foto')}<span data-p="fotot">Foto wählen oder aufnehmen</span><input type="file" accept="image/*" id="fotowahl" class="sr"></label>`:''}
@@ -802,8 +835,9 @@ const BLATT={
     del:B.alt?()=>{const vorher=C.tasks;einstellen({tasks:C.tasks.map(x=>x.id===B.alt.id?{...x,gone:true}:x)});zu();melde('Aufgabe gelöscht',()=>einstellen({tasks:vorher}))}:null}),
   profil:()=>{const j=new Date().getFullYear();return{t:'Profil',h:textfeld('name','Name','Wie heißt dein Tokeh?',30)+`<div class="f"><span>Geschlecht</span><div data-p="sex">${seg('sex',B.d.sex,[['m','Männchen'],['w','Weibchen'],['','unbekannt']])}</div></div><div class="f"><span>Geschlüpft (ungefähr reicht)</span><div class="zwei"><select data-f="bm" aria-label="Monat"><option value="">Monat</option>${MOL.map((m,i)=>`<option value="${p2(i+1)}"${B.d.bm===p2(i+1)?' selected':''}>${m}</option>`).join('')}</select><select data-f="by" aria-label="Jahr"><option value="">Jahr</option>${Array.from({length:31},(_,i)=>`<option${B.d.by===String(j-i)?' selected':''}>${j-i}</option>`).join('')}</select></div></div>`,
     save(){const by=B.d.by,bm=B.d.bm;einstellen({name:(B.d.name||'').trim(),sex:B.d.sex||'',born:by?`${by}-${bm||'01'}`:''});zu();melde('Profil gespeichert')}}},
-  ziele:()=>({t:'Zielwerte',i:'Trag ein, was für dein Terrarium gilt. Liegt ein Messwert daneben, meldet sich die App unter „Füttern“.',h:[['warm','Warm','°C'],['cool','Kühl','°C'],['hum','Feuchte','%']].map(([k,n,u])=>`<div class="zwei">${feld(k+'0',n+' ab',u)}${feld(k+'1',n+' bis',u)}</div>`).join(''),
-    save(){const g={};for(const k of['warm','cool','hum']){const a=zahl(B.d[k+'0']),b=zahl(B.d[k+'1']);if(a!=null&&b!=null&&a>b)return'Bei „ab“ muss der kleinere Wert stehen.';g[k]=[a,b]}einstellen({goal:g});zu();melde('Zielwerte gespeichert')}}),
+  ziele:()=>({t:'Zielwerte',i:'Trag ein, was für dein Terrarium gilt. Was du leer lässt, zählt nicht.\nLiegt ein Messwert daneben, meldet sich die App unter „Füttern“.',
+    h:HOEHEN.map(([h,n])=>`<div class="messen"><b>${schicht(h)}${n}</b><small>ab</small><small>bis</small>${[['t','Temperatur','°C'],['h','Luft­feuchtigkeit','%']].map(([q,w,u])=>`<span>${w}</span>${[' ab',' bis'].map((x,i)=>messfeld(h+q+i,n+', '+w.replace('\u00ad','')+x,u)).join('')}`).join('')}</div>`).join(''),
+    save(){const g={};for(const k of KLIMA){const a=zahl(B.d[k+'0']),b=zahl(B.d[k+'1']);if(a!=null&&b!=null&&a>b)return`${HOEHEN.find(x=>x[0]===k[0])[1]}, ${k[1]==='t'?'Temperatur':'Luftfeuchtigkeit'}: Bei „ab“ muss der kleinere Wert stehen.`;g[k]=[a,b]}einstellen({goal:g});zu();melde('Zielwerte gespeichert')}}),
   tiere:()=>({t:'Futtertiere',i:'Eingeschaltete Tiere stehen beim Füttern zur Auswahl. Mit dem Pfeil rückt eines nach vorn.',h:`<div data-p="tl">${tierListe()}</div><div class="zwei" style="grid-template-columns:minmax(0,1fr) auto;align-items:end">${textfeld('neu','Eigenes Futtertier','zum Beispiel: Regenwurm',24)}<button type="button" class="btn" data-a="tierneu" style="min-height:50px">Dazu</button></div>`}),
   pulver:()=>({t:'Bestäubung und Rhythmus',i:'1 Tag heißt: bei jeder Fütterung. Das Pulver ist dann schon vorausgewählt.\nBei mehr Tagen zählt die App ab dem letzten Tag, an dem du es eingetragen hast, und zeigt, wann es wieder dran ist.',h:`${B.d.l.map((x,i)=>`<div class="pzeile"><label class="f"><span>${i?'<span class="sr">Name</span>':'Name'}</span><input type="text" data-i="${i}" data-g="n" maxlength="30" value="${esc(x.n)}"></label><label class="f"><span>${i?'<span class="sr">Kürzel</span>':'Kürzel'}</span><input type="text" data-i="${i}" data-g="s" maxlength="3" value="${esc(x.s)}"></label><label class="f"><span>${i?'<span class="sr">Alle Tage</span>':'Tage'}</span><input inputmode="numeric" data-i="${i}" data-g="d" maxlength="3" value="${esc(x.d)}"></label><button type="button" class="rund" data-a="pulverweg" data-v="${i}" aria-label="${esc(x.n||'Pulver')} entfernen">${ico('weg')}</button></div>`).join('')}<div class="btns"><button type="button" class="btn" data-a="pulverneu">${ico('mehr')}Weiteres Pulver</button></div>`,
     save(){const l=[];for(const x of B.d.l){const n=String(x.n).trim(),d=Math.round(zahl(x.d)||0);if(!n)return'Gib jedem Pulver einen Namen.';if(!(d>=1&&d<=365))return`Gib bei ${n} einen Abstand von 1 bis 365 Tagen ein.`;l.push({id:x.id,n,s:String(x.s).trim()||n.slice(0,2),d})}
@@ -888,7 +922,7 @@ let druck=null;
 function druckAn(d){clearTimeout(d.t);if(!d.an){d.an=Date.now();d.b.classList.add('druck');welle(d.b,d.x,d.y)}}
 function druckWeg(){const d=druck;druck=null;if(d){clearTimeout(d.t);d.b.classList.remove('druck')}}
 function welle(b,x,y){
-  if(RUHE.matches||b.matches('.kopf,.info,.link,.seg button,summary'))return;
+  if(RUHE.matches||b.matches('.kopf,.rumpf,.info,.link,.seg button,summary'))return;
   const r=b.getBoundingClientRect(),w=document.createElement('s'),g=2*Math.hypot(Math.max(x-r.left,r.right-x),Math.max(y-r.top,r.bottom-y)); // reicht bis in die fernste Ecke
   w.className='welle';w.style.cssText=`--x:${x-r.left}px;--y:${y-r.top}px;--g:${g}px`;b.append(w);b.classList.add('hell_');setTimeout(()=>{w.remove();if(!$('.welle',b))b.classList.remove('hell_')},650)}
 document.addEventListener('pointerdown',e=>{druckWeg();const b=e.button||schluck||e.target.closest('.wegfeld')?null:e.target.closest('button,summary,label.btn,label.row');if(!b||b.disabled)return;
@@ -1023,6 +1057,7 @@ const A={
     const id=sichere(e),knapp=einkauf();if(zeig)schnapp(start);else hoch();
     melde(text+(knapp.length?`. ${und(knapp.map(x=>x[1]))}: Vorrat knapp, steht auf der Tafel.`:''),()=>{zurueckNehmen(id)();if(knapp.length){knapp.forEach(x=>F_.nochmal.add(x[0]));schreibe(knapp.map(x=>notiz(x[0],null)))}},null,heut&&!(TAG.get(heute())||[]).some(x=>x.k==='mood'))},
   lecken(){if(!M.an)lecken()},
+  wedeln,
   mut(b){const v=+b.dataset.v;if(b.closest('#toast')&&Date.now()<tAb)return;
     if(B&&B.alt){B.d.v=v;$('[data-p=mut]',blatt).innerHTML=mutKnoepfe(v);return}
     funken(b);if(B)zu();const id=sichere({k:'mood',t:jetzt(),v,note:null}),f=v===3?letzte('feed'):null,auch=f&&f.tag===heute()&&!f.via; // „Aß von der Pinzette“ gilt auch für die Fütterung von heute
@@ -1041,9 +1076,10 @@ const A={
     melde(ART_[k][0]+' eingetragen',zurueckNehmen(id),()=>{const x=finde(id);x&&bearbeiten(x)})},
   bearbeiten(b){const e=finde(b.dataset.id);e&&bearbeiten(e)},
   blatt(b){const v=b.dataset.v,d={};if(v==='profil')Object.assign(d,{name:C.name,sex:C.sex,by:String(C.born).slice(0,4),bm:String(C.born).slice(5,7)});
-    if(v==='ziele')for(const k of['warm','cool','hum'])for(const i of[0,1]){const x=(C.goal[k]||[])[i];d[k+i]=x==null?'':de(x)}
+    if(v==='ziele')for(const k of KLIMA)for(const i of[0,1]){const x=zielwert(k)[i];d[k+i]=x==null?'':de(x)}
     if(v==='pulver')d.l=C.dust.filter(x=>!x.gone).map(x=>({...x}));auf(v,d)},
   vorrat(b){auf('vorrat',{f:b.dataset.v})},
+  klima(b){auf('climate',{hoehe:b.dataset.v})},
   stueck(b){B.d.z=b.dataset.v;$('#f-z',blatt).value=b.dataset.v},
   vorschlag(b){B.d.n=b.dataset.v;$('#f-n',blatt).value=b.dataset.v},
   still(b){const alt=C.hush||{},neu={};for(const k in alt)neu[k]=/^\d{4}-/.test(alt[k]||'')&&seit(alt[k])<30?alt[k]:null;neu[b.dataset.v]=heute();einstellen({hush:neu});hinweise().length?zeigBlatt():zu()},
@@ -1080,7 +1116,7 @@ function bearbeiten(e){
   const d={when:e.t.slice(0,16),note:e.note||''};
   if(e.k==='weight')d.g=de(e.g,2);if(e.k==='length')d.cm=de(e.cm,2);if(e.k==='call')d.c=e.c||1;if(e.k==='mood')d.v=e.v;
   if(e.k==='moment')Object.assign(d,{n:e.n||'',img:e.img,iw:e.iw,ih:e.ih});
-  if(e.k==='climate')for(const k of['warm','cool','hum'])d[k]=e[k]==null?'':de(e[k],2);
+  if(e.k==='climate')for(const k of[...KLIMA,...ALTKLIMA])d[k]=e[k]==null?'':de(e[k],2);
   if(e.k==='stock')Object.assign(d,{f:e.f,art:e.set!=null?'set':'add',z:e.set!=null?e.set:e.add});
   auf(e.k,d,e);
 }
