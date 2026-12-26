@@ -5,7 +5,7 @@
    Zwischentöne, n7 bis n9 sein Himmelblau. Auf jeder Seite liegt das Wichtigste auf einer himmelblauen Fläche (.himmel),
    zusammen etwa ein Drittel des Bildschirms. Koralle (seine Punkte) = gefressene Insekten und Eintragen, Gold = fällig
    oder auffällig. Ein Nachttier: gilt im hellen wie im dunklen Modus. */
-:root{color-scheme:dark;--st:env(safe-area-inset-top,0px);
+:root{color-scheme:dark;--st:env(safe-area-inset-top,0px);--sb:var(--st);--nu:max(10px,calc(env(safe-area-inset-bottom,0px) - 12px));--frei:calc(var(--nu) + 66px);
   --n0:#050c1a;--n1:#0a1831;--n2:#0f2347;--n3:#19356a;--n4:#23497f;--n5:#3580bb;--n6:#5fb1e2;--n7:#8fd0f4;--n8:#bfe5fa;--n9:#eaf7fe;
   --text:#eef8fe;--leise:#a8c9e4;--tinte:#0b1f42;--tinte2:#1c4067;
   --m0:#3f74ab;--m1:#5fb1e2;--m2:#bfe5fa;--m3:#f8cc74;
@@ -42,24 +42,33 @@ button,label.btn,label.row{position:relative;transition:var(--feder)}button,labe
 .pt{position:absolute;inset:0;margin:auto;width:var(--g);height:var(--g);border-radius:50%;background:var(--koralle)}
 
 /* Gerüst */
-#app{height:100%;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+#app{height:100%;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
 /* Zur Seite wischt man die ganze Seite, deshalb überlässt nichts darin diese Richtung dem Browser. Ausnahme: Leisten, die selbst zur Seite scrollen */
-main{position:relative;touch-action:pan-y;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--n4) transparent;background:linear-gradient(var(--n1),var(--n1)) top/100% 50% no-repeat var(--n2)}
+main{position:relative;z-index:0;touch-action:pan-y;overflow:hidden auto;scroll-padding-bottom:calc(var(--frei) + 10px);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--n4) transparent;background:linear-gradient(var(--n1),var(--n1)) top/100% 50% no-repeat var(--n2)}
 /* --st ist die Höhe der Statusleiste, wenn die Seite darunter beginnt. Oben hat der Grund dieselbe Farbe wie sie. */
-/* „Füttern“ endet unten so dunkel wie es oben beginnt, auch wenn man über das Ende hinaus zieht */
-main:has(>#v-futter:not([hidden])){background:var(--n1)}
-main>section{min-height:100%;padding-bottom:28px;background:linear-gradient(var(--n1) calc(var(--st) + 20px),var(--n2) calc(var(--st) + 360px))}
+/* „Füttern“ hat oben die Farbe des Himmels und unten das dunkle Blau, auch wenn man über die Enden hinaus zieht */
+main:not(.wechselt):has(>#v-futter:not([hidden])){background:linear-gradient(rgb(var(--h0)),rgb(var(--h0))) top/100% 50% no-repeat var(--n1)}
+main>section{display:flow-root;min-height:100%;padding-bottom:calc(var(--frei) + 28px);background:linear-gradient(var(--n1) calc(var(--st) + 20px),var(--n2) calc(var(--st) + 360px))}
 .wechselt{background:var(--n1)}.wechselt>section{will-change:transform,opacity}.wechselt>#v-tafel{border-radius:34px 34px 0 0;box-shadow:0 -10px 34px rgba(3,9,22,.6)}.daneben{position:absolute;left:0;width:100%}
-#oben{position:fixed;inset:0 0 auto;height:var(--st);background:linear-gradient(var(--n1) calc(100% - 10px),transparent);z-index:4;pointer-events:none}
-nav{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--n1);padding:6px 8px max(6px,env(safe-area-inset-bottom,0px));z-index:3}
-nav button{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:52px;font-size:13px;color:var(--leise);border-radius:16px}
-nav button{--s:.92}nav .ico{width:56px;height:28px;padding:2px 16px;transition:color .2s}
-nav .an{color:var(--text);font-weight:700}
+/* Unter der Statusleiste (--sb hoch) trägt jede Seite ihre eigene Abdeckung, damit dort beim Scrollen nichts durchläuft */
+main>section::before,.randoben{content:"";position:sticky;top:0;z-index:4;display:block;flex:none;height:var(--sb);margin-bottom:calc(var(--sb)*-1);background:linear-gradient(var(--n1) calc(100% - 10px),transparent);pointer-events:none}
+.wechselt>#v-tafel::before{border-radius:inherit}
+/* Auf „Füttern“ ist sie erst himmelfarben (.randoben), dann blau, sobald der Himmel oben hinaus ist (.himmelweg) */
+#v-futter::before,.randoben{transition:opacity .2s}#v-futter:not(.himmelweg)::before,.himmelweg .randoben{opacity:0}
+#oben{position:fixed;inset:0 0 auto;height:var(--st);background:var(--n3);z-index:4;pointer-events:none}body:not(:has(#netz:not([hidden]))) #oben{display:none}
+/* Leiste aus Glas: Sie schwebt über der Seite, darunter wird es zum Rand hin dunkler. --frei ist der Platz, den sie unten braucht */
+#app::after{content:"";position:fixed;inset:auto 0 0;z-index:2;height:calc(var(--frei) + 18px);background:linear-gradient(rgba(10,24,49,0),rgba(10,24,49,.86) 62%);pointer-events:none}
+nav{--mitte:62px;position:fixed;z-index:3;left:0;right:0;bottom:var(--nu);display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) var(--mitte) repeat(2,minmax(0,1fr));align-items:center;width:min(440px,calc(100% - 24px));margin-inline:auto;padding:7px 8px;border-radius:33px;background:rgba(28,62,118,.66);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);
+  box-shadow:inset 0 0 0 1px rgba(160,212,246,.2),inset 0 1px 1px rgba(232,247,255,.4),inset 0 -1px 1px rgba(232,247,255,.12),0 10px 26px rgba(2,8,20,.5)}
+nav button{--s:.92;position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:52px;font-size:13px;color:#d3e8f7;border-radius:26px}
+nav button:not(.plus) .ico{width:56px;height:28px;padding:2px 16px;transition:color .2s}
+.plus{--s:.86;--welle:rgba(255,255,255,.62);z-index:1;justify-self:center;width:54px;height:54px;border-radius:50%!important;background:linear-gradient(160deg,#ff9a72,var(--koralle) 58%);color:#2a0f05!important;box-shadow:inset 0 1px 1px rgba(255,235,225,.7),0 4px 14px rgba(240,123,82,.38)}.plus .ico{width:27px;height:27px;stroke-width:2.4}
+nav .an{color:#fff;font-weight:700}
 nav .an .ico{color:var(--n1);stroke-width:2.1;animation:hopp .42s var(--schwung)}
 /* Die Pille unter dem Symbol gleitet zur neuen Seite. Beim Wischen hängt sie am Finger und zieht sich zwischen zwei Seiten in die Länge */
-.pille{position:absolute;left:8px;top:6px;display:grid;justify-items:center;align-content:center;gap:2px;width:calc((100% - 16px)/4);height:52px;font-size:13px;text-decoration:none;pointer-events:none;transform:translateX(calc(var(--i,0)*100%));transition:transform .42s cubic-bezier(.3,1.2,.4,1),opacity .2s}
+.pille{position:absolute;left:8px;top:7px;display:grid;justify-items:center;align-content:center;gap:2px;width:calc((100% - 16px - var(--mitte))/4);height:52px;font-size:13px;text-decoration:none;pointer-events:none;transform:translateX(calc(var(--i,0)*100% + var(--m,0)*var(--mitte)));transition:transform .42s cubic-bezier(.3,1.2,.4,1),opacity .2s}
 .pille::after{content:"\a0"}
-.pille s{width:56px;height:28px;border-radius:14px;background:var(--n7);transform:scaleX(calc(1 + var(--z,0)*.6));transition:transform .42s cubic-bezier(.3,1.2,.4,1)}
+.pille s{width:min(56px,100%);height:28px;border-radius:14px;background:var(--n7);transform:scaleX(calc(1 + var(--z,0)*.6));transition:transform .42s cubic-bezier(.3,1.2,.4,1)}
 .zieht .pille,.zieht .pille s{transition:none}.ohne .pille{opacity:0}
 @keyframes hopp{from{transform:translateY(5px) scale(.7)}}
 nav i{position:absolute;top:0;left:calc(50% + 11px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:var(--n1);font:700 13px/20px Schrift,sans-serif;text-align:center}
@@ -94,7 +103,22 @@ nav i{position:absolute;top:0;left:calc(50% + 11px);min-width:20px;height:20px;p
 
 /* Füttern: Der Tokeh hängt kopfüber ins Bild, eine Pfote neben sich. Sein Hals verschwindet hinter der Statusleiste */
 #v-futter{--kw:clamp(76px,24.2vw,98px)}
-.hunger{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) var(--kw) minmax(0,1fr);column-gap:8px;align-items:end;max-width:620px;margin-inline:auto;padding:calc(var(--st) + 24px) var(--rand) 0}
+/* Der Himmel darüber richtet sich nach der Uhrzeit, seine Farben und die Plätze von Sonne und Mond rechnet himmelZeigen() aus */
+.oberteil{--text:#f2faff;--leise:#d2e6f5;position:relative;z-index:5;margin-inline:auto;color:var(--text);background:radial-gradient(56% 52% at 68% 100%,rgb(var(--h3)),rgb(var(--h3)/0)),linear-gradient(rgb(var(--h0)) calc(var(--st) - 12px),rgb(var(--h1)) 56%,rgb(var(--h2)) 88%)}
+.oberteil.tags{--text:var(--tinte);--leise:#16355f;--fokus:var(--tinte)}
+.randoben{z-index:2;background:linear-gradient(rgb(var(--h0)) calc(100% - 12px),rgb(var(--h0)/0))}
+.firmament{position:absolute;inset:0;overflow:hidden;pointer-events:none}.firmament *{position:absolute}.firmament svg *{position:static}
+.sonne{left:var(--x);top:calc(var(--st) + var(--y));width:44px;height:44px;margin:-22px;border-radius:50%;background:rgb(var(--sonne));box-shadow:0 0 0 12px rgb(var(--sonne)/.3),0 0 0 27px rgb(var(--sonne)/.17)}
+.wolke{width:64px;height:auto;opacity:var(--wolken);animation:ziehen 46s ease-in-out infinite alternate}.wolke .o{stop-color:rgb(var(--h3))}.wolke .u{stop-color:rgb(var(--h2))}.tags .wolke .o{stop-color:#fff}.tags .wolke .u{stop-color:rgb(var(--h3))}
+.w1{left:calc(var(--x) + 2px);top:calc(var(--st) + var(--y) + 2px)}.w2{right:3%;top:calc(var(--st) + 6px);width:50px;animation-duration:38s;animation-direction:alternate-reverse}.w3{left:-3%;top:calc(var(--st) + 8px);width:44px;animation-duration:58s}
+@keyframes ziehen{from{transform:translateX(-7px)}to{transform:translateX(12px)}}
+.sterne{left:0;right:0;top:var(--st);height:176px;opacity:var(--sterne)}.sterne svg{width:100%;height:100%;fill:#e9f5ff}.sterne i{width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(190,225,255,.75);animation:funkeln 5.5s ease-in-out infinite}
+@keyframes funkeln{0%,100%{opacity:.95}50%{opacity:.25;transform:scale(.6)}}
+.mondgross{left:16.8%;top:calc(var(--st) + 2px);width:88px;height:88px;margin-left:-44px;opacity:var(--mond)}.hof{fill:#dcecff;opacity:.085}.schatten{fill:#1a3462}.mondgross .licht{fill:#fdf5dc}.flecken{fill:#cbb98d;opacity:.34}
+/* Sein Ruf: Kreise laufen von der Schnauze weg */
+.schall{position:absolute;left:30.4%;top:88%;width:30px;height:30px;margin:-15px;border-radius:50%;border:3px solid var(--koralle);opacity:0;animation:schall .9s cubic-bezier(.15,.6,.4,1)}
+@keyframes schall{from{transform:scale(.7);opacity:.95}to{transform:scale(4.8);opacity:0;border-width:1px}}
+.hunger{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) var(--kw) minmax(0,1fr);column-gap:8px;align-items:end;max-width:620px;margin-inline:auto;padding:calc(var(--st) + 24px) var(--rand) 0}
 .lage{position:relative;padding-bottom:13px}
 .lage h1{font-size:clamp(21px,6.2vw,25px)}
 .lage p{color:var(--leise);font-size:14px;line-height:1.25;margin-top:2px;text-wrap:balance}
@@ -123,6 +147,18 @@ nav i{position:absolute;top:0;left:calc(50% + 11px);min-width:20px;height:20px;p
 .wert_.nix::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tinte2);opacity:.35}
 .wert_.neu{animation:tupf .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes tupf{from{transform:scale(0)}}
+
+/* Drei Ringe für heute: Futter in Koralle, Klima in Himmelblau, Aufgaben in Gold. Was drängt, steht in Gold darunter */
+.ringe{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:calc(100% - var(--rand)*2);max-width:588px;margin:12px auto 0;padding:4px;border-radius:24px;background:var(--flaeche)}
+.ringe .info{position:absolute;z-index:1;top:0;right:-1px;margin:0}.ringe .info .ico{width:22px;height:22px}
+.reif{--s:.93;display:grid;justify-items:center;padding:9px 2px 9px;border-radius:20px;line-height:1.2}
+.reif>span{position:relative;display:grid;place-items:center;width:58px;height:58px;margin-bottom:5px;color:var(--farbe)}
+.reif .r{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:7}.reif .bahn{stroke:rgba(160,205,240,.18)}
+.reif .voll{stroke:var(--farbe);stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .9s var(--gleiten),opacity .2s}
+.reif b{font-size:15px}.reif small{font-size:13.5px;color:var(--leise);text-align:center}
+.futter_{--farbe:var(--koralle)}.klima_{--farbe:var(--n7)}.aufgaben_{--farbe:var(--gold)}
+.reif.eilt small{color:var(--gold);font-weight:700}.reif.blass .voll{stroke-opacity:.45}
+@media(max-height:699px){.reif{padding-block:6px 7px}.reif>span{width:48px;height:48px;margin-bottom:3px}.reif .ico{width:21px;height:21px}}
 
 /* Hinweise der Frühwarnung */
 .warn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:46px;margin-top:10px;padding:7px 12px;border-radius:18px;background:rgba(248,204,116,.15);color:var(--gold);text-align:start;line-height:1.25;font-size:15px;font-weight:700}
@@ -157,11 +193,14 @@ details summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:p
 details summary::-webkit-details-marker{display:none}
 details summary .ico{width:18px;height:18px;transition:transform .3s var(--schwung)}details[open] summary .ico{transform:rotate(90deg)}
 .mehr{display:grid;gap:14px;padding-bottom:4px}details[open]>.mehr{animation:rein .3s var(--gleiten)}
-.cta-w{position:sticky;bottom:0;z-index:2;padding:8px 0 10px;margin-inline:calc(var(--rand)*-1);padding-inline:var(--rand);background:linear-gradient(to top,var(--n2) 76%,rgba(15,35,71,0))}
+.cta-w{position:sticky;bottom:calc(var(--frei) + 2px);z-index:2;padding:8px 0;margin-inline:calc(var(--rand)*-1);padding-inline:var(--rand);background:linear-gradient(to top,var(--n2) 76%,rgba(15,35,71,0))}
+.cta-w::after{content:"";position:absolute;inset:100% 0 auto;height:32px;background:linear-gradient(var(--n2),rgba(15,35,71,0));pointer-events:none} /* sonst schaut neben der Leiste ein Rest der Seite hervor */
 .cta{display:grid;align-content:center;justify-items:center;width:100%;min-height:58px;padding:7px 12px;border-radius:22px;background:var(--koralle);color:#2a0f05;font-weight:700;font-size:17px;line-height:1.2;text-wrap:balance}
 .cta small{font-size:13.5px;font-weight:400;line-height:1.25}
 .cta.wieder{background:var(--blau);color:var(--tinte)}
 .cta:disabled{background:var(--n3);color:var(--leise);font-weight:400;font-size:15.5px;cursor:default}
+/* Auf sehr kleinen Bildschirmen beginnt das Formular so tief, dass der große Knopf halb unter die Leiste rutschen würde. Der unsichtbare Platz darüber lässt ihn höher steigen */
+@media(min-height:480px) and (max-height:640px) and (max-width:899px){#home{display:flow-root}#home>.form{margin-top:-80px;pointer-events:none}#home>.form::before{content:"";height:70px}#home>.form>*{pointer-events:auto}}
 @media(min-height:780px) and (max-width:899px){.form{gap:13px;padding-top:14px}.nums button{height:48px}.tile .tb{width:72px;height:72px}}
 
 /* Felder */
@@ -288,8 +327,7 @@ figcaption{font-size:14px;color:var(--leise);padding-bottom:2px}
 .tipp{position:absolute;bottom:calc(100% - 28px);width:max-content;max-width:100%;z-index:1;pointer-events:none;background:var(--n9);color:var(--tinte);border-radius:11px;padding:5px 10px;font-size:14px;line-height:1.3}
 
 /* Tokeh: sein Foto über die ganze Breite */
-#v-tokeh{padding-top:calc(var(--st) + 8px)}
-.ganz{position:relative;width:calc(100% - 20px);max-width:600px;margin-inline:auto;border-radius:30px;overflow:hidden}
+.ganz{position:relative;width:calc(100% - 20px);max-width:600px;margin:calc(var(--st) + 8px) auto 0;border-radius:30px;overflow:hidden}
 .ganz img{display:block;width:calc(100% - 5px);height:auto}
 .ganz .tafelknopf{position:absolute;right:10px;top:10px}
 .steckbrief{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:8px 16px 15px}
@@ -302,18 +340,19 @@ figcaption{font-size:14px;color:var(--leise);padding-bottom:2px}
 .kt{display:flex;align-items:center;gap:6px;font-size:clamp(12.5px,3.5vw,14.5px);letter-spacing:-.01em;color:var(--leise);line-height:1.15}.kt .ico{width:20px;height:20px;color:var(--n7)}.ku{display:block}
 .kachel b{display:block;font-size:22px;line-height:1.1;letter-spacing:-.02em}.kachel small{display:block;font-size:14px;line-height:1.25;color:var(--leise);padding-top:3px}
 .kachel.foto{color:#fff}.kachel.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.kachel.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,26,.72),rgba(5,12,26,.1) 42%,rgba(5,12,26,.12) 55%,rgba(5,12,26,.85))}.kachel.foto b{font-size:16px;line-height:1.2;letter-spacing:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.kachel.foto>span{position:relative;z-index:1}.kachel.foto .kt,.kachel.foto .kt .ico,.kachel.foto small{color:#fff}
-.kachel.muster{background:var(--n1)}.kachel.muster img{inset:0 auto auto -94%;width:193%;height:auto;object-fit:fill;transform:translateY(-22%)}
-.haengt{display:block;width:calc(100% + var(--rand)*2 - 46px);max-width:440px;height:auto;margin:16px 0 -14px calc(var(--rand)*-1);pointer-events:none}
+.kachel.muster{background:linear-gradient(var(--n2),var(--n4))}.kachel.muster img{inset:0 auto auto -224%;width:320%;height:auto;object-fit:fill;transform:translateY(-34%)}
+.haengt{display:block;width:62%;max-width:300px;height:auto;margin:14px auto 0;pointer-events:none}
 /* Ganz unten auf „Füttern“: Oben schaut er herein, hier läuft er nach unten wieder hinaus. Haut, Licht und Hintergrund sind wie beim Kopf.
    Körper und Schwanz sind zwei Bilder, die zusammen wieder eins ergeben. So kann der Schwanz wedeln */
-.rumpf{--s:1;display:block;width:100%;margin:6px 0 -28px;padding-top:14px;overflow:hidden}
+.rumpf{--s:1;display:block;width:100%;margin:6px 0 calc(-28px - var(--frei));padding:14px 0 calc(var(--frei)*.88);overflow:hidden}
 .rumpf::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 34%,var(--n1) 98%),radial-gradient(290px 62% at 46% 55%,rgba(110,185,235,.36),rgba(110,185,235,.13) 52%,transparent)}
 .rumpf span{position:relative;display:block;width:96%;max-width:440px;margin:auto;aspect-ratio:1160/789}
 .rumpf img{position:absolute;left:0;top:12.67%;width:58.71%;height:auto}
 .rumpf .schwanz{left:29.40%;top:0;width:70.60%;transform-origin:8.7% 45.1%}
-/* Terrarium: Er klettert vom rechten Rand herunter und schaut nach den Futtertieren */
-.klettert{display:grid;grid-template-columns:53%;justify-content:end;margin:0 calc(var(--rand)*-1) -40px 0}
-.klettert img{position:relative;display:block;width:calc(100% + 2px);max-width:none;height:auto;margin:3px 0 0 10px;pointer-events:none}
+/* Terrarium: Er klettert unter der Karte hervor und schaut nach den Futtertieren */
+.vorn{position:relative;z-index:1}
+.klettert{display:grid;grid-template-columns:53%;justify-content:end;margin:-36px calc(var(--rand)*-1) -40px 0}
+.klettert img{position:relative;display:block;width:calc(100% + 2px);max-width:none;height:auto;margin:0;pointer-events:none}
 .funke{width:100%;height:26px;overflow:visible;fill:none;stroke:var(--n7);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .punkte{display:flex;gap:4px;align-items:flex-end;height:26px;margin-bottom:8px}.punkte i{width:8px;border-radius:4px;background:var(--n6)}.fress{gap:3px}.fress i{flex:1;background:var(--koralle)}.fress .o{background:var(--bahn)}
 .naechte{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px 3px}.naechte i{aspect-ratio:1;border-radius:50%;background:rgba(126,182,232,.16)}.naechte .ja{background:var(--n7)}
@@ -358,7 +397,7 @@ figcaption{font-size:14px;color:var(--leise);padding-bottom:2px}
 .tafelknopf::after{content:"";position:absolute;inset:-6px -4px}
 .tafelknopf .ico{width:20px;height:20px;color:#8fd0f4;stroke-width:2}
 .tafelknopf b{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--koralle);color:#2a0f05;font-size:13px;line-height:20px;text-align:center}
-#v-tafel:not([hidden]){display:flex;flex-direction:column;padding-bottom:14px}
+#v-tafel:not([hidden]){display:flex;flex-direction:column;padding-bottom:calc(var(--frei) + 14px)}
 /* Hier hängt der Kopf links neben dem Griff bis über die Tafel */
 .halter{--kw:72px;position:relative;z-index:3;width:100%;max-width:620px;height:calc(var(--st) + 104px);margin-inline:auto;padding-top:calc(var(--st) + 24px)}
 .halter .kopf{margin:0 0 0 24%}
@@ -389,6 +428,12 @@ figcaption{font-size:14px;color:var(--leise);padding-bottom:2px}
 .guck .tafel{animation:heb .4s var(--gleiten)}
 @keyframes guck{from{transform:translateY(-150px)}}@keyframes heb{from{translate:0 45vh;opacity:.4}}
 
+/* Fenster hinter dem Plus */
+.wahl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.wahl button{--welle:rgba(255,255,255,.62);display:grid;justify-items:center;align-content:center;gap:6px;min-height:84px;padding:8px 2px;border-radius:22px;background:var(--hell);color:var(--tinte);font-size:14px;line-height:1.1}
+.wahl .ico{width:28px;height:28px;color:#123262}
+.wahl .feed_{grid-column:span 2;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:4px;background:linear-gradient(165deg,#ffc0a3,var(--koralle));color:#2a0f05;font-size:17px;font-weight:700}
+
 /* Blatt von unten, Hinweis */
 dialog,.geist{border:0;padding:0;color:var(--text);background:#19335f;border-radius:30px 30px 0 0;overflow:hidden auto;overscroll-behavior:contain;--n1:#0e2145;--n3:#26508a;--n4:#33639f}
 dialog{margin:auto auto 0;width:100%;max-width:580px;max-height:min(90%,820px)}
@@ -407,14 +452,14 @@ dialog:has([autofocus]){--her:36px} /* hier kommt gleichzeitig die Tastatur */
 .schalter i::after{content:"";display:block;width:26px;height:26px;margin:3px;border-radius:50%;background:var(--leise);transition:transform .32s var(--schwung)}
 .schalter input:checked+i{background:var(--n7)}.schalter input:checked+i::after{transform:translateX(20px);background:var(--n1)}
 .schalter input:focus-visible+i{outline:3px solid var(--n9);outline-offset:2px}
-#toast{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(588px,calc(100% - 20px));border-radius:24px;background:var(--n9);color:var(--tinte);line-height:1.25;z-index:6;box-shadow:0 12px 30px rgba(3,9,22,.5);animation:rein .4s cubic-bezier(.3,1.45,.5,1)}
+#toast{position:fixed;left:50%;bottom:calc(var(--frei) + 8px);transform:translateX(-50%);width:min(588px,calc(100% - 20px));border-radius:24px;background:var(--n9);color:var(--tinte);line-height:1.25;z-index:6;box-shadow:0 12px 30px rgba(3,9,22,.5);animation:rein .4s cubic-bezier(.3,1.45,.5,1)}
 @keyframes rein{from{translate:0 24px;opacity:0}}
 #toast .zeile{display:flex;align-items:center;gap:6px;min-height:58px;padding:6px 8px 6px 18px}
 #toast .zeile span{flex:1}#toast .zeile button{min-height:46px;padding:4px 10px;font-weight:700;border-radius:12px;color:#1d4a8a}
 #toast .frag{padding:0 12px 12px}#toast .frag p{font-size:14.5px;color:var(--tinte2);padding:0 6px 7px}
 #netz{background:var(--n3);font-size:15px;line-height:1.35;padding:calc(var(--st) + 10px) 8px 10px var(--rand)}
 #netz:not([hidden]){display:flex;align-items:center;justify-content:center;gap:6px}#netz .rund{flex:none}
-#netz:not([hidden])~section{--st:0px}
+#netz:not([hidden])~section{--st:0px;--sb:0px}
 
 /* Effekte beim Drücken: Der Knopf gibt unter dem Finger nach und federt zurück, von der Berührung aus läuft ein Lichtkreis (.welle).
    --s ist, wie klein er wird: kleine Knöpfe geben mehr nach als große. */
@@ -435,33 +480,38 @@ dialog:has([autofocus]){--her:36px} /* hier kommt gleichzeitig die Tastatur */
 @keyframes frisch{from{transform:translateX(-22px);opacity:0}}
 /* Eine Seite kommt ins Bild: Die Daten darauf wachsen, --i ist die Stelle in der Reihe */
 .kommt .pt{animation:tupf .44s calc(120ms + var(--i,0)*13ms) var(--schwung) backwards}.kommt .tag .pt{animation-delay:calc(120ms + var(--i,0)*50ms)}
-.kommt .ring .voll{animation:ring .9s .12s var(--gleiten) backwards}@keyframes ring{from{stroke-dasharray:0 132}}
+.kommt .ring .voll,.kommt .reif .voll{animation:ring .9s .12s var(--gleiten) backwards}@keyframes ring{from{stroke-dasharray:0 132}}
 .kommt .punkte i{animation:saeule .55s .15s cubic-bezier(.3,1.4,.5,1) backwards;transform-origin:50% 100%}@keyframes saeule{from{transform:scaleY(0)}}
 .kommt .balken i,.kommt .phasen i::before{animation:balken .7s .15s var(--gleiten) backwards;transform-origin:0 50%}@keyframes balken{from{transform:scaleX(0)}}
 .kommt .funke,.kommt .zug{animation:zug .95s .15s cubic-bezier(.45,.1,.3,1) backwards}@keyframes zug{from{clip-path:inset(-9px 100% -9px -9px)}to{clip-path:inset(-9px)}}
 .kommt .chart .wert{animation:dunkel .4s .8s backwards}
 .kommt .naechte .ja,.kommt .mond{animation:tupf .5s calc(120ms + var(--i,0)*9ms) var(--schwung) backwards}
 .kommt .hunger .kopf{animation:nicken .8s .1s ease-in-out}@keyframes nicken{25%{transform:rotate(-5deg) scale(1.03)}60%{transform:rotate(4deg)}}
-.kommt .klettert img{animation:herein .7s .05s var(--gleiten) backwards}.kommt .haengt{--von:-24%;animation:herein .7s .05s var(--gleiten) backwards}@keyframes herein{from{transform:translateX(var(--von,24%));opacity:0}}
+.kommt .klettert img{animation:herein .7s .05s var(--gleiten) backwards}.kommt .haengt{animation:hinauf .8s .05s var(--gleiten) backwards}@keyframes hinauf{from{transform:translateY(18%);opacity:0}}@keyframes herein{from{transform:translateX(var(--von,24%));opacity:0}}
 
 /* Griff: Fenster und Tafel lassen sich nach unten wegziehen */
 @media(max-width:899px) and (hover:none){.blatt>header::before,.schreib::before{content:"";position:absolute;top:6px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--n7);opacity:.38}}
 
 /* Breite Fenster: Leiste links, zwei Spalten */
 @media(min-width:900px){
-  #app{grid-template:minmax(0,1fr)/104px minmax(0,1fr)}
-  nav{order:-1;grid-template:repeat(4,72px)/1fr;align-content:start;gap:6px;padding:24px 10px}
-  .pille{left:10px;top:24px;width:calc(100% - 20px);height:72px;transform:translateY(calc(var(--i,0)*78px))}
-  .hunger,.woche,.monat{max-width:760px}.woche{border-radius:28px}
+  :root{--frei:0px}
+  #app{grid-template:minmax(0,1fr)/104px minmax(0,1fr)}#app::after{display:none}
+  nav{position:relative;bottom:auto;order:-1;width:auto;margin:0;grid-template:repeat(5,72px)/1fr;align-content:start;gap:6px;padding:24px 10px;border-radius:0;background:var(--n1);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  .pille{left:10px;top:24px;width:calc(100% - 20px);height:72px;transform:translateY(calc((var(--i,0) + var(--m,0))*78px))}
+  .hunger,.woche,.monat,.ringe{max-width:760px}.woche{border-radius:28px}
   .spalten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;max-width:1120px;margin-inline:auto;padding-inline:24px;align-items:start}
   .spalten>.inner{max-width:none;padding-inline:0;width:100%}
-  .spalten .tiles{margin-inline:-6px;padding-inline:6px}.cta-w{background:none}#terra>.inner>.block:first-child{padding-top:4px!important}
+  .spalten .tiles{margin-inline:-6px;padding-inline:6px}.cta-w{background:none}.cta-w::after{display:none}#terra>.inner>.block:first-child{padding-top:4px!important}
   #v-terrarium .titel{max-width:1120px;padding-inline:24px}.form{padding-top:22px;gap:16px}
   .kacheln{grid-template-columns:repeat(3,minmax(0,1fr))}
   dialog{margin:auto}dialog,.geist:not(.grund){border-radius:30px}@keyframes hoch{from{transform:scale(.92);opacity:0}}
   #toast{bottom:24px}
 }
-@media(min-width:621px){.klettert{margin-right:0}.klettert img{width:100%;margin-left:0;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}.haengt{margin-left:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%);mask-image:linear-gradient(90deg,transparent,#000 8%)}}
-@media(max-width:374px){.klettert{margin-bottom:-14px}.kt .ico{display:none}}
-@media(max-width:359px){.stimmung{gap:5px}.stimmung button{font-size:12.5px}.hoehen{margin-inline:-8px}.spk,.hoehe{grid-template-columns:90px minmax(0,.94fr) minmax(0,1.06fr);gap:5px;padding-inline:10px 6px}.spk{white-space:normal}.hoehe b{font-size:14px}.hoehe .mw b{font-size:19px}.hoehe em{padding-inline:4px;font-size:12.5px}.messen>b .ico{display:none}.nums{gap:4px}.nums button{border-radius:12px}.steckbrief h1{font-size:26px}}
+@media(min-width:621px){.oberteil{max-width:620px;border-radius:0 0 28px 28px}.woche{margin-top:10px;border-radius:28px}.klettert{margin-right:0}.klettert img{width:100%;margin-left:0;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}}
+@media(min-width:900px){.oberteil{max-width:760px}}
+@media(max-width:374px){.klettert{margin-bottom:-14px}.kt .ico{display:none}.firmament{top:-8px}.w1{width:52px}}
+@media(max-width:359px){.warn{font-size:14px;gap:8px;padding-inline:10px}.ringe .info{top:-4px;right:-7px}.wahl{gap:7px}.wahl button{font-size:13px}.wahl .feed_{font-size:15.5px;gap:0}.wahl .feed_ .tb{width:52px;height:52px}.stimmung{gap:5px}.stimmung button{font-size:12.5px}.hoehen{margin-inline:-8px}.spk,.hoehe{grid-template-columns:90px minmax(0,.94fr) minmax(0,1.06fr);gap:5px;padding-inline:10px 6px}.spk{white-space:normal}.hoehe b{font-size:14px}.hoehe .mw b{font-size:19px}.hoehe em{padding-inline:4px;font-size:12.5px}.messen>b .ico{display:none}.nums{gap:4px}.nums button{border-radius:12px}.steckbrief h1{font-size:26px}}
+@media(prefers-reduced-transparency:reduce){nav{background:#1a3768;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav{background:rgba(24,52,102,.96)}}
+@media(max-width:359px){nav{--mitte:58px;padding-inline:5px}nav button{font-size:12px;letter-spacing:-.02em}.pille{left:5px;width:calc((100% - 10px - var(--mitte))/4)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}.druck{transform:none!important;opacity:.75}}

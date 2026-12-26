@@ -2,7 +2,7 @@
    Läuft als installierbare Web-App ohne Server und ohne Konto. Gespeichert wird nur auf dem Gerät (siehe geraet.js):
      log/JJJJ-MM   { e: { <id>: Eintrag | null } }   ein Dokument je Monat, null = gelöscht
      log/tafel     { e: { <id>: Notiz | null } }     die Tafel, Notiz = { k:'tafel', w:'tier'|'kauf'|'tun', n, t, ok, u, f, auto }
-     config/app    { name, sex, born, feeders, dust, tasks, goal, hush, urlaub, arzt, saved }
+     config/app    { name, sex, born, feeders, dust, tasks, goal, hush, urlaub, arzt, saved, ruf }
    Fotos: der Eintrag { k:'moment', img:<id> } zeigt auf das Foto mit dieser Kennung.
    Jede Änderung steht zuerst in S.box und sofort im localStorage, erst danach in der Datenbank.
    So bleibt ein Eintrag auch dann erhalten, wenn iOS die App direkt nach dem Antippen beendet. */
@@ -71,7 +71,7 @@ function arten(l){
   return l;
 }
 const VORGABE={
-  name:'',sex:'',born:'',goal:{},hush:{},urlaub:{},arzt:'',saved:'',
+  name:'',sex:'',born:'',goal:{},hush:{},urlaub:{},arzt:'',saved:'',ruf:true,
   feeders:Object.keys(KAT).map(id=>({id,on:AN.includes(id)})),
   dust:[{id:'ca',n:'Calcium',s:'Ca',d:1},{id:'d3',n:'Calcium + D3',s:'D3',d:7},{id:'mv',n:'Multivitamin',s:'MV',d:14}],
   tasks:[
@@ -98,7 +98,7 @@ const SYM={
   laenge:'<rect x="2.5" y="8" width="19" height="8" rx="2"/><path d="M6.5 8v3M10.2 8v4.3M13.8 8v3M17.5 8v4.3"/>',
   klima:'<path d="M9.8 4.7a2.2 2.2 0 0 1 4.4 0v8.5a4.3 4.3 0 1 1-4.4 0V4.7Z"/><path d="M12 9.5v5"/><circle class="v" cx="12" cy="16.8" r="1.9"/>',
   notiz:'<path d="M4 20l1.1-4.2L15.9 5a2.2 2.2 0 0 1 3.1 3.1L8.2 18.9 4 20ZM13.9 7l3.1 3.1"/>',
-  haken:'<path d="M5.5 12.5l4.3 4.3L18.5 8"/>',kiste:'<path d="M4 8.3 12 4l8 4.3v7.9L12 20.5l-8-4.3V8.3Z"/><path d="M4 8.3l8 4.3 8-4.3M12 12.6v7.9"/>',
+  aufgaben:'<path d="M3.8 6.6l1.7 1.7 3-3.2M3.8 13.2l1.7 1.7 3-3.2M12.5 6.8h7.7M12.5 13.4h7.7M4.8 19.6h.01M12.5 19.6h7.7"/>',haken:'<path d="M5.5 12.5l4.3 4.3L18.5 8"/>',kiste:'<path d="M4 8.3 12 4l8 4.3v7.9L12 20.5l-8-4.3V8.3Z"/><path d="M4 8.3l8 4.3 8-4.3M12 12.6v7.9"/>',
   pulver:'<path d="M8.3 3.5h7.4l1.3 4.2H7l1.3-4.2ZM7 7.7h10l1 10.3a2.5 2.5 0 0 1-2.5 2.7h-7A2.5 2.5 0 0 1 6 18L7 7.7Z"/><circle class="v" cx="10.2" cy="12.5" r="1.1"/><circle class="v" cx="13.8" cy="12.5" r="1.1"/><circle class="v" cx="12" cy="15.8" r="1.1"/>',
   korb:'<path d="M5 8.5h14l1.2 10.3a2 2 0 0 1-2 2.2H5.8a2 2 0 0 1-2-2.2L5 8.5Z"/><path d="M8.5 11.5V7a3.5 3.5 0 0 1 7 0v4.5"/>',
   hoehle:'<path d="M2.5 19.5h19M4 19.5C4 11.300 7.300 5 12.200 5S20.400 11.300 20.400 19.5"/><path class="v" d="M8 19.5c0-4.300 1.600-6.900 4.200-6.900s4.200 2.600 4.200 6.900Z"/>',
@@ -323,6 +323,38 @@ function mondBild(w,r=10.5){ // beleuchtete Seite rechts bei zunehmendem Mond, w
   const zu=w<=180,a=zu?w:360-w,c=Math.cos(a*Math.PI/180),rx=(Math.abs(c)*r).toFixed(2);
   return`<svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><circle class="dunkel" cx="12" cy="12" r="${r}"/>${a>8?`<path class="licht"${zu?'':' transform="matrix(-1 0 0 1 24 0)"'} d="M12 ${12-r}A${r} ${r} 0 0 1 12 ${12+r}A${rx} ${r} 0 0 ${c>0?0:1} 12 ${12-r}Z"/>`:''}</svg>`;
 }
+
+/* ---------- Himmel über „Füttern“: wie draußen ---------- */
+// Wie hoch die Sonne steht, in Grad und auf etwa ein Grad genau. In deutscher Zeit für die Mitte Deutschlands, sonst für die Mitte der Zeitzone
+function sonne(ms){
+  const j=new Date(ms).getFullYear(),zone=-Math.max(new Date(j,0,1).getTimezoneOffset(),new Date(j,6,1).getTimezoneOffset()),r=Math.PI/180,b=51*r,n=ms/864e5-10957.5,
+    g=(357.528+.9856003*n)*r,l=(280.46+.9856474*n+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=23.439*r,d=Math.asin(Math.sin(e)*Math.sin(l)),
+    w=(280.46062+360.98564737*n+(zone===60?10:zone/4))*r-Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l));
+  return{hoch:Math.asin(Math.sin(b)*Math.sin(d)+Math.cos(b)*Math.cos(d)*Math.cos(w))/r,mittag:39+d/r,frueh:Math.sin(w)<0};
+}
+// Sonnenhöhe, dann die Farben ganz oben, in der Mitte und unten, zuletzt der Schein über dem Horizont. Solange die Sonne zu sehen ist,
+// bleibt der Himmel hell genug für dunkle Schrift, danach dunkel genug für helle. Deshalb steht -.8 (Auf- und Untergang) zweimal da
+const LUFT=[[-15,0x050d22,0x0b1c42,0x16336a,0x24508f],[-9,0x07132e,0x122a5a,0x1f4076,0x4a6399],[-4,0x10264f,0x1d3f73,0x31517f,0xc58a8c],[-.8,0x18366a,0x25487d,0x2c4a76,0xf0a07a],
+  [-.8,0x3a74ab,0x8ab6d8,0xe6d3c4,0xffb87c],[5,0x2f7dbd,0x7cbfea,0xcbe7f4,0xffe3ba],[11,0x2b7fc3,0x74bfee,0xb6e2fa,0xeef9ff],[90,0x2b7fc3,0x74bfee,0xb6e2fa,0xeef9ff]];
+const STERNE=(()=>{let s=7;const z=()=>(s=s*16807%2147483647)/2147483647,o=[]; // Breite in Prozent, Höhe in Punkten ab der Statusleiste, Größe, Helligkeit
+  while(o.length<56){const x=z()*100,y=z()*172;if(Math.hypot(x*3.9-66,y-46)<48||x<42&&y>90||x>66&&y>106)continue;o.push([x,y,.5+z()*1.1,.35+z()*.6])} // nicht am Mond, nicht hinter der Schrift
+  return`<div class="sterne"><svg>${o.slice(9).map(([x,y,r,a])=>`<circle cx="${x.toFixed(1)}%" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" opacity="${a.toFixed(2)}"/>`).join('')}</svg>${o.slice(0,9).map(([x,y],i)=>`<i style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}px;animation-delay:-${(i*1.7).toFixed(1)}s"></i>`).join('')}</div>`})();
+const wolke=n=>`<svg class="wolke w${n}" viewBox="0 0 70 42"><linearGradient id="wolke${n}" x2="0" y2="1"><stop class="o" offset=".35"/><stop class="u" offset="1"/></linearGradient><path fill="url(#wolke${n})" d="M13 41a12 12 0 0 1-.6-24A12.500 12.500 0 0 1 27.600 9.500 16.500 16.500 0 0 1 58.600 17.600 12 12 0 0 1 57 41Z"/></svg>`;
+function mondGross(w){ // beleuchtete Seite wie bei mondBild, dazu ein Hof und die dunklen Flecken
+  const zu=w<=180,a=zu?w:360-w,c=Math.cos(a*Math.PI/180),r=21,form=`transform="${zu?'rotate(20)':'rotate(-20) scale(-1 1)'}" d="M0-${r}A${r} ${r} 0 0 1 0 ${r}A${(Math.abs(c)*r).toFixed(2)} ${r} 0 0 ${c>0?0:1} 0-${r}Z"`;
+  return`<svg class="mondgross" viewBox="-44 -44 88 88"><circle class="hof" r="43"/><circle class="hof" r="31"/><circle class="schatten" r="${r}"/>${a>6?`<clipPath id="mondlicht"><path ${form}/></clipPath><path class="licht" ${form}/><g class="flecken" clip-path="url(#mondlicht)"><circle cx="-6" cy="-7" r="5.500"/><circle cx="4" cy="-10" r="3.500"/><circle cx="9" cy="-2" r="3.200"/><circle cx="-10" cy="3" r="5"/><circle cx="0" cy="9" r="2.600"/><circle cx="7" cy="7" r="1.700"/></g>`:''}</svg>`}
+let himmelOben='#0a1831'; // Farbe des Himmels ganz oben
+function himmelZeigen(){
+  const ms=Date.now(),{hoch:a,mittag,frueh}=sonne(ms),z=(v,u=0,b=1)=>Math.min(b,Math.max(u,v)),m=$('#main').style;let i=1;while(i<LUFT.length-1&&LUFT[i][0]<a)i++;
+  const u=LUFT[i-1],v=LUFT[i],t=z((a-u[0])/(v[0]-u[0]||1)),f=n=>[16,8,0].map(s=>Math.round((u[n]>>s&255)*(1-t)+(v[n]>>s&255)*t)).join(' '),p=(1-z(a/mittag))*(frueh?-1:1);
+  $('#oberteil').classList.toggle('tags',a>-.8);himmelOben=`rgb(${f(1).replace(/ /g,',')})`;
+  // Die Sonne zieht einen kleinen Bogen von links nach rechts. Morgens und abends steht sie tiefer und ist oranger
+  for(const[k,x]of Object.entries({h0:f(1),h1:f(2),h2:f(3),h3:f(4),sonne:[[255,160,84],[255,226,140]].reduce((x,y)=>x.map((q,k)=>Math.round(q+(y[k]-q)*z(a/9)))).join(' '),
+    x:(18+12*p).toFixed(1)+'%',y:Math.round(41+24*Math.abs(p)**1.7)+'px',sterne:z((-a-4)/6).toFixed(2),mond:z((-a-1.5)/4).toFixed(2),wolken:z((a+8)/9).toFixed(2)}))m.setProperty('--'+k,x);
+  setze($('#firmament'),(a>-.8?'<i class="sonne"></i>':'')+(a<-4?STERNE:'')+(a<-1.5?mondGross(mond(ms)):'')+(a>-8?wolke(1)+wolke(2)+wolke(3):''));statusfarbe();
+}
+// Unter der Statusleiste ist es auf „Füttern“ himmelfarben, solange der Himmel zu sehen ist, sonst blau. Das gilt auch, wenn das Gerät die Leiste selbst malt
+function statusfarbe(){const m=$('meta[name=theme-color]'),da=T.tab==='futter',weg=da&&$('#main').scrollTop>$('#oberteil').offsetHeight-10,f=da&&!weg?himmelOben:'#0a1831';if(da)$('#v-futter').classList.toggle('himmelweg',weg);if(m.content!==f)m.content=f}
 function rufNaechte(){const r=new Map();for(const e of E)if(e.k==='call')r.set(e.tag,(r.get(e.tag)||0)+(e.c||1));return r}
 const echt=e=>e.t.slice(0,10); // Kalendertag, für Messungen und Fotos: Nur Nachtleben zählt bis 5 Uhr zum Abend davor
 function alterIn(k){ // Alter an einem Tag, „“ wenn kein Schlupf eingetragen ist
@@ -356,7 +388,7 @@ function formular(n,ohneKnopf){const d=D[n];return`<div class="form" data-form="
   <div role="group" aria-label="Was gab es?"><div class="frage"><h3>Was gab es?</h3></div><div class="tiles" data-p="tiles"></div></div>
   <div role="group" aria-label="Wie viele?"><div class="frage"><h3 data-p="wv">Wie viele?</h3></div><div class="nums"><button type="button" data-a="dec" aria-label="Eins weniger">${ico('weniger')}</button>${[1,2,3,4,5,6].map(i=>`<button type="button" data-a="num" data-v="${i}"><span>${i}</span></button>`).join('')}<button type="button" data-a="inc" aria-label="Eins mehr">${ico('mehr')}</button></div></div>
   <div role="group" aria-label="Womit bestäubt?"><div class="frage"><h3>Womit bestäubt?</h3></div><div class="dust" data-p="dust"></div><p class="hint" data-p="hint" hidden></p></div>
-  <details data-p="mehr"${ohneKnopf?' open':''}><summary>${ico('rechts')}<span>Appetit, Uhrzeit, Notiz</span></summary><div class="mehr">
+  <details data-p="mehr"${ohneKnopf&&(B.alt||d.when)?' open':''}><summary>${ico('rechts')}<span>Appetit, Uhrzeit, Notiz</span></summary><div class="mehr">
     <div class="f"><span>Gefressen</span><div data-p="ate"></div><div class="schritt" data-p="teil" hidden><button type="button" data-a="teil" data-v="-1" aria-label="Weniger gefressen">−</button><b data-p="teilt"></b><button type="button" data-a="teil" data-v="1" aria-label="Mehr gefressen">+</button></div></div>
     <div class="f"><span>Wie gegeben</span><div data-p="via"></div></div>
     ${wannFeld(d)}
@@ -396,6 +428,26 @@ const warte=ms=>new Promise(r=>setTimeout(r,ms));
 function lecken(){const z=$(`#v-${T.tab} .zunge`);if(!z)return;
   if(RUHE.matches){z.classList.add('da');setTimeout(()=>z.classList.remove('da'),900);return}
   z.classList.remove('los');z.getBoundingClientRect();z.classList.add('los')}
+// Tipp auf den Kopf: Er ruft. Zu hören ist die eigene Aufnahme, zu jeder Silbe läuft ein Kreis von seiner Schnauze weg, danach züngelt er.
+// Steht das iPhone auf lautlos, bleibt es still, und laufende Musik spielt weiter.
+const SILBEN=[.06,.16,.28,.38,.5,.62,.74,.86,.98,1.12];
+let ruf_=null,ruft=null;
+const rufLaden=()=>ruf_=ruf_||fetch('ruf.wav').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>ruf_=null);
+async function rufen(b){
+  const K=window.AudioContext||window.webkitAudioContext;if(ruft||M.an)return;if(!C.ruf||!K)return lecken();
+  const c=ruft=new K(),ende=()=>{if(ruft!==c)return;ruft=null;c.close().catch(()=>{});if(!M.an)lecken()};
+  try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}
+  try{c.resume().catch(()=>{}); // muss gleich beim Tippen geschehen, sonst lässt iOS keinen Ton zu
+    const d=await rufLaden(),t=await new Promise((ok,no)=>{const p=c.decodeAudioData(d.slice(0),ok,no);p&&p.catch(no)}),q=c.createBufferSource();
+    q.buffer=t;q.connect(c.destination);q.onended=ende;q.start();setTimeout(ende,t.duration*1000+400)}
+  catch{return ende()}
+  const k=$('span',b),x=1270;
+  if(!RUHE.matches&&k.animate){
+    $('img',k).animate([{transform:'none'},...SILBEN.flatMap(t=>[{transform:'none',offset:(t*1000-45)/x},{transform:'scale(1.03,.978)',offset:t*1000/x}]),{transform:'none'}],{duration:x});
+    for(const t of SILBEN){const s=document.createElement('i');s.className='schall';s.style.animationDelay=t+'s';k.append(s);setTimeout(()=>s.remove(),t*1000+1000)}}
+  if(!gesehen('ruf')){try{localStorage.setItem('tokeh.ruf','1')}catch{}melde(`Er ruft! Nichts zu hören? Dann steht dein ${/iPhone/.test(navigator.userAgent)?'iPhone':'Gerät'} auf lautlos.`,null,null,false,['Gut',()=>{},9000])}
+}
+$$('.kopf').forEach(k=>k.addEventListener('pointerdown',rufLaden,{passive:true}));
 function kopfZeigen(){
   if(M.an)return; // erst nach dem Schlucken steht dort „Satt“
   const h=heute(),l=letzte('feed',e=>gefressen(e)>0),he=(TAG.get(h)||[]).filter(e=>e.k==='feed'),satt=!!l&&l.tag===h,n=summ(he,gefressen);
@@ -436,6 +488,25 @@ function wocheZeigen(){
     const k=plus(h,i-6),s=tagSumme(k),heut=i===6,w=datum(k).getDay();
     return`<button type="button" class="tag${heut?' heute':''}" style="--i:${i}" data-a="tag" data-v="${k}" aria-label="${heut?'Heute':WTL[w]+', '+kurz(k)}: ${esc(s.text)}"><span>${heut?'Heute':WT[w]}</span>${wert_(s,k===ziel?geplant:0,k===neu.tag)}<small>${esc(s.staub.slice(0,2).join(' '))}</small></button>`}).join(''));
 }
+// Drei Ringe für heute. Geschlossen heißt: erledigt. Das Gerüst bleibt stehen, damit die Ringe von einem Stand zum nächsten wachsen
+const RINGE=[['futter','Futter'],['klima','Klima'],['aufgaben','Aufgaben']];
+function ringStand(){ // je Ring: wie voll (0 bis 1), was darunter steht, ob es drängt, ob er blass ist
+  const l=letzte('feed',e=>gefressen(e)>0),he=(TAG.get(heute())||[]).filter(e=>e.k==='feed'),n=summ(he,gefressen),alle=gewohnt().alle,r=l?alle-seit(l.tag):0;
+  const w=KLIMA.map(messwert).filter(Boolean),z=w.filter(x=>x.lage),d=w.filter(x=>x.zu),t=w.map(x=>x.tag).sort().pop(),alt=t&&seit(t)>7;
+  const a=C.tasks.filter(a=>!a.gone).map(aufgabeStand),o=a.filter(x=>x.due).length,nie=a.filter(x=>x.rest===1e6).length;
+  if(!S.bereit)return[[0,'lädt'],[0,'lädt'],[0,'lädt']];
+  return[n?[1,n===1?'1 Insekt':n+' Insekten']:he.length?[0,'mag nicht']:!l?[0,'noch nichts']:r>0?[Math.min(1,r/alle),r>1?`in ${r} Tagen`:'morgen dran']:[0,'heute dran',1],
+    !w.length?[0,'noch offen']:!z.length?[Math.max(.04,1-seit(t)/7),vor(t),0,alt]:[1-d.length/z.length,alt?vor(t):!d.length?'alles im Ziel':d.length>1?d.length+' daneben':d[0].zu,!alt&&d.length,alt],
+    !a.length||nie===a.length?[0,a.length?'noch offen':'keine']:[1-o/a.length,o?o+' offen':nie?'nichts fällig':'alles erledigt',o]];
+}
+function ringeZeigen(){
+  const el=$('#ringe');
+  if(!el.firstChild)el.innerHTML=RINGE.map(([v,t])=>`<button type="button" class="reif ${v}_" data-a="reif" data-v="${v}"><span><svg class="r" viewBox="0 0 60 60" aria-hidden="true"><circle class="bahn" cx="30" cy="30" r="26"/><circle class="voll" cx="30" cy="30" r="26" pathLength="100"/></svg>${ico(v)}</span><b>${t}</b><small></small></button>`).join('')+
+    info('Drei Ringe für heute','*Futter:* voll, wenn er heute gefressen hat. Dann leert sich der Ring, bis er wieder dran ist. Den Abstand rechnet die App aus deinen letzten Fütterungen.\n*Klima:* wie viele der letzten Messwerte im Ziel liegen. Ohne Zielwerte zeigt der Ring, wie frisch die Messung ist.\n*Aufgaben:* wie viele gerade nicht fällig sind.\nTipp auf einen Ring, um dorthin zu springen.');
+  ringStand().forEach(([teil,t,eilt,blass],i)=>{const b=$$('.reif',el)[i],v=Math.round(teil*100),k=$('.voll',b);
+    if(v===100&&b._v>=0&&b._v<100)regt($('span',b),[{transform:'none'},{transform:'none',offset:.45},{transform:'scale(1.16)',offset:.68},{transform:'none'}],900);
+    b._v=S.bereit?v:-1;k.style.strokeDasharray=v+' 100';k.style.opacity=v?1:0;b.classList.toggle('eilt',!!eilt);b.classList.toggle('blass',!!blass);$('small',b).textContent=t;b.setAttribute('aria-label',`${RINGE[i][1]}: ${t}`)});
+}
 const monatPlus=(vm,n)=>{const[y,m]=vm.split('-').map(Number);return tagKey(new Date(y,m-1+n,1,12)).slice(0,7)};
 const monatName=vm=>{const[y,m]=vm.split('-').map(Number);return`${MOL[m-1]}${y===new Date().getFullYear()?'':` <small>${y}</small>`}`};
 function monatHtml(vm){ // die Tage eines Monats, vorn mit Lücken bis zum richtigen Wochentag
@@ -446,7 +517,7 @@ function monatHtml(vm){ // die Tage eines Monats, vorn mit Lücken bis zum richt
     return`${kopf('')}${k>h?' disabled':''} aria-label="${i+1}. ${MOL[m-1]}: ${esc(s.text)}"><span class="d">${i+1}</span><span class="m${s.g&&!s.f?' no':''}">${s.g?punkt(19+Math.min(s.g,8)*1.15)+`<span>${s.f||0}</span>`:''}</span><small>${esc(s.staub.slice(0,2).join(' '))}</small></button>`}).join('');
 }
 const ANSICHT={
-  futter(){kopfZeigen();formBauen('home');wocheZeigen();
+  futter(){himmelZeigen();kopfZeigen();formBauen('home');wocheZeigen();ringeZeigen();
     const w=hinweise();setze($('#hinweise'),w.length?`<button type="button" class="warn" data-a="blatt" data-v="hinweise">${ico('achtung')}<span>${esc(w[0].t)}${w.length>1?` und ${w.length-1} ${w.length===2?'weiterer Hinweis':'weitere Hinweise'}`:''}</span>${ico('rechts')}</button>`:S.bereit&&!E.length&&!Z.length?`<button type="button" class="warn mit" data-a="blatt" data-v="daten">${ico('kiste')}<span>Schon Einträge? Hier liest du deine Sicherung ein.</span>${ico('rechts')}</button>`:'');
     const l=E.slice(0,5);setze($('#neu'),l.length?l.map(e=>zeile(e).replace('</time>',seit(e.tag)?`<br>${esc(seit(e.tag)===1?'gestern':kurz(['weight','length','moment'].includes(e.k)?echt(e):e.tag))}</time>`:'</time>')).join(''):`<p class="mute leer">${S.bereit?'Noch nichts eingetragen. Tipp oben ein Futtertier an, dann auf den großen Knopf.':'Einträge werden geladen.'}</p>`)},
 
@@ -471,12 +542,12 @@ const ANSICHT={
     const hoehe=([h,n])=>{const w=[messwert(h+'t'),messwert(h+'h')],tag=w.filter(Boolean).map(x=>x.tag).sort().pop(),neben=x=>[x.zu?`<em>${x.zu}</em>`:x.lage,x.tag!==tag&&vor(x.tag)].filter(Boolean).join(', ');
       return`<button type="button" class="hoehe" data-a="klima" data-v="${h}" aria-label="${esc(`${n}: ${tag?w.map((x,i)=>x&&`${i?'Luftfeuchtigkeit':'Temperatur'} ${x.text}${x.lage?' '+x.lage:''}`).filter(Boolean).join(', ')+', '+vor(tag):'noch nichts gemessen'}. Messwerte eintragen`)}"><span><b>${n}</b><small>${tag?vor(tag):'noch offen'}</small></span>${!tag?ico('mehr'):w.map(x=>x?`<span class="mw"><b>${esc(x.text)}</b>${neben(x)?`<small>${neben(x)}</small>`:''}</span>`:'<span></span>').join('')}</button>`};
     const tiere=[...C.feeders.filter(f=>f.on&&!f.gone).map(f=>f.id),...Object.keys(ALT).filter(id=>vorrat(id)),...C.feeders.filter(f=>(!f.on||f.gone)&&vorrat(f.id)).map(f=>f.id)].map(tier);
-    setze($('#terra'),`<div class="inner"><div class="block" style="padding-top:4px"><header><h2>Aufgaben</h2><button type="button" class="link" data-a="blatt" data-v="aufgabe">Neue Aufgabe</button>${info('Aufgaben','Tipp auf den Haken, wenn es erledigt ist. Der Ring füllt sich, bis die Aufgabe wieder dran ist.\nTipp auf den Namen, um eine Aufgabe zu ändern.')}</header><div class="karte himmel zeilen">
+    setze($('#terra'),`<div class="inner"><div class="block" style="padding-top:4px"><header><h2>Aufgaben</h2><button type="button" class="link" data-a="blatt" data-v="aufgabe">Neue Aufgabe</button>${info('Aufgaben','Tipp auf den Haken, wenn es erledigt ist. Der Ring füllt sich, bis die Aufgabe wieder dran ist.\nTipp auf den Namen, um eine Aufgabe zu ändern.')}</header><div class="karte himmel zeilen vorn">
       ${auf.map(({a,s})=>`<div class="aufg${s.due?' due':''}"><button type="button" data-a="aufgabe" data-id="${esc(a.id)}"><b>${esc(a.n)}</b><small>${s.due?`<em>${esc(s.t)}</em>`:esc(s.t)}, ${esc(rhythmus(a.d))}</small></button><button type="button" class="ring${s.done?' done':''}${a.id===F_.getan?' frisch':''}" data-a="erledigt" data-id="${esc(a.id)}" aria-label="${esc(a.n)}: als erledigt eintragen"><svg class="r" viewBox="0 0 46 46" aria-hidden="true"><circle class="bahn" cx="23" cy="23" r="21"/>${s.teil&&!s.done?`<circle class="voll" cx="23" cy="23" r="21" stroke-dasharray="${(U*s.teil).toFixed(1)} ${U.toFixed(1)}"/>`:''}</svg>${ico('haken')}</button></div>`).join('')||'<p class="mute leer">Noch keine Aufgaben</p>'}</div>
-      <div class="klettert"><img src="tokeh-klettert.webp" width="718" height="518" alt=""></div></div></div>
+      <div class="klettert"><img src="tokeh-klettert.webp" width="718" height="640" alt=""></div></div></div>
       <div class="inner"><div class="block"><header><h2>Futtertiere im Vorrat</h2><button type="button" class="link" data-a="blatt" data-v="vorrat">Eintragen</button>${info('Futtertiere im Vorrat',`Einmal zählen genügt, jede Fütterung zieht danach ab. Reicht es nur noch ${KNAPP} Tage, kommt das Tier von allein auf die Tafel.`)}</header><div class="karte zeilen">
       ${tiere.map(f=>{const s=bestand(f.id);return`<button type="button" class="row${s&&s.knapp?' due':''}" data-a="vorrat" data-v="${esc(f.id)}"><span class="bild tier">${art(f.art)}</span><span><b>${esc(f.p)}</b><small>${!s?'noch nicht gezählt':s.v===0?'leer':s.r==null?'da':s.r>60?'reicht über 60 Tage':s.r<1?'reicht nur noch heute':`reicht noch etwa ${tage(s.r)}`}${s&&s.knapp&&Z.some(z=>!z.ok&&z.f===f.id)?', steht auf der Tafel':''}</small></span><span class="wert">${s?`<b>${s.v}</b>`:''}</span></button>`}).join('')}</div></div>
-      <div class="block"><header><h2>Klima</h2><button type="button" class="link" data-a="blatt" data-v="ziele">Zielwerte</button>${info('Klima','Miss oben, in der Mitte und am Bodengrund. Tipp auf eine Höhe, um Werte einzutragen. Es müssen nicht alle auf einmal sein.\nAb dem zweiten Eintrag siehst du hier den Verlauf.\nMit Zielwerten meldet sich die App, wenn ein Messwert danebenliegt.')}</header><div class="karte">
+      <div class="block" id="klima"><header><h2>Klima</h2><button type="button" class="link" data-a="blatt" data-v="ziele">Zielwerte</button>${info('Klima','Miss oben, in der Mitte und am Bodengrund. Tipp auf eine Höhe, um Werte einzutragen. Es müssen nicht alle auf einmal sein.\nAb dem zweiten Eintrag siehst du hier den Verlauf.\nMit Zielwerten meldet sich die App, wenn ein Messwert danebenliegt.')}</header><div class="karte">
       <div class="hoehen"><div class="spk" aria-hidden="true"><span></span><span>Temperatur</span><span>Luft­feuchtigkeit</span></div>${HOEHEN.map(hoehe).join('')}</div>
       ${alt?`<p class="mute oben">${esc(gross(vor(alt.tag)))} noch ohne Höhe gemessen: ${esc(nb(titel(alt)))}</p>`:''}
       <div class="btns oben"><button type="button" class="btn" data-a="blatt" data-v="climate">${ico('mehr')}Messwerte</button></div>
@@ -592,7 +663,7 @@ function kopfTokeh(){
   const a=[{m:'Männchen',w:'Weibchen'}[C.sex],alter().replace(' ','\u00a0')].filter(Boolean).join(', '),b=[g&&de(g.g)+'\u00a0g',c&&de(c.cm)+'\u00a0cm'].filter(Boolean).join(', ');
   $$('[data-t=wer]').forEach(e=>setze(e,esc([a,b].filter(Boolean).join(', '))||'Trag im Profil Name, Geschlecht und Alter ein.'));
 }
-const MUSTER='tokeh-haengt.webp'; // bis das erste eigene Foto da ist
+const MUSTER='tokeh-ganz.webp'; // bis das erste eigene Foto da ist
 // Das i liegt über der Kachel, denn ein Knopf darf nicht in einem anderen stecken. Ohne Einträge steht statt der Zahl das große Symbol da.
 const kachel=(v,i,t,x,haupt,neben,mehr='',foto='',blau)=>`<div class="kh${blau?' himmel':''}"><button type="button" class="kachel${foto?' foto':''}${foto===MUSTER?' muster':''}" data-a="seite" data-v="${v}">${foto===MUSTER?`<img src="${MUSTER}" alt="">`:foto?`${fotoBild(foto,'alt=""')}`:''}<span class="kt">${ico(i)}${t}</span>${haupt||neben?`<span class="ku">${mehr}${haupt?`<b>${haupt}</b>`:''}${neben?`<small>${neben}</small>`:''}</span>`:foto?'':`<span class="gross">${ico(i)}</span>`}</button>${info(t,x)}</div>`;
 const reiheKl=(a,v,i,t,s,faellig)=>`<button type="button" class="row weiter${faellig?' due':''}" data-a="${a}" data-v="${v}"><span class="bild">${ico(i)}</span><span><b>${t}</b>${s?`<small>${esc(s)}</small>`:''}</span>${ico('rechts')}</button>`;
@@ -631,7 +702,7 @@ const SEITE={
     const l=E.filter(e=>e.k==='moment'),b=l.filter(e=>e.img);
     return`<div class="btns eng"><button type="button" class="btn hell" data-a="blatt" data-v="moment">${ico('mehr')}${S.as?'Foto oder Meilenstein':'Meilenstein'}</button>${b.length>1?`<button type="button" class="btn" data-a="blatt" data-v="vergleich">Vergleichen</button>`:''}</div>
       ${l.length?`<div class="strahl">${l.slice(0,V.n).map(e=>{const a=alterIn(e.tag),g=E.find(x=>x.k==='weight'&&x.t<=e.t);return`<div class="moment${e.img?' bild':''}"><button type="button" class="himmel" data-a="bearbeiten" data-id="${esc(e.id)}">${e.img?`${fotoBild(e.img,`alt="${esc(titel(e))}"${e.iw&&e.ih?` width="${+e.iw}" height="${+e.ih}"`:''}`)}`:''}<p>${e.n?`<b>${esc(e.n)}</b>`:''}<small>${esc([lang(echt(e)),a&&`${a} alt`,g&&e.img&&de(g.g)+' g'].filter(Boolean).join(', '))}</small>${e.note?`<small class="no">${esc(e.note)}</small>`:''}</p></button></div>`}).join('')}</div>${l.length>V.n?`<div class="btns oben"><button type="button" class="btn" data-a="mehrzeigen">Ältere zeigen</button></div>`:''}`:
-      `<img class="haengt" src="${MUSTER}" width="1093" height="1206" alt="">`}`}},
+      `<img class="haengt" src="tokeh-haengt.webp" width="690" height="1168" alt="">`}`}},
 
   zutrauen:{t:'Zutrauen',i:()=>'Tipp an, wie er heute war. Nach jeder Fütterung geht das auch gleich unten im Hinweis.\nAb acht Einträgen steht hier, ob er zutraulicher wird.',h(){
     const l=E.filter(e=>e.k==='mood'),n=a=>summ(a,e=>e.v)/a.length,neu=l.slice(0,5),alt=l.slice(5,12),x=l.length>=8?n(neu)-n(alt):null;
@@ -666,8 +737,9 @@ const SEITE={
       <div class="btns oben"><button type="button" class="btn hell" data-a="pdf" data-v="urlaub">${ico('zettel')}PDF erstellen</button></div></div><p class="fehler" id="pdf-f" role="alert" hidden style="padding-top:12px"></p>`},
     nach(){const u=urlaub();for(const i of $$('#mehr [data-u]')){const k=i.dataset.u,v=k==='arzt'?C.arzt:u[k];if(document.activeElement!==i&&i.value!==String(v??''))i.value=v??''}vorratHinweis()}},
 
-  einstellungen:{t:'Einstellungen',i:()=>'*Profil:* Name, Geschlecht und Schlupf\n*Futtertiere:* was beim Füttern zur Auswahl steht\n*Bestäubung:* welches Pulver wie oft dran ist\n*Daten sichern:* alles als Datei speichern oder wieder einlesen',h(){const an=C.feeders.filter(f=>f.on&&!f.gone).length;return`<div class="karte himmel zeilen">${
+  einstellungen:{t:'Einstellungen',i:()=>'*Profil:* Name, Geschlecht und Schlupf\n*Futtertiere:* was beim Füttern zur Auswahl steht\n*Bestäubung:* welches Pulver wie oft dran ist\n*Daten sichern:* alles als Datei speichern oder wieder einlesen\n*Ruf beim Antippen:* ein Tipp auf seinen Kopf spielt seinen Ruf ab',h(){const an=C.feeders.filter(f=>f.on&&!f.gone).length;return`<div class="karte himmel zeilen">${
     [['profil','tokeh','Profil',[C.name.trim(),{m:'Männchen',w:'Weibchen'}[C.sex],alter()].filter(Boolean).join(', ')||'noch leer'],['tiere','futter','Futtertiere',an?`${an===1?'1 Art':an+' Arten'} zur Auswahl`:'keine gewählt'],['pulver','pulver','Bestäubung und Rhythmus',C.dust.filter(x=>!x.gone).map(x=>x.n).join(', ')],['daten','kiste','Daten sichern',C.saved?`zuletzt gesichert ${vor(C.saved)}`:'noch keine Sicherung gespeichert',sicherungFaellig()]].map(a=>reiheKl('blatt',...a)).join('')}
+    <label class="row"><span class="bild">${ico('ruf')}</span><span><b>Ruf beim Antippen</b><small>wenn du seinen Kopf antippst</small></span><span class="schalter"><input type="checkbox" data-ein="ruf"${C.ruf?' checked':''}><i></i></span></label>
     ${installieren?reiheKl('installieren','','terrarium','App installieren','mit eigenem Symbol und Fenster'):''}</div>`}}
 };
 const mutKnoepfe=(akt)=>`<div class="stimmung">${MUT.map(([t,,i],v)=>`<button type="button" data-a="mut" data-v="${v}"${akt===undefined?'':` aria-pressed="${akt===v}"`}>${ico(i)}<span>${t}</span></button>`).join('')}</div>`;
@@ -795,7 +867,7 @@ const zuletztWert=(k,q,u)=>{const e=letzte(k,e=>e[q]!=null&&(!B.alt||e.id!==B.al
 const anders=(k,q,v,u)=>{const e=letzte(k,e=>e[q]!=null);if(!e||e.tag===heute())return'';const d=v-e[q];return d?`, ${de(Math.abs(d))} ${u} ${d>0?'mehr':'weniger'} als am ${kurz(echt(e))}`:''};
 const knoepfe=(a,l)=>`<div class="vorgaben">${l.map(x=>`<button type="button" data-a="${a}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
 const BLATT={
-  feed:()=>({t:B.alt?'Fütterung ändern':'Fütterung nachtragen',h:formular('sheet',true),save(){const d=D.sheet;if(!summe(d))return'Wähl mindestens ein Futtertier und die Anzahl.';fertig(satzZuEintrag(d),'Eingetragen');einkauf()}}),
+  feed:()=>({t:B.alt?'Fütterung ändern':D.sheet.when?'Fütterung nachtragen':'Fütterung',h:formular('sheet',true),save(){const d=D.sheet;if(!summe(d))return'Wähl mindestens ein Futtertier und die Anzahl.';fertig(satzZuEintrag(d),'Eingetragen');einkauf()}}),
   shed:()=>einfach('shed','Häutung','zum Beispiel: Zehen frei, Haut komplett gefressen'),
   poop:()=>einfach('poop','Kot','zum Beispiel: fest, Harnsäure weiß'),
   mood:()=>({t:B.alt?'Zutrauen ändern':'Wie war er?',h:(B.alt?`<div data-p="mut">${mutKnoepfe(B.d.v)}</div>`:mutKnoepfe())+(B.alt?wann()+notizfeld():''),i:B.alt?'':'Ein Tipp trägt es gleich ein.',save:B.alt?()=>{fertig({k:'mood',t:zeit(),v:B.d.v,note:dazu()},'')}:null}),
@@ -803,6 +875,8 @@ const BLATT={
   call:()=>({t:'Ruf',h:feld('c','Wie oft','-mal')+wann()+notizfeld('zum Beispiel: Ruf mit sechs Silben'),save(){const c=zahl(B.d.c)||1;fertig({k:'call',t:zeit(),c:Math.max(1,Math.min(99,Math.round(c))),note:dazu()},'Ruf eingetragen')}}),
   weight:()=>({t:'Gewicht',h:feld('g','Wie schwer?','g','autofocus '+zuletztWert('weight','g'))+wann()+notizfeld(),save(){const g=zahl(B.d.g);if(!(g>0&&g<2000))return'Gib das Gewicht in Gramm ein, zum Beispiel 180.';const t=anders('weight','g',g,'g');fertig({k:'weight',t:zeit(),g,note:dazu()},`${de(g)} g eingetragen${B.d.when?'':t}`)}}),
   length:()=>({t:'Länge',h:feld('cm','Von der Schnauze bis zur Schwanzspitze','cm','autofocus '+zuletztWert('length','cm'))+wann()+notizfeld(),save(){const c=zahl(B.d.cm);if(!(c>0&&c<100))return'Gib die Länge in Zentimetern ein, zum Beispiel 27.';const t=anders('length','cm',c,'cm');fertig({k:'length',t:zeit(),cm:c,note:dazu()},`${de(c)} cm eingetragen${B.d.when?'':t}`)}}),
+  plus:()=>({t:'Eintragen',i:'*Häutung, Kot und Ruf* sind mit einem Tipp eingetragen, mit der Uhrzeit von jetzt. Alles andere füllst du kurz aus.\nWar es früher am Tag oder an einem anderen Tag, tipp danach unten auf „Ergänzen“.',
+    h:`<div class="wahl">${['feed','shed','poop','call','mood','weight','length','climate','moment','note','stock'].map(k=>`<button type="button" class="${k}_" data-a="neu" data-v="${k}">${k==='feed'?art((letzte('feed',e=>e.food.length)?tier(letzte('feed',e=>e.food.length).food[0].f):tier('heimchen')).art):ico(ART_[k][1])}<span>${ART_[k][0]}</span></button>`).join('')}</div>`}),
   climate:()=>{const alt=B.alt&&!klimaText(B.alt).length; // ein Eintrag von früher, ohne Höhen
     return{t:'Klima',h:(alt?`<div class="drei">${feld('warm','Warm','°C')}${feld('cool','Kühl','°C')}${feld('hum','Feuchte','%')}</div>`:
       `<div class="messen"><i></i><small>Temperatur</small><small>Luft­feuchtigkeit</small>${HOEHEN.map(([h,n])=>`<b>${schicht(h)}${n}</b>${messfeld(h+'t',n+', Temperatur in °C','°C',B.d.hoehe===h?'autofocus':'')}${messfeld(h+'h',n+', Luftfeuchtigkeit in %','%')}`).join('')}</div>`)+wann()+notizfeld('zum Beispiel: nach dem Beregnen'),
@@ -977,16 +1051,17 @@ const tiefe=p=>({transform:`scale(${(1-.07*p).toFixed(4)})`,opacity:(1-.65*p).to
 const mitte=el=>{const m=$('#main');el.style.transformOrigin=`50% ${m.scrollTop+m.clientHeight/2-el.offsetTop}px`}; // Mitte des Bildschirms, die Seite selbst kann viel länger sein
 // Eine Seite kommt neu ins Bild: Ringe füllen sich, Linien ziehen sich auf (siehe .kommt in style.css)
 function kommt(el){clearTimeout(el._k);el.classList.remove('kommt');void el.offsetWidth;el.classList.add('kommt');el._k=setTimeout(()=>el.classList.remove('kommt'),1400)}
-function danebenlegen(el,oben){neben=el;el.hidden=false;el.inert=true;el.classList.add('daneben');el.style.top=oben+'px';$('#main').classList.add('wechselt');$('#oben').style.opacity=1}
+function danebenlegen(el,oben){neben=el;el.hidden=false;el.inert=true;el.classList.add('daneben');el.style.top=oben+'px';$('#main').classList.add('wechselt')}
 const nachVorn=el=>{el.classList.remove('daneben');el.inert=false;el.style.top='';neben=null};
 function aufraeumen(){
   for(const el of $$('main>section')){el.inert=false;el.classList.remove('daneben');el.style.top=el.style.transform=el.style.opacity=el.style.transformOrigin='';el.hidden=el!==seite_()}
-  neben=null;$('#main').classList.remove('wechselt');deckel()}
+  neben=null;$('#main').classList.remove('wechselt');statusfarbe()}
 function bewege(wege,ms,easing){ // wege: [Seite, von, bis]
   const a=wege.map(([el,...b])=>el.animate(b,{duration:ms,easing,fill:'both'}));
   const ende=()=>{if(lauf!==ende)return;lauf=null;clearTimeout(uhr);a.forEach(x=>x.cancel());aufraeumen()},uhr=setTimeout(ende,ms+20);
   lauf=ende}
 const danach=f=>lauf?setTimeout(f,400):f();
+const leiste_=()=>parseFloat(getComputedStyle(seite_(),'::before').height)||0; // Höhe der Statusleiste, wenn die Seite darunter beginnt
 // tu() schaltet um und zeichnet. Danach gleitet die neue Seite herein und die alte hinaus. Die Tafel rutscht nach unten weg, d Punkte weit ist sie schon gezogen.
 function wechsel(tu,d=0){
   if(lauf)lauf();if(neben)nachVorn(neben);
@@ -999,14 +1074,16 @@ function wechsel(tu,d=0){
 }
 // Leiste unten: Die himmelblaue Pille gleitet mit, beim Wischen folgt sie dem Finger
 const nav=$('#nav');
-nav.innerHTML='<s class="pille" aria-hidden="true"><s></s></s>'+TABS.map(([v,t])=>`<button type="button" data-a="tab" data-v="${v}">${ico(v)}<span>${t}</span></button>`).join('');
+nav.innerHTML='<s class="pille" aria-hidden="true"><s></s></s>'+TABS.map(([v,t],i)=>(i===2?`<button type="button" class="plus" data-a="plus" aria-label="Etwas eintragen">${ico('mehr')}</button>`:'')+`<button type="button" data-a="tab" data-v="${v}">${ico(v)}<span>${t}</span></button>`).join('');
+const REITER=$$('[data-a=tab]',nav);
 function pille(i,frei){const alt=nav._i;nav._i=i;nav.classList.toggle('zieht',!!frei);nav.classList.toggle('ohne',i<0);
-  if(i>=0){nav.style.setProperty('--i',i);nav.style.setProperty('--z',frei?Math.abs(i-Math.round(i)).toFixed(3):0)}
-  $$('button',nav).forEach((b,k)=>b.classList.toggle('an',k===Math.round(i)));
+  if(i>=0){nav.style.setProperty('--i',i);nav.style.setProperty('--m',Math.max(0,Math.min(1,i-1)).toFixed(3)); // --m: wie weit sie am Plus in der Mitte vorbei ist
+    nav.style.setProperty('--z',frei?Math.abs(i-Math.round(i)).toFixed(3):0)}
+  REITER.forEach((b,k)=>b.classList.toggle('an',k===Math.round(i)));
   if(!frei&&alt>=0&&i>=0&&Math.abs(alt-i)>.4&&!RUHE.matches)$('.pille s',nav).animate([{transform:'none'},{transform:'scale(1.5,.84)',offset:.35},{transform:'none'}],{duration:400,easing:'ease-out'})}
 function navZeigen(){
   const wo=T.tab==='mehr'?'tokeh':T.tab,faellig=C.tasks.filter(a=>!a.gone&&aufgabeStand(a).due).length,marke={terrarium:faellig&&[faellig,faellig+' fällig'],tokeh:sicherungFaellig()&&['!','Sicherung fällig']};
-  for(const b of $$('button',nav)){const v=b.dataset.v,x=marke[v];v===wo?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  for(const b of REITER){const v=b.dataset.v,x=marke[v];v===wo?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
     let i=$('i',b);if(!x){i&&i.remove();continue}if(!i){i=document.createElement('i');b.append(i)}i.textContent=x[0];i.setAttribute('aria-label',x[1])}
   if(!(zug&&zug.an===ZIEHEN.seite))pille(TABS.findIndex(t=>t[0]===wo));
 }
@@ -1056,7 +1133,7 @@ const A={
     const zeig=start&&!M.an&&!RUHE.matches;if(zeig)M.an=true;
     const id=sichere(e),knapp=einkauf();if(zeig)schnapp(start);else hoch();
     melde(text+(knapp.length?`. ${und(knapp.map(x=>x[1]))}: Vorrat knapp, steht auf der Tafel.`:''),()=>{zurueckNehmen(id)();if(knapp.length){knapp.forEach(x=>F_.nochmal.add(x[0]));schreibe(knapp.map(x=>notiz(x[0],null)))}},null,heut&&!(TAG.get(heute())||[]).some(x=>x.k==='mood'))},
-  lecken(){if(!M.an)lecken()},
+  rufen,
   wedeln,
   mut(b){const v=+b.dataset.v;if(b.closest('#toast')&&Date.now()<tAb)return;
     if(B&&B.alt){B.d.v=v;$('[data-p=mut]',blatt).innerHTML=mutKnoepfe(v);return}
@@ -1071,9 +1148,15 @@ const A={
   filter(b){V.f=b.dataset.v;V.tag=null;V.n=60;zeigen();auftauchen($('#liste'));const l=$('#filter'),f=$('[aria-pressed=true]',l);if(f)l.scrollTo({left:f.offsetLeft-(l.clientWidth-f.offsetWidth)/2,behavior:sanft()})},
   mehrzeigen(){V.n+=60;zeigen()},
   nachtragen(b){const w=V.tag===heute()?null:V.tag+(b.dataset.v==='call'?'T23:00':'T21:00');if(b.dataset.v==='call')return auf('call',{when:w});D.sheet=entwurf({when:w});auf('feed')},
-  zeige(b){wechsel(()=>{V.art=b.dataset.v==='call'?'rufe':'futter';V.f=b.dataset.v;V.tag=null;V.q=$('#suche').value='';T.tab='verlauf';zeigen();$('#filter').scrollIntoView({block:'start'});$('#main').scrollTop-=parseFloat(getComputedStyle($('#oben')).height)||0;const f=$('#filter [aria-pressed=true]');if(f)$('#filter').scrollLeft=f.offsetLeft-60})},
-  ereignis(b){const k=b.dataset.v;if(!SOFORT.includes(k))return auf(k);funken(b);const id=sichere(k==='call'?{k,t:jetzt(),c:1,note:null}:{k,t:jetzt(),note:null});
+  zeige(b){wechsel(()=>{V.art=b.dataset.v==='call'?'rufe':'futter';V.f=b.dataset.v;V.tag=null;V.q=$('#suche').value='';T.tab='verlauf';zeigen();$('#filter').scrollIntoView({block:'start'});$('#main').scrollTop-=leiste_();const f=$('#filter [aria-pressed=true]');if(f)$('#filter').scrollLeft=f.offsetLeft-60})},
+  ereignis(b){const k=b.dataset.v;if(!SOFORT.includes(k))return auf(k);funken(b.tagName?b:$('.plus',nav));const id=sichere(k==='call'?{k,t:jetzt(),c:1,note:null}:{k,t:jetzt(),note:null});
     melde(ART_[k][0]+' eingetragen',zurueckNehmen(id),()=>{const x=finde(id);x&&bearbeiten(x)})},
+  plus(){auf('plus')},
+  // Aus dem Plus-Fenster: gleich eintragen oder an Ort und Stelle zum passenden Formular wechseln
+  neu(b){const k=b.dataset.v;if(SOFORT.includes(k)){zu();return A.ereignis({dataset:{v:k}})}
+    if(k==='feed')D.sheet=entwurf();auf(k);blatt.scrollTop=0;auftauchen($('.blatt',blatt));($('[autofocus]',blatt)||$('#blatt-t')).focus({preventScroll:true})},
+  reif(b){const v=b.dataset.v,m=$('#main');if(v==='futter')return m.scrollTo({top:$('#home').getBoundingClientRect().top+m.scrollTop-leiste_(),behavior:sanft()});
+    wechsel(()=>{T.tab='terrarium';m.scrollTop=0;zeigen();if(v==='klima')m.scrollTop=$('#klima').getBoundingClientRect().top-leiste_()})},
   bearbeiten(b){const e=finde(b.dataset.id);e&&bearbeiten(e)},
   blatt(b){const v=b.dataset.v,d={};if(v==='profil')Object.assign(d,{name:C.name,sex:C.sex,by:String(C.born).slice(0,4),bm:String(C.born).slice(5,7)});
     if(v==='ziele')for(const k of KLIMA)for(const i of[0,1]){const x=zielwert(k)[i];d[k+i]=x==null?'':de(x)}
@@ -1131,6 +1214,7 @@ document.addEventListener('input',e=>{const t=e.target;
   if(t.dataset.f){const[d,n]=kontext(t);d[t.dataset.f]=t.value;if(n&&t.dataset.f==='when')formZeigen(n);if('neu'in t.dataset)zeigBlatt()}});
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.u)return zettelMerken();
+  if(t.dataset.ein){C[t.dataset.ein]=t.checked;$('#mehr')._h=SEITE.einstellungen.h();return einstellen({[t.dataset.ein]:t.checked})} // Der Schalter ist schon umgelegt, die Seite muss nicht neu gezeichnet werden
   if(t.dataset.tier){einstellen({feeders:C.feeders.map(f=>f.id===t.dataset.tier?{...f,on:t.checked}:f)});return}
   if(t.id==='fotowahl'&&t.files[0])return fotoWaehlen(t.files[0]);
   if(t.id==='einlesen'&&t.files[0])t.files[0].text().then(einlesen).catch(()=>fehlerBlatt('Die Datei ließ sich nicht lesen.'))});
@@ -1263,14 +1347,12 @@ async function einlesen(txt){
 }
 
 /* ---------- Zeichnen und Start ---------- */
-// Unter der Statusleiste: Beim Scrollen blendet dort eine Abdeckung ein
-function deckel(){$('#oben').style.opacity=neben?1:Math.min(1,Math.max(0,($('#main').scrollTop-4)/36))}
-$('#main').addEventListener('scroll',deckel,{passive:true});
+$('#main').addEventListener('scroll',statusfarbe,{passive:true});
 function homeNeu(){$('#home').innerHTML=formular('home');$('#home [data-p=tiles]')._h=null}
 function zeigen(){
   navZeigen();
   for(const s of $$('main>section'))s.hidden=s.id!=='v-'+T.tab&&s!==neben;
-  ANSICHT[T.tab]();knopfZeigen();netz();deckel();if(blase&&!blase.b.offsetParent)blaseZu(true);
+  ANSICHT[T.tab]();knopfZeigen();netz();statusfarbe();if(blase&&!blase.b.offsetParent)blaseZu(true);
   if(offen&&!offen.el.isConnected){offen.k.classList.remove('wischt');offen=null}
   if(zug&&!zug.ziel.isConnected)loslassen();
 }
@@ -1285,7 +1367,7 @@ const entwurfMerken=()=>{try{const d=D.home;summe(d)||d.note?localStorage.setIte
 let letzterTag=heute(),REG=null,geprueft=Date.now();
 const wachwerden=()=>{
   if(document.visibilityState!=='visible')return entwurfMerken();
-  versuch=0;senden();
+  versuch=0;senden();himmelZeigen();
   if(REG&&Date.now()-geprueft>3600000){geprueft=Date.now();REG.update().catch(()=>{})}
   if(letzterTag!==heute()){letzterTag=heute();V.m=letzterTag.slice(0,7);V.tag=null;alles()}
 };

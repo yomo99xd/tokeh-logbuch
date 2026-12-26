@@ -28,12 +28,14 @@
   <div id="netz" role="status" hidden></div>
 
   <section id="v-futter" aria-label="Füttern">
+    <div class="oberteil" id="oberteil"><div class="firmament" id="firmament" aria-hidden="true"></div><i class="randoben"></i>
     <header class="hunger">
       <div class="lage"><h1 id="l0">Moment</h1><p id="l1"></p></div>
-      <button type="button" class="kopf" data-a="lecken" aria-label="Kopf des Tokeh, antippen und er streckt die Zunge heraus"><span><svg class="zunge" viewBox="0 0 22 44" aria-hidden="true"><path d="M7 0C7 15 3 23 3 33a8 8 0 0 0 16 0C19 23 15 15 15 0Z" fill="#e8939a"/><path d="M11 2V31" fill="none" stroke="#c46d74" stroke-width="1.600" stroke-linecap="round"/></svg><img src="kopf.webp" width="660" height="638" alt=""></span></button>
+      <button type="button" class="kopf" data-a="rufen" aria-label="Kopf des Tokeh, antippen und er ruft"><span><svg class="zunge" viewBox="0 0 22 44" aria-hidden="true"><path d="M7 0C7 15 3 23 3 33a8 8 0 0 0 16 0C19 23 15 15 15 0Z" fill="#e8939a"/><path d="M11 2V31" fill="none" stroke="#c46d74" stroke-width="1.600" stroke-linecap="round"/></svg><img src="kopf.webp" width="660" height="638" alt=""></span></button>
       <button type="button" class="tafelknopf" data-a="tafel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.800 6.600l1.700 1.700 3-3.200M3.800 13.200l1.700 1.700 3-3.200M12.500 6.800h7.700M12.500 13.400h7.700M4.800 19.600h.01M12.500 19.600h7.700"/></svg>Tafel<b hidden></b></button>
-    </header>
+    </header></div>
     <div class="woche" id="woche"></div>
+    <div class="ringe" id="ringe" role="group" aria-label="Heute"></div>
     <div class="inner" id="hinweise"></div>
     <div class="spalten">
       <div class="inner" id="home"></div>
@@ -65,7 +67,7 @@
 
   <section id="v-tokeh" aria-label="Tokeh" hidden>
     <header class="ganz himmel">
-      <img src="tokeh-ganz.webp" width="1155" height="749" alt="Dein Tokeh von oben: blaugraue Haut mit orangen Punkten, hellblauen Flecken und kleinen Stacheln">
+      <img src="tokeh-ganz.webp" width="1155" height="749" alt="Ein Tokeh von oben: blaugrüne Haut mit orangen Flecken und hellblauen Höckern">
       <button type="button" class="tafelknopf" data-a="tafel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.800 6.600l1.700 1.700 3-3.200M3.800 13.200l1.700 1.700 3-3.200M12.500 6.800h7.700M12.500 13.400h7.700M4.800 19.600h.01M12.500 19.600h7.700"/></svg>Tafel<b hidden></b></button>
       <div class="steckbrief"><h1 data-t="name">Tokeh</h1><button type="button" class="link" data-a="blatt" data-v="profil">Profil ändern</button><p data-t="wer"></p></div>
     </header>
@@ -78,7 +80,7 @@
   </section>
 
   <section id="v-tafel" aria-label="Tafel" hidden>
-    <header class="halter"><button type="button" class="kopf" data-a="lecken" aria-label="Kopf des Tokeh, antippen und er streckt die Zunge heraus"><span><svg class="zunge" viewBox="0 0 22 44" aria-hidden="true"><path d="M7 0C7 15 3 23 3 33a8 8 0 0 0 16 0C19 23 15 15 15 0Z" fill="#e8939a"/><path d="M11 2V31" fill="none" stroke="#c46d74" stroke-width="1.600" stroke-linecap="round"/></svg><img src="kopf.webp" width="660" height="638" alt=""></span></button></header>
+    <header class="halter"><button type="button" class="kopf" data-a="rufen" aria-label="Kopf des Tokeh, antippen und er ruft"><span><svg class="zunge" viewBox="0 0 22 44" aria-hidden="true"><path d="M7 0C7 15 3 23 3 33a8 8 0 0 0 16 0C19 23 15 15 15 0Z" fill="#e8939a"/><path d="M11 2V31" fill="none" stroke="#c46d74" stroke-width="1.600" stroke-linecap="round"/></svg><img src="kopf.webp" width="660" height="638" alt=""></span></button></header>
     <div class="tafel">
       <div class="schreib himmel">
         <header><h1>Tafel</h1><button type="button" class="info" data-a="info" data-x="Tipp ein, was ansteht, und dann, wofür es ist.
