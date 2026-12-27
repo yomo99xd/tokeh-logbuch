@@ -41,6 +41,11 @@ button,label.btn,label.row{position:relative;transition:var(--feder)}button,labe
 /* Futterpunkt: je mehr es gab, desto größer */
 .pt{position:absolute;inset:0;margin:auto;width:var(--g);height:var(--g);border-radius:50%;background:var(--koralle)}
 
+/* Startbild: deckt die App beim Öffnen zu. start.js lässt den Tokeh darin laufen und nimmt es wieder weg. Klappt das nicht, verschwindet es nach
+   neun Sekunden von allein. Solange es da ist, wartet der Kopf auf „Füttern“ oberhalb und schaut danach herein */
+#start{position:fixed;inset:0;z-index:90;overflow:hidden;touch-action:none;background:radial-gradient(78% 52% at 50% 44%,#2f5f96,#1a3b6e 48%,transparent 100%),#0c1d3d;animation:startweg .3s 9s forwards}#start canvas{display:block;width:100%;height:100%}@keyframes startweg{to{opacity:0;visibility:hidden}}
+.startet .hunger .kopf>span,.herein .hunger .kopf>span{will-change:transform}.startet .hunger .kopf>span{transform:translateY(calc(-100% - var(--st)))}.herein .hunger .kopf{animation:none}.herein .hunger .kopf>span{animation:kopfherein .62s cubic-bezier(.3,1.3,.5,1) backwards}@keyframes kopfherein{from{transform:translateY(calc(-100% - var(--st)))}}
+
 /* Gerüst */
 #app{height:100%;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
 /* Zur Seite wischt man die ganze Seite, deshalb überlässt nichts darin diese Richtung dem Browser. Ausnahme: Leisten, die selbst zur Seite scrollen */
@@ -514,4 +519,4 @@ dialog:has([autofocus]){--her:36px} /* hier kommt gleichzeitig die Tastatur */
 @media(prefers-reduced-transparency:reduce){nav{background:#1a3768;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav{background:rgba(24,52,102,.96)}}
 @media(max-width:359px){nav{--mitte:58px;padding-inline:5px}nav button{font-size:12px;letter-spacing:-.02em}.pille{left:5px;width:calc((100% - 10px - var(--mitte))/4)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}.druck{transform:none!important;opacity:.75}}
+@media(prefers-reduced-motion:reduce){#start{display:none}*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}.druck{transform:none!important;opacity:.75}}

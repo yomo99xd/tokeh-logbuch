@@ -2,7 +2,7 @@
    Läuft als installierbare Web-App ohne Server und ohne Konto. Gespeichert wird nur auf dem Gerät (siehe geraet.js):
      log/JJJJ-MM   { e: { <id>: Eintrag | null } }   ein Dokument je Monat, null = gelöscht
      log/tafel     { e: { <id>: Notiz | null } }     die Tafel, Notiz = { k:'tafel', w:'tier'|'kauf'|'tun', n, t, ok, u, f, auto }
-     config/app    { name, sex, born, feeders, dust, tasks, goal, hush, urlaub, arzt, saved, ruf }
+     config/app    { name, sex, born, feeders, dust, tasks, goal, hush, urlaub, arzt, saved, ruf, start }
    Fotos: der Eintrag { k:'moment', img:<id> } zeigt auf das Foto mit dieser Kennung.
    Jede Änderung steht zuerst in S.box und sofort im localStorage, erst danach in der Datenbank.
    So bleibt ein Eintrag auch dann erhalten, wenn iOS die App direkt nach dem Antippen beendet. */
@@ -71,7 +71,7 @@ function arten(l){
   return l;
 }
 const VORGABE={
-  name:'',sex:'',born:'',goal:{},hush:{},urlaub:{},arzt:'',saved:'',ruf:true,
+  name:'',sex:'',born:'',goal:{},hush:{},urlaub:{},arzt:'',saved:'',ruf:true,start:true,
   feeders:Object.keys(KAT).map(id=>({id,on:AN.includes(id)})),
   dust:[{id:'ca',n:'Calcium',s:'Ca',d:1},{id:'d3',n:'Calcium + D3',s:'D3',d:7},{id:'mv',n:'Multivitamin',s:'MV',d:14}],
   tasks:[
@@ -93,6 +93,7 @@ const SYM={
   tokeh:'<path d="M7 21.5c.6-2-2.5-3-2.5-5.9 0-2.4 1.3-4 2.3-6.8C7.9 5.7 9.2 2.5 12 2.5s4.1 3.2 5.2 6.3c1 2.8 2.3 4.4 2.3 6.8 0 2.9-3.1 3.9-2.5 5.9"/><circle class="v" cx="8.7" cy="10.2" r="1.4"/><circle class="v" cx="15.3" cy="10.2" r="1.4"/>',
   haut:'<path d="M12 7c2 0 3 2 3.7 4.200.7 2 1.5 3 1.5 4.6 0 2.3-1.9 3.7-5.2 3.7s-5.2-1.4-5.2-3.7c0-1.600.8-2.6 1.5-4.6C9 9 10 7 12 7Z"/><path d="M4 19.5c-.6-2.8-.6-4.500.4-7.2C6 7.5 7.5 3.2 12 3.2s6 4.3 7.6 9.1c1 2.7 1 4.400.4 7.2" stroke-dasharray="2.2 2.9"/>',
   kot:'<path d="M5.6 18.2c-2-2.2-1.2-5.3 1.3-7.3 2.9-2.4 6.3-5 8.9-3.7 2.8 1.4 2.5 5 .1 7.5-2.9 3-7.8 6.1-10.3 3.5Z"/><path class="v" d="M14.2 7c.5-1.7 2.3-2.7 4-1.9s2.3 2.9 1.4 4.5c-.6 1.1-1.9 1.9-2.9 1.700.6-1.7-.5-3.7-2.5-4.3Z"/>',
+  start:'<rect x="6" y="2.8" width="12" height="18.4" rx="3"/><path class="v" d="M10.3 8.700v6.600l4.900-3.300Z"/>',
   ruf:'<path d="M4 10v4h3l4.5 4V6L7 10H4Z"/><path d="M15 9.3a3.8 3.8 0 0 1 0 5.4M17.7 6.7a7.5 7.5 0 0 1 0 10.6"/>',
   gewicht:'<path d="M5.5 9h13l1.8 11.5H3.7L5.5 9Z"/><path d="M8 9a4 4 0 0 1 8 0M12 9l1.7-2.2"/>',
   laenge:'<rect x="2.5" y="8" width="19" height="8" rx="2"/><path d="M6.5 8v3M10.2 8v4.3M13.8 8v3M17.5 8v4.3"/>',
@@ -153,6 +154,7 @@ function rechne(){
     .sort((a,b)=>a.t<b.t?1:a.t>b.t?-1:a.id<b.id?1:-1);
   TAG=new Map();for(const e of E)TAG.has(e.tag)?TAG.get(e.tag).push(e):TAG.set(e.tag,[e]);
   C={...VORGABE};for(const k of Object.keys(VORGABE))if(c[k]!=null)C[k]=c[k];
+  if(c.start!=null)try{C.start?localStorage.removeItem('tokeh.start'):localStorage.setItem('tokeh.start','0')}catch{} // start.js braucht das, bevor die Datenbank offen ist
   C.feeders=arten(C.feeders);
 }
 function schreibe(ops){S.box.push(...ops);merken();alles();senden()}
@@ -189,12 +191,13 @@ async function senden(){
 }
 // Den Browser bitten, diese Daten nicht von sich aus aufzuräumen
 function dauerhaft(){if(gebeten||!navigator.storage||!navigator.storage.persist)return;gebeten=true;navigator.storage.persist().catch(()=>{})}
+const startbild_=()=>!!(window.STARTBILD&&STARTBILD.an); // deckt es die App noch zu?
 function verbinden(){
   S.db=GERAET.db;S.as=GERAET.fotos;
   const uhr=setTimeout(()=>{if(!S.bereit){S.fehler='lesen';netz()}},5000);
   const abo=(ref,ok,n=0)=>{const ab=ref.onSnapshot(ok,()=>{ab();S.fehler='lesen';netz();setTimeout(()=>abo(ref,ok,n+1),Math.min(60000,1500*2**n))})};
   abo(S.db.doc('config/app'),s=>{if(s.exists){S.cfg=s.data();alles()}});
-  abo(S.db.collection('log'),s=>{S.months=Object.fromEntries(s.docs.map(d=>['log/'+d.id,d.data()]));clearTimeout(uhr);const neu=!S.bereit;S.bereit=true;if(S.fehler==='lesen')S.fehler='';alles();if(neu)kommt(seite_());senden()});
+  abo(S.db.collection('log'),s=>{S.months=Object.fromEntries(s.docs.map(d=>['log/'+d.id,d.data()]));clearTimeout(uhr);const neu=!S.bereit;S.bereit=true;if(S.fehler==='lesen')S.fehler='';alles();if(neu)startbild_()?STARTBILD.bereit():kommt(seite_());senden()});
 }
 
 /* ---------- Gerät: Hinweise zur Installation, Ablage für den Betrieb ohne Netz ---------- */
@@ -354,7 +357,7 @@ function himmelZeigen(){
   setze($('#firmament'),(a>-.8?'<i class="sonne"></i>':'')+(a<-4?STERNE:'')+(a<-1.5?mondGross(mond(ms)):'')+(a>-8?wolke(1)+wolke(2)+wolke(3):''));statusfarbe();
 }
 // Unter der Statusleiste ist es auf „Füttern“ himmelfarben, solange der Himmel zu sehen ist, sonst blau. Das gilt auch, wenn das Gerät die Leiste selbst malt
-function statusfarbe(){const m=$('meta[name=theme-color]'),da=T.tab==='futter',weg=da&&$('#main').scrollTop>$('#oberteil').offsetHeight-10,f=da&&!weg?himmelOben:'#0a1831';if(da)$('#v-futter').classList.toggle('himmelweg',weg);if(m.content!==f)m.content=f}
+function statusfarbe(){const m=$('meta[name=theme-color]'),da=T.tab==='futter',weg=da&&$('#main').scrollTop>$('#oberteil').offsetHeight-10,f=startbild_()?STARTBILD.oben:da&&!weg?himmelOben:'#0a1831';if(da)$('#v-futter').classList.toggle('himmelweg',weg);if(m.content!==f)m.content=f}
 function rufNaechte(){const r=new Map();for(const e of E)if(e.k==='call')r.set(e.tag,(r.get(e.tag)||0)+(e.c||1));return r}
 const echt=e=>e.t.slice(0,10); // Kalendertag, für Messungen und Fotos: Nur Nachtleben zählt bis 5 Uhr zum Abend davor
 function alterIn(k){ // Alter an einem Tag, „“ wenn kein Schlupf eingetragen ist
@@ -737,9 +740,10 @@ const SEITE={
       <div class="btns oben"><button type="button" class="btn hell" data-a="pdf" data-v="urlaub">${ico('zettel')}PDF erstellen</button></div></div><p class="fehler" id="pdf-f" role="alert" hidden style="padding-top:12px"></p>`},
     nach(){const u=urlaub();for(const i of $$('#mehr [data-u]')){const k=i.dataset.u,v=k==='arzt'?C.arzt:u[k];if(document.activeElement!==i&&i.value!==String(v??''))i.value=v??''}vorratHinweis()}},
 
-  einstellungen:{t:'Einstellungen',i:()=>'*Profil:* Name, Geschlecht und Schlupf\n*Futtertiere:* was beim Füttern zur Auswahl steht\n*Bestäubung:* welches Pulver wie oft dran ist\n*Daten sichern:* alles als Datei speichern oder wieder einlesen\n*Ruf beim Antippen:* ein Tipp auf seinen Kopf spielt seinen Ruf ab',h(){const an=C.feeders.filter(f=>f.on&&!f.gone).length;return`<div class="karte himmel zeilen">${
+  einstellungen:{t:'Einstellungen',i:()=>'*Profil:* Name, Geschlecht und Schlupf\n*Futtertiere:* was beim Füttern zur Auswahl steht\n*Bestäubung:* welches Pulver wie oft dran ist\n*Daten sichern:* alles als Datei speichern oder wieder einlesen\n*Ruf beim Antippen:* ein Tipp auf seinen Kopf spielt seinen Ruf ab\n*Startbildschirm:* beim Öffnen läuft dein Tokeh durchs Bild. Ein Tipp überspringt ihn',h(){const an=C.feeders.filter(f=>f.on&&!f.gone).length;return`<div class="karte himmel zeilen">${
     [['profil','tokeh','Profil',[C.name.trim(),{m:'Männchen',w:'Weibchen'}[C.sex],alter()].filter(Boolean).join(', ')||'noch leer'],['tiere','futter','Futtertiere',an?`${an===1?'1 Art':an+' Arten'} zur Auswahl`:'keine gewählt'],['pulver','pulver','Bestäubung und Rhythmus',C.dust.filter(x=>!x.gone).map(x=>x.n).join(', ')],['daten','kiste','Daten sichern',C.saved?`zuletzt gesichert ${vor(C.saved)}`:'noch keine Sicherung gespeichert',sicherungFaellig()]].map(a=>reiheKl('blatt',...a)).join('')}
     <label class="row"><span class="bild">${ico('ruf')}</span><span><b>Ruf beim Antippen</b><small>wenn du seinen Kopf antippst</small></span><span class="schalter"><input type="checkbox" data-ein="ruf"${C.ruf?' checked':''}><i></i></span></label>
+    <label class="row"><span class="bild">${ico('start')}</span><span><b>Startbildschirm</b><small>wenn du die App öffnest</small></span><span class="schalter"><input type="checkbox" data-ein="start"${C.start?' checked':''}><i></i></span></label>
     ${installieren?reiheKl('installieren','','terrarium','App installieren','mit eigenem Symbol und Fenster'):''}</div>`}}
 };
 const mutKnoepfe=(akt)=>`<div class="stimmung">${MUT.map(([t,,i],v)=>`<button type="button" data-a="mut" data-v="${v}"${akt===undefined?'':` aria-pressed="${akt===v}"`}>${ico(i)}<span>${t}</span></button>`).join('')}</div>`;
@@ -1396,6 +1400,8 @@ function start(){
     sw.addEventListener('controllerchange',()=>{if(schonDa)melde('Neue Version geladen',null,null,false,['Neu starten',()=>{entwurfMerken();location.reload()}])});
     ablegen();
   }
+  // Das Startbild gibt die App frei: Jetzt erst kommt die Seite sichtbar herein
+  document.addEventListener('startweg',()=>{statusfarbe();kommt(seite_())});if(!window.STARTBILD){const s=$('#start');if(s)s.remove()}
   zeigen();verbinden();
 }
 start();
