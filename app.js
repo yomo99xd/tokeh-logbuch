@@ -1,11 +1,12 @@
-/* Tokeh-Logbuch, eigenständige Fassung
+/* Gecko-Logbuch (für den Tokeh: Tokeh-Logbuch), eigenständige Fassung
    Läuft als installierbare Web-App ohne Server und ohne Konto. Gespeichert wird nur auf dem Gerät (siehe geraet.js):
      log/JJJJ-MM   { e: { <id>: Eintrag | null } }   ein Dokument je Monat, null = gelöscht
      log/tafel     { e: { <id>: Notiz | null } }     die Tafel, Notiz = { k:'tafel', w:'tier'|'kauf'|'tun', n, t, ok, u, f, auto }
-     config/app    { name, sex, born, feeders, dust, tasks, goal, hush, urlaub, arzt, saved, ruf, start }
+     config/app    { art, name, sex, born, feeders, dust, tasks, goal, hush, urlaub, arzt, saved, ruf, start }
    Fotos: der Eintrag { k:'moment', img:<id> } zeigt auf das Foto mit dieser Kennung.
    Jede Änderung steht zuerst in S.box und sofort im localStorage, erst danach in der Datenbank.
-   So bleibt ein Eintrag auch dann erhalten, wenn iOS die App direkt nach dem Antippen beendet. */
+   So bleibt ein Eintrag auch dann erhalten, wenn iOS die App direkt nach dem Antippen beendet.
+   Welche Geckoart es ist (config/app: art), bestimmt Farben, Bilder, Texte und Vorgaben. Alles dazu steht in arten.js. */
 {
 'use strict';
 
@@ -53,13 +54,14 @@ const tage=n=>n===1?'1 Tag':`${n} Tage`;
 const rhythmus=d=>d<=1?'täglich':d===7?'wöchentlich':`alle ${d} Tage`;
 
 /* ---------- Vorgaben (in der App änderbar) ---------- */
-// Einzahl, Mehrzahl, Feld in tiere.webp, Aufschrift der Kachel (weiche Trennstelle)
+// Einzahl, Mehrzahl, Feld in tiere.webp, Aufschrift der Kachel (weiche Trennstelle), Name in Listen, wenn er anders lautet
 const KAT={
   mittelmeer:['Mittelmeergrille','Mittelmeergrillen',0,'Mittelmeer\u00adgrille'],steppe:['Steppengrille','Steppengrillen',1,'Steppen\u00adgrille'],
   heimchen:['Heimchen','Heimchen',2],kurzfluegel:['Kurzflügelgrille','Kurzflügelgrillen',3,'Kurzflügel\u00adgrille'],
   schabe:['Dubia-Schabe','Dubia-Schaben',4],schoko:['Schokoschabe','Schokoschaben',5,'Schoko\u00adschabe'],
   heuschrecke:['Wanderheuschrecke','Wanderheuschrecken',6,'Wander\u00adheuschrecke'],wueste:['Wüstenheuschrecke','Wüstenheuschrecken',7,'Wüsten\u00adheuschrecke'],
-  zophobas:['Zophobas','Zophobas',8],mehlwurm:['Mehlwurm','Mehlwürmer',9],wachsmade:['Wachsmade','Wachsmaden',10],rosenkaefer:['Rosenkäferlarve','Rosenkäferlarven',11,'Rosenkäfer\u00adlarve']};
+  zophobas:['Zophobas','Zophobas',8],mehlwurm:['Mehlwurm','Mehlwürmer',9],wachsmade:['Wachsmade','Wachsmaden',10],rosenkaefer:['Rosenkäferlarve','Rosenkäferlarven',11,'Rosenkäfer\u00adlarve'],
+  brei:['Portion Fruchtbrei','Portionen Fruchtbrei',13,'Frucht\u00adbrei','Fruchtbrei']}; // zählt in Portionen, nicht als Insekt. Nur bei Arten, die ihn fressen
 const ALT={grille:['Grille','Grillen',1]},EIGEN=12; // „Grille“ gab es bis Dezember 2026 ohne Art, alte Einträge behalten sie
 const AN=['mittelmeer','steppe','heimchen','schabe','heuschrecke'];
 // Gespeicherte Auswahl auf die Arten umstellen und neue Arten neben ihre Verwandten einreihen
@@ -67,11 +69,12 @@ function arten(l){
   l=[...l];
   if(!l.some(f=>f.id==='mittelmeer')){const g=l.findIndex(f=>f.id==='grille'),an=g<0||l[g].on,h=l.find(f=>f.id==='heimchen')||{id:'heimchen',on:true},davor=g<0?0:l.slice(0,g).filter(f=>f.id!=='heimchen').length;
     l=l.filter(f=>f.id!=='grille'&&f.id!=='heimchen');l.splice(davor,0,{id:'mittelmeer',on:an},{id:'steppe',on:an},h,{id:'kurzfluegel',on:false})}
-  const k=Object.keys(KAT);k.forEach((id,i)=>{if(l.some(f=>f.id===id))return;const v=l.findIndex(f=>f.id===k[i-1]);l.splice(v<0?l.length:v+1,0,{id,on:false})});
+  const k=Object.keys(KAT);k.forEach((id,i)=>{if(l.some(f=>f.id===id))return;if(id==='brei'&&gecko().brei)return l.unshift({id,on:true});const v=l.findIndex(f=>f.id===k[i-1]);l.splice(v<0?l.length:v+1,0,{id,on:false})});
   return l;
 }
+const gecko=()=>GECKO.art;
 const VORGABE={
-  name:'',sex:'',born:'',goal:{},hush:{},urlaub:{},arzt:'',saved:'',ruf:true,start:true,
+  art:'',name:'',sex:'',born:'',goal:{},hush:{},urlaub:{},arzt:'',saved:'',ruf:true,start:true,
   feeders:Object.keys(KAT).map(id=>({id,on:AN.includes(id)})),
   dust:[{id:'ca',n:'Calcium',s:'Ca',d:1},{id:'d3',n:'Calcium + D3',s:'D3',d:7},{id:'mv',n:'Multivitamin',s:'MV',d:14}],
   tasks:[
@@ -80,6 +83,13 @@ const VORGABE={
     {id:'scheiben',n:'Scheiben putzen',d:14},
     {id:'regen',n:'Regenanlage, Düsen und Abfluss prüfen',d:30},
     {id:'uvb',n:'UVB-Lampe messen oder tauschen',d:180,note:'Lucky Reptile rät bei der Bright Sun zum Tausch, sobald die UVB-Leistung um mehr als die Hälfte gefallen ist.'}]};
+// Solange nichts geändert ist, kommen Futtertiere und Aufgaben von der Geckoart
+const vorgabe=(a=gecko())=>({...VORGABE,...(a.futter&&{feeders:[...a.futter,...Object.keys(KAT).filter(id=>!a.futter.includes(id))].map(id=>({id,on:a.futter.includes(id)}))}),
+  ...(a.tun&&{tasks:a.tun.map(([id,n,d,note])=>({id,n,d,...(note&&{note})}))})});
+// Der Tokeh ruft laut und oft, die anderen sind nur ab und zu zu hören
+const TON={ruf:{e:'Ruf',m:'Rufe',hat:'Hat gerufen',mal:'gerufen',war:'gerufen hat',kein:'kein Ruf',mit:'Rufen',gern:'er am liebsten ruft',oft:'desto öfter hat er gerufen',frage:'Ruft er nach dem Mond?',bsp:'Ruf mit sechs Silben'},
+  laut:{e:'Laut',m:'Laute',hat:'War zu hören',mal:'zu hören',war:'zu hören war',kein:'nichts zu hören',mit:'Lauten',gern:'er sich am ehesten meldet',oft:'desto öfter war er zu hören',frage:'Meldet er sich nach dem Mond?',bsp:'leises Klicken beim Umsetzen'}};
+const ton=()=>gecko().ruf?TON.ruf:TON.laut;
 const WIE={pinzette:'mit Pinzette',frei:'frei laufend',napf:'im Napf'};
 // Zutrauen, von scheu bis zahm: Knopf, Satz, Symbol
 const MUT=[['Verzogen','Hat sich verzogen','hoehle'],['Neugierig','Hat neugierig geschaut','auge'],['Kam näher','Kam näher','tokeh'],['Aß von der Pinzette','Nahm Futter von der Pinzette','herz']];
@@ -114,6 +124,7 @@ const SYM={
   info:'<circle class="k" cx="12" cy="12" r="9"/><path d="M12 11.300v5.200"/><circle class="v" cx="12" cy="7.700" r="1.250"/>',
   achtung:'<circle cx="12" cy="12" r="9"/><path d="M12 7.3v5.7"/><circle class="v" cx="12" cy="16.5" r="1.2"/>',
   links:'<path d="M15 5l-7 7 7 7"/>',rechts:'<path d="M9 5l7 7-7 7"/>',hoch:'<path d="M12 19V5M6 11l6-6 6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',mehr:'<path d="M12 5v14M5 12h14"/>',weniger:'<path d="M5 12h14"/>',
+  napf:'<path d="M3.500 11.800h17c0 4.700-3.500 7.900-8.500 7.900s-8.500-3.200-8.500-7.900Z"/><path d="M6.300 11.800C6.900 8.900 9 7.200 12 7.200s5.100 1.700 5.700 4.600M9.500 19.700h5"/>',
   weg:'<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>'};
 // Futtertier aus dem Bilderbogen
 const art=n=>`<i class="tb" style="--x:${n%4};--y:${n>>2}" aria-hidden="true"><img src="tiere.webp" width="896" height="896" alt="" decoding="sync" draggable="false"></i>`;
@@ -127,7 +138,7 @@ const ART_={shed:['Häutung','haut'],poop:['Kot','kot'],call:['Ruf','ruf'],mood:
 /* ---------- Speicher ---------- */
 const fotoBild=(id,rest)=>`<img src="${GERAET.fotos.url(id)}" data-foto="${esc(id)}" ${rest}>`;
 const S={months:{},cfg:{},box:[],db:null,as:null,stand:null,bereit:false,fehler:''};
-let E=[],Z=[],ZID=new Set(),TAG=new Map(),C={...VORGABE};
+let E=[],Z=[],ZID=new Set(),TAG=new Map(),C={...VORGABE},artOffen=false; // artOffen: ganz neu hier und noch keine Geckoart gewählt
 const TAFEL='log/tafel';
 const LS='tokeh.box';
 try{const b=JSON.parse(localStorage.getItem(LS)||'[]');if(Array.isArray(b))S.box=b.filter(o=>o&&typeof o.p==='string'&&o.d)}catch{}
@@ -153,7 +164,10 @@ function rechne(){
     for(const k of ZAHLEN)if(x[k]!=null&&typeof x[k]!=='number')x[k]=zahl(x[k]);if(x.k==='moment')x.img=bildId(x.img);return x})
     .sort((a,b)=>a.t<b.t?1:a.t>b.t?-1:a.id<b.id?1:-1);
   TAG=new Map();for(const e of E)TAG.has(e.tag)?TAG.get(e.tag).push(e):TAG.set(e.tag,[e]);
-  C={...VORGABE};for(const k of Object.keys(VORGABE))if(c[k]!=null)C[k]=c[k];
+  // Wer die App schon vor der Auswahl hatte, hat einen Tokeh. Solange nichts gelesen und nichts gewählt ist, bleibt die zuletzt gemerkte Art
+  artOffen=S.bereit&&!ARTEN[c.art]&&!E.length&&!Z.length&&!Object.keys(c).length;
+  const a=ARTEN[c.art]?c.art:S.bereit&&!artOffen?'tokeh':'';if(a){GECKO.merke(a);if(a!==GECKO.id)kleide(a)}
+  C=vorgabe();for(const k of Object.keys(VORGABE))if(c[k]!=null)C[k]=c[k];
   if(c.start!=null)try{C.start?localStorage.removeItem('tokeh.start'):localStorage.setItem('tokeh.start','0')}catch{} // start.js braucht das, bevor die Datenbank offen ist
   C.feeders=arten(C.feeders);
 }
@@ -197,7 +211,7 @@ function verbinden(){
   const uhr=setTimeout(()=>{if(!S.bereit){S.fehler='lesen';netz()}},5000);
   const abo=(ref,ok,n=0)=>{const ab=ref.onSnapshot(ok,()=>{ab();S.fehler='lesen';netz();setTimeout(()=>abo(ref,ok,n+1),Math.min(60000,1500*2**n))})};
   abo(S.db.doc('config/app'),s=>{if(s.exists){S.cfg=s.data();alles()}});
-  abo(S.db.collection('log'),s=>{S.months=Object.fromEntries(s.docs.map(d=>['log/'+d.id,d.data()]));clearTimeout(uhr);const neu=!S.bereit;S.bereit=true;if(S.fehler==='lesen')S.fehler='';alles();if(neu)startbild_()?STARTBILD.bereit():kommt(seite_());senden()});
+  abo(S.db.collection('log'),s=>{S.months=Object.fromEntries(s.docs.map(d=>['log/'+d.id,d.data()]));clearTimeout(uhr);const neu=!S.bereit;S.bereit=true;if(S.fehler==='lesen')S.fehler='';alles();if(neu){startbild_()?STARTBILD.bereit():kommt(seite_());artFragen()}senden()});
 }
 
 /* ---------- Gerät: Hinweise zur Installation, Ablage für den Betrieb ohne Netz ---------- */
@@ -224,12 +238,16 @@ const SICHERN_NACH=30;
 const sicherungFaellig=()=>E.length>=10&&(C.saved?seit(C.saved)>SICHERN_NACH:seit(E[E.length-1].tag)>14);
 
 /* ---------- Auswertung ---------- */
-const tier=id=>{const k=KAT[id]||ALT[id],f=C.feeders.find(f=>f.id===id);return k?{id,n:k[0],p:k[1],art:k[2],kurz:k[3]||k[0]}:{id,n:f&&f.n||'Futtertier',p:f&&f.n||'Futtertiere',art:EIGEN,kurz:f&&f.n||'Futtertier'}};
+const tier=id=>{const k=KAT[id]||ALT[id],f=C.feeders.find(f=>f.id===id);return k?{id,n:k[0],p:k[1],art:k[2],kurz:k[3]||k[0],liste:k[4]||k[1]}:{id,n:f&&f.n||'Futtertier',p:f&&f.n||'Futtertiere',art:EIGEN,kurz:f&&f.n||'Futtertier',liste:f&&f.n||'Futtertiere'}};
 const pulver=id=>C.dust.find(d=>d.id===id)||{id,n:'Pulver',s:'',d:1};
 const futterText=l=>l.map(x=>`${x.n} ${x.n===1?tier(x.f).n:tier(x.f).p}`).join(', ');
 const fest=t=>t.replace(/(\d) /g,'$1\u00a0'); // Zahl und Tier in einer Zeile halten
 const gegeben=e=>summ(e.food,x=>x.n);
 const gefressen=e=>e.eaten==null?gegeben(e):Math.min(e.eaten,gegeben(e));
+// Fruchtbrei zählt extra: wie viele Portionen und wie viele Insekten er davon gefressen hat
+const portionen=e=>summ(e.food,x=>x.f==='brei'?x.n:0),nurBrei=l=>l.length>0&&l.every(x=>x.f==='brei');
+const breiGefressen=e=>{const g=gegeben(e);return g?Math.round(portionen(e)*gefressen(e)/g):0},insekten=e=>gefressen(e)-breiGefressen(e);
+const mengeText=(n,b)=>n?`${n} ${n===1?'Insekt':'Insekten'}${b?' und Brei':''}`:b?'Fruchtbrei':'';
 const letzte=(k,f=()=>true)=>E.find(e=>e.k===k&&f(e));
 const gepudert=id=>{const e=letzte('feed',e=>gefressen(e)>0&&e.dust.includes(id));return e&&e.tag};
 function pulverStand(x){
@@ -280,13 +298,13 @@ function titel(e){switch(e.k){
   case'feed':{const g=gegeben(e),f=gefressen(e),t=futterText(e.food)||'Fütterung';return f===0?t+', nichts gefressen':f<g?`${t}, ${f} gefressen`:t}
   case'weight':return de(e.g)+' g';case'length':return de(e.cm)+' cm lang';
   case'climate':return klimaText(e).join('; ')||[e.warm!=null&&de(e.warm)+' °C warm',e.cool!=null&&de(e.cool)+' °C kühl',e.hum!=null&&de(e.hum)+' % Feuchte'].filter(Boolean).join(', ');
-  case'call':return e.c>1?`${e.c}-mal gerufen`:'Hat gerufen';
+  case'call':return e.c>1?`${e.c}-mal ${ton().mal}`:ton().hat;
   case'mood':return(MUT[e.v]||MUT[1])[1];
   case'moment':return e.n||(e.img?'Foto':'Meilenstein');
   case'task':return e.name||'Aufgabe';
-  case'stock':return e.set!=null?`${tier(e.f).p} gezählt: ${e.set}`:`${e.add} ${tier(e.f).p} nachgekauft`;
+  case'stock':return e.set!=null?`${tier(e.f).liste} gezählt: ${e.set}`:`${e.add} ${tier(e.f).p} nachgekauft`;
   default:return ART_[e.k][0]}}
-function unter(e){return e.k==='feed'?[e.dust.length?und(e.dust.map(i=>pulver(i).n)):'unbestäubt',WIE[e.via]].filter(Boolean).join(', '):{task:'Aufgabe erledigt',weight:'Gewicht',length:'Gesamtlänge',climate:'Klima',stock:'Vorrat',mood:'Zutrauen',moment:e.img?(e.n?'Foto':''):'Meilenstein'}[e.k]||''}
+function unter(e){return e.k==='feed'?[e.dust.length?und(e.dust.map(i=>pulver(i).n)):nurBrei(e.food)?'':'unbestäubt',WIE[e.via]].filter(Boolean).join(', '):{task:'Aufgabe erledigt',weight:'Gewicht',length:'Gesamtlänge',climate:'Klima',stock:'Vorrat',mood:'Zutrauen',moment:e.img?(e.n?'Foto':''):'Meilenstein'}[e.k]||''}
 const zeile=e=>{const kl=e.k==='climate'?klimaText(e):[];return`<button type="button" class="row${e.id===F_.eintrag?' frisch':''}" data-a="bearbeiten" data-id="${esc(e.id)}"><span class="bild${e.k==='feed'?' tier':''}">${e.k==='feed'?art(e.food[0]?tier(e.food[0].f).art:EIGEN):e.k==='moment'&&e.img?`${fotoBild(e.img,'alt=""')}`:ico(e.k==='mood'?(MUT[e.v]||MUT[1])[2]:e.k==='moment'?'fahne':ART_[e.k][1])}</span><span><b>${esc(kl.length>1?'Klima':fest(titel(e)))}</b>${kl.length>1?`<small>${kl.map(x=>esc(fest(x))).join('<br>')}</small>`:unter(e)?`<small>${esc(unter(e))}</small>`:''}${e.note?`<small class="no">${esc(e.note)}</small>`:''}</span><time datetime="${esc(e.t)}">${esc(uhr(e.t))}</time></button>`};
 
 /* ---------- Frühwarnung: nur Auffälliges in den eigenen Einträgen, keine Diagnose ---------- */
@@ -301,7 +319,7 @@ function hinweise(){
   else if(f.length>=10){const a=rest(f.slice(0,4)),b=rest(f.slice(4,18));if(a>=.3&&a-b>=.2)l.push({id:'rest',i:'futter',t:'Er lässt mehr liegen als sonst',x:`Bei den letzten vier Fütterungen blieben ${Math.round(a*100)} % übrig, davor waren es ${Math.round(b*100)} %.`})}
   const g=E.filter(e=>e.k==='weight'&&e.g>0);
   if(g.length>1){const m=g.slice(1).filter(e=>nr(g[0].tag)-nr(e.tag)<=180).reduce((a,e)=>!a||e.g>a.g?e:a,null);if(m&&g[0].g<=m.g*.95)l.push({id:'gewicht',i:'gewicht',t:`${Math.round((1-g[0].g/m.g)*100)} % leichter als am ${kurz(echt(m))}`,x:`Damals waren es ${de(m.g)} g, am ${kurz(echt(g[0]))} noch ${de(g[0].g)} g. Wieg ihn am besten noch einmal, möglichst zur gleichen Tageszeit.`})}
-  for(const x of C.dust)if(!x.gone&&x.d>1){const n=tageVon(f.filter(e=>gefressen(e)>0&&e.dust.includes(x.id)&&seit(e.tag)<2*x.d)).length;if(n>=4)l.push({id:'pulver'+x.id,i:'pulver',t:`${x.n} öfter als eingestellt`,x:`In den letzten ${2*x.d} Tagen gab es das an ${n} Tagen, eingestellt ist ${rhythmus(x.d)}. Den Rhythmus änderst du unter Tokeh, Einstellungen.`})}
+  for(const x of C.dust)if(!x.gone&&x.d>1){const n=tageVon(f.filter(e=>gefressen(e)>0&&e.dust.includes(x.id)&&seit(e.tag)<2*x.d)).length;if(n>=4)l.push({id:'pulver'+x.id,i:'pulver',t:`${x.n} öfter als eingestellt`,x:`In den letzten ${2*x.d} Tagen gab es das an ${n} Tagen, eingestellt ist ${rhythmus(x.d)}. Den Rhythmus änderst du unter ${gecko().reiter}, Einstellungen.`})}
   const k=tageVon(E.filter(e=>e.k==='poop'));if(k.length>=5){const a=abstand(k),s=seit(k[0]);if(s>=Math.max(7,a*3))l.push({id:'kot',i:'kot',t:`Seit ${s} Tagen kein Kot eingetragen`,x:`Sonst trägst du ihn etwa ${a===1?'jeden Tag':`alle ${a} Tage`} ein.`})}
   const n=HOEHEN.flatMap(([h,,wo])=>[h+'t',h+'h'].map(k=>({k,wo,...messwert(k)}))).filter(x=>x.zu&&seit(x.tag)<=2);
   if(n.length)l.push({id:'klima'+n.map(x=>x.k).join(''),i:'klima',t:n.length>1?`Klima: ${n.length} Werte neben dem Ziel`:`${gross(n[0].wo)} ${n[0].zu}: ${n[0].text}`,
@@ -346,7 +364,7 @@ const wolke=n=>`<svg class="wolke w${n}" viewBox="0 0 70 42"><linearGradient id=
 function mondGross(w){ // beleuchtete Seite wie bei mondBild, dazu ein Hof und die dunklen Flecken
   const zu=w<=180,a=zu?w:360-w,c=Math.cos(a*Math.PI/180),r=21,form=`transform="${zu?'rotate(20)':'rotate(-20) scale(-1 1)'}" d="M0-${r}A${r} ${r} 0 0 1 0 ${r}A${(Math.abs(c)*r).toFixed(2)} ${r} 0 0 ${c>0?0:1} 0-${r}Z"`;
   return`<svg class="mondgross" viewBox="-44 -44 88 88"><circle class="hof" r="43"/><circle class="hof" r="31"/><circle class="schatten" r="${r}"/>${a>6?`<clipPath id="mondlicht"><path ${form}/></clipPath><path class="licht" ${form}/><g class="flecken" clip-path="url(#mondlicht)"><circle cx="-6" cy="-7" r="5.500"/><circle cx="4" cy="-10" r="3.500"/><circle cx="9" cy="-2" r="3.200"/><circle cx="-10" cy="3" r="5"/><circle cx="0" cy="9" r="2.600"/><circle cx="7" cy="7" r="1.700"/></g>`:''}</svg>`}
-let himmelOben='#0a1831'; // Farbe des Himmels ganz oben
+let himmelOben=gecko().grund; // Farbe des Himmels ganz oben
 function himmelZeigen(){
   const ms=Date.now(),{hoch:a,mittag,frueh}=sonne(ms),z=(v,u=0,b=1)=>Math.min(b,Math.max(u,v)),m=$('#main').style;let i=1;while(i<LUFT.length-1&&LUFT[i][0]<a)i++;
   const u=LUFT[i-1],v=LUFT[i],t=z((a-u[0])/(v[0]-u[0]||1)),f=n=>[16,8,0].map(s=>Math.round((u[n]>>s&255)*(1-t)+(v[n]>>s&255)*t)).join(' '),p=(1-z(a/mittag))*(frueh?-1:1);
@@ -356,8 +374,8 @@ function himmelZeigen(){
     x:(18+12*p).toFixed(1)+'%',y:Math.round(41+24*Math.abs(p)**1.7)+'px',sterne:z((-a-4)/6).toFixed(2),mond:z((-a-1.5)/4).toFixed(2),wolken:z((a+8)/9).toFixed(2)}))m.setProperty('--'+k,x);
   setze($('#firmament'),(a>-.8?'<i class="sonne"></i>':'')+(a<-4?STERNE:'')+(a<-1.5?mondGross(mond(ms)):'')+(a>-8?wolke(1)+wolke(2)+wolke(3):''));statusfarbe();
 }
-// Unter der Statusleiste ist es auf „Füttern“ himmelfarben, solange der Himmel zu sehen ist, sonst blau. Das gilt auch, wenn das Gerät die Leiste selbst malt
-function statusfarbe(){const m=$('meta[name=theme-color]'),da=T.tab==='futter',weg=da&&$('#main').scrollTop>$('#oberteil').offsetHeight-10,f=startbild_()?STARTBILD.oben:da&&!weg?himmelOben:'#0a1831';if(da)$('#v-futter').classList.toggle('himmelweg',weg);if(m.content!==f)m.content=f}
+// Unter der Statusleiste ist es auf „Füttern“ himmelfarben, solange der Himmel zu sehen ist, sonst in der Farbe der Seite. Das gilt auch, wenn das Gerät die Leiste selbst malt
+function statusfarbe(){const m=$('meta[name=theme-color]'),da=T.tab==='futter',weg=da&&$('#main').scrollTop>$('#oberteil').offsetHeight-10,f=startbild_()?STARTBILD.oben:da&&!weg?himmelOben:gecko().grund;if(da)$('#v-futter').classList.toggle('himmelweg',weg);if(m.content!==f)m.content=f}
 function rufNaechte(){const r=new Map();for(const e of E)if(e.k==='call')r.set(e.tag,(r.get(e.tag)||0)+(e.c||1));return r}
 const echt=e=>e.t.slice(0,10); // Kalendertag, für Messungen und Fotos: Nur Nachtleben zählt bis 5 Uhr zum Abend davor
 function alterIn(k){ // Alter an einem Tag, „“ wenn kein Schlupf eingetragen ist
@@ -376,7 +394,7 @@ const blatt=$('#blatt');
 
 /* ---------- Eingabe einer Fütterung ---------- */
 const taeglich=()=>C.dust.filter(x=>!x.gone&&x.d<=1).map(x=>x.id);
-const staub=d=>d.dust||taeglich();
+const staub=d=>d.dust||(nurBrei(liste_(d))?[]:taeglich()); // Fertigbrei braucht kein Pulver, wer trotzdem welches gibt, tippt es an
 const summe=d=>Object.values(d.food).reduce((a,b)=>a+b,0);
 const gefr=d=>{const t=summe(d);return d.ate==='none'?0:d.ate==='part'?Math.min(d.part==null?Math.floor(t/2):d.part,t):t};
 const auswahl=d=>[...C.feeders.filter(f=>(f.on&&!f.gone)||d.food[f.id]).map(f=>f.id),...Object.keys(d.food).filter(id=>d.food[id]&&!C.feeders.some(f=>f.id===id))].map(tier);
@@ -404,7 +422,7 @@ function formBauen(n){const w=$(`[data-form="${n}"]`);if(!w)return;const d=D[n],
   formZeigen(n);
   if(frisch){const a=$('[aria-pressed=true]',k);if(a&&a.offsetLeft+a.offsetWidth>k.clientWidth)k.scrollLeft=a.offsetLeft-k.clientWidth/2+a.offsetWidth/2}
 }
-const mitPulver=d=>{const s=staub(d);return s.length?'mit '+und(s.map(i=>pulver(i).n)):'unbestäubt'};
+const mitPulver=d=>{const s=staub(d);return s.length?'mit '+und(s.map(i=>pulver(i).n)):nurBrei(liste_(d))?'ohne Pulver':'unbestäubt'};
 function formZeigen(n){const w=$(`[data-form="${n}"]`);if(!w)return;const d=D[n],cur=aktuell(d),st=staub(d),z=d.food[cur]||0,ges=summe(d),q=p=>$(`[data-p=${p}]`,w);
   for(const b of $$('.tile',w)){const v=b.dataset.v,k=d.food[v]||0;b.setAttribute('aria-pressed',v===cur);b.classList.toggle('has',k>0);const m=$('.zahl',b);m.hidden=!k;m.textContent=k;b.setAttribute('aria-label',`${tier(v).n}${k?', '+k+' ausgewählt':''}, antippen für eins mehr`)}
   if(cur)q('wv').textContent=`Wie viele ${tier(cur).p}?`;
@@ -419,8 +437,8 @@ function formZeigen(n){const w=$(`[data-form="${n}"]`);if(!w)return;const d=D[n]
   if(n!=='home')return;
   const c=q('cta'),alt=wieder_(d),zt=zielTag(d),fuer=zt===heute()?'':` für ${seit(zt)===1?'gestern':tagName(zt)}`;
   c.disabled=!ges&&!alt;c.classList.toggle('wieder',!ges&&!!alt);
-  const was=ges?futterText(liste_(d)):alt?futterText(alt.food):'',app=d.ate==='none'?', nichts gefressen':d.ate==='part'&&ges?`, ${gefr(d)} gefressen`:'';
-  setze(c,was?`<span>${alt?'Wie zuletzt: ':''}${esc(fest(was))}${alt?'':' eintragen'}</span><small>${esc(mitPulver(d)+app+fuer)}${alt?' eintragen':''}</small>`:'<span>Tier oder Zahl antippen, dann hier eintragen</span>');
+  const was=ges?futterText(liste_(d)):alt?futterText(alt.food):'',ohne=!ges&&alt&&nurBrei(alt.food)&&!d.dust,app=d.ate==='none'?', nichts gefressen':d.ate==='part'&&ges?`, ${gefr(d)} gefressen`:'';
+  setze(c,was?`<span>${alt?'Wie zuletzt: ':''}${esc(fest(was))}${alt?'':' eintragen'}</span><small>${esc((ohne?'ohne Pulver':mitPulver(d))+app+fuer)}${alt?' eintragen':''}</small>`:'<span>Tier oder Zahl antippen, dann hier eintragen</span>');
   wocheZeigen();
 }
 function satzZuEintrag(d){return{k:'feed',t:zeitOk(d.when)?d.when.slice(0,16):jetzt(),food:liste_(d),eaten:gefr(d),dust:[...staub(d)],via:d.via||null,note:(d.note||'').trim()||null}}
@@ -435,9 +453,9 @@ function lecken(){const z=$(`#v-${T.tab} .zunge`);if(!z)return;
 // Steht das iPhone auf lautlos, bleibt es still, und laufende Musik spielt weiter.
 const SILBEN=[.06,.16,.28,.38,.5,.62,.74,.86,.98,1.12];
 let ruf_=null,ruft=null;
-const rufLaden=()=>ruf_=ruf_||fetch('ruf.wav').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>ruf_=null);
+const rufLaden=()=>ruf_=ruf_||gecko().ruf&&fetch('ruf.wav').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>ruf_=null);
 async function rufen(b){
-  const K=window.AudioContext||window.webkitAudioContext;if(ruft||M.an)return;if(!C.ruf||!K)return lecken();
+  const K=window.AudioContext||window.webkitAudioContext;if(ruft||M.an)return;if(!gecko().ruf||!C.ruf||!K)return lecken();
   const c=ruft=new K(),ende=()=>{if(ruft!==c)return;ruft=null;c.close().catch(()=>{});if(!M.an)lecken()};
   try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}
   try{c.resume().catch(()=>{}); // muss gleich beim Tippen geschehen, sonst lässt iOS keinen Ton zu
@@ -453,14 +471,14 @@ async function rufen(b){
 $$('.kopf').forEach(k=>k.addEventListener('pointerdown',rufLaden,{passive:true}));
 function kopfZeigen(){
   if(M.an)return; // erst nach dem Schlucken steht dort „Satt“
-  const h=heute(),l=letzte('feed',e=>gefressen(e)>0),he=(TAG.get(h)||[]).filter(e=>e.k==='feed'),satt=!!l&&l.tag===h,n=summ(he,gefressen);
+  const h=heute(),l=letzte('feed',e=>gefressen(e)>0),he=(TAG.get(h)||[]).filter(e=>e.k==='feed'),satt=!!l&&l.tag===h;
   $('#l0').textContent=!S.bereit?'Moment':satt?'Satt':he.length?'Mag nicht':'Hunger?';
-  $('#l1').textContent=!S.bereit?'lädt':satt?`${n} ${n===1?'Insekt':'Insekten'}, ${uhr(l.t)}`:he.length?'ließ alles liegen':l?`zuletzt ${vor(l.tag)}`:'noch kein Futter';
+  $('#l1').textContent=!S.bereit?'lädt':satt?`${mengeText(summ(he,insekten),summ(he,breiGefressen))}, ${uhr(l.t)}`:he.length?'ließ alles liegen':l?`zuletzt ${vor(l.tag)}`:'noch kein Futter';
 }
 // Die eingetragenen Tiere fliegen ihm von unten vor die Nase, er holt sie einzeln mit der Zunge und leckt sich danach das Maul
 async function schnapp(start=[]){
   M.an=true;$('#main').scrollTop=0;
-  const k=$('#v-futter .kopf'),z=$('.zunge',k),bild=$('img',k),r=bild.getBoundingClientRect(),X=r.left+r.width*.304-29,Y=r.bottom-29,vorn=Y+r.width*.12,n=Math.min(6,start.length),takt=150;
+  const k=$('#v-futter .kopf'),z=$('.zunge',k),bild=$('img',k),r=bild.getBoundingClientRect(),X=r.left+r.width*gecko().maul-29,Y=r.bottom-29,vorn=Y+r.width*.12,n=Math.min(6,start.length),takt=150;
   if(!n||!bild.animate){M.an=false;kopfZeigen();lecken();return}
   z.classList.remove('los');
   start.slice(0,6).forEach((s,i)=>{const f=document.createElement('div');f.className='fliegt';f.innerHTML=art(s.art);document.body.append(f);
@@ -476,29 +494,31 @@ async function schnapp(start=[]){
 
 /* ---------- Rumpf am Ende der Seite ---------- */
 // Er wedelt, sobald er ins Bild kommt, und noch einmal bei jedem Tipp
-function wedeln(){const s=$('.schwanz');if(RUHE.matches||!s.animate)return;if(s._a)s._a.cancel();
-  s._a=s.animate([0,4,-3.4,2.6,-1.6,.7,0].map(w=>({transform:`rotate(${w}deg)`})),{duration:1700,easing:'ease-in-out'})}
+// Ohne eigenes Bild für den Schwanz schwingt der ganze Rumpf ein wenig mit
+function wedeln(){const mit=gecko().schwanz,s=$(mit?'.schwanz':'.rumpf span');if(RUHE.matches||!s.animate)return;if(s._a)s._a.cancel();
+  s._a=s.animate([0,4,-3.4,2.6,-1.6,.7,0].map(w=>({transform:`rotate(${mit?w:w*.42}deg)`})),{duration:1700,easing:'ease-in-out'})}
 if(window.IntersectionObserver)new IntersectionObserver(l=>{if(l.some(e=>e.isIntersecting))wedeln()},{threshold:.7}).observe($('.rumpf'));
 
 /* ---------- Ansicht: Füttern ---------- */
-function tagSumme(k){const l=(TAG.get(k)||[]).filter(e=>e.k==='feed'),s=new Set();let g=0,f=0;for(const e of l){g+=gegeben(e);f+=gefressen(e);if(gefressen(e)>0)e.dust.forEach(x=>s.add(x))}
-  return{l,g,f,staub:C.dust.filter(x=>s.has(x.id)&&x.d>1).map(x=>x.s||x.n.slice(0,2)),text:l.length?l.map(titel).join('; ')+(s.size?', bestäubt mit '+und([...s].map(i=>pulver(i).n)):''):'keine Fütterung'}}
-const wert_=(s,vor_,neu_)=>{const n=s.f+vor_,g=s.g+vor_;return`<span class="wert_${!g?' nix':!n?' no':''}${vor_?' vor':''}${neu_?' neu':''}">${g?punkt(22+Math.min(g,8)*1.7)+`<span>${n}</span>`:''}</span>`};
+function tagSumme(k){const l=(TAG.get(k)||[]).filter(e=>e.k==='feed'),s=new Set();let g=0,f=0,p=0,b=0;for(const e of l){g+=gegeben(e)-portionen(e);f+=insekten(e);p+=portionen(e);b+=breiGefressen(e);if(gefressen(e)>0)e.dust.forEach(x=>s.add(x))}
+  return{l,g,f,p,b,staub:[...C.dust.filter(x=>s.has(x.id)&&x.d>1).map(x=>x.s||x.n.slice(0,2)),...(p&&g?['Brei']:[])],text:l.length?l.map(titel).join('; ')+(s.size?', bestäubt mit '+und([...s].map(i=>pulver(i).n)):''):'keine Fütterung'}}
+// Im Punkt steht, wie viele Insekten es waren. Gab es nur Brei, steht dort eine Schale
+const wert_=(s,vor_,brei_,neu_)=>{const n=s.f+vor_,g=s.g+vor_,p=s.p+brei_,leer=g?!n:!(s.b+brei_);return`<span class="wert_${!g&&!p?' nix':leer?' no':''}${vor_||brei_?' vor':''}${neu_?' neu':''}">${g?punkt(22+Math.min(g,8)*1.7)+`<span>${n}</span>`:p?punkt(29)+`<span>${ico('napf')}</span>`:''}</span>`};
 let neu={tag:''};
 function wocheZeigen(){
-  const h=heute(),geplant=summe(D.home),ziel=zielTag(D.home);
+  const h=heute(),portion=D.home.food.brei||0,geplant=summe(D.home)-portion,ziel=zielTag(D.home);
   setze($('#woche'),Array.from({length:7},(_,i)=>{
     const k=plus(h,i-6),s=tagSumme(k),heut=i===6,w=datum(k).getDay();
-    return`<button type="button" class="tag${heut?' heute':''}" style="--i:${i}" data-a="tag" data-v="${k}" aria-label="${heut?'Heute':WTL[w]+', '+kurz(k)}: ${esc(s.text)}"><span>${heut?'Heute':WT[w]}</span>${wert_(s,k===ziel?geplant:0,k===neu.tag)}<small>${esc(s.staub.slice(0,2).join(' '))}</small></button>`}).join(''));
+    return`<button type="button" class="tag${heut?' heute':''}" style="--i:${i}" data-a="tag" data-v="${k}" aria-label="${heut?'Heute':WTL[w]+', '+kurz(k)}: ${esc(s.text)}"><span>${heut?'Heute':WT[w]}</span>${wert_(s,k===ziel?geplant:0,k===ziel?portion:0,k===neu.tag)}<small>${esc(s.staub.slice(0,2).join(' '))}</small></button>`}).join(''));
 }
 // Drei Ringe für heute. Geschlossen heißt: erledigt. Das Gerüst bleibt stehen, damit die Ringe von einem Stand zum nächsten wachsen
 const RINGE=[['futter','Futter'],['klima','Klima'],['aufgaben','Aufgaben']];
 function ringStand(){ // je Ring: wie voll (0 bis 1), was darunter steht, ob es drängt, ob er blass ist
-  const l=letzte('feed',e=>gefressen(e)>0),he=(TAG.get(heute())||[]).filter(e=>e.k==='feed'),n=summ(he,gefressen),alle=gewohnt().alle,r=l?alle-seit(l.tag):0;
+  const l=letzte('feed',e=>gefressen(e)>0),he=(TAG.get(heute())||[]).filter(e=>e.k==='feed'),n=summ(he,insekten),br=summ(he,breiGefressen),alle=gewohnt().alle,r=l?alle-seit(l.tag):0;
   const w=KLIMA.map(messwert).filter(Boolean),z=w.filter(x=>x.lage),d=w.filter(x=>x.zu),t=w.map(x=>x.tag).sort().pop(),alt=t&&seit(t)>7;
   const a=C.tasks.filter(a=>!a.gone).map(aufgabeStand),o=a.filter(x=>x.due).length,nie=a.filter(x=>x.rest===1e6).length;
   if(!S.bereit)return[[0,'lädt'],[0,'lädt'],[0,'lädt']];
-  return[n?[1,n===1?'1 Insekt':n+' Insekten']:he.length?[0,'mag nicht']:!l?[0,'noch nichts']:r>0?[Math.min(1,r/alle),r>1?`in ${r} Tagen`:'morgen dran']:[0,'heute dran',1],
+  return[n?[1,br?`${n} + Brei`:mengeText(n)]:br?[1,'Fruchtbrei']:he.length?[0,'mag nicht']:!l?[0,'noch nichts']:r>0?[Math.min(1,r/alle),r>1?`in ${r} Tagen`:'morgen dran']:[0,'heute dran',1],
     !w.length?[0,'noch offen']:!z.length?[Math.max(.04,1-seit(t)/7),vor(t),0,alt]:[1-d.length/z.length,alt?vor(t):!d.length?'alles im Ziel':d.length>1?d.length+' daneben':d[0].zu,!alt&&d.length,alt],
     !a.length||nie===a.length?[0,a.length?'noch offen':'keine']:[1-o/a.length,o?o+' offen':nie?'nichts fällig':'alles erledigt',o]];
 }
@@ -515,13 +535,13 @@ const monatName=vm=>{const[y,m]=vm.split('-').map(Number);return`${MOL[m-1]}${y=
 function monatHtml(vm){ // die Tage eines Monats, vorn mit Lücken bis zum richtigen Wochentag
   const[y,m]=vm.split('-').map(Number),h=heute(),r=V.art==='rufe'&&rufNaechte();
   return'<span></span>'.repeat((new Date(y,m-1,1,12).getDay()+6)%7)+Array.from({length:new Date(y,m,0).getDate()},(_,i)=>{const k=`${vm}-${p2(i+1)}`,kopf=c=>`<button type="button" style="--i:${i}" data-a="kaltag" data-v="${k}" class="${k===h?'heute':''}${c}" aria-pressed="${V.tag===k}"`;
-    if(r){const n=r.get(k)||0;return`${kopf(n?' ja':'')}${k>h?' disabled':''} aria-label="${i+1}. ${MOL[m-1]}: ${n?`${n}-mal gerufen`:'kein Ruf'}, ${mondName(k)}"><span class="d">${i+1}</span>${mondBild(mond(nacht(k)))}<small>${n||''}</small></button>`}
+    if(r){const n=r.get(k)||0;return`${kopf(n?' ja':'')}${k>h?' disabled':''} aria-label="${i+1}. ${MOL[m-1]}: ${n?`${n}-mal ${ton().mal}`:ton().kein}, ${mondName(k)}"><span class="d">${i+1}</span>${mondBild(mond(nacht(k)))}<small>${n||''}</small></button>`}
     const s=tagSumme(k);
-    return`${kopf('')}${k>h?' disabled':''} aria-label="${i+1}. ${MOL[m-1]}: ${esc(s.text)}"><span class="d">${i+1}</span><span class="m${s.g&&!s.f?' no':''}">${s.g?punkt(19+Math.min(s.g,8)*1.15)+`<span>${s.f||0}</span>`:''}</span><small>${esc(s.staub.slice(0,2).join(' '))}</small></button>`}).join('');
+    return`${kopf('')}${k>h?' disabled':''} aria-label="${i+1}. ${MOL[m-1]}: ${esc(s.text)}"><span class="d">${i+1}</span><span class="m${(s.g?!s.f:s.p&&!s.b)?' no':''}">${s.g?punkt(19+Math.min(s.g,8)*1.15)+`<span>${s.f||0}</span>`:s.p?punkt(24)+`<span>${ico('napf')}</span>`:''}</span><small>${esc(s.staub.slice(0,2).join(' '))}</small></button>`}).join('');
 }
 const ANSICHT={
   futter(){himmelZeigen();kopfZeigen();formBauen('home');wocheZeigen();ringeZeigen();
-    const w=hinweise();setze($('#hinweise'),w.length?`<button type="button" class="warn" data-a="blatt" data-v="hinweise">${ico('achtung')}<span>${esc(w[0].t)}${w.length>1?` und ${w.length-1} ${w.length===2?'weiterer Hinweis':'weitere Hinweise'}`:''}</span>${ico('rechts')}</button>`:S.bereit&&!E.length&&!Z.length?`<button type="button" class="warn mit" data-a="blatt" data-v="daten">${ico('kiste')}<span>Schon Einträge? Hier liest du deine Sicherung ein.</span>${ico('rechts')}</button>`:'');
+    const w=hinweise();setze($('#hinweise'),w.length?`<button type="button" class="warn" data-a="blatt" data-v="hinweise">${ico('achtung')}<span>${esc(w[0].t)}${w.length>1?` und ${w.length-1} ${w.length===2?'weiterer Hinweis':'weitere Hinweise'}`:''}</span>${ico('rechts')}</button>`:S.bereit&&!E.length&&!Z.length?`${artOffen?`<button type="button" class="warn" data-a="blatt" data-v="art">${ico('tokeh')}<span>Welche Geckoart hast du? Damit ändern sich Farben und Bilder.</span>${ico('rechts')}</button>`:''}<button type="button" class="warn mit" data-a="blatt" data-v="daten">${ico('kiste')}<span>Schon Einträge? Hier liest du deine Sicherung ein.</span>${ico('rechts')}</button>`:'');
     const l=E.slice(0,5);setze($('#neu'),l.length?l.map(e=>zeile(e).replace('</time>',seit(e.tag)?`<br>${esc(seit(e.tag)===1?'gestern':kurz(['weight','length','moment'].includes(e.k)?echt(e):e.tag))}</time>`:'</time>')).join(''):`<p class="mute leer">${S.bereit?'Noch nichts eingetragen. Tipp oben ein Futtertier an, dann auf den großen Knopf.':'Einträge werden geladen.'}</p>`)},
 
   verlauf(){
@@ -531,11 +551,11 @@ const ANSICHT={
     setze($('#kal'),monatHtml(V.m));
     const kz=C.dust.filter(x=>!x.gone&&x.d>1&&x.s).map(x=>`${x.s}\u00a0=\u00a0${x.n}`);
     let voll='';if(nachts)for(let i=0;i<31&&!voll;i++)if(mondWechsel(plus(h,i))==='Vollmond')voll=i?`Nächster Vollmond: ${kurz(plus(h,i))}`:'Heute Nacht ist Vollmond.';
-    gleitend($('#kalart'),()=>setze($('#kalart'),seg('kalart',V.art,[['futter','Futter'],['rufe','Rufe und Mond']])+info('Kalender',nachts?'Die Zahl unter dem Mond zeigt, wie oft er in der Nacht gerufen hat.\nEinen Ruf trägst du unter „Füttern“ mit einem Tipp auf „Ruf“ ein.\nWisch zur Seite, um den Monat zu wechseln.':
-      `Die Zahl im Punkt zeigt, wie viele Insekten er gefressen hat.${kz.length?` Darunter steht das Pulver: ${kz.join(', ')}.`:''}\nBis ${WECHSEL} Uhr früh zählt alles zum Abend davor.\nTipp auf einen Tag, um ihn anzusehen oder etwas nachzutragen. Wisch zur Seite, um den Monat zu wechseln.\nIn der Liste darunter löschst du einen Eintrag, indem du ihn nach links ziehst und auf „Löschen“ tippst.`)));
+    gleitend($('#kalart'),()=>setze($('#kalart'),(gecko().tags?'<h2>Futter im Kalender</h2>':seg('kalart',V.art,[['futter','Futter'],['rufe',ton().m+' und Mond']]))+info('Kalender',nachts?`Die Zahl unter dem Mond zeigt, wie oft er in der Nacht ${ton().war}.\nEinen ${ton().e} trägst du unter „Füttern“ mit einem Tipp auf „${ton().e}“ ein.\nWisch zur Seite, um den Monat zu wechseln.`:
+      `Die Zahl im Punkt zeigt, wie viele Insekten er gefressen hat.${gecko().brei?' Eine Schale heißt: Es gab nur Fruchtbrei.':''}${kz.length?` Darunter steht das Pulver: ${kz.join(', ')}.`:''}\nBis ${WECHSEL} Uhr früh zählt alles zum Abend davor.\nTipp auf einen Tag, um ihn anzusehen oder etwas nachzutragen. Wisch zur Seite, um den Monat zu wechseln.\nIn der Liste darunter löschst du einen Eintrag, indem du ihn nach links ziehst und auf „Löschen“ tippst.`)));
     $('#legende').textContent=voll;
     setze($('#muster'),nachts?rufMuster(r):'');
-    setze($('#filter'),FILTER.map(([v,t])=>`<button type="button" data-a="filter" data-v="${v}" aria-pressed="${V.f===v&&!V.tag}">${t}</button>`).join(''));
+    setze($('#filter'),FILTER.map(([v,t])=>`<button type="button" data-a="filter" data-v="${v}" aria-pressed="${V.f===v&&!V.tag}">${v==='call'?ton().m:t}</button>`).join(''));
     listeZeigen()},
 
   terrarium(){
@@ -544,20 +564,20 @@ const ANSICHT={
     // Eine Schicht je Höhe, wie sie im Terrarium übereinanderliegen. Ist ein Wert älter als der andere, steht sein Tag dabei
     const hoehe=([h,n])=>{const w=[messwert(h+'t'),messwert(h+'h')],tag=w.filter(Boolean).map(x=>x.tag).sort().pop(),neben=x=>[x.zu?`<em>${x.zu}</em>`:x.lage,x.tag!==tag&&vor(x.tag)].filter(Boolean).join(', ');
       return`<button type="button" class="hoehe" data-a="klima" data-v="${h}" aria-label="${esc(`${n}: ${tag?w.map((x,i)=>x&&`${i?'Luftfeuchtigkeit':'Temperatur'} ${x.text}${x.lage?' '+x.lage:''}`).filter(Boolean).join(', ')+', '+vor(tag):'noch nichts gemessen'}. Messwerte eintragen`)}"><span><b>${n}</b><small>${tag?vor(tag):'noch offen'}</small></span>${!tag?ico('mehr'):w.map(x=>x?`<span class="mw"><b>${esc(x.text)}</b>${neben(x)?`<small>${neben(x)}</small>`:''}</span>`:'<span></span>').join('')}</button>`};
-    const tiere=[...C.feeders.filter(f=>f.on&&!f.gone).map(f=>f.id),...Object.keys(ALT).filter(id=>vorrat(id)),...C.feeders.filter(f=>(!f.on||f.gone)&&vorrat(f.id)).map(f=>f.id)].map(tier);
+    const tiere=[...C.feeders.filter(f=>f.on&&!f.gone&&f.id!=='brei').map(f=>f.id),...Object.keys(ALT).filter(id=>vorrat(id)),...C.feeders.filter(f=>(!f.on||f.gone)&&vorrat(f.id)).map(f=>f.id)].map(tier);
     setze($('#terra'),`<div class="inner"><div class="block" style="padding-top:4px"><header><h2>Aufgaben</h2><button type="button" class="link" data-a="blatt" data-v="aufgabe">Neue Aufgabe</button>${info('Aufgaben','Tipp auf den Haken, wenn es erledigt ist. Der Ring füllt sich, bis die Aufgabe wieder dran ist.\nTipp auf den Namen, um eine Aufgabe zu ändern.')}</header><div class="karte himmel zeilen vorn">
       ${auf.map(({a,s})=>`<div class="aufg${s.due?' due':''}"><button type="button" data-a="aufgabe" data-id="${esc(a.id)}"><b>${esc(a.n)}</b><small>${s.due?`<em>${esc(s.t)}</em>`:esc(s.t)}, ${esc(rhythmus(a.d))}</small></button><button type="button" class="ring${s.done?' done':''}${a.id===F_.getan?' frisch':''}" data-a="erledigt" data-id="${esc(a.id)}" aria-label="${esc(a.n)}: als erledigt eintragen"><svg class="r" viewBox="0 0 46 46" aria-hidden="true"><circle class="bahn" cx="23" cy="23" r="21"/>${s.teil&&!s.done?`<circle class="voll" cx="23" cy="23" r="21" stroke-dasharray="${(U*s.teil).toFixed(1)} ${U.toFixed(1)}"/>`:''}</svg>${ico('haken')}</button></div>`).join('')||'<p class="mute leer">Noch keine Aufgaben</p>'}</div>
-      <div class="klettert"><img src="tokeh-klettert.webp" width="1179" height="462" alt=""></div></div></div>
+      <div class="klettert">${geckoBild('klettert')}</div></div></div>
       <div class="inner"><div class="block"><header><h2>Futtertiere im Vorrat</h2><button type="button" class="link" data-a="blatt" data-v="vorrat">Eintragen</button>${info('Futtertiere im Vorrat',`Einmal zählen genügt, jede Fütterung zieht danach ab. Reicht es nur noch ${KNAPP} Tage, kommt das Tier von allein auf die Tafel.`)}</header><div class="karte zeilen">
-      ${tiere.map(f=>{const s=bestand(f.id);return`<button type="button" class="row${s&&s.knapp?' due':''}" data-a="vorrat" data-v="${esc(f.id)}"><span class="bild tier">${art(f.art)}</span><span><b>${esc(f.p)}</b><small>${!s?'noch nicht gezählt':s.v===0?'leer':s.r==null?'da':s.r>60?'reicht über 60 Tage':s.r<1?'reicht nur noch heute':`reicht noch etwa ${tage(s.r)}`}${s&&s.knapp&&Z.some(z=>!z.ok&&z.f===f.id)?', steht auf der Tafel':''}</small></span><span class="wert">${s?`<b>${s.v}</b>`:''}</span></button>`}).join('')}</div></div>
+      ${tiere.map(f=>{const s=bestand(f.id);return`<button type="button" class="row${s&&s.knapp?' due':''}" data-a="vorrat" data-v="${esc(f.id)}"><span class="bild tier">${art(f.art)}</span><span><b>${esc(f.liste)}</b><small>${!s?'noch nicht gezählt':s.v===0?'leer':s.r==null?'da':s.r>60?'reicht über 60 Tage':s.r<1?'reicht nur noch heute':`reicht noch etwa ${tage(s.r)}`}${s&&s.knapp&&Z.some(z=>!z.ok&&z.f===f.id)?', steht auf der Tafel':''}</small></span><span class="wert">${s?`<b>${s.v}</b>`:''}</span></button>`}).join('')}</div></div>
       <div class="block" id="klima"><header><h2>Klima</h2><button type="button" class="link" data-a="blatt" data-v="ziele">Zielwerte</button>${info('Klima','Miss oben, in der Mitte und am Bodengrund. Tipp auf eine Höhe, um Werte einzutragen. Es müssen nicht alle auf einmal sein.\nAb dem zweiten Eintrag siehst du hier den Verlauf.\nMit Zielwerten meldet sich die App, wenn ein Messwert danebenliegt.')}</header><div class="karte">
       <div class="hoehen"><div class="spk" aria-hidden="true"><span></span><span>Temperatur</span><span>Luft­feuchtigkeit</span></div>${HOEHEN.map(hoehe).join('')}</div>
       ${alt?`<p class="mute oben">${esc(gross(vor(alt.tag)))} noch ohne Höhe gemessen: ${esc(nb(titel(alt)))}</p>`:''}
       <div class="btns oben"><button type="button" class="btn" data-a="blatt" data-v="climate">${ico('mehr')}Messwerte</button></div>
       <div id="kltemp"></div><div id="klhum"></div></div></div></div>`);
-    // Linien: oben Koralle, Mitte fast weiß, Boden blau. Die Zielfläche gibt es nur, wenn für alle drei Höhen dasselbe gilt
+    // Linien: oben die Farbe der Futterpunkte, Mitte fast weiß, Boden der Grundton. Die Zielfläche gibt es nur, wenn für alle drei Höhen dasselbe gilt
     for(const[q,f,t_,u]of[['t','#kltemp','Temperatur in °C',' °C'],['h','#klhum','Luftfeuchtigkeit in %',' %']]){const z=HOEHEN.map(([h])=>zielwert(h+q)),gleich=z.every(x=>x[0]!=null&&x[1]!=null&&x+''===z[0]+'');
-      linie($(f),t_,HOEHEN.some(([h])=>mess(h+q).length>1)?[['o','Oben','#f07b52'],['m','Mitte','#eaf7fe'],['b','Boden','#5fb1e2']].map(([h,n,c])=>({n,c,p:mess(h+q).slice(0,40).reverse().map(e=>[+datum(e.t),e[h+q]])})):[],u,{band:gleich?z[0]:null})}
+      linie($(f),t_,HOEHEN.some(([h])=>mess(h+q).length>1)?[['o','Oben','var(--koralle)'],['m','Mitte','var(--n9)'],['b','Boden','var(--n6)']].map(([h,n,c])=>({n,c,p:mess(h+q).slice(0,40).reverse().map(e=>[+datum(e.t),e[h+q]])})):[],u,{band:gleich?z[0]:null})}
   },
 
   tokeh(){kopfTokeh();tokehZeigen()},
@@ -571,9 +591,9 @@ function rufMuster(r){
   const v=VIERTEL.map(()=>[0,0]);for(let k=l[0],h=heute();k<=h;k=plus(k,1)){const q=viertel(k);v[q][1]++;if(r.has(k))v[q][0]++}
   const mx=Math.max(...v.map(([a,b])=>b?a/b:0)),monate=[];for(let d=datum(l[0].slice(0,7)+'-01');tagKey(d).slice(0,7)<=heute().slice(0,7);d.setMonth(d.getMonth()+1))monate.push(tagKey(d).slice(0,7));
   const jahr=monate.slice(-12);
-  return`<div class="block"><header><h2>Ruft er nach dem Mond?</h2>${info('Ruft er nach dem Mond?',l.length<5?'Ab fünf Nächten mit Rufen siehst du hier, bei welchem Mond er am liebsten ruft.':`Rechts steht, in wie vielen Nächten er bei diesem Mond gerufen hat. Gezählt wird seit dem ${lang(l[0])}.`)}</header><div class="karte">${l.length<5?`<p class="fehlt">${Array.from({length:5},(_,i)=>mondBild(i<l.length?180:0)).join('')}<span>${l.length} von 5 Nächten</span></p>`:
+  return`<div class="block"><header><h2>${ton().frage}</h2>${info(ton().frage,l.length<5?`Ab fünf Nächten mit ${ton().mit} siehst du hier, bei welchem Mond ${ton().gern}.`:`Rechts steht, in wie vielen Nächten er bei diesem Mond ${ton().war}. Gezählt wird seit dem ${lang(l[0])}.`)}</header><div class="karte">${l.length<5?`<p class="fehlt">${Array.from({length:5},(_,i)=>mondBild(i<l.length?180:0)).join('')}<span>${l.length} von 5 Nächten</span></p>`:
     `<div class="phasen">${VIERTEL.map(([n,w],i)=>`<div>${mondBild(w,10)}<span>${n}</span><i style="--w:${v[i][1]?Math.max(v[i][0]?4:0,v[i][0]/v[i][1]/mx*100):0}%"></i><b>${v[i][0]} von ${v[i][1]}</b></div>`).join('')}</div>`}</div></div>
-    ${jahr.length>1&&l.length>4?`<div class="block"><header><h2>Rufe übers Jahr</h2>${info('Rufe übers Jahr','Je heller das Feld, desto öfter hat er gerufen. Gold umrandet sind die Vollmondnächte.')}</header><div class="karte"><div class="jahr">${jahr.map(m=>{const[y,q]=m.split('-').map(Number),n=new Date(y,q,0).getDate();return`<div><span>${MO[q-1]}</span>${Array.from({length:31},(_,i)=>{if(i>=n)return'<i class="x"></i>';const k=`${m}-${p2(i+1)}`,c=r.get(k)||0;return`<i class="${c?'r'+Math.min(3,c):''}${mondWechsel(k)==='Vollmond'?' voll':''}"></i>`}).join('')}</div>`}).join('')}</div></div></div>`:''}`;
+    ${jahr.length>1&&l.length>4?`<div class="block"><header><h2>${ton().m} übers Jahr</h2>${info(ton().m+' übers Jahr',`Je heller das Feld, ${ton().oft}. Umrandet sind die Vollmondnächte.`)}</header><div class="karte"><div class="jahr">${jahr.map(m=>{const[y,q]=m.split('-').map(Number),n=new Date(y,q,0).getDate();return`<div><span>${MO[q-1]}</span>${Array.from({length:31},(_,i)=>{if(i>=n)return'<i class="x"></i>';const k=`${m}-${p2(i+1)}`,c=r.get(k)||0;return`<i class="${c?'r'+Math.min(3,c):''}${mondWechsel(k)==='Vollmond'?' voll':''}"></i>`}).join('')}</div>`}).join('')}</div></div></div>`:''}`;
 }
 
 /* ---------- Tafel: Besorgungen und Erledigungen ---------- */
@@ -613,7 +633,7 @@ function listeZeigen(){
   if(V.tag&&!l.length)out+=`<p class="tagk">${esc(tagName(V.tag))}</p>`;
   if(!l.length)out+=`<p class="mute">${!S.bereit?'Einträge werden geladen.':V.tag?'An diesem Tag ist nichts eingetragen.':monat?'In diesem Monat ist noch nichts eingetragen.':'Dazu gibt es keinen Eintrag.'}</p>`;
   if(l.length>V.n)out+=`<div class="btns oben"><button type="button" class="btn" data-a="mehrzeigen">Weitere ${Math.min(60,l.length-V.n)} zeigen</button></div>`;
-  if(V.tag)out+=`<div class="btns oben"><button type="button" class="btn" data-a="nachtragen" data-v="${V.art==='rufe'?'call':'feed'}">${ico('mehr')}${V.art==='rufe'?'Ruf':'Fütterung'} nachtragen</button><button type="button" class="btn" data-a="kaltag" data-v="${V.tag}">Ganzer Monat</button></div>`;
+  if(V.tag)out+=`<div class="btns oben"><button type="button" class="btn" data-a="nachtragen" data-v="${V.art==='rufe'?'call':'feed'}">${ico('mehr')}${V.art==='rufe'?ton().e:'Fütterung'} nachtragen</button><button type="button" class="btn" data-a="kaltag" data-v="${V.tag}">Ganzer Monat</button></div>`;
   setze($('#liste'),out);
 }
 
@@ -643,11 +663,11 @@ function malen(f){
   if(band)o+=`<rect x="${l}" y="${Y(band[1])}" width="${W-l-r}" height="${Y(band[0])-Y(band[1])}" fill="var(--n7)" fill-opacity=".14"/>`;
   const dk=v=>{const d=new Date(v);return`${d.getDate()}. ${MO[d.getMonth()]}`};
   o+=`<text x="${l}" y="${H-4}">${dk(punkte[0])}</text>`+(punkte.length>1&&dk(punkte[0])!==dk(x1)?`<text x="${W-r}" y="${H-4}" text-anchor="end">${dk(x1)}</text>`:'');
-  for(const q of mk)o+=`<path d="M${X(q[0]).toFixed(1)} ${t}V${H-b}" stroke="#f8a684" stroke-width="1.5" stroke-dasharray="2 4"/><circle cx="${X(q[0]).toFixed(1)}" cy="${H-b}" r="4" fill="#f07b52"/>`;
+  for(const q of mk)o+=`<path d="M${X(q[0]).toFixed(1)} ${t}V${H-b}" stroke="var(--koralle2)" stroke-width="1.5" stroke-dasharray="2 4"/><circle cx="${X(q[0]).toFixed(1)}" cy="${H-b}" r="4" fill="var(--koralle)"/>`;
   const ende=reihen.map(q=>({q,y:Y(q.p[q.p.length-1][1])})).sort((a,b)=>a.y-b.y);
   if(ende.length>1)for(let k=0;k<20;k++){for(let i=1;i<ende.length;i++){const d=(30-ende[i].y+ende[i-1].y)/2;if(d>0){ende[i-1].y-=d;ende[i].y+=d}}ende[0].y=Math.max(ende[0].y,t+4);ende[ende.length-1].y=Math.min(ende[ende.length-1].y,H-b-4)}
   for(const{q,y}of ende){const e=q.p[q.p.length-1];
-    o+=`<g class="zug"><path d="M${q.p.map(p=>`${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L')}" fill="none" stroke="${q.c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`+(q.p.length<25?q.p:[e]).map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4" fill="${q.c}" stroke="#1a3767" stroke-width="2"/>`).join('')+
+    o+=`<g class="zug"><path d="M${q.p.map(p=>`${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L')}" fill="none" stroke="${q.c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`+(q.p.length<25?q.p:[e]).map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4" fill="${q.c}" stroke="var(--b19)" stroke-width="2"/>`).join('')+
     `</g>`+(q.n&&reihen.length>1?`<path d="M${W-r+10} ${(y-10).toFixed(1)}v21" stroke="${q.c}" stroke-width="3" stroke-linecap="round"/><text class="wert" x="${W-r+16}" y="${(y-1).toFixed(1)}">${de(e[1])}${einheit}</text><text x="${W-r+16}" y="${(y+13).toFixed(1)}">${esc(q.n)}</text>`:`<text class="wert" x="${W-r+9}" y="${(y+5).toFixed(1)}">${de(e[1])}${einheit}</text>`)}
   s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=o+`<path class="fadenkreuz" d="" stroke="var(--text)" stroke-width="1"/>`;
 }
@@ -659,39 +679,75 @@ function tipp(f,x){const k=$('.tipp',f),c=$('.fadenkreuz',f);if(x==null){k.hidde
   k.hidden=false;k.style.left=Math.max(0,Math.min(f.clientWidth-k.offsetWidth,X(v)-k.offsetWidth/2))+'px';
 }
 
-/* ---------- Tokeh: Foto und Kacheln, alles Weitere liegt eine Ebene tiefer ---------- */
+/* ---------- Geckoart: Bilder, Farben, Texte ---------- */
+const geckoBild=(was,alt='',rest='')=>{const[w,h]=gecko().masse[was]||[480,340];return`<img src="${GECKO.bild(was)}" width="${w}" height="${h}" alt="${esc(alt)}"${rest}>`};
+const artText=()=>`<b>${esc(gecko().lang)}.</b> ${esc(gecko().x)}`;
+// Alles umstellen, was nicht bei jedem Zeichnen neu entsteht
+function kleide(id){
+  GECKO.setze(id);const a=gecko(),ruf=a.ruf?'er ruft':'er züngelt';
+  for(const b of $$('img[data-bild]')){const n=b.dataset.bild,m=a.masse[n],u=GECKO.bild(n);if(n==='schwanz'&&!a.schwanz){b.removeAttribute('src');b.hidden=true;continue}b.hidden=false;if(m){b.width=m[0];b.height=m[1]}if(n==='ganz')b.alt=a.zeigt;if(b.getAttribute('src')!==u)b.src=u}
+  for(const k of $$('.kopf'))k.setAttribute('aria-label',`Kopf ${a.des}, antippen und ${ruf}`);
+  $('.rumpf').setAttribute('aria-label',a.schwanz?`Hinterbeine und Schwanz ${a.des}, antippen und er wedelt`:`Hinterbeine ${a.des}, antippen und er wackelt`);
+  $('#v-tokeh').setAttribute('aria-label',a.reiter);$('#v-mehr [data-a=zurueck]').setAttribute('aria-label','Zurück zu '+a.reiter);
+  $('[data-v=tokeh] span',nav).textContent=a.reiter;ART_.call[0]=ton().e;
+  setze($('#evs'),['shed','poop','call','mood','weight','climate','moment','note'].map(k=>`<button type="button" data-a="ereignis" data-v="${k}">${ico(ART_[k][1])}<span>${ART_[k][0]}</span></button>`).join(''));
+  if(a.tags&&V.art==='rufe')V.art='futter';
+  bilderHolen();
+}
+// Ganz neu hier: nach dem Startbild gleich nach der Geckoart fragen
+let gefragt=false;
+function artFragen(){if(gefragt||!artOffen||startbild_())return;gefragt=true;const w=GECKO.wunsch;
+  if(w){einstellen({art:w});return melde(`Eingestellt: ${ARTEN[w].lang}`,null,null,false,['Ändern',()=>auf('art'),9000])}
+  setTimeout(()=>{if(artOffen&&!B&&!blatt.open)auf('art')},RUHE.matches?0:750)}
+// Nach der ersten Wahl einmal von vorn: Jetzt läuft die eigene Art durchs Startbild, und der Browser kennt ihr Symbol für den Home-Bildschirm
+const frisch=()=>{if(WEB&&!RUHE.matches&&C.start)setTimeout(()=>location.reload(),300)};
+// Alle Bilder der Art auf dem Gerät ablegen, damit auch ohne Netz keins fehlt. Was schon da ist, holt sw.js nicht noch einmal
+const bilderDa=async id=>{try{return(await Promise.all(GECKO.bilder(id).map(b=>caches.match(b)))).every(Boolean)}catch{return true}};
+const bilderHolen=()=>{const b=GECKO.bilder();if(b.length&&WEB&&'serviceWorker'in navigator)navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage({bilder:b})).catch(()=>{})};
+// Die neue Farbe breitet sich vom Finger über den ganzen Schirm aus, darunter wechselt alles auf einmal
+function farbwelle(b,id,tu){
+  const w=document.createElement('div');if(RUHE.matches||!w.animate||!w.showPopover)return tu();
+  const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,g=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+20;
+  w.className='farbwelle';w.dataset.art=id;w.popover='manual';w.inert=true;document.body.append(w);w.showPopover();
+  const weg=()=>{w.remove()},auf_=w.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${g}px at ${x}px ${y}px)`}],{duration:430,easing:'cubic-bezier(.45,.05,.55,1)',fill:'both'});
+  let da=false;const wechsle=()=>{if(da)return;da=true;tu();const a=w.animate([{opacity:1},{opacity:0}],{duration:360,delay:60,easing:'ease-out',fill:'both'});a.onfinish=weg;setTimeout(weg,900)};
+  auf_.onfinish=wechsle;setTimeout(wechsle,650);
+}
+
+/* ---------- Die Seite des Tiers: Foto und Kacheln, alles Weitere liegt eine Ebene tiefer ---------- */
 const alter=()=>alterIn(heute());
 function kopfTokeh(){
-  const n=C.name.trim(),g=letzte('weight'),c=letzte('length');$$('[data-t=name]').forEach(e=>e.textContent=n||'Tokeh');
+  const n=C.name.trim(),g=letzte('weight'),c=letzte('length');$$('[data-t=name]').forEach(e=>{const t=n||gecko().n;e.textContent=n?t:t.replace(/(.{6,})gecko$/,'$1\u00adgecko');e.style.setProperty('--w',Math.max(...t.split(/[\s-]+/).map(x=>x.length)))}); // --w: Buchstaben des längsten Worts, danach richtet sich die Schriftgröße
   const a=[{m:'Männchen',w:'Weibchen'}[C.sex],alter().replace(' ','\u00a0')].filter(Boolean).join(', '),b=[g&&de(g.g)+'\u00a0g',c&&de(c.cm)+'\u00a0cm'].filter(Boolean).join(', ');
   $$('[data-t=wer]').forEach(e=>setze(e,esc([a,b].filter(Boolean).join(', '))||'Trag im Profil Name, Geschlecht und Alter ein.'));
 }
-const MUSTER='tokeh-ganz.webp'; // bis das erste eigene Foto da ist
+const MUSTER='muster'; // das Bild zur Geckoart, bis das erste eigene Foto da ist
 // Das i liegt über der Kachel, denn ein Knopf darf nicht in einem anderen stecken. Ohne Einträge steht statt der Zahl das große Symbol da.
-const kachel=(v,i,t,x,haupt,neben,mehr='',foto='',blau)=>`<div class="kh${blau?' himmel':''}"><button type="button" class="kachel${foto?' foto':''}${foto===MUSTER?' muster':''}" data-a="seite" data-v="${v}">${foto===MUSTER?`<img src="${MUSTER}" alt="">`:foto?`${fotoBild(foto,'alt=""')}`:''}<span class="kt">${ico(i)}${t}</span>${haupt||neben?`<span class="ku">${mehr}${haupt?`<b>${haupt}</b>`:''}${neben?`<small>${neben}</small>`:''}</span>`:foto?'':`<span class="gross">${ico(i)}</span>`}</button>${info(t,x)}</div>`;
+const kachel=(v,i,t,x,haupt,neben,mehr='',foto='',blau)=>`<div class="kh${blau?' himmel':''}"><button type="button" class="kachel${foto?' foto':''}${foto===MUSTER?' muster':''}" data-a="seite" data-v="${v}">${foto===MUSTER?geckoBild(GECKO.id==='tokeh'?'ganz':'karte'):foto?`${fotoBild(foto,'alt=""')}`:''}<span class="kt">${ico(i)}${t}</span>${haupt||neben?`<span class="ku">${mehr}${haupt?`<b>${haupt}</b>`:''}${neben?`<small>${neben}</small>`:''}</span>`:foto?'':`<span class="gross">${ico(i)}</span>`}</button>${info(t,x)}</div>`;
 const reiheKl=(a,v,i,t,s,faellig)=>`<button type="button" class="row weiter${faellig?' due':''}" data-a="${a}" data-v="${v}"><span class="bild">${ico(i)}</span><span><b>${t}</b>${s?`<small>${esc(s)}</small>`:''}</span>${ico('rechts')}</button>`;
 function funke(p){if(p.length<2)return'';const lo=Math.min(...p),hi=Math.max(...p),h=hi-lo||1;return`<svg class="funke" viewBox="0 0 120 26" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M${p.map((v,i)=>`${(i/(p.length-1)*120).toFixed(1)} ${(23-(v-lo)/h*20).toFixed(1)}`).join('L')}"/></svg>`}
 function bilanz(){ // Futter der letzten 30 Tage
-  const f=E.filter(e=>e.k==='feed'&&seit(e.tag)<30&&seit(e.tag)>=0),ge=summ(f,gefressen),an=summ(f,gegeben),erst=f.length?seit(f[f.length-1].tag)+1:0,tg=new Set(f.filter(e=>gefressen(e)>0).map(e=>e.tag)).size,je={};
+  const f=E.filter(e=>e.k==='feed'&&seit(e.tag)<30&&seit(e.tag)>=0),ge=summ(f,gefressen),an=summ(f,gegeben),erst=f.length?seit(f[f.length-1].tag)+1:0,br=summ(f,breiGefressen),tg=new Set(f.filter(e=>gefressen(e)>0).map(e=>e.tag)).size,je={};
   for(const e of f){const g=gegeben(e);for(const x of e.food)if(g)je[x.f]=(je[x.f]||0)+x.n*gefressen(e)/g}
-  return{f,ge,an,erst,tg,schnitt:tg?ge/tg:0,rest:an?(an-ge)/an*100:0,top:Object.entries(je).map(([k,v])=>[k,Math.round(v)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),pu:C.dust.map(x=>[x.n,f.filter(e=>gefressen(e)>0&&e.dust.includes(x.id)).length]).filter(x=>x[1])}
+  const ti=new Set(f.filter(e=>insekten(e)>0).map(e=>e.tag)).size; // Tage mit Insekten, nur sie zählen für die übliche Menge
+  return{f,ge,an,erst,tg,br,ti,schnitt:ti?(ge-br)/ti:0,rest:an?(an-ge)/an*100:0,top:Object.entries(je).map(([k,v])=>[k,Math.round(v)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),pu:C.dust.map(x=>[x.n,f.filter(e=>gefressen(e)>0&&e.dust.includes(x.id)).length]).filter(x=>x[1])}
 }
 const beobachtung=k=>{const l=[...new Set(E.filter(e=>e.k===k).map(e=>e.tag))],n=Math.min(l.length-1,6);return{l,ab:n>0?Math.round((nr(l[0])-nr(l[n]))/n):null}};
 const beobText=k=>{const{l,ab}=beobachtung(k);return(l.length?`zuletzt ${vor(l[0])}`:'noch nicht eingetragen')+(ab?`, im Schnitt ${ab===1?'jeden Tag':`alle ${ab} Tage`}`:'')};
 function tokehZeigen(){
-  const g=E.filter(e=>e.k==='weight'),fo=E.filter(e=>e.k==='moment'),bi=fo.filter(e=>e.img),mu=E.filter(e=>e.k==='mood'),b=bilanz(),h=beobachtung('shed').l[0],tb=Array.from({length:14},(_,i)=>tagSumme(plus(heute(),i-13)).f),tm=Math.max(...tb,1);
+  const g=E.filter(e=>e.k==='weight'),fo=E.filter(e=>e.k==='moment'),bi=fo.filter(e=>e.img),mu=E.filter(e=>e.k==='mood'),b=bilanz(),h=beobachtung('shed').l[0],tb=Array.from({length:14},(_,i)=>{const s=tagSumme(plus(heute(),i-13));return s.f+s.b}),tm=Math.max(...tb,1);
   setze($('#tier'),`<div class="kacheln">${
     kachel('wachstum','wachstum','Wachstum','Trag ab und zu Gewicht und Länge ein. Ab dem zweiten Wiegen siehst du hier die Kurve.',g[0]?de(g[0].g)+' g':'',g[1]?`${g[0].g>=g[1].g?'+':'−'}${de(Math.abs(g[0].g-g[1].g))} g seit ${esc(kurz(echt(g[1])))}`:g[0]?`gewogen ${esc(vor(g[0].tag))}`:'',funke(g.slice(0,12).reverse().map(e=>e.g)))}${
     kachel('fotos','foto','Fotos','Halt fest, wie er wächst: mit Fotos und Tagen, die du nicht vergessen willst.',fo.length?esc(fo[0].n||(bi.length===1?'1 Foto':bi.length+' Fotos')):'',fo.length?esc(kurz(echt(fo[0]))):'','',bi[0]?bi[0].img:fo.length?'':MUSTER)}${
     kachel('zutrauen','auge','Zutrauen','Halt fest, wie zutraulich er ist. Mit der Zeit siehst du, ob er zutraulicher wird.',mu[0]?esc((MUT[mu[0].v]||MUT[1])[0]):'',mu[0]?esc(vor(mu[0].tag)):'',mu.length>1?`<span class="punkte">${mu.slice(0,9).reverse().map(e=>`<i style="height:${7+e.v*6}px;background:var(--m${e.v})"></i>`).join('')}</span>`:'')}${
-    kachel('bilanz','bilanz','Futterbilanz','Was und wie viel er in den letzten 30 Tagen gefressen hat. Das füllt sich mit jeder Fütterung.',b.tg?de(b.schnitt):'',b.tg?'Insekten je Futtertag':'',b.tg?`<span class="punkte fress">${tb.map(n=>`<i style="height:${n?6+n/tm*20:4}px"${n?'':' class="o"'}></i>`).join('')}</span>`:'','',1)}${
-    kachel('beob','haut','Beobachtungen','Häutung, Kot und Rufe: wann zuletzt und in welchem Abstand.',h?'Häutung':'',h?esc(vor(h)):'')}${
+    kachel('bilanz','bilanz','Futterbilanz','Was und wie viel er in den letzten 30 Tagen gefressen hat. Das füllt sich mit jeder Fütterung.',b.br?b.tg:b.tg?de(b.schnitt):'',b.br?`${b.tg===1?'Futtertag':'Futtertage'} in ${tage(Math.min(30,b.erst)).replace(/Tage$/,'Tagen')}`:b.tg?'Insekten je Futtertag':'',b.tg?`<span class="punkte fress">${tb.map(n=>`<i style="height:${n?6+n/tm*20:4}px"${n?'':' class="o"'}></i>`).join('')}</span>`:'','',1)}${
+    kachel('beob','haut','Beobachtungen',`Häutung, Kot und ${ton().m}: wann zuletzt und in welchem Abstand.`,h?'Häutung':'',h?esc(vor(h)):'')}${
     kachel('zettel','zettel','Zettel','Alles Wichtige als PDF: ein Zettel für den Tierarzt und ein Pflegeplan für die Urlaubsvertretung.')}</div>
     <div class="karte zeilen" style="margin-top:10px">${reiheKl('seite','einstellungen','regler','Einstellungen',sicherungFaellig()?'Eine neue Sicherung ist fällig':'',sicherungFaellig())}</div>`);
 }
 
 const SEITE={
-  wachstum:{t:'Wachstum',i:()=>'Ab dem zweiten Wiegen siehst du hier die Gewichtskurve. Deine Meilensteine stehen darin als orange Punkte.',h(){
+  wachstum:{t:'Wachstum',i:()=>'Ab dem zweiten Wiegen siehst du hier die Gewichtskurve. Deine Meilensteine stehen darin als farbige Punkte.',h(){
     const g=E.filter(e=>e.k==='weight'),c=E.filter(e=>e.k==='length'),d=(a,k,u)=>a.length>1?`${a[0][k]>a[1][k]?'+':a[0][k]<a[1][k]?'−':'±'}${de(Math.abs(a[0][k]-a[1][k]))} ${u} seit ${esc(kurz(echt(a[1])))}`:a[0]?esc(vor(a[0].tag)):'';
     return`<div class="karte himmel"><div class="werte zweier"><p>Gewicht${g[0]?`<b>${de(g[0].g)} g</b>${d(g,'g','g')}`:'<br>noch nicht gewogen'}</p><p>Länge${c[0]?`<b>${de(c[0].cm)} cm</b>${d(c,'cm','cm')}`:'<br>noch nicht gemessen'}</p></div>
       <div class="btns oben"><button type="button" class="btn hell" data-a="blatt" data-v="weight">${ico('mehr')}Gewicht</button><button type="button" class="btn" data-a="blatt" data-v="length">${ico('mehr')}Länge</button></div></div>
@@ -701,11 +757,11 @@ const SEITE={
       if(g.length>1)linie($('#gwlinie'),'Gewicht in Gramm',[{n:'Gewicht',c:'var(--n7)',p:g.map(e=>[+datum(e.t),e.g])}],' g',{marken:mk});
       if(c.length>1)linie($('#lalinie'),'Länge in Zentimetern',[{n:'Länge',c:'var(--n7)',p:c.map(e=>[+datum(e.t),e.cm])}],' cm',{marken:mk})}},
 
-  fotos:{t:'Fotos und Meilensteine',i:()=>`Halt Tage fest, die du nicht vergessen willst, zum Beispiel den Einzug, das neue Terrarium oder die erste Häutung bei dir.\n${S.as?'Mit Foto siehst du später, wie er sich verändert hat. ':''}In der Gewichtskurve stehen sie als orange Punkte.`,h(){
+  fotos:{t:'Fotos und Meilensteine',i:()=>`Halt Tage fest, die du nicht vergessen willst, zum Beispiel den Einzug, das neue Terrarium oder die erste Häutung bei dir.\n${S.as?'Mit Foto siehst du später, wie er sich verändert hat. ':''}In der Gewichtskurve stehen sie als farbige Punkte.`,h(){
     const l=E.filter(e=>e.k==='moment'),b=l.filter(e=>e.img);
     return`<div class="btns eng"><button type="button" class="btn hell" data-a="blatt" data-v="moment">${ico('mehr')}${S.as?'Foto oder Meilenstein':'Meilenstein'}</button>${b.length>1?`<button type="button" class="btn" data-a="blatt" data-v="vergleich">Vergleichen</button>`:''}</div>
       ${l.length?`<div class="strahl">${l.slice(0,V.n).map(e=>{const a=alterIn(e.tag),g=E.find(x=>x.k==='weight'&&x.t<=e.t);return`<div class="moment${e.img?' bild':''}"><button type="button" class="himmel" data-a="bearbeiten" data-id="${esc(e.id)}">${e.img?`${fotoBild(e.img,`alt="${esc(titel(e))}"${e.iw&&e.ih?` width="${+e.iw}" height="${+e.ih}"`:''}`)}`:''}<p>${e.n?`<b>${esc(e.n)}</b>`:''}<small>${esc([lang(echt(e)),a&&`${a} alt`,g&&e.img&&de(g.g)+' g'].filter(Boolean).join(', '))}</small>${e.note?`<small class="no">${esc(e.note)}</small>`:''}</p></button></div>`}).join('')}</div>${l.length>V.n?`<div class="btns oben"><button type="button" class="btn" data-a="mehrzeigen">Ältere zeigen</button></div>`:''}`:
-      `<img class="haengt" src="tokeh-haengt.webp" width="690" height="1044" alt="">`}`}},
+      geckoBild('haengt','',' class="haengt"')}`}},
 
   zutrauen:{t:'Zutrauen',i:()=>'Tipp an, wie er heute war. Nach jeder Fütterung geht das auch gleich unten im Hinweis.\nAb acht Einträgen steht hier, ob er zutraulicher wird.',h(){
     const l=E.filter(e=>e.k==='mood'),n=a=>summ(a,e=>e.v)/a.length,neu=l.slice(0,5),alt=l.slice(5,12),x=l.length>=8?n(neu)-n(alt):null;
@@ -714,17 +770,17 @@ const SEITE={
       <div class="block"><header><h2>Einträge</h2></header><div class="karte zeilen">${l.slice(0,30).map(e=>zeile(e).replace(/<time.*<\/time>/,`<time>${esc(kurz(e.tag))}</time>`)).join('')}</div></div>`:''}`},
     nach(){const f=$('#skala');if(!f)return;const l=E.filter(e=>e.k==='mood').slice(0,40).reverse(),W=f.clientWidth||320,H=176,lk=104,Y=v=>22+(3-v)*41,t0=+datum(l[0].t),t1=+datum(l[l.length-1].t),X=(e,i)=>l.length===1?W-16:lk+14+(t1-t0>2*864e5?(+datum(e.t)-t0)/(t1-t0):i/(l.length-1))*(W-lk-30);
       const g=l.map((e,i)=>[X(e,i),Y(summ(l.slice(Math.max(0,i-4),i+1),x=>x.v)/Math.min(5,i+1))]);
-      f.innerHTML=`<svg class="skala" viewBox="0 0 ${W} ${H}" role="img" aria-label="Zutrauen, ${l.length} Einträge">${MUT.map((m,i)=>`<path d="M${lk} ${Y(i)}H${W}" stroke="var(--n7)" stroke-opacity=".17"/><text x="0" y="${Y(i)+4.5}">${i===3?'<tspan x="0" dy="-8">Aß von der</tspan><tspan x="0" dy="16">Pinzette</tspan>':m[0]}</text>`).join('')}<g class="zug">${l.length>2?`<path d="M${g.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="#f8a684" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".8"/>`:''}${l.map((e,i)=>`<circle cx="${X(e,i).toFixed(1)}" cy="${Y(e.v)}" r="5.5" fill="var(--m${e.v})" stroke="#1a3767" stroke-width="2"/>`).join('')}</g><text x="${lk}" y="${H-2}">${esc(kurz(l[0].tag))}</text>${l.length>1&&l[0].tag!==l[l.length-1].tag?`<text x="${W}" y="${H-2}" text-anchor="end">${esc(kurz(l[l.length-1].tag))}</text>`:''}</svg>`}},
+      f.innerHTML=`<svg class="skala" viewBox="0 0 ${W} ${H}" role="img" aria-label="Zutrauen, ${l.length} Einträge">${MUT.map((m,i)=>`<path d="M${lk} ${Y(i)}H${W}" stroke="var(--n7)" stroke-opacity=".17"/><text x="0" y="${Y(i)+4.5}">${i===3?'<tspan x="0" dy="-8">Aß von der</tspan><tspan x="0" dy="16">Pinzette</tspan>':m[0]}</text>`).join('')}<g class="zug">${l.length>2?`<path d="M${g.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="var(--koralle2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".8"/>`:''}${l.map((e,i)=>`<circle cx="${X(e,i).toFixed(1)}" cy="${Y(e.v)}" r="5.5" fill="var(--m${e.v})" stroke="var(--b19)" stroke-width="2"/>`).join('')}</g><text x="${lk}" y="${H-2}">${esc(kurz(l[0].tag))}</text>${l.length>1&&l[0].tag!==l[l.length-1].tag?`<text x="${W}" y="${H-2}" text-anchor="end">${esc(kurz(l[l.length-1].tag))}</text>`:''}</svg>`}},
 
   bilanz:{t:'Futterbilanz',i:()=>'Hier siehst du Menge, Futtertage und Abwechslung der letzten 30 Tage. Das füllt sich mit jeder Fütterung.',h(){const b=bilanz(),mx=b.top[0]?b.top[0][1]:1;
-    return b.f.length?`<div class="karte himmel"><p class="mute" style="padding-bottom:12px">${b.erst<30?`Die letzten ${tage(b.erst)}`:'Die letzten 30 Tage'}</p><div class="trio"><p><b>${de(b.schnitt)}</b>Insekten je Futtertag</p><p><b>${b.tg}</b>${b.tg===1?'Futtertag':'Futtertage'}</p><p><b>${Math.round(b.rest)} %</b>liegen gelassen</p></div>
-      <div class="balken">${b.top.map(([k,v])=>`<div><span>${esc(tier(k).p)}</span><i style="width:${v/mx*100}%"></i><b>${v}</b></div>`).join('')}</div></div>
+    return b.f.length?`<div class="karte himmel"><p class="mute" style="padding-bottom:12px">${b.erst<2?'Der erste Tag':b.erst<30?`Die letzten ${tage(b.erst)}`:'Die letzten 30 Tage'}</p><div class="trio">${b.br?`<p><b>${b.ge-b.br}</b>${b.ge-b.br===1?'Insekt':'Insekten'}</p><p><b>${b.br}</b>${b.br===1?'Portion':'Portionen'} Brei</p>`:`<p><b>${de(b.schnitt)}</b>Insekten je Futtertag</p>`}<p><b>${b.tg}</b>${b.tg===1?'Futtertag':'Futtertage'}</p>${b.br?'':`<p><b>${Math.round(b.rest)} %</b>liegen gelassen</p>`}</div>${b.br?`<p class="mute" style="margin-top:-8px;padding-bottom:16px">${Math.round(b.rest)} % liegen gelassen</p>`:''}
+      <div class="balken">${b.top.map(([k,v])=>`<div><span>${esc(tier(k).liste)}</span><i style="width:${v/mx*100}%"></i><b>${v}</b></div>`).join('')}</div></div>
       ${b.pu.length?`<div class="block"><header><h2>Bestäubt</h2></header><div class="karte zeilen">${C.dust.filter(x=>b.pu.some(p=>p[0]===x.n)).map(x=>`<div class="row"><span class="bild">${ico('pulver')}</span><span><b>${esc(x.n)}</b><small>${esc(pulverStand(x).t)}${x.d>1?', '+esc(rhythmus(x.d)):''}</small></span><span class="wert"><b>${b.pu.find(p=>p[0]===x.n)[1]}</b>-mal</span></div>`).join('')}</div></div>`:''}`:'<p class="mute">Noch keine Fütterung</p>'}},
 
-  beob:{t:'Beobachtungen',i:()=>'Hier steht, wann es zuletzt war und in welchem Abstand. Tipp auf eine Zeile, um alle Einträge dazu zu sehen.\nIm Kalender siehst du zu den Rufen auch den Mond.',h(){
+  beob:{t:'Beobachtungen',i:()=>'Hier steht, wann es zuletzt war und in welchem Abstand. Tipp auf eine Zeile, um alle Einträge dazu zu sehen.'+(gecko().tags?'':`\nIm Kalender siehst du zu den ${ton().mit} auch den Mond.`),h(){
     const r=rufNaechte(),n=Array.from({length:28},(_,i)=>plus(heute(),i-27)),z=n.filter(k=>r.has(k)).length;
-    return`<div class="karte himmel zeilen">${reiheKl('zeige','shed','haut','Häutung',beobText('shed'))}${reiheKl('zeige','poop','kot','Kot',beobText('poop'))}${reiheKl('zeige','call','ruf','Rufe',beobText('call'))}</div>
-      ${r.size?`<div class="block"><header><h2>Rufe der letzten 28 Nächte</h2><button type="button" class="link" data-a="rufkalender">Kalender</button></header><div class="karte"><div class="naechte" role="img" aria-label="${esc(n.filter(k=>r.has(k)).map(k=>`${kurz(k)}: ${r.get(k)}`).join(', ')||'keine Rufe')}">${n.map((k,i)=>`<i class="${r.has(k)?'ja':''}" style="--i:${i}"></i>`).join('')}</div><p class="mute" style="padding-top:12px">In ${z} von 28 Nächten gerufen</p></div></div>`:''}`}},
+    return`<div class="karte himmel zeilen">${reiheKl('zeige','shed','haut','Häutung',beobText('shed'))}${reiheKl('zeige','poop','kot','Kot',beobText('poop'))}${reiheKl('zeige','call','ruf',ton().m,beobText('call'))}</div>
+      ${r.size?`<div class="block"><header><h2>${ton().m} der letzten 28 ${gecko().tags?'Tage':'Nächte'}</h2>${gecko().tags?'':'<button type="button" class="link" data-a="rufkalender">Kalender</button>'}</header><div class="karte"><div class="naechte" role="img" aria-label="${esc(n.filter(k=>r.has(k)).map(k=>`${kurz(k)}: ${r.get(k)}`).join(', ')||ton().kein)}">${n.map((k,i)=>`<i class="${r.has(k)?'ja':''}" style="--i:${i}"></i>`).join('')}</div><p class="mute" style="padding-top:12px">${gecko().tags?`An ${z} von 28 Tagen`:`In ${z} von 28 Nächten`} ${ton().mal}</p></div></div>`:''}`}},
 
   zettel:{t:'Zettel',h(){
     return`<div class="karte himmel"><header><h2>Für den Tierarzt</h2>${info('Für den Tierarzt','Gewicht, Futter, Häutung, Kot, Klima und Auffälligkeiten auf einen Blick, fertig zum Ausdrucken oder Verschicken.')}</header>
@@ -740,37 +796,43 @@ const SEITE={
       <div class="btns oben"><button type="button" class="btn hell" data-a="pdf" data-v="urlaub">${ico('zettel')}PDF erstellen</button></div></div><p class="fehler" id="pdf-f" role="alert" hidden style="padding-top:12px"></p>`},
     nach(){const u=urlaub();for(const i of $$('#mehr [data-u]')){const k=i.dataset.u,v=k==='arzt'?C.arzt:u[k];if(document.activeElement!==i&&i.value!==String(v??''))i.value=v??''}vorratHinweis()}},
 
-  einstellungen:{t:'Einstellungen',i:()=>'*Profil:* Name, Geschlecht und Schlupf\n*Futtertiere:* was beim Füttern zur Auswahl steht\n*Bestäubung:* welches Pulver wie oft dran ist\n*Daten sichern:* alles als Datei speichern oder wieder einlesen\n*Ruf beim Antippen:* ein Tipp auf seinen Kopf spielt seinen Ruf ab\n*Startbildschirm:* beim Öffnen läuft dein Tokeh durchs Bild. Ein Tipp überspringt ihn',h(){const an=C.feeders.filter(f=>f.on&&!f.gone).length;return`<div class="karte himmel zeilen">${
+  einstellungen:{t:'Einstellungen',i:()=>'*Geckoart:* Farben, Bilder und Texte der ganzen App\n*Profil:* Name, Geschlecht und Schlupf\n*Futtertiere:* was beim Füttern zur Auswahl steht\n*Bestäubung:* welches Pulver wie oft dran ist\n*Daten sichern:* alles als Datei speichern oder wieder einlesen\n'+(gecko().ruf?'*Ruf beim Antippen:* ein Tipp auf seinen Kopf spielt seinen Ruf ab\n':'')+`*Startbildschirm:* beim Öffnen läuft ein ${gecko().n} durchs Bild. Ein Tipp überspringt ihn`,h(){const an=C.feeders.filter(f=>f.on&&!f.gone).length;return`<div class="karte himmel zeilen"><button type="button" class="row weiter" data-a="blatt" data-v="art"><span class="bild artbild"><img src="${GECKO.bild('karte')}" alt=""></span><span><b>Geckoart</b><small>${esc(gecko().lang)}</small></span>${ico('rechts')}</button>${
     [['profil','tokeh','Profil',[C.name.trim(),{m:'Männchen',w:'Weibchen'}[C.sex],alter()].filter(Boolean).join(', ')||'noch leer'],['tiere','futter','Futtertiere',an?`${an===1?'1 Art':an+' Arten'} zur Auswahl`:'keine gewählt'],['pulver','pulver','Bestäubung und Rhythmus',C.dust.filter(x=>!x.gone).map(x=>x.n).join(', ')],['daten','kiste','Daten sichern',C.saved?`zuletzt gesichert ${vor(C.saved)}`:'noch keine Sicherung gespeichert',sicherungFaellig()]].map(a=>reiheKl('blatt',...a)).join('')}
-    <label class="row"><span class="bild">${ico('ruf')}</span><span><b>Ruf beim Antippen</b><small>wenn du seinen Kopf antippst</small></span><span class="schalter"><input type="checkbox" data-ein="ruf"${C.ruf?' checked':''}><i></i></span></label>
+    ${gecko().ruf?`<label class="row"><span class="bild">${ico('ruf')}</span><span><b>Ruf beim Antippen</b><small>wenn du seinen Kopf antippst</small></span><span class="schalter"><input type="checkbox" data-ein="ruf"${C.ruf?' checked':''}><i></i></span></label>`:''}
     <label class="row"><span class="bild">${ico('start')}</span><span><b>Startbildschirm</b><small>wenn du die App öffnest</small></span><span class="schalter"><input type="checkbox" data-ein="start"${C.start?' checked':''}><i></i></span></label>
-    ${installieren?reiheKl('installieren','','terrarium','App installieren','mit eigenem Symbol und Fenster'):''}</div>`}}
+    ${reiheKl('seite','nachweis','foto','Bildnachweis','von wem die Fotos der Geckos sind')}${installieren?reiheKl('installieren','','terrarium','App installieren','mit eigenem Symbol und Fenster'):''}</div>`}},
+
+  nachweis:{t:'Bildnachweis',i:()=>'Die Fotos stammen von Menschen, die sie auf iNaturalist zur freien Verwendung freigegeben haben. Für die App sind sie freigestellt und in Farbe und Licht angepasst. Bilder mit dem Kürzel SA stehen auch in dieser Fassung unter derselben Lizenz.',h:()=>
+    [...Object.entries(ARTEN)].sort((a,b)=>(b[0]===GECKO.id)-(a[0]===GECKO.id)).map(([id,a])=>`<div class="block"><header><h2>${esc(a.lang)}</h2></header><div class="karte zeilen">${a.fotos.map(([wer,nr,liz])=>nr?netzReihe(`https://www.inaturalist.org/photos/${nr}`,'foto',wer,`${LIZENZ[liz][0]}, iNaturalist-Foto ${nr}`):`<div class="row"><span class="bild">${ico('foto')}</span><b>${esc(wer)}</b></div>`).join('')}</div></div>`).join('')+
+    `<div class="block"><header><h2>Die Lizenzen</h2></header><div class="karte zeilen">${Object.values(LIZENZ).map(([n,was,wo])=>netzReihe(`https://creativecommons.org/${wo}/deed.de`,'zettel',n,was)).join('')}</div></div>`}
 };
+const LIZENZ={by:['CC BY 4.0','Namen nennen','licenses/by/4.0'],sa:['CC BY-SA 4.0','Namen nennen, unter gleicher Lizenz weitergeben','licenses/by-sa/4.0'],null:['CC0','gemeinfrei','publicdomain/zero/1.0']};
+const netzReihe=(wo,bild,n,was)=>`<a class="row weiter" href="${wo}" target="_blank" rel="noopener"><span class="bild">${ico(bild)}</span><span><b>${esc(n)}</b><small>${esc(was)}</small></span>${ico('rechts')}</a>`;
 const mutKnoepfe=(akt)=>`<div class="stimmung">${MUT.map(([t,,i],v)=>`<button type="button" data-a="mut" data-v="${v}"${akt===undefined?'':` aria-pressed="${akt===v}"`}>${ico(i)}<span>${t}</span></button>`).join('')}</div>`;
 
 /* ---------- Zettel: Urlaubsplan und Tierarzt ---------- */
 function gewohnt(){ // was und wie oft er in letzter Zeit bekommt
-  const t=[...new Set(E.filter(e=>e.k==='feed'&&gefressen(e)>0&&seit(e.tag)<45&&seit(e.tag)>=0).map(e=>e.tag))],b=bilanz(),n=Math.max(1,Math.round(b.schnitt||4)),top=b.top.slice(0,2).map(x=>tier(x[0]).p);
+  const t=[...new Set(E.filter(e=>e.k==='feed'&&gefressen(e)>0&&seit(e.tag)<45&&seit(e.tag)>=0).map(e=>e.tag))],b=bilanz(),n=Math.max(1,Math.round(b.schnitt||4)),top=b.top.filter(x=>x[0]!=='brei').slice(0,2).map(x=>tier(x[0]).p);
   const alle=t.length>2?Math.max(1,Math.round(median(t.slice(0,9).flatMap((x,i)=>i+1<t.length?[nr(x)-nr(t[i+1])]:[])))):2;
-  return{alle,futter:top.length?`${n} ${top.join(' oder ')}`:''};
+  return{alle,futter:[b.br&&'1 Portion Fruchtbrei',top.length&&`${n} ${top.join(' oder ')}`].filter(Boolean).join(' oder ')};
 }
 function urlaub(){const u=C.urlaub||{},g=gewohnt(),gilt=/^\d{4}-\d\d-\d\d$/.test(u.bis||'')&&/^\d{4}-\d\d-\d\d$/.test(u.von||'')&&u.bis>=heute()&&u.bis>=u.von;
   return{von:gilt?u.von:plus(heute(),1),bis:gilt?u.bis:plus(heute(),7),futter:u.futter||g.futter,alle:u.alle||String(g.alle),tel:u.tel||'',text:u.text||''}}
 function plan(u){
-  const alle=Math.max(1,Math.min(30,Math.round(zahl(u.alle)||2))),l=letzte('feed',e=>gefressen(e)>0),gab=Object.fromEntries(C.dust.map(x=>[x.id,gepudert(x.id)])),tut=C.tasks.filter(a=>!a.gone&&a.d<=14);
+  const alle=Math.max(1,Math.min(30,Math.round(zahl(u.alle)||2))),nurBrei_=/brei/i.test(u.futter)&&!/ oder |,| und /.test(u.futter),l=letzte('feed',e=>gefressen(e)>0),gab=Object.fromEntries(C.dust.map(x=>[x.id,gepudert(x.id)])),tut=C.tasks.filter(a=>!a.gone&&a.d<=14);
   const tat=Object.fromEntries(tut.map(a=>{const e=letzte('task',e=>e.ref===a.id);return[a.id,e?e.tag:plus(u.von,-1)]})),out=[];
   let f=l?plus(l.tag,alle):u.von;if(f<u.von)f=u.von;
   for(let k=u.von,i=0;k<=u.bis&&i<62;k=plus(k,1),i++){
     const t={k,futter:k>=f,pulver:[],tun:[]};
     if(t.futter){f=plus(k,alle);
-      const s=C.dust.filter(x=>!x.gone&&(x.d<=1||!gab[x.id]||nr(k)-nr(gab[x.id])>=x.d));for(const x of s)gab[x.id]=k;
+      const s=nurBrei_?[]:C.dust.filter(x=>!x.gone&&(x.d<=1||!gab[x.id]||nr(k)-nr(gab[x.id])>=x.d));for(const x of s)gab[x.id]=k;
       t.pulver=s.filter(x=>!s.some(y=>y!==x&&y.d>x.d&&y.n.includes(x.n))).map(x=>x.n)} // „Calcium + D3“ ersetzt an dem Tag das reine Calcium
     for(const a of tut)if(a.d>1&&nr(k)-nr(tat[a.id])>=a.d){tat[a.id]=k;t.tun.push(a.n)}
     out.push(t)}
   return{tage:out,alle,taeglich:tut.filter(a=>a.d<=1).map(a=>a.n)};
 }
 function vorratHinweis(){const p=$('#reicht');if(!p)return;const u=urlaub(),n=zahl((u.futter.match(/\d+/)||[])[0]),m=plan(u).tage.filter(t=>t.futter).length,da=C.feeders.filter(f=>!f.gone).map(f=>vorrat(f.id)).filter(v=>v!=null);
-  const s=da.reduce((a,b)=>a+b,0),t=n&&m?`Für diese Zeit brauchst du etwa ${n*m} Futtertiere${da.length?`, im Vorrat sind ${s}`:''}.`:'';p.hidden=!t;p.textContent=t}
+  const s=da.reduce((a,b)=>a+b,0),t=n&&m&&!/brei/i.test(u.futter)?`Für diese Zeit brauchst du etwa ${n*m} Futtertiere${da.length?`, im Vorrat sind ${s}`:''}.`:'';p.hidden=!t;p.textContent=t}
 
 /* Eine schlichte A4-Seite mit den eingebauten PDF-Schriften, ohne fremde Bibliothek */
 const BREIT=[
@@ -781,7 +843,7 @@ const WINB={128:[556,556],130:[222,278],132:[333,500],133:[1000,1000],145:[222,2
 const win=t=>[...String(t)].flatMap(z=>{const c=z.codePointAt(0);if(WIN[z])return[WIN[z]];if(c>=32&&c<127||c>=160&&c<256&&c!==173)return[c];if(c<32||c===173)return[];const b=z.normalize('NFD').codePointAt(0);return b>=32&&b<127?[b]:[]});
 const breiteVon=(c,b)=>c<127?BREIT[b][c-32]:WINB[c]?WINB[c][b]:(BREIT[b][String.fromCharCode(c).normalize('NFD').charCodeAt(0)-32]||556);
 function pdf(titel,bild){
-  const W=595,H=842,L=50,R=545,seiten=[],NAVY='#0f2347';let s=null,y=0;
+  const W=595,H=842,L=50,R=545,seiten=[],NAVY=gecko().druck[0];let s=null,y=0;
   const f=h=>[1,3,5].map(i=>(parseInt(h.slice(i,i+2),16)/255).toFixed(3)).join(' '),n=v=>(+v).toFixed(1);
   const hex=t=>win(t).map(c=>c.toString(16).padStart(2,'0')).join('');
   const p={L,R,H,get y(){return y},set y(v){y=v},
@@ -792,18 +854,18 @@ function pdf(titel,bild){
     umbruch(t,w,g,b){const o=[];for(const a of String(t).split('\n')){let z='';for(const v of a.split(/ +/)){const x=z?z+' '+v:v;if(z&&p.breit(x,g,b)>w){o.push(z);z=v}else z=x}o.push(z)}return o},
     text(t,{x=L,w=R-x,g=10.5,b,c,h=1.4,nach=0}={}){for(const z of p.umbruch(t,w,g,b)){if(!p.passt(g*h))p.seite();y+=g*h;p.wort(z,x,y-g*.32,g,{b,c})}y+=nach},
     titel(t){if(!p.passt(60))p.seite();y+=12;p.text(t,{g:13,b:1,nach:2})},
-    strich(x1,y1,x2,y2,c='#c9d8e8',d=.8){s.push(`${f(c)} RG ${d} w ${n(x1)} ${n(H-y1)} m ${n(x2)} ${n(H-y2)} l S`)},
+    strich(x1,y1,x2,y2,c=gecko().druck[5],d=.8){s.push(`${f(c)} RG ${d} w ${n(x1)} ${n(H-y1)} m ${n(x2)} ${n(H-y2)} l S`)},
     zug(a,c,d){s.push(`${f(c)} RG ${d} w 1 J 1 j ${a.map(([x,z],i)=>`${n(x)} ${n(H-z)} ${i?'l':'m'}`).join(' ')} S`)},
     feld(x,yy,w,h,c){s.push(`${f(c)} rg ${n(x)} ${n(H-yy-h)} ${n(w)} ${n(h)} re f`)},
-    kasten(x,yy,w){s.push(`${f('#5b7ba3')} RG 1 w ${n(x)} ${n(H-yy-w)} ${n(w)} ${n(w)} re S`)},
+    kasten(x,yy,w){s.push(`${f(gecko().druck[3])} RG 1 w ${n(x)} ${n(H-yy-w)} ${n(w)} ${n(w)} re S`)},
     foto(x,yy,w){if(bild)s.push(`q ${n(w)} 0 0 ${n(w*bild.h/bild.w)} ${n(x)} ${n(H-yy-w*bild.h/bild.w)} cm /Bi Do Q`)},
     blob(){
-      seiten.forEach((q,i)=>{s=q;p.wort(`Aus dem Tokeh-Logbuch, ${lang(heute())}`,L,H-30,8.5,{c:'#5b7391'});if(seiten.length>1){const t=`Seite ${i+1} von ${seiten.length}`;p.wort(t,R-p.breit(t,8.5),H-30,8.5,{c:'#5b7391'})}});
+      seiten.forEach((q,i)=>{s=q;p.wort(`Aus dem ${gecko().app}, ${lang(heute())}`,L,H-30,8.5,{c:gecko().druck[3]});if(seiten.length>1){const t=`Seite ${i+1} von ${seiten.length}`;p.wort(t,R-p.breit(t,8.5),H-30,8.5,{c:gecko().druck[3]})}});
       const o=['<</Type/Catalog/Pages 2 0 R/Lang(de-DE)>>','',...['','-Bold'].map(x=>`<</Type/Font/Subtype/Type1/BaseFont/Helvetica${x}/Encoding/WinAnsiEncoding>>`)];
       if(bild)o.push(`<</Type/XObject/Subtype/Image/Width ${bild.w}/Height ${bild.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${bild.d.length}>>\nstream\n${bild.d}\nendstream`);
       const kinder=[];for(const q of seiten){const d=q.join('\n');o.push(`<</Length ${d.length}>>\nstream\n${d}\nendstream`);o.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Contents ${o.length} 0 R/Resources<</Font<</N 3 0 R/B 4 0 R>>${bild?'/XObject<</Bi 5 0 R>>':''}>>>>`);kinder.push(o.length)}
       o[1]=`<</Type/Pages/Count ${kinder.length}/Kids[${kinder.map(k=>k+' 0 R').join(' ')}]>>`;
-      o.push(`<</Title<feff${[...titel].flatMap(z=>z.length>1?[]:[z.charCodeAt(0).toString(16).padStart(4,'0')]).join('')}>/Creator(Tokeh-Logbuch)>>`);
+      o.push(`<</Title<feff${[...titel].flatMap(z=>z.length>1?[]:[z.charCodeAt(0).toString(16).padStart(4,'0')]).join('')}>/Creator(${gecko().app})>>`);
       let t='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n';const an=[];o.forEach((x,i)=>{an.push(t.length);t+=`${i+1} 0 obj\n${x}\nendobj\n`});
       const x=t.length;t+=`xref\n0 ${o.length+1}\n0000000000 65535 f \n${an.map(a=>String(a).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${o.length+1}/Root 1 0 R/Info ${o.length} 0 R>>\nstartxref\n${x}\n%%EOF`;
       const b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);
@@ -811,46 +873,45 @@ function pdf(titel,bild){
   return p.seite();
 }
 async function tokehJpg(){ // sein Foto auf weißem Grund
-  try{const i=new Image();i.src='tokeh-ganz.webp';await i.decode();const c=document.createElement('canvas');c.width=600;c.height=Math.round(600*i.naturalHeight/i.naturalWidth);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
+  try{const i=new Image();i.src=GECKO.bild('ganz');await i.decode();const c=document.createElement('canvas');c.width=600;c.height=Math.round(600*i.naturalHeight/i.naturalWidth);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
     return{w:c.width,h:c.height,d:atob(c.toDataURL('image/jpeg',.86).split(',')[1])}}catch{return null}
 }
-const derName=()=>C.name.trim()||'der Tokeh';
-function kopfPdf(p,t,u){p.foto(p.R-112,26,112);p.y=62;p.text(t,{g:23,b:1,w:310,h:1.2,nach:3});p.text(u,{g:11.5,c:'#3d5a80',w:300})}
+function kopfPdf(p,t,u,bild){const w=bild?Math.min(165,Math.round(121*bild.w/bild.h)):0;p.foto(p.R-w,26,w);p.y=62;p.text(t,{g:23,b:1,w:Math.min(310,p.R-p.L-w-20),h:1.2,nach:3});p.text(u,{g:11.5,c:gecko().druck[2],w:300})}
 function pdfArzt(bild){
-  const n=C.name.trim(),p=pdf(`${n||'Tokeh'}: Übersicht für den Tierarzt`,bild),g=E.filter(e=>e.k==='weight'),c=letzte('length'),b=bilanz(),kl=letzte('climate'),l=letzte('feed',e=>gefressen(e)>0);
-  kopfPdf(p,n||'Tokeh',`Übersicht für den Tierarzt, ${lang(heute())}`);p.y+=8;
-  const kv=(a,v)=>{if(!v)return;const w=p.y<150?190:377;if(!p.passt(p.umbruch(v,w,10.5).length*14.7))p.seite();const y0=p.y;p.text(a,{w:112,c:'#3d5a80'});p.y=y0;p.text(v,{x:p.L+118,w})};
-  kv('Tier','Tokeh (Gekko gecko)'+({m:', Männchen',w:', Weibchen'}[C.sex]||''));kv('Alter',alter()&&`etwa ${alter()}`);kv('Gewicht',g[0]&&`${de(g[0].g)} g, gewogen am ${lang(echt(g[0]))}`);kv('Länge',c&&`${de(c.cm)} cm, gemessen am ${lang(echt(c))}`);
+  const n=C.name.trim(),p=pdf(`${n||gecko().n}: Übersicht für den Tierarzt`,bild),g=E.filter(e=>e.k==='weight'),c=letzte('length'),b=bilanz(),kl=letzte('climate'),l=letzte('feed',e=>gefressen(e)>0);
+  kopfPdf(p,n||gecko().n,`Übersicht für den Tierarzt, ${lang(heute())}`,bild);p.y+=8;
+  const kv=(a,v)=>{if(!v)return;const w=p.y<150?bild&&bild.w>bild.h*1.1?150:190:377;if(!p.passt(p.umbruch(v,w,10.5).length*14.7))p.seite();const y0=p.y;p.text(a,{w:112,c:gecko().druck[2]});p.y=y0;p.text(v,{x:p.L+118,w})};
+  kv('Tier',`${gecko().lang} (${gecko().lat})`+({m:', Männchen',w:', Weibchen'}[C.sex]||''));kv('Alter',alter()&&`etwa ${alter()}`);kv('Gewicht',g[0]&&`${de(g[0].g)} g, gewogen am ${lang(echt(g[0]))}`);kv('Länge',c&&`${de(c.cm)} cm, gemessen am ${lang(echt(c))}`);
   p.y=Math.max(p.y,166);
   if(C.arzt.trim()){p.titel('Darum geht es');p.text(C.arzt.trim())}
   const hi=hinweise();if(hi.length){p.titel('Auffällig in den Einträgen');for(const h of hi)p.text(nb(`${h.t.replace(/\.$/,'')}. ${h.x.replace(/ Den Rhythmus änderst.*$/,'').replace(/ Vielleicht fehlt.*$/,'').replace(/ Wieg ihn.*$/,'')}`),{nach:2})}
   p.titel('Fütterung, letzte 30 Tage');
-  if(b.f.length){kv('Gefüttert',`an ${b.tg} von ${Math.min(30,b.erst)} Tagen, im Schnitt ${de(b.schnitt)} Insekten je Futtertag`);kv('Übrig gelassen',`${Math.round(b.rest)} %`);kv('Futtertiere',fest(b.top.map(([k,v])=>`${v} ${tier(k).p}`).join(', ')));kv('Bestäubt mit',b.pu.map(([a,z])=>`${a} (${z}-mal)`).join(', ')||'nichts');if(l)kv('Zuletzt',`${lang(l.tag)}: ${titel(l)}`)}else p.text('Keine Fütterung eingetragen.');
-  p.titel('Häutung, Kot, Rufe');for(const[k,a]of[['shed','Häutung'],['poop','Kot'],['call','Rufe']]){const{l:t,ab}=beobachtung(k);kv(a,t.length?`zuletzt am ${lang(t[0])}${ab?`, im Schnitt ${ab===1?'jeden Tag':`alle ${ab} Tage`}`:''}`:'nicht eingetragen')}
+  if(b.f.length){kv('Gefüttert',`an ${b.tg} von ${Math.min(30,b.erst)} Tagen, ${b.br?`zusammen ${b.ge-b.br} Insekten und ${b.br} ${b.br===1?'Portion':'Portionen'} Fruchtbrei`:`im Schnitt ${de(b.schnitt)} Insekten je Futtertag`}`);kv('Übrig gelassen',`${Math.round(b.rest)} %`);kv(b.br?'Futter':'Futtertiere',fest(b.top.map(([k,v])=>`${v} ${tier(k).p}`).join(', ')));kv('Bestäubt mit',b.pu.map(([a,z])=>`${a} (${z}-mal)`).join(', ')||'nichts');if(l)kv('Zuletzt',`${lang(l.tag)}: ${titel(l)}`)}else p.text('Keine Fütterung eingetragen.');
+  p.titel('Häutung, Kot, '+ton().m);for(const[k,a]of[['shed','Häutung'],['poop','Kot'],['call',ton().m]]){const{l:t,ab}=beobachtung(k);kv(a,t.length?`zuletzt am ${lang(t[0])}${ab?`, im Schnitt ${ab===1?'jeden Tag':`alle ${ab} Tage`}`:''}`:'nicht eingetragen')}
   const uv=letzte('task',e=>e.ref==='uvb'),kh=HOEHEN.map(([h,,wo])=>[wo,[h+'t',h+'h'].map(k=>{const w=messwert(k);return w&&[w.text+(k[1]==='h'?' Luftfeuchtigkeit':''),lang(w.t.slice(0,10))]}).filter(Boolean)]).filter(x=>x[1].length);
   if(kl||uv){p.titel('Haltung');if(!kh.length&&kl)kv('Klima',`${titel(kl)}, gemessen am ${lang(echt(kl))}`);
     for(const[wo,w]of kh)kv('Klima '+wo,w.every(x=>x[1]===w[0][1])?`${w.map(x=>x[0]).join(', ')}, gemessen am ${w[0][1]}`:w.map(x=>`${x[0]} am ${x[1]}`).join(', '));if(uv)kv('UVB-Lampe',`zuletzt gemessen oder getauscht am ${lang(uv.tag)}`)}
   if(g.length>1){p.titel('Gewicht');const a=g.slice(0,24).reverse(),t0=+datum(a[0].t),t1=+datum(a[a.length-1].t),w=a.map(e=>e.g),lo=Math.min(...w),hi_=Math.max(...w),dh=hi_-lo||1;
     if(!p.passt(112))p.seite();const y0=p.y+12,X=e=>p.L+36+(+datum(e.t)-t0)/((t1-t0)||1)*250,Y=e=>y0+74-(e.g-lo)/dh*66;
-    p.strich(p.L+36,y0+82,p.L+290,y0+82);p.zug(a.map(e=>[X(e),Y(e)]),'#23497f',1.6);for(const e of a)p.feld(X(e)-2.2,Y(e)-2.2,4.4,4.4,'#0f2347');
-    p.wort(`${de(hi_)} g`,p.L,y0+11,8.5,{c:'#3d5a80'});p.wort(`${de(lo)} g`,p.L,y0+77,8.5,{c:'#3d5a80'});p.wort(kurz(echt(a[0])),p.L+36,y0+95,8.5,{c:'#3d5a80'});const e_=kurz(echt(a[a.length-1]));p.wort(e_,p.L+290-p.breit(e_,8.5),y0+95,8.5,{c:'#3d5a80'});
-    g.slice(0,7).forEach((e,i)=>{p.wort(lang(echt(e)),p.L+322,y0+8+i*14,10,{c:'#3d5a80'});const v=`${de(e.g)} g`;p.wort(v,p.R-p.breit(v,10,1),y0+8+i*14,10,{b:1})});p.y=y0+104}
+    p.strich(p.L+36,y0+82,p.L+290,y0+82);p.zug(a.map(e=>[X(e),Y(e)]),gecko().druck[1],1.6);for(const e of a)p.feld(X(e)-2.2,Y(e)-2.2,4.4,4.4,gecko().druck[0]);
+    p.wort(`${de(hi_)} g`,p.L,y0+11,8.5,{c:gecko().druck[2]});p.wort(`${de(lo)} g`,p.L,y0+77,8.5,{c:gecko().druck[2]});p.wort(kurz(echt(a[0])),p.L+36,y0+95,8.5,{c:gecko().druck[2]});const e_=kurz(echt(a[a.length-1]));p.wort(e_,p.L+290-p.breit(e_,8.5),y0+95,8.5,{c:gecko().druck[2]});
+    g.slice(0,7).forEach((e,i)=>{p.wort(lang(echt(e)),p.L+322,y0+8+i*14,10,{c:gecko().druck[2]});const v=`${de(e.g)} g`;p.wort(v,p.R-p.breit(v,10,1),y0+8+i*14,10,{b:1})});p.y=y0+104}
   const no=E.filter(e=>e.note&&seit(e.tag)<=60&&e.k!=='moment').slice(0,14);if(no.length){p.titel('Notizen, letzte 60 Tage');for(const e of no)kv(lang(e.tag),e.k==='note'?e.note:`${titel(e)}: ${e.note}`)}
   return p.blob();
 }
 function pdfUrlaub(bild){
-  const n=C.name.trim(),u=urlaub(),q=plan(u),p=pdf(`Pflegeplan für ${n||'den Tokeh'}`,bild),von=datum(u.von),bis=datum(u.bis);
-  kopfPdf(p,`Pflegeplan für ${n||'den Tokeh'}`,`${von.getDate()}. ${MOL[von.getMonth()]}${von.getFullYear()!==bis.getFullYear()?' '+von.getFullYear():''} bis ${lang(u.bis)}`);
+  const n=C.name.trim(),u=urlaub(),q=plan(u),p=pdf(`Pflegeplan für ${n||'den '+gecko().n}`,bild),von=datum(u.von),bis=datum(u.bis);
+  kopfPdf(p,`Pflegeplan für ${n||'den '+gecko().n}`,`${von.getDate()}. ${MOL[von.getMonth()]}${von.getFullYear()!==bis.getFullYear()?' '+von.getFullYear():''} bis ${lang(u.bis)}`,bild);
   p.y=Math.max(p.y+6,154);
   const st=E.filter(e=>e.k==='feed').slice(0,20).map(e=>+uhr(e.t).slice(0,2)+(+uhr(e.t).slice(0,2)<WECHSEL?24:0)),h=st.length>2?Math.round(median(st))%24:null;
   p.titel('So geht es');
   p.text(`Futter: ${u.futter||'siehe Vorrat'}${q.alle>1?`, alle ${q.alle} Tage`:', jeden Tag'}${h!=null?`, am besten gegen ${h} Uhr`:''}.`);
-  p.text('Pulver: Insekten mit etwas Pulver in eine Dose geben, kurz schwenken, dann gleich verfüttern. Welches Pulver dran ist, steht im Plan.');
+  if(q.tage.some(t=>t.pulver.length))p.text('Pulver: Insekten mit etwas Pulver in eine Dose geben, kurz schwenken, dann gleich verfüttern. Welches Pulver dran ist, steht im Plan.');
   if(q.taeglich.length)p.text(`Jeden Tag: ${und(q.taeglich)}.`);
   if(u.text.trim()){p.titel('Wichtig');p.text(u.text.trim())}
   if(u.tel.trim()){p.titel('Erreichbar');p.text(u.tel.trim(),{b:1})}
   p.titel('Plan zum Abhaken');
-  const S_=[p.L+22,p.L+98,p.L+256,p.L+372],kopf=()=>{p.y+=4;const y0=p.y;[['Tag',0],['Füttern',1],['Pulver',2],['Aufgaben',3]].forEach(([t,i])=>p.wort(t,S_[i],y0+10,9.5,{b:1,c:'#3d5a80'}));p.y=y0+15;p.strich(p.L,p.y,p.R,p.y,'#8fabc9',1)};kopf();
+  const S_=[p.L+22,p.L+98,p.L+256,p.L+372],kopf=()=>{p.y+=4;const y0=p.y;[['Tag',0],['Füttern',1],['Pulver',2],['Aufgaben',3]].forEach(([t,i])=>p.wort(t,S_[i],y0+10,9.5,{b:1,c:gecko().druck[2]}));p.y=y0+15;p.strich(p.L,p.y,p.R,p.y,gecko().druck[4],1)};kopf();
   for(const t of q.tage){const d=datum(t.k),a=[[`${WT[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}`,74,1],[t.futter?u.futter||'ja':'–',150],[t.futter?t.pulver.join(', ')||'ohne':'',110],[t.tun.join(', '),122]].map(([x,w,b])=>[p.umbruch(x,w,10,b),b]),z=Math.max(...a.map(x=>x[0].length)),ho=z*13+8;
     if(!p.passt(ho)){p.seite();kopf()}
     const y0=p.y;p.kasten(p.L+2,y0+5,10);a.forEach(([l,b],i)=>l.forEach((x,j)=>p.wort(x,S_[i],y0+14+j*13,10,{b})));p.y=y0+ho;p.strich(p.L,p.y,p.R,p.y)}
@@ -876,10 +937,10 @@ const BLATT={
   poop:()=>einfach('poop','Kot','zum Beispiel: fest, Harnsäure weiß'),
   mood:()=>({t:B.alt?'Zutrauen ändern':'Wie war er?',h:(B.alt?`<div data-p="mut">${mutKnoepfe(B.d.v)}</div>`:mutKnoepfe())+(B.alt?wann()+notizfeld():''),i:B.alt?'':'Ein Tipp trägt es gleich ein.',save:B.alt?()=>{fertig({k:'mood',t:zeit(),v:B.d.v,note:dazu()},'')}:null}),
   note:()=>({t:'Notiz',h:notizfeld('Was ist dir aufgefallen?')+wann(),save(){const n=dazu();if(!n)return'Schreib kurz auf, was dir aufgefallen ist.';fertig({k:'note',t:zeit(),note:n},'Notiz eingetragen')}}),
-  call:()=>({t:'Ruf',h:feld('c','Wie oft','-mal')+wann()+notizfeld('zum Beispiel: Ruf mit sechs Silben'),save(){const c=zahl(B.d.c)||1;fertig({k:'call',t:zeit(),c:Math.max(1,Math.min(99,Math.round(c))),note:dazu()},'Ruf eingetragen')}}),
-  weight:()=>({t:'Gewicht',h:feld('g','Wie schwer?','g','autofocus '+zuletztWert('weight','g'))+wann()+notizfeld(),save(){const g=zahl(B.d.g);if(!(g>0&&g<2000))return'Gib das Gewicht in Gramm ein, zum Beispiel 180.';const t=anders('weight','g',g,'g');fertig({k:'weight',t:zeit(),g,note:dazu()},`${de(g)} g eingetragen${B.d.when?'':t}`)}}),
-  length:()=>({t:'Länge',h:feld('cm','Von der Schnauze bis zur Schwanzspitze','cm','autofocus '+zuletztWert('length','cm'))+wann()+notizfeld(),save(){const c=zahl(B.d.cm);if(!(c>0&&c<100))return'Gib die Länge in Zentimetern ein, zum Beispiel 27.';const t=anders('length','cm',c,'cm');fertig({k:'length',t:zeit(),cm:c,note:dazu()},`${de(c)} cm eingetragen${B.d.when?'':t}`)}}),
-  plus:()=>({t:'Eintragen',i:'*Häutung, Kot und Ruf* sind mit einem Tipp eingetragen, mit der Uhrzeit von jetzt. Alles andere füllst du kurz aus.\nWar es früher am Tag oder an einem anderen Tag, tipp danach unten auf „Ergänzen“.',
+  call:()=>({t:ton().e,h:feld('c','Wie oft','-mal')+wann()+notizfeld('zum Beispiel: '+ton().bsp),save(){const c=zahl(B.d.c)||1;fertig({k:'call',t:zeit(),c:Math.max(1,Math.min(99,Math.round(c))),note:dazu()},ton().e+' eingetragen')}}),
+  weight:()=>({t:'Gewicht',h:feld('g','Wie schwer?','g','autofocus '+zuletztWert('weight','g'))+wann()+notizfeld(),save(){const g=zahl(B.d.g);if(!(g>0&&g<2000))return`Gib das Gewicht in Gramm ein, zum Beispiel ${gecko().bsp[0]}.`;const t=anders('weight','g',g,'g');fertig({k:'weight',t:zeit(),g,note:dazu()},`${de(g)} g eingetragen${B.d.when?'':t}`)}}),
+  length:()=>({t:'Länge',h:feld('cm','Von der Schnauze bis zur Schwanzspitze','cm','autofocus '+zuletztWert('length','cm'))+wann()+notizfeld(),save(){const c=zahl(B.d.cm);if(!(c>0&&c<100))return`Gib die Länge in Zentimetern ein, zum Beispiel ${gecko().bsp[1]}.`;const t=anders('length','cm',c,'cm');fertig({k:'length',t:zeit(),cm:c,note:dazu()},`${de(c)} cm eingetragen${B.d.when?'':t}`)}}),
+  plus:()=>({t:'Eintragen',i:`*Häutung, Kot und ${ton().e}* sind mit einem Tipp eingetragen, mit der Uhrzeit von jetzt. Alles andere füllst du kurz aus.\nWar es früher am Tag oder an einem anderen Tag, tipp danach unten auf „Ergänzen“.`,
     h:`<div class="wahl">${['feed','shed','poop','call','mood','weight','length','climate','moment','note','stock'].map(k=>`<button type="button" class="${k}_" data-a="neu" data-v="${k}">${k==='feed'?art((letzte('feed',e=>e.food.length)?tier(letzte('feed',e=>e.food.length).food[0].f):tier('heimchen')).art):ico(ART_[k][1])}<span>${ART_[k][0]}</span></button>`).join('')}</div>`}),
   climate:()=>{const alt=B.alt&&!klimaText(B.alt).length; // ein Eintrag von früher, ohne Höhen
     return{t:'Klima',h:(alt?`<div class="drei">${feld('warm','Warm','°C')}${feld('cool','Kühl','°C')}${feld('hum','Feuchte','%')}</div>`:
@@ -902,7 +963,7 @@ const BLATT={
     return{t:'Vergleich',h:`<div class="vergleich">${fig('a')}${fig('b')}</div>`}},
   hinweise:()=>{const l=hinweise();if(!l.length)return{t:'Hinweise',h:'<p class="mute">Gerade fällt nichts auf.</p>'};return{t:l.length>1?'Hinweise':'Hinweis',h:l.map(h=>`<div class="karte hinw"><h3>${ico(h.i)}${esc(nb(h.t))}</h3><p>${esc(nb(h.x))}</p><button type="button" class="link" data-a="still" data-v="${esc(h.id)}">7 Tage ausblenden</button></div>`).join('')+`<p class="mute">Das liest die App nur aus deinen Einträgen, es ist keine Diagnose. Wirkt er schlapp oder frisst länger nicht, frag einen Tierarzt, der sich mit Reptilien auskennt.</p><div class="btns"><button type="button" class="btn" data-a="seite" data-v="zettel">${ico('zettel')}Zettel für den Tierarzt</button></div>`}},
   stock:()=>BLATT.vorrat(),
-  vorrat:()=>{const l=C.feeders.filter(f=>(f.on&&!f.gone)||f.id===B.d.f).map(f=>tier(f.id));if(B.d.f&&!l.some(f=>f.id===B.d.f))l.push(tier(B.d.f));B.d.f=B.d.f||l[0]&&l[0].id;B.d.art=B.d.art||'add';return{t:B.d.gekauft?'Wie viele hast du gekauft?':'Vorrat',
+  vorrat:()=>{const l=C.feeders.filter(f=>(f.on&&!f.gone&&f.id!=='brei')||f.id===B.d.f).map(f=>tier(f.id));if(B.d.f&&!l.some(f=>f.id===B.d.f))l.push(tier(B.d.f));B.d.f=B.d.f||l[0]&&l[0].id;B.d.art=B.d.art||'add';return{t:B.d.gekauft?'Wie viele hast du gekauft?':'Vorrat',
     h:`<label class="f"><span>Futtertier</span><select data-f="f">${l.map(f=>`<option value="${esc(f.id)}"${f.id===B.d.f?' selected':''}>${esc(f.p)}</option>`).join('')}</select></label>${B.d.gekauft?'':`<div class="f"><span>Was willst du eintragen?</span><div data-p="art">${seg('vorratart',B.d.art,[['add','Nachgekauft'],['set','Neu gezählt']])}</div></div>`}${feld('z','Anzahl','Stück','inputmode="numeric"')}${B.alt?wann():knoepfe('stueck',['25','50','100','250'])}`,
     save(){const n=zahl(B.d.z);if(!(n>=0&&n<100000)||(B.d.art==='add'&&!n))return'Gib die Anzahl ein, zum Beispiel 50.';fertig({k:'stock',t:zeit(),f:B.d.f,add:B.d.art==='add'?Math.round(n):null,set:B.d.art==='set'?Math.round(n):null},'Vorrat eingetragen');einkauf()}}},
   notiz:()=>({t:'Notiz ändern',h:`<label class="f"><span>Was steht an?</span><textarea data-f="n" id="f-n" rows="2" maxlength="200">${esc(B.d.n)}</textarea></label><div class="f"><span>Wofür</span><div data-p="zw">${zweckWahl()}</div></div>`,
@@ -911,8 +972,11 @@ const BLATT={
   aufgabe:()=>({t:B.alt?'Aufgabe ändern':'Neue Aufgabe',h:textfeld('n','Was ist zu tun?','zum Beispiel: Moos besprühen')+feld('d','Alle wie viele Tage?','Tage','inputmode="numeric"')+notizfeld('Hinweis, der beim Öffnen hier steht'),
     save(){const n=(B.d.n||'').trim(),d=Math.round(zahl(B.d.d)||0);if(!n)return'Gib der Aufgabe einen Namen.';if(!(d>=1&&d<=3650))return'Gib den Abstand in Tagen ein, zum Beispiel 14.';const a={id:B.alt?B.alt.id:neueId(),n,d,note:(B.d.note||'').trim()};einstellen({tasks:B.alt?C.tasks.map(x=>x.id===a.id?a:x):[...C.tasks,a]});zu();melde('Aufgabe gespeichert')},
     del:B.alt?()=>{const vorher=C.tasks;einstellen({tasks:C.tasks.map(x=>x.id===B.alt.id?{...x,gone:true}:x)});zu();melde('Aufgabe gelöscht',()=>einstellen({tasks:vorher}))}:null}),
-  profil:()=>{const j=new Date().getFullYear();return{t:'Profil',h:textfeld('name','Name','Wie heißt dein Tokeh?',30)+`<div class="f"><span>Geschlecht</span><div data-p="sex">${seg('sex',B.d.sex,[['m','Männchen'],['w','Weibchen'],['','unbekannt']])}</div></div><div class="f"><span>Geschlüpft (ungefähr reicht)</span><div class="zwei"><select data-f="bm" aria-label="Monat"><option value="">Monat</option>${MOL.map((m,i)=>`<option value="${p2(i+1)}"${B.d.bm===p2(i+1)?' selected':''}>${m}</option>`).join('')}</select><select data-f="by" aria-label="Jahr"><option value="">Jahr</option>${Array.from({length:31},(_,i)=>`<option${B.d.by===String(j-i)?' selected':''}>${j-i}</option>`).join('')}</select></div></div>`,
+  profil:()=>{const j=new Date().getFullYear();return{t:'Profil',h:textfeld('name','Name',`Wie heißt dein ${gecko().n}?`,30)+`<div class="f"><span>Geschlecht</span><div data-p="sex">${seg('sex',B.d.sex,[['m','Männchen'],['w','Weibchen'],['','unbekannt']])}</div></div><div class="f"><span>Geschlüpft (ungefähr reicht)</span><div class="zwei"><select data-f="bm" aria-label="Monat"><option value="">Monat</option>${MOL.map((m,i)=>`<option value="${p2(i+1)}"${B.d.bm===p2(i+1)?' selected':''}>${m}</option>`).join('')}</select><select data-f="by" aria-label="Jahr"><option value="">Jahr</option>${Array.from({length:31},(_,i)=>`<option${B.d.by===String(j-i)?' selected':''}>${j-i}</option>`).join('')}</select></div></div>`,
     save(){const by=B.d.by,bm=B.d.bm;einstellen({name:(B.d.name||'').trim(),sex:B.d.sex||'',born:by?`${by}-${bm||'01'}`:''});zu();melde('Profil gespeichert')}}},
+  art:()=>{const neu=artOffen;return{t:neu?'Welche Geckoart hast du?':'Geckoart',i:'Die Art bestimmt Farben, Bilder und Texte der ganzen App, dazu die Vorschläge für Futter und Aufgaben. Deine Einträge bleiben, wie sie sind, und du kannst jederzeit wechseln.',
+    h:`<div class="arten" role="group" aria-label="Geckoart">${Object.entries(ARTEN).map(([id,a])=>`<button type="button" class="artk" data-art="${id}" data-a="artwahl" data-v="${id}" aria-pressed="${!artOffen&&id===GECKO.id}"><img src="${GECKO.bild('karte',id)}" width="360" height="250" alt="" decoding="async"><b>${esc(a.kurz||a.lang)}</b><small>${esc(a.lat)}</small><i>${ico('haken')}</i></button>`).join('')}</div><div class="artx" data-p="artx" aria-live="polite">${artOffen?`<button type="button" class="btn" data-a="blatt" data-v="daten">${ico('kiste')}Ich habe schon eine Sicherung</button>`:artText()}</div>`,
+    knopf:'Fertig',save(){if(neu&&artOffen)return'Tippe zuerst auf deine Geckoart.';zu();if(neu)frisch()}}},
   ziele:()=>({t:'Zielwerte',i:'Trag ein, was für dein Terrarium gilt. Was du leer lässt, zählt nicht.\nLiegt ein Messwert daneben, meldet sich die App unter „Füttern“.',
     h:HOEHEN.map(([h,n])=>`<div class="messen"><b>${schicht(h)}${n}</b><small>ab</small><small>bis</small>${[['t','Temperatur','°C'],['h','Luft­feuchtigkeit','%']].map(([q,w,u])=>`<span>${w}</span>${[' ab',' bis'].map((x,i)=>messfeld(h+q+i,n+', '+w.replace('\u00ad','')+x,u)).join('')}`).join('')}</div>`).join(''),
     save(){const g={};for(const k of KLIMA){const a=zahl(B.d[k+'0']),b=zahl(B.d[k+'1']);if(a!=null&&b!=null&&a>b)return`${HOEHEN.find(x=>x[0]===k[0])[1]}, ${k[1]==='t'?'Temperatur':'Luftfeuchtigkeit'}: Bei „ab“ muss der kleinere Wert stehen.`;g[k]=[a,b]}einstellen({goal:g});zu();melde('Zielwerte gespeichert')}}),
@@ -921,7 +985,7 @@ const BLATT={
     save(){const l=[];for(const x of B.d.l){const n=String(x.n).trim(),d=Math.round(zahl(x.d)||0);if(!n)return'Gib jedem Pulver einen Namen.';if(!(d>=1&&d<=365))return`Gib bei ${n} einen Abstand von 1 bis 365 Tagen ein.`;l.push({id:x.id,n,s:String(x.s).trim()||n.slice(0,2),d})}
       einstellen({dust:[...l,...C.dust.filter(x=>!l.some(y=>y.id===x.id)).map(x=>({...x,gone:true}))]});D.home.dust=null;zu();melde('Rhythmus gespeichert')}}),
   daten:()=>({t:'Daten sichern',i:'Löschst du die App, sind alle Einträge weg. Leg deshalb ab und zu eine Sicherung ab, zum Beispiel in iCloud Drive. Darin stecken Einträge, Tafel, Einstellungen und Fotos.\nBeim Einlesen kommt nur dazu, was hier noch fehlt.\nDie Tabelle öffnest du mit Excel oder Numbers.',h:`<p class="mute">${E.length?`${E.length===1?'1 Eintrag':E.length+' Einträge'} seit dem ${esc(lang(E[E.length-1].tag))}, nur`:'Alles liegt nur'} auf diesem Gerät</p><div class="karte zeilen"><button type="button" class="row weiter${sicherungFaellig()?' due':''}" data-a="json"><span class="bild">${ico('kiste')}</span><span><b>Sicherung speichern</b><small>${C.saved?`zuletzt ${esc(vor(C.saved))}`:'noch nie gespeichert'}</small></span>${ico('rechts')}</button><label class="row weiter" style="cursor:pointer"><span class="bild">${ico('hoch')}</span><span><b>Sicherung einlesen</b></span><input type="file" accept=".json,application/json" id="einlesen" class="sr">${ico('rechts')}</label><button type="button" class="row weiter" data-a="csv"><span class="bild">${ico('verlauf')}</span><span><b>Als Tabelle speichern</b></span>${ico('rechts')}</button></div>`})};
-const tierListe=()=>C.feeders.filter(f=>!f.gone).map((f,i)=>{const x=tier(f.id);return`<div class="row" style="grid-template-columns:44px minmax(0,1fr) auto auto auto"><span class="bild tier">${art(x.art)}</span><b>${esc(x.p)}</b>${KAT[f.id]?'<span></span>':`<button type="button" class="rund" data-a="tierweg" data-v="${esc(f.id)}" aria-label="${esc(x.p)} entfernen">${ico('weg')}</button>`}<button type="button" class="rund" data-a="tierhoch" data-v="${esc(f.id)}" aria-label="${esc(x.p)} nach vorn"${i?'':' style="visibility:hidden"'}>${ico('hoch')}</button><label class="schalter"><input type="checkbox" data-tier="${esc(f.id)}" aria-label="${esc(x.p)} anbieten"${f.on?' checked':''}><i></i></label></div>`}).join('');
+const tierListe=()=>C.feeders.filter(f=>!f.gone&&(f.id!=='brei'||f.on||gecko().brei)).map((f,i)=>{const x=tier(f.id);return`<div class="row" style="grid-template-columns:44px minmax(0,1fr) auto auto auto"><span class="bild tier">${art(x.art)}</span><b>${esc(x.liste)}</b>${KAT[f.id]?'<span></span>':`<button type="button" class="rund" data-a="tierweg" data-v="${esc(f.id)}" aria-label="${esc(x.p)} entfernen">${ico('weg')}</button>`}<button type="button" class="rund" data-a="tierhoch" data-v="${esc(f.id)}" aria-label="${esc(x.liste)} nach vorn"${i?'':' style="visibility:hidden"'}>${ico('hoch')}</button><label class="schalter"><input type="checkbox" data-tier="${esc(f.id)}" aria-label="${esc(x.liste)} anbieten"${f.on?' checked':''}><i></i></label></div>`}).join('');
 const zweckWahl=()=>seg('zweckblatt',B.d.w,[['tier','Fürs Tier besorgen'],['kauf','Besorgen'],['tun','Erledigen']]);
 const eintragWeg=e=>{loesche(e);if(e.img&&S.as)muell(e);melde('Gelöscht',()=>sichere(roh(e),e))};
 const notizWeg=z=>{schreibe([notiz(z.id,null)]);melde('Notiz gelöscht',()=>schreibe([notiz(z.id,z)]))};
@@ -929,7 +993,7 @@ const ausgefuellt=b=>JSON.stringify([b.d,b.type==='feed'?D.sheet:0]);
 function auf(type,d={},alt=null){B={type,d,alt};zeigBlatt();B.leer=ausgefuellt(B)}
 function zeigBlatt(){blaseZu(true);const s=B.def=BLATT[B.type]();
   if(B.alt&&ART_[B.alt.k]&&!s.del)s.del=()=>{const e=B.alt;zu();eintragWeg(e)};
-  blatt.innerHTML=`<div class="blatt"><header class="himmel"><h2 id="blatt-t" tabindex="-1">${esc(s.t)}</h2>${s.i?info(s.t,s.i):''}<button type="button" class="rund" data-a="zu" aria-label="Schließen">${ico('x')}</button></header>${s.h}<p class="fehler" role="alert" hidden></p>${s.save||s.del?`<div class="fuss">${s.del?`<button type="button" class="btn" data-a="bdel" style="min-height:56px">${ico('weg')}Löschen</button>`:''}${s.save?`<button type="button" class="cta" data-a="bsave">${B.alt||['profil','ziele','pulver','aufgabe'].includes(B.type)?'Speichern':'Eintragen'}</button>`:''}</div>`:''}</div>`;
+  blatt.innerHTML=`<div class="blatt"><header class="himmel"><h2 id="blatt-t" tabindex="-1">${esc(s.t)}</h2>${s.i?info(s.t,s.i):''}<button type="button" class="rund" data-a="zu" aria-label="Schließen">${ico('x')}</button></header>${s.h}<p class="fehler" role="alert" hidden></p>${s.save||s.del?`<div class="fuss">${s.del?`<button type="button" class="btn" data-a="bdel" style="min-height:56px">${ico('weg')}Löschen</button>`:''}${s.save?`<button type="button" class="cta" data-a="bsave">${s.knopf||(B.alt||['profil','ziele','pulver','aufgabe'].includes(B.type)?'Speichern':'Eintragen')}</button>`:''}</div>`:''}</div>`;
   if(!blatt.open){blatt.showModal();blatt.scrollTop=0;if(!$('[autofocus]',blatt))$('#blatt-t').focus({preventScroll:true})} // sonst umrahmt Safari den ersten Knopf
   if(B.type==='feed')formBauen('sheet');
   s.nach&&s.nach();
@@ -1013,7 +1077,7 @@ const auftauchen=el=>regt(el,[{opacity:.1,transform:'translateY(14px)'},{opacity
 function funken(el,n=12){
   if(RUHE.matches||!el||!el.animate)return;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
   for(let i=0;i<n;i++){const s=document.createElement('s'),w=(i+Math.random()*.6)/n*2*Math.PI,l=r.width*.3+26+Math.random()*30,g=6+Math.random()*8,an=k=>`translate(${Math.cos(w)*l*k}px,${Math.sin(w)*l*k}px)`;
-    s.className='funke_';s.style.cssText=`left:${x-g/2}px;top:${y-g/2}px;width:${g}px;height:${g}px;background:${['#f07b52','#f8cc74',el.closest('.himmel')?'#123262':'#8fd0f4','#fff'][i%4]}`;document.body.append(s);
+    s.className='funke_';s.style.cssText=`left:${x-g/2}px;top:${y-g/2}px;width:${g}px;height:${g}px;background:${['var(--koralle)','var(--gold)',el.closest('.himmel')?'var(--b13)':'var(--n7)','#fff'][i%4]}`;document.body.append(s);
     s.animate([{transform:an(.3)+' scale(.3)',opacity:1},{transform:an(.9)+' scale(1)',opacity:1,offset:.5},{transform:an(1.1)+' scale(0)',opacity:.4}],{duration:480+Math.random()*220,easing:'cubic-bezier(.15,.7,.35,1)'}).onfinish=()=>s.remove()}
 }
 // Auswahl aus zwei oder drei Feldern: Die Markierung gleitet von der alten zur neuen Stelle
@@ -1100,7 +1164,7 @@ const hoch=()=>$('#main').scrollTo({top:0,behavior:sanft()});
 const SOFORT=['shed','poop','call'];
 // Von hier fliegen die Tiere los: von ihrer Kachel oder, wenn die nicht zu sehen ist, vom Knopf
 function startPunkte(e,b){const c=b.getBoundingClientRect(),o=[];
-  for(const x of e.food){const t=$$('#home .tile').find(t=>t.dataset.v===x.f),r=t&&$('.tb',t).getBoundingClientRect(),ok=r&&r.right>20&&r.left<innerWidth-20&&r.top>0&&r.bottom<innerHeight;
+  for(const x of e.food){if(x.f==='brei')continue;const t=$$('#home .tile').find(t=>t.dataset.v===x.f),r=t&&$('.tb',t).getBoundingClientRect(),ok=r&&r.right>20&&r.left<innerWidth-20&&r.top>0&&r.bottom<innerHeight;
     for(let i=0;i<Math.min(6,x.n);i++)o.push({art:tier(x.f).art,x:(ok?r.left+r.width/2:c.left+c.width/2)+(i%3-1)*(ok?9:26),y:ok?r.top+r.height/2:c.top})}
   return o.slice(0,6)}
 function zettelMerken(){const u={...(C.urlaub||{})},alt=urlaub();let neu=false,a=null;
@@ -1152,7 +1216,7 @@ const A={
   filter(b){V.f=b.dataset.v;V.tag=null;V.n=60;zeigen();auftauchen($('#liste'));const l=$('#filter'),f=$('[aria-pressed=true]',l);if(f)l.scrollTo({left:f.offsetLeft-(l.clientWidth-f.offsetWidth)/2,behavior:sanft()})},
   mehrzeigen(){V.n+=60;zeigen()},
   nachtragen(b){const w=V.tag===heute()?null:V.tag+(b.dataset.v==='call'?'T23:00':'T21:00');if(b.dataset.v==='call')return auf('call',{when:w});D.sheet=entwurf({when:w});auf('feed')},
-  zeige(b){wechsel(()=>{V.art=b.dataset.v==='call'?'rufe':'futter';V.f=b.dataset.v;V.tag=null;V.q=$('#suche').value='';T.tab='verlauf';zeigen();$('#filter').scrollIntoView({block:'start'});$('#main').scrollTop-=leiste_();const f=$('#filter [aria-pressed=true]');if(f)$('#filter').scrollLeft=f.offsetLeft-60})},
+  zeige(b){wechsel(()=>{V.art=b.dataset.v==='call'&&!gecko().tags?'rufe':'futter';V.f=b.dataset.v;V.tag=null;V.q=$('#suche').value='';T.tab='verlauf';zeigen();$('#filter').scrollIntoView({block:'start'});$('#main').scrollTop-=leiste_();const f=$('#filter [aria-pressed=true]');if(f)$('#filter').scrollLeft=f.offsetLeft-60})},
   ereignis(b){const k=b.dataset.v;if(!SOFORT.includes(k))return auf(k);funken(b.tagName?b:$('.plus',nav));const id=sichere(k==='call'?{k,t:jetzt(),c:1,note:null}:{k,t:jetzt(),note:null});
     melde(ART_[k][0]+' eingetragen',zurueckNehmen(id),()=>{const x=finde(id);x&&bearbeiten(x)})},
   plus(){auf('plus')},
@@ -1177,24 +1241,33 @@ const A={
   bdel(){B.def.del()},
   sex(b){B.d.sex=b.dataset.v;const w=$('[data-p=sex]',blatt);gleitend(w,()=>{w.innerHTML=seg('sex',B.d.sex,[['m','Männchen'],['w','Weibchen'],['','unbekannt']])})},
   vorratart(b){B.d.art=b.dataset.v;const w=$('[data-p=art]',blatt);gleitend(w,()=>{w.innerHTML=seg('vorratart',B.d.art,[['add','Nachgekauft'],['set','Neu gezählt']])})},
+  // Eine andere Geckoart: Futtertiere und Aufgaben wechseln mit, solange du daran nichts geändert hast
+  async artwahl(b){const id=b.dataset.v;if(!artOffen&&id===GECKO.id)return;$('.fehler',blatt).hidden=true;
+    if(!navigator.onLine&&!await bilderDa(id))return fehlerBlatt(`${ARTEN[id].n}: Dafür brauchst du einmal kurz Internet, sonst fehlen die Bilder.`);
+    const alt=vorgabe(),gleich=(x,y)=>JSON.stringify(x)===JSON.stringify(y),d={art:id};
+    if(S.cfg.tasks&&gleich(C.tasks,alt.tasks))d.tasks=null;if(S.cfg.feeders&&gleich(C.feeders,arten(alt.feeders)))d.feeders=null;
+    else if(S.cfg.feeders&&ARTEN[id].brei&&!C.feeders.some(f=>f.id==='brei'&&f.on))d.feeders=[{id:'brei',on:true},...C.feeders.filter(f=>f.id!=='brei')];
+    else if(S.cfg.feeders&&!ARTEN[id].brei&&C.feeders.some(f=>f.id==='brei'&&f.on)&&!E.some(e=>e.k==='feed'&&portionen(e)))d.feeders=C.feeders.filter(f=>f.id!=='brei'); // nur ausprobiert: Der Brei verschwindet wieder
+    for(const k of $$('.artk',blatt))k.setAttribute('aria-pressed',k===b);
+    farbwelle(b,id,()=>{D.home.food={};D.home.cur=null;einstellen(d);const x=$('[data-p=artx]',blatt);if(x){x.innerHTML=artText();auftauchen(x);$('.fuss',blatt).scrollIntoView({block:'nearest',behavior:sanft()})}const k=$('.artk[aria-pressed=true] img',blatt);regt(k,[{transform:'none'},{transform:'scale(1.1) rotate(-3deg)',offset:.4},{transform:'none'}],420)})},
   tierhoch(b){const l=[...C.feeders],i=l.findIndex(f=>f.id===b.dataset.v);let j=i-1;while(j>=0&&l[j].gone)j--;if(j<0)return;[l[i],l[j]]=[l[j],l[i]];einstellen({feeders:l});$('[data-p=tl]',blatt).innerHTML=tierListe()},
   tierweg(b){einstellen({feeders:C.feeders.map(f=>f.id===b.dataset.v?{...f,on:false,gone:true}:f)});$('[data-p=tl]',blatt).innerHTML=tierListe()},
   tierneu(){const i=$('#f-neu',blatt),n=i.value.trim();if(!n)return i.focus();einstellen({feeders:[...C.feeders,{id:'x'+neueId(),n,on:true}]});i.value=B.d.neu='';$('[data-p=tl]',blatt).innerHTML=tierListe()},
   pulverneu(){B.d.l.push({id:'p'+neueId(),n:'',s:'',d:7});zeigBlatt()},
   pulverweg(b){B.d.l.splice(+b.dataset.v,1);zeigBlatt()},
   csv(){const z=v=>{const s=String(v??'');return/[;"\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};
-    const r=[['Datum','Uhrzeit','Art','Was','Gegeben','Gefressen','Bestäubung','Wie','Notiz'],...[...E].reverse().map(e=>[e.t.slice(0,10).split('-').reverse().join('.'),uhr(e.t),ART_[e.k][0],e.k==='feed'?futterText(e.food):titel(e),e.k==='feed'?gegeben(e):'',e.k==='feed'?gefressen(e):'',e.dust.map(i=>pulver(i).n).join(', '),WIE[e.via]||'',e.note||''])];
-    datei('Tokeh-Logbuch.csv','\ufeff'+r.map(x=>x.map(z).join(';')).join('\r\n'),'Tabelle gespeichert')},
+    const r=[['Datum','Uhrzeit','Art','Was','Gegeben','Gefressen','Bestäubung','Wie','Notiz'],...[...E].reverse().map(e=>[e.t.slice(0,10).split('-').reverse().join('.'),uhr(e.t),ART_[e.k][0],e.k==='feed'?futterText(e.food):titel(e),...(e.k!=='feed'?['','']:nurBrei(e.food)?[gegeben(e),gefressen(e)]:[gegeben(e)-portionen(e),insekten(e)]),e.dust.map(i=>pulver(i).n).join(', '),WIE[e.via]||'',e.note||''])];
+    datei(gecko().app+'.csv','\ufeff'+r.map(x=>x.map(z).join(';')).join('\r\n'),'Tabelle gespeichert')},
   async json(){
     const teile=[JSON.stringify({app:'tokeh-logbuch',v:1,config:Object.fromEntries(Object.keys(VORGABE).filter(k=>k!=='saved').map(k=>[k,C[k]])),log:Object.fromEntries(E.map(e=>[e.id,roh(e)])),tafel:Object.fromEntries(Z.map(({id,...z})=>[id,z]))}).slice(0,-1),',"fotos":{'];
     try{let n=0;for(const id of new Set(E.filter(e=>e.img).map(e=>e.img))){const t=await GERAET.fotos.alsText(id);if(t)teile.push(`${n++?',':''}${JSON.stringify(id)}:"${t}"`)}}catch{return fehlerBlatt('Die Fotos ließen sich nicht lesen. Versuch es noch einmal.')}
-    datei(`Tokeh-Sicherung ${heute()}.json`,new Blob([...teile,'}}']),'Sicherung gespeichert',()=>einstellen({saved:heute()}))},
+    datei(`${gecko().reiter}-Sicherung ${heute()}.json`,new Blob([...teile,'}}']),'Sicherung gespeichert',()=>einstellen({saved:heute()}))},
   hinweisweg(b){try{localStorage.setItem('tokeh.'+b.dataset.v,'1')}catch{}netz()},
   installieren(){if(installieren)installieren.prompt()},
   async pdf(b){const v=b.dataset.v,f=$('#pdf-f'),sag=t=>{f.hidden=false;f.textContent=t;f.scrollIntoView({block:'nearest'})};f.hidden=true;zettelMerken();
     const u=urlaub();if(v==='urlaub'&&$('[data-u=bis]').value<$('[data-u=von]').value)return sag('„Bis“ liegt vor „Von“.');
     b=$(`[data-a=pdf][data-v=${v}]`);b.disabled=true;
-    try{const bild=await tokehJpg();await GERAET.sichern({filename:v==='arzt'?`Tokeh Tierarzt ${heute()}.pdf`:`Tokeh Pflegeplan ${u.von}.pdf`,data:v==='arzt'?pdfArzt(bild):pdfUrlaub(bild)});melde('PDF gespeichert')}
+    try{const bild=await tokehJpg();await GERAET.sichern({filename:v==='arzt'?`${gecko().n} Tierarzt ${heute()}.pdf`:`${gecko().n} Pflegeplan ${u.von}.pdf`,data:v==='arzt'?pdfArzt(bild):pdfUrlaub(bild)});melde('PDF gespeichert')}
     catch(x){if(x&&x.code==='tippen')datei(x.datei.name,x.datei,'PDF gespeichert');else if(!x||x.code!=='declined')sag('Das Speichern hat nicht geklappt. Versuch es noch einmal.')}
     b.disabled=false}
 };
@@ -1361,7 +1434,7 @@ function zeigen(){
   if(zug&&!zug.ziel.isConnected)loslassen();
 }
 function alles(){rechne();zeigen()}
-setze($('#evs'),['shed','poop','call','mood','weight','climate','moment','note'].map(k=>`<button type="button" data-a="ereignis" data-v="${k}">${ico(ART_[k][1])}<span>${ART_[k][0]}</span></button>`).join(''));
+kleide(GECKO.id);
 
 const ziel_=h=>{if(h==='tafel'||TABS.some(t=>t[0]===h)){T.tab=h;return true}if(SEITE[h]){T.tab='mehr';T.seite=h;return true}return false};
 addEventListener('hashchange',()=>wechsel(()=>{if(ziel_(location.hash.slice(1)))zeigen()}));
@@ -1401,7 +1474,7 @@ function start(){
     ablegen();
   }
   // Das Startbild gibt die App frei: Jetzt erst kommt die Seite sichtbar herein
-  document.addEventListener('startweg',()=>{statusfarbe();kommt(seite_())});if(!window.STARTBILD){const s=$('#start');if(s)s.remove()}
+  document.addEventListener('startweg',()=>{statusfarbe();kommt(seite_());artFragen()});if(!window.STARTBILD){const s=$('#start');if(s)s.remove()}
   zeigen();verbinden();
 }
 start();

@@ -2,8 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Tokeh-Logbuch</title>
-<meta name="description" content="Fütterung, Bestäubung und Pflege eines Tokeh-Geckos festhalten.">
+<title>Gecko-Logbuch</title>
+<meta name="description" content="Fütterung, Bestäubung und Pflege deines Geckos festhalten.">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -12,13 +12,13 @@
 <meta name="darkreader-lock">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Tokeh">
+<meta name="apple-mobile-web-app-title" content="Gecko">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-kopf-180.png">
-<link rel="icon" type="image/png" href="icon-kopf-192.png">
-<link rel="preload" as="image" href="laeufer.webp">
-<link rel="preload" as="image" href="kopf.webp">
+<link rel="icon" href="icon-kopf-192.png">
+<!-- Welche Geckoart: setzt Farben, Name und Bilder, noch bevor etwas zu sehen ist -->
+<script src="arten.js"></script>
 <link rel="preload" as="image" href="tiere.webp">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -34,7 +34,7 @@
     <div class="oberteil" id="oberteil"><div class="firmament" id="firmament" aria-hidden="true"></div><i class="randoben"></i>
     <header class="hunger">
       <div class="lage"><h1 id="l0">Moment</h1><p id="l1"></p></div>
-      <button type="button" class="kopf" data-a="rufen" aria-label="Kopf des Tokeh, antippen und er ruft"><span><svg class="zunge" viewBox="0 0 22 44" aria-hidden="true"><path d="M7 0C7 15 3 23 3 33a8 8 0 0 0 16 0C19 23 15 15 15 0Z" fill="#e8939a"/><path d="M11 2V31" fill="none" stroke="#c46d74" stroke-width="1.600" stroke-linecap="round"/></svg><img src="kopf.webp" width="660" height="638" alt=""></span></button>
+      <button type="button" class="kopf" data-a="rufen" aria-label="Kopf"><span><svg class="zunge" viewBox="0 0 22 44" aria-hidden="true"><path d="M7 0C7 15 3 23 3 33a8 8 0 0 0 16 0C19 23 15 15 15 0Z" fill="#e8939a"/><path d="M11 2V31" fill="none" stroke="#c46d74" stroke-width="1.600" stroke-linecap="round"/></svg><img data-bild="kopf" alt=""></span></button>
       <button type="button" class="tafelknopf" data-a="tafel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.800 6.600l1.700 1.700 3-3.200M3.800 13.200l1.700 1.700 3-3.200M12.500 6.800h7.700M12.500 13.400h7.700M4.800 19.600h.01M12.500 19.600h7.700"/></svg>Tafel<b hidden></b></button>
     </header></div>
     <div class="woche" id="woche"></div>
@@ -47,7 +47,7 @@
         <div class="block"><header><h2>Zuletzt eingetragen</h2><button type="button" class="link" data-a="tab" data-v="verlauf">Alle ansehen</button></header><div class="karte zeilen" id="neu"></div></div>
       </div>
     </div>
-    <button type="button" class="rumpf" data-a="wedeln" aria-label="Hinterbeine und Schwanz des Tokeh, antippen und er wedelt"><span><img src="rumpf.webp" width="681" height="689" alt=""><img class="schwanz" src="schwanz.webp" width="819" height="789" alt=""></span></button>
+    <button type="button" class="rumpf" data-a="wedeln" aria-label="Schwanz"><span><img data-bild="rumpf" alt=""><img class="schwanz" data-bild="schwanz" alt=""></span></button>
   </section>
 
   <section id="v-verlauf" aria-label="Verlauf" hidden>
@@ -68,22 +68,22 @@
     <div class="spalten" id="terra"></div>
   </section>
 
-  <section id="v-tokeh" aria-label="Tokeh" hidden>
+  <section id="v-tokeh" aria-label="Gecko" hidden>
     <header class="ganz himmel">
-      <img src="tokeh-ganz.webp" width="1160" height="1257" alt="Ein Tokeh von oben: graubraune Haut mit orangen Flecken, der Schwanz hell und dunkel geringelt">
+      <img data-bild="ganz" alt="">
       <button type="button" class="tafelknopf" data-a="tafel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.800 6.600l1.700 1.700 3-3.200M3.800 13.200l1.700 1.700 3-3.200M12.500 6.800h7.700M12.500 13.400h7.700M4.800 19.600h.01M12.500 19.600h7.700"/></svg>Tafel<b hidden></b></button>
-      <div class="steckbrief"><h1 data-t="name">Tokeh</h1><button type="button" class="link" data-a="blatt" data-v="profil">Profil ändern</button><p data-t="wer"></p></div>
+      <div class="steckbrief"><h1 data-t="name"></h1><button type="button" class="link" data-a="blatt" data-v="profil">Profil ändern</button><p data-t="wer"></p></div>
     </header>
     <div class="inner" id="tier"></div>
   </section>
 
   <section id="v-mehr" aria-labelledby="mehr-t" hidden>
-    <header class="inner titel zurueck"><button type="button" class="rund" data-a="zurueck" aria-label="Zurück zu Tokeh"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="mehr-t"></h1><span id="mehr-i"></span></header>
+    <header class="inner titel zurueck"><button type="button" class="rund" data-a="zurueck" aria-label="Zurück"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="mehr-t"></h1><span id="mehr-i"></span></header>
     <div class="inner" id="mehr"></div>
   </section>
 
   <section id="v-tafel" aria-label="Tafel" hidden>
-    <header class="halter"><button type="button" class="kopf" data-a="rufen" aria-label="Kopf des Tokeh, antippen und er ruft"><span><svg class="zunge" viewBox="0 0 22 44" aria-hidden="true"><path d="M7 0C7 15 3 23 3 33a8 8 0 0 0 16 0C19 23 15 15 15 0Z" fill="#e8939a"/><path d="M11 2V31" fill="none" stroke="#c46d74" stroke-width="1.600" stroke-linecap="round"/></svg><img src="kopf.webp" width="660" height="638" alt=""></span></button></header>
+    <header class="halter"><button type="button" class="kopf" data-a="rufen" aria-label="Kopf"><span><svg class="zunge" viewBox="0 0 22 44" aria-hidden="true"><path d="M7 0C7 15 3 23 3 33a8 8 0 0 0 16 0C19 23 15 15 15 0Z" fill="#e8939a"/><path d="M11 2V31" fill="none" stroke="#c46d74" stroke-width="1.600" stroke-linecap="round"/></svg><img data-bild="kopf" alt=""></span></button></header>
     <div class="tafel">
       <div class="schreib himmel">
         <header><h1>Tafel</h1><button type="button" class="info" data-a="info" data-x="Tipp ein, was ansteht, und dann, wofür es ist.

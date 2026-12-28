@@ -1,7 +1,7 @@
 {
-  "name": "Tokeh-Logbuch",
-  "short_name": "Tokeh",
-  "description": "Fütterung, Bestäubung und Pflege eines Tokeh-Geckos festhalten",
+  "name": "Gecko-Logbuch",
+  "short_name": "Gecko",
+  "description": "Fütterung, Bestäubung und Pflege deines Geckos festhalten",
   "lang": "de",
   "id": "./",
   "start_url": "./",
@@ -10,8 +10,21 @@
   "background_color": "#0a1831",
   "theme_color": "#0a1831",
   "icons": [
-    { "src": "icon-kopf-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-kopf-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-kopf-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-kopf-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-kopf-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-kopf-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
