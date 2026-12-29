@@ -1,6 +1,7 @@
 /* Tokeh-Logbuch: Speicher, Fotos und Dateien auf diesem Gerät.
    Alles liegt in der IndexedDB des Browsers, nichts geht ins Netz:
-     blaetter   Schlüssel = Pfad (log/2026-12, log/tafel, config/app), Inhalt = das Dokument
+     blaetter   Schlüssel = Pfad (log/2026-12, log/tafel, config/app), Inhalt = das Dokument.
+                Jede Geckoart hat ihr eigenes Logbuch: Das des Tokeh war zuerst da und liegt ohne Vorsatz, die anderen unter krone/…, tag/… und so weiter
      fotos      Schlüssel = Kennung, Inhalt = { typ, daten }
    Soll die App später mit einem eigenen Server reden, genügt es, diese Datei auszutauschen:
    app.js benutzt nur GERAET.db, GERAET.fotos, GERAET.sichern und GERAET.ios. */
@@ -39,7 +40,7 @@ const sag=()=>hoerer.forEach(f=>f());
 if(kanal)kanal.onmessage=sag; // ein zweites offenes Fenster zieht nach
 const geaendert=()=>{sag();if(kanal)kanal.postMessage(1)};
 const folge=(holen,ok,nein)=>{let an=true;const f=()=>holen().then(s=>{if(an)ok(s)},x=>{if(an&&nein)nein(x)});hoerer.add(f);f();return()=>{an=false;hoerer.delete(f)}};
-const blatt=(pfad,d)=>({id:pfad.slice(pfad.indexOf('/')+1),exists:d!==undefined,data:()=>d});
+const blatt=(pfad,d)=>({id:pfad.slice(pfad.lastIndexOf('/')+1),exists:d!==undefined,data:()=>d});
 const db={
   doc(pfad){
     const lesen=()=>vorgang('blaetter','readonly',(l,e)=>{const q=l.get(pfad);q.onsuccess=()=>{e.wert=q.result}}).then(d=>blatt(pfad,d));
@@ -48,8 +49,14 @@ const db={
   },
   collection(name){
     const lesen=()=>vorgang('blaetter','readonly',(l,e)=>{const r=IDBKeyRange.bound(name+'/',name+'/\uffff'),k=l.getAllKeys(r),v=l.getAll(r);v.onsuccess=()=>{e.wert=k.result.map((p,i)=>blatt(p,v.result[i]))}}).then(docs=>({docs}));
-    return{onSnapshot:(ok,nein)=>folge(lesen,ok,nein)};
-  }
+    return{get:lesen,onSnapshot:(ok,nein)=>folge(lesen,ok,nein)};
+  },
+  // Alle Blätter, deren Pfad passt, als [Pfad, Inhalt]
+  blaetter:passt=>vorgang('blaetter','readonly',(l,e)=>{e.wert=[];const k=l.getAllKeys();k.onsuccess=()=>{for(const p of k.result)if(passt(p)){const q=l.get(p);q.onsuccess=()=>e.wert.push([p,q.result])}}}),
+  // Ein ganzes Logbuch in einem Zug unter einen anderen Vorsatz legen: Entweder zieht alles um oder nichts
+  umziehen:(von,nach)=>vorgang('blaetter','readwrite',l=>{const k=l.getAllKeys();k.onsuccess=()=>{for(const p of k.result){
+    if(!(von?p.startsWith(von):/^(log|config)\//.test(p)))continue;
+    const z=nach+p.slice(von.length),q=l.get(p),r=l.get(z);r.onsuccess=()=>{l.put(r.result?mische(r.result,q.result):q.result,z);l.delete(p)}}}}).then(()=>{if(kanal)kanal.postMessage(1)})
 };
 
 /* ---------- Fotos ---------- */

@@ -2,11 +2,13 @@
    Läuft als installierbare Web-App ohne Server und ohne Konto. Gespeichert wird nur auf dem Gerät (siehe geraet.js):
      log/JJJJ-MM   { e: { <id>: Eintrag | null } }   ein Dokument je Monat, null = gelöscht
      log/tafel     { e: { <id>: Notiz | null } }     die Tafel, Notiz = { k:'tafel', w:'tier'|'kauf'|'tun', n, t, ok, u, f, auto }
-     config/app    { art, name, sex, born, feeders, dust, tasks, goal, hush, urlaub, arzt, saved, ruf, start }
+     config/app    { name, sex, born, feeders, dust, tasks, goal, hush, urlaub, arzt, saved, ruf, start }
+   Jede Geckoart hat ihr eigenes Logbuch mit allen drei Arten von Dokumenten. Beim Tokeh stehen sie genau so da, denn er war zuerst da,
+   bei den anderen mit der Art davor: krone/log/JJJJ-MM. Welches Logbuch aufgeschlagen ist, merkt sich GECKO in arten.js.
    Fotos: der Eintrag { k:'moment', img:<id> } zeigt auf das Foto mit dieser Kennung.
    Jede Änderung steht zuerst in S.box und sofort im localStorage, erst danach in der Datenbank.
    So bleibt ein Eintrag auch dann erhalten, wenn iOS die App direkt nach dem Antippen beendet.
-   Welche Geckoart es ist (config/app: art), bestimmt Farben, Bilder, Texte und Vorgaben. Alles dazu steht in arten.js. */
+   Die Geckoart bestimmt auch Farben, Bilder, Texte und Vorgaben. Alles dazu steht in arten.js. */
 {
 'use strict';
 
@@ -65,11 +67,11 @@ const KAT={
 const ALT={grille:['Grille','Grillen',1]},EIGEN=12; // „Grille“ gab es bis Dezember 2026 ohne Art, alte Einträge behalten sie
 const AN=['mittelmeer','steppe','heimchen','schabe','heuschrecke'];
 // Gespeicherte Auswahl auf die Arten umstellen und neue Arten neben ihre Verwandten einreihen
-function arten(l){
+function arten(l,a=gecko()){
   l=[...l];
   if(!l.some(f=>f.id==='mittelmeer')){const g=l.findIndex(f=>f.id==='grille'),an=g<0||l[g].on,h=l.find(f=>f.id==='heimchen')||{id:'heimchen',on:true},davor=g<0?0:l.slice(0,g).filter(f=>f.id!=='heimchen').length;
     l=l.filter(f=>f.id!=='grille'&&f.id!=='heimchen');l.splice(davor,0,{id:'mittelmeer',on:an},{id:'steppe',on:an},h,{id:'kurzfluegel',on:false})}
-  const k=Object.keys(KAT);k.forEach((id,i)=>{if(l.some(f=>f.id===id))return;if(id==='brei'&&gecko().brei)return l.unshift({id,on:true});const v=l.findIndex(f=>f.id===k[i-1]);l.splice(v<0?l.length:v+1,0,{id,on:false})});
+  const k=Object.keys(KAT);k.forEach((id,i)=>{if(l.some(f=>f.id===id))return;if(id==='brei'&&a.brei)return l.unshift({id,on:true});const v=l.findIndex(f=>f.id===k[i-1]);l.splice(v<0?l.length:v+1,0,{id,on:false})});
   return l;
 }
 const gecko=()=>GECKO.art;
@@ -137,12 +139,16 @@ const ART_={shed:['Häutung','haut'],poop:['Kot','kot'],call:['Ruf','ruf'],mood:
 
 /* ---------- Speicher ---------- */
 const fotoBild=(id,rest)=>`<img src="${GERAET.fotos.url(id)}" data-foto="${esc(id)}" ${rest}>`;
-const S={months:{},cfg:{},box:[],db:null,as:null,stand:null,bereit:false,fehler:''};
-let E=[],Z=[],ZID=new Set(),TAG=new Map(),C={...VORGABE},artOffen=false; // artOffen: ganz neu hier und noch keine Geckoart gewählt
+const S={months:{},cfg:{},box:[],db:null,as:null,uhr:0,bereit:false,fehler:''};
+let E=[],Z=[],ZID=new Set(),TAG=new Map(),C={...VORGABE},artOffen=false; // artOffen: noch keine Geckoart gewählt
 const TAFEL='log/tafel';
 const LS='tokeh.box';
 try{const b=JSON.parse(localStorage.getItem(LS)||'[]');if(Array.isArray(b))S.box=b.filter(o=>o&&typeof o.p==='string'&&o.d)}catch{}
 const merken=()=>{try{S.box.length?localStorage.setItem(LS,JSON.stringify(S.box)):localStorage.removeItem(LS)}catch{}};
+// Zu welcher Geckoart ein Blatt gehört, steht vor seinem Pfad: krone/log/2026-12. Nur beim Tokeh steht nichts davor
+const buch=(id=GECKO.id)=>id==='tokeh'?'':id+'/';
+const artVon=p=>/^(log|config)\//.test(p)?'tokeh':p.slice(0,p.indexOf('/'));
+const ohne=p=>p.slice(buch(artVon(p)).length);
 
 // Klima in drei Höhen, je Temperatur (t) und Luftfeuchtigkeit (h). Bis Dezember 2026 gab es nur warm, cool und hum:
 // Solche Einträge bleiben, wie sie sind, und alte Zielwerte gelten weiter, bis neue gespeichert werden
@@ -150,36 +156,37 @@ const HOEHEN=[['o','Oben','oben'],['m','Mitte','in der Mitte'],['b','Bodengrund'
 const KLIMA=HOEHEN.flatMap(([h])=>[h+'t',h+'h']),ALTKLIMA=['warm','cool','hum'],ALTZIEL={ot:'warm',bt:'cool',oh:'hum',mh:'hum',bh:'hum'};
 const ZAHLEN=['eaten','c','g','cm','add','set','v',...KLIMA,...ALTKLIMA];
 const bildId=x=>typeof x==='string'&&/^[\w-]{8,80}$/.test(x)?x:null;
-function rechne(){
+// Aus den Blättern einer Geckoart und allem, was für sie noch vorgemerkt ist: Einträge und Notizen, neueste zuerst, und die geänderten Einstellungen
+function auswerten(fuer,months,cfg){
   const docs={};
-  for(const[p,m]of Object.entries(S.months))docs[p]={...(m&&m.e||{})};
-  let c={...S.cfg};
-  for(const o of S.box)o.p==='config/app'?c={...c,...o.d}:docs[o.p]={...(docs[o.p]||{}),...(o.d.e||{})};
-  const t=docs[TAFEL]||{};ZID=new Set(Object.keys(t));
-  Z=Object.entries(t).filter(([,z])=>z&&z.k==='tafel'&&z.n&&ZWECK[z.w]).map(([id,z])=>({...z,id})).sort((x,y)=>x.t<y.t?1:x.t>y.t?-1:x.id<y.id?1:-1);delete docs[TAFEL];
-  const alle={};
+  for(const[p,m]of Object.entries(months))docs[p]={...(m&&m.e||{})};
+  let c={...cfg};
+  for(const o of S.box){if(artVon(o.p)!==fuer)continue;const p=ohne(o.p);if(p==='config/app')c={...c,...o.d};else docs[p]={...(docs[p]||{}),...(o.d.e||{})}}
+  const t=docs[TAFEL]||{},alle={};delete docs[TAFEL];
   for(const d of Object.values(docs))for(const[id,e]of Object.entries(d))
     if(e&&ART_[e.k]&&/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(e.t)&&(!alle[id]||(e.u||0)>=(alle[id].u||0)))alle[id]=e;
-  E=Object.entries(alle).map(([id,e])=>{const x={...e,id,tag:tagVon(e.t),food:Array.isArray(e.food)?e.food.filter(x=>x&&x.n>0):[],dust:Array.isArray(e.dust)?e.dust:[]};
+  return{c,zid:new Set(Object.keys(t)),z:Object.entries(t).filter(([,z])=>z&&z.k==='tafel'&&z.n&&ZWECK[z.w]).map(([id,z])=>({...z,id})).sort((x,y)=>x.t<y.t?1:x.t>y.t?-1:x.id<y.id?1:-1),
+    e:Object.entries(alle).map(([id,e])=>{const x={...e,id,tag:tagVon(e.t),food:Array.isArray(e.food)?e.food.filter(x=>x&&x.n>0):[],dust:Array.isArray(e.dust)?e.dust:[]};
     for(const k of ZAHLEN)if(x[k]!=null&&typeof x[k]!=='number')x[k]=zahl(x[k]);if(x.k==='moment')x.img=bildId(x.img);return x})
-    .sort((a,b)=>a.t<b.t?1:a.t>b.t?-1:a.id<b.id?1:-1);
-  TAG=new Map();for(const e of E)TAG.has(e.tag)?TAG.get(e.tag).push(e):TAG.set(e.tag,[e]);
-  // Wer die App schon vor der Auswahl hatte, hat einen Tokeh. Solange nichts gelesen und nichts gewählt ist, bleibt die zuletzt gemerkte Art
-  artOffen=S.bereit&&!ARTEN[c.art]&&!E.length&&!Z.length&&!Object.keys(c).length;
-  const a=ARTEN[c.art]?c.art:S.bereit&&!artOffen?'tokeh':'';if(a){GECKO.merke(a);if(a!==GECKO.id)kleide(a)}
-  C=vorgabe();for(const k of Object.keys(VORGABE))if(c[k]!=null)C[k]=c[k];
-  if(c.start!=null)try{C.start?localStorage.removeItem('tokeh.start'):localStorage.setItem('tokeh.start','0')}catch{} // start.js braucht das, bevor die Datenbank offen ist
-  C.feeders=arten(C.feeders);
+    .sort((a,b)=>a.t<b.t?1:a.t>b.t?-1:a.id<b.id?1:-1)};
 }
-function schreibe(ops){S.box.push(...ops);merken();alles();senden()}
+// Was geändert ist, gilt. Alles andere gibt die Geckoart vor
+function einstellungen(c,a=gecko()){const n=vorgabe(a);for(const k of Object.keys(VORGABE))if(c[k]!=null)n[k]=c[k];n.feeders=arten(n.feeders,a);return n}
+function rechne(){
+  const r=auswerten(GECKO.id,S.months,S.cfg);E=r.e;Z=r.z;ZID=r.zid;C=einstellungen(r.c);artOffen=S.bereit&&!GECKO.gemerkt();
+  TAG=new Map();for(const e of E)TAG.has(e.tag)?TAG.get(e.tag).push(e):TAG.set(e.tag,[e]);
+  // Der Startbildschirm gilt für die ganze App und nicht je Geckoart. start.js braucht die Antwort, bevor die Datenbank offen ist
+  try{const g=localStorage.getItem('tokeh.start');if(g)C.start=g!=='0';else if(r.c.start!=null)localStorage.setItem('tokeh.start',C.start?'1':'0')}catch{}
+}
+function schreibe(ops,fuer=GECKO.id){S.box.push(...ops.map(o=>({...o,p:buch(fuer)+o.p})));merken();alles();senden()}
 const pfad=t=>'log/'+t.slice(0,7);
-function sichere(e,alt){
+function sichere(e,alt,fuer){
   const id=alt?alt.id:neueId(),r={...e,u:Date.now()};
   if(!alt){F_.eintrag=id;setTimeout(()=>{if(F_.eintrag===id)F_.eintrag=''},900)}
   if(alt)for(const k in alt)if(!(k in r)&&k!=='id'&&k!=='tag')r[k]=null;
   const ops=[{p:pfad(r.t),d:{e:{[id]:r}}}];
   if(alt&&pfad(alt.t)!==pfad(r.t))ops.push({p:pfad(alt.t),d:{e:{[alt.id]:null}}});
-  schreibe(ops);return id;
+  schreibe(ops,fuer);return id;
 }
 const roh=e=>{const{id,tag,...r}=e;if(r.k!=='feed'){delete r.food;delete r.dust}return r};
 const finde=id=>E.find(e=>e.id===id);
@@ -193,10 +200,10 @@ async function senden(){
   laeuft=true;clearTimeout(wieder);
   try{
     while(S.box.length){
-      const p=S.box[0].p,meine=S.box.filter(o=>o.p===p),cfg=p==='config/app';
+      const p=S.box[0].p,q=ohne(p),meine=S.box.filter(o=>o.p===p),cfg=q==='config/app';
       const d=cfg?Object.assign({},...meine.map(o=>o.d)):{e:Object.assign({},...meine.map(o=>o.d.e))};
       await S.db.doc(p).update(d);
-      if(cfg)S.cfg={...S.cfg,...d};else S.months={...S.months,[p]:{e:{...(S.months[p]&&S.months[p].e||{}),...d.e}}};
+      if(artVon(p)===GECKO.id){if(cfg)S.cfg={...S.cfg,...d};else S.months={...S.months,[q]:{e:{...(S.months[q]&&S.months[q].e||{}),...d.e}}}}
       S.box=S.box.filter(o=>!meine.includes(o));merken();versuch=0;S.fehler='';
     }
     dauerhaft();
@@ -206,12 +213,69 @@ async function senden(){
 // Den Browser bitten, diese Daten nicht von sich aus aufzuräumen
 function dauerhaft(){if(gebeten||!navigator.storage||!navigator.storage.persist)return;gebeten=true;navigator.storage.persist().catch(()=>{})}
 const startbild_=()=>!!(window.STARTBILD&&STARTBILD.an); // deckt es die App noch zu?
-function verbinden(){
-  S.db=GERAET.db;S.as=GERAET.fotos;
-  const uhr=setTimeout(()=>{if(!S.bereit){S.fehler='lesen';netz()}},5000);
-  const abo=(ref,ok,n=0)=>{const ab=ref.onSnapshot(ok,()=>{ab();S.fehler='lesen';netz();setTimeout(()=>abo(ref,ok,n+1),Math.min(60000,1500*2**n))})};
-  abo(S.db.doc('config/app'),s=>{if(s.exists){S.cfg=s.data();alles()}});
-  abo(S.db.collection('log'),s=>{S.months=Object.fromEntries(s.docs.map(d=>['log/'+d.id,d.data()]));clearTimeout(uhr);const neu=!S.bereit;S.bereit=true;if(S.fehler==='lesen')S.fehler='';alles();if(neu){startbild_()?STARTBILD.bereit():kommt(seite_());artFragen()}senden()});
+async function verbinden(){
+  S.db=GERAET.db;S.as=GERAET.fotos;S.uhr=setTimeout(()=>{if(!S.bereit){S.fehler='lesen';netz()}},5000);
+  for(let n=0;;n++)try{const id=await einrichten();if(id)GECKO.merke(id);if((id||'tokeh')!==GECKO.id){kleide(id||'tokeh');D.home=entwurf();homeNeu();alles()}break}
+    catch{if(S.fehler!=='voll')S.fehler='lesen';netz();await warte(Math.min(60000,1500*2**n))}
+  lesen();
+}
+// Dem aufgeschlagenen Logbuch folgen: Jede Änderung, auch aus einem zweiten Fenster, kommt hier an
+let abos=[],lesung=0;
+const monate=s=>Object.fromEntries(s.docs.map(d=>['log/'+d.id,d.data()]));
+function lesen(){
+  const nr_=++lesung,gilt=()=>nr_===lesung;for(const weg of abos)weg();abos=[];
+  const abo=(ref,ok,n=0)=>{const weg=ref.onSnapshot(s=>{if(gilt())ok(s)},()=>{weg();if(!gilt())return;S.fehler='lesen';netz();setTimeout(()=>{if(gilt())abo(ref,ok,n+1)},Math.min(60000,1500*2**n))});abos.push(weg)};
+  abo(S.db.doc(buch()+'config/app'),s=>{if(s.exists){S.cfg=s.data();alles()}});
+  abo(S.db.collection(buch()+'log'),s=>{S.months=monate(s);clearTimeout(S.uhr);const neu=!S.bereit;S.bereit=true;if(S.fehler==='lesen')S.fehler='';alles();if(neu){startbild_()?STARTBILD.bereit():kommt(seite_());artFragen();umsehen()}senden()});
+}
+
+/* ---------- Logbücher: für jede Geckoart ein eigenes ---------- */
+// Bis Version 12 kannte die App nur den Tokeh, in Version 13 teilten sich alle Geckoarten ein Logbuch. Steht darin auch nur ein Eintrag
+// aus der Zeit vor der Auswahl, dann ist es das des Tokeh. Sonst gehört es zu der Geckoart, die dort gewählt war
+const AUSWAHL=Date.UTC(2026,11,28,23,20);
+const vorAuswahl=([id,e])=>{const t=[e&&e.u,id.length>10?parseInt(id.slice(0,8),36):0].filter(t=>t>15e11&&t<4e12);return t.length?Math.min(...t)<AUSWAHL:!!e}; // die Kennung beginnt mit der Uhrzeit, zu der ein Eintrag entstand
+async function leeren(){for(let i=0;i<20&&S.box.length;i++){await senden();if(S.box.length)await warte(50)}if(S.box.length)throw new Error('noch vorgemerkt')}
+// Vor dem ersten Lesen: Welche Geckoart ist dran, und liegt alles im richtigen Logbuch? Antwortet mit '', solange nichts gewählt ist
+async function einrichten(){
+  const c=Object.assign({},(await S.db.doc('config/app').get()).data(),...S.box.filter(o=>o.p==='config/app').map(o=>o.d)),fremd=ARTEN[c.art]&&c.art!=='tokeh'?c.art:'';
+  if(GECKO.gemerkt()&&!fremd)return GECKO.gemerkt();
+  await leeren();
+  const l=await S.db.blaetter(()=>true),log=l.filter(([p])=>artVon(p)==='tokeh').flatMap(([p,d])=>p==='config/app'?[]:Object.entries(d&&d.e||{})),alt=log.some(vorAuswahl);
+  if(fremd){
+    if(!alt){await S.db.umziehen('',buch(fremd));return fremd}
+    const brei=log.some(([,e])=>e&&e.k==='feed'&&(e.food||[]).some(x=>x&&x.f==='brei')); // Version 13 hat ihn beim Ausprobieren dazugestellt
+    await S.db.doc('config/app').update({art:null,...(c.feeders&&!brei&&{feeders:c.feeders.filter(f=>f.id!=='brei')})});return'tokeh'}
+  if(alt||c.art)return'tokeh';
+  // Nichts gemerkt, aber es gibt Logbücher: dann das, in dem zuletzt etwas eingetragen wurde
+  const je={};for(const[p,d]of l){const id=artVon(p);if(id!=='tokeh'&&ARTEN[id])je[id]=Math.max(je[id]||0,...Object.values(d&&d.e||{}).map(e=>e&&e.u||0))}
+  const zuletzt=Object.entries(je).sort((a,b)=>b[1]-a[1])[0];if(zuletzt)return zuletzt[0];
+  return l.length?'':eben=GECKO.wunsch;
+}
+const aufschlagen=async id=>{const[c,l]=await Promise.all([S.db.doc(buch(id)+'config/app').get(),S.db.collection(buch(id)+'log').get()]);return{cfg:c.data()||{},months:monate(l)}};
+// Umblättern zum Logbuch einer anderen Geckoart, x ist sein Inhalt. Eine angefangene Fütterung bleibt bei ihrer Art liegen, bis man zurückkommt
+const angefangen={};
+// Bei der ersten Wahl (mit) zieht sie mit um
+function umschlagen(id,x,mit){
+  if(mit)angefangen[id]=D.home;else angefangen[GECKO.id]=D.home,ANDERE[GECKO.id]=kurzbild(E,Z,C);delete ANDERE[id];
+  clearTimeout(tzeit);if(tWeg){tWeg.cancel();tWeg=null}$('#toast').hidden=true; // „Rückgängig“ gilt nur für das andere Logbuch
+  GECKO.merke(id);S.cfg=x.cfg;S.months=x.months;
+  Object.assign(V,{art:'futter',m:heute().slice(0,7),tag:null,f:'alles',q:'',n:60});$('#suche').value='';F_.frisch.clear();for(const k in ort)delete ort[k];
+  kleide(id);D.home=angefangen[id]||entwurf();homeNeu();alles();kommt(seite_());lesen();umsehen();
+}
+// Was vor der ersten Wahl schon eingetragen ist, gehört zu der Geckoart, die dann gewählt wird
+async function mitnehmen(id){if(id===GECKO.id)return;await leeren();await S.db.umziehen(buch(),buch(id))}
+// Ein kurzer Blick in die anderen Logbücher: wie das Tier heißt, wie viele Einträge es hat und was fällig ist
+let ANDERE={};
+const kurzbild=(e,z,c)=>({name:c.name.trim(),n:e.length,z:z.length,erst:e.length?e[e.length-1].tag:'',saved:c.saved,dran:c.tasks.filter(a=>{const x=!a.gone&&e.find(x=>x.k==='task'&&x.ref===a.id);return x&&seit(x.tag)>=a.d}).length});
+const logbuch=id=>id!==GECKO.id?ANDERE[id]:artOffen?null:kurzbild(E,Z,C);
+const logbuecher=()=>[GECKO.id,...Object.keys(ARTEN).filter(id=>id!==GECKO.id)].map(id=>({id,...logbuch(id)})).filter((b,i)=>!i||b.n||b.z||b.name); // das aufgeschlagene zuerst, leere andere nicht
+async function umsehen(){
+  const id_=GECKO.id;let l;try{l=await S.db.blaetter(p=>artVon(p)!==id_)}catch{return}
+  if(id_!==GECKO.id)return;
+  const je={};for(const[p,d]of[...l,...S.box.map(o=>[o.p,null])]){const id=artVon(p),q=ohne(p);if(id===id_||!ARTEN[id])continue;const b=je[id]=je[id]||{months:{},cfg:{}};if(d)q==='config/app'?b.cfg=d:b.months[q]=d}
+  const neu={};for(const id in je){const r=auswerten(id,je[id].months,je[id].cfg);neu[id]=kurzbild(r.e,r.z,einstellungen(r.c,ARTEN[id]))}
+  if(JSON.stringify(neu)===JSON.stringify(ANDERE))return;
+  ANDERE=neu;navZeigen();knopfZeigen();if(B&&B.type==='daten')zeigBlatt();if(B&&B.type==='art')artZeilen();
 }
 
 /* ---------- Gerät: Hinweise zur Installation, Ablage für den Betrieb ohne Netz ---------- */
@@ -235,7 +299,7 @@ rand();addEventListener('orientationchange',()=>setTimeout(rand,300));
 if(GERAET.ios)addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))scrollTo(0,0)},120));
 // Die Daten liegen nur hier, deshalb ab und zu an eine Sicherung erinnern
 const SICHERN_NACH=30;
-const sicherungFaellig=()=>E.length>=10&&(C.saved?seit(C.saved)>SICHERN_NACH:seit(E[E.length-1].tag)>14);
+const ungesichert=b=>b.n>=10&&(b.saved?seit(b.saved)>SICHERN_NACH:seit(b.erst)>14),sicherungFaellig=()=>logbuecher().some(ungesichert);
 
 /* ---------- Auswertung ---------- */
 const tier=id=>{const k=KAT[id]||ALT[id],f=C.feeders.find(f=>f.id===id);return k?{id,n:k[0],p:k[1],art:k[2],kurz:k[3]||k[0],liste:k[4]||k[1]}:{id,n:f&&f.n||'Futtertier',p:f&&f.n||'Futtertiere',art:EIGEN,kurz:f&&f.n||'Futtertier',liste:f&&f.n||'Futtertiere'}};
@@ -541,7 +605,7 @@ function monatHtml(vm){ // die Tage eines Monats, vorn mit Lücken bis zum richt
 }
 const ANSICHT={
   futter(){himmelZeigen();kopfZeigen();formBauen('home');wocheZeigen();ringeZeigen();
-    const w=hinweise();setze($('#hinweise'),w.length?`<button type="button" class="warn" data-a="blatt" data-v="hinweise">${ico('achtung')}<span>${esc(w[0].t)}${w.length>1?` und ${w.length-1} ${w.length===2?'weiterer Hinweis':'weitere Hinweise'}`:''}</span>${ico('rechts')}</button>`:S.bereit&&!E.length&&!Z.length?`${artOffen?`<button type="button" class="warn" data-a="blatt" data-v="art">${ico('tokeh')}<span>Welche Geckoart hast du? Damit ändern sich Farben und Bilder.</span>${ico('rechts')}</button>`:''}<button type="button" class="warn mit" data-a="blatt" data-v="daten">${ico('kiste')}<span>Schon Einträge? Hier liest du deine Sicherung ein.</span>${ico('rechts')}</button>`:'');
+    const w=hinweise();setze($('#hinweise'),(artOffen?`<button type="button" class="warn" data-a="blatt" data-v="art">${ico('tokeh')}<span>Welche Geckoart hast du? Damit ändern sich Farben und Bilder.</span>${ico('rechts')}</button>`:'')+(w.length?`<button type="button" class="warn" data-a="blatt" data-v="hinweise">${ico('achtung')}<span>${esc(w[0].t)}${w.length>1?` und ${w.length-1} ${w.length===2?'weiterer Hinweis':'weitere Hinweise'}`:''}</span>${ico('rechts')}</button>`:S.bereit&&!E.length&&!Z.length?`<button type="button" class="warn mit" data-a="blatt" data-v="daten">${ico('kiste')}<span>Schon Einträge? Hier liest du deine Sicherung ein.</span>${ico('rechts')}</button>`:''));
     const l=E.slice(0,5);setze($('#neu'),l.length?l.map(e=>zeile(e).replace('</time>',seit(e.tag)?`<br>${esc(seit(e.tag)===1?'gestern':kurz(['weight','length','moment'].includes(e.k)?echt(e):e.tag))}</time>`:'</time>')).join(''):`<p class="mute leer">${S.bereit?'Noch nichts eingetragen. Tipp oben ein Futtertier an, dann auf den großen Knopf.':'Einträge werden geladen.'}</p>`)},
 
   verlauf(){
@@ -618,7 +682,10 @@ function notizenZeigen(){
     (Z.length?'':`<p class="leertafel">${S.bereit?'Noch nichts notiert':'Die Tafel wird geladen.'}</p>`)+
     (fertig_?`<button type="button" class="wischen" data-a="wischen">${ico('weg')}Erledigte löschen</button>`:''));
 }
-function knopfZeigen(){const n=Z.filter(z=>!z.ok).length;for(const b of $$('.tafelknopf')){const z=$('b',b);z.hidden=!n;z.textContent=n;b.setAttribute('aria-label',`Tafel öffnen, ${n?`${n===1?'1 Notiz':n+' Notizen'} offen`:'nichts notiert'}`)}}
+// Auf dem Tafelknopf steht, wie viele Notizen offen sind, auf dem Knopf „Geckoart“, wie viele Aufgaben bei den anderen Geckos fällig sind
+function knopfZeigen(){const n=Z.filter(z=>!z.ok).length,m=summ(Object.values(ANDERE),b=>b.dran);
+  for(const b of $$('.tafelknopf')){const wo=b.dataset.a==='tafel',k=wo?n:m,z=$('b',b);z.hidden=!k;z.textContent=k;
+    b.setAttribute('aria-label',wo?`Tafel öffnen, ${n?`${n===1?'1 Notiz':n+' Notizen'} offen`:'nichts notiert'}`:`Geckoart wechseln${m?`, bei anderen Geckos ${m===1?'ist 1 Aufgabe':`sind ${m} Aufgaben`} fällig`:''}`)}}
 
 /* ---------- Liste im Verlauf ---------- */
 const FILTER=[['alles','Alles'],['feed','Futter'],['mood','Zutrauen'],['call','Rufe'],['shed','Häutung'],['poop','Kot'],['moment','Fotos'],['mass','Gewicht und Länge'],['climate','Klima'],['task','Aufgaben'],['stock','Vorrat'],['note','Notizen']];
@@ -681,7 +748,10 @@ function tipp(f,x){const k=$('.tipp',f),c=$('.fadenkreuz',f);if(x==null){k.hidde
 
 /* ---------- Geckoart: Bilder, Farben, Texte ---------- */
 const geckoBild=(was,alt='',rest='')=>{const[w,h]=gecko().masse[was]||[480,340];return`<img src="${GECKO.bild(was)}" width="${w}" height="${h}" alt="${esc(alt)}"${rest}>`};
-const artText=()=>`<b>${esc(gecko().lang)}.</b> ${esc(gecko().x)}`;
+// Unter der gewählten Karte: ein Satz zur Art. Ist ihr Logbuch noch leer und ein anderes nicht, dann steht hier, dass dort alles bleibt
+const artText=()=>{const l=E.length?[]:logbuecher().slice(1).filter(b=>b.n);return`<b>${esc(gecko().lang)}.</b> ${esc(l.length?`Hier ist noch nichts eingetragen. Deine ${l.length>1?'anderen Einträge':'Einträge beim '+ARTEN[l[0].id].n} bleiben, wie sie sind.`:gecko().x)}`};
+const artZeile=id=>{const b=logbuch(id),t=b&&[b.name,b.dran?`${b.name?b.dran:b.dran===1?'1 Aufgabe':b.dran+' Aufgaben'} fällig`:b.n?`${b.n} ${b.n===1?'Eintrag':'Einträge'}`:''].filter(Boolean).join(', ');return t?`<small class="mein">${esc(t)}</small>`:`<small>${esc(ARTEN[id].lat)}</small>`};
+const artZeilen=()=>{for(const k of $$('.artk',blatt))$('small',k).outerHTML=artZeile(k.dataset.v)};
 // Alles umstellen, was nicht bei jedem Zeichnen neu entsteht
 function kleide(id){
   GECKO.setze(id);const a=gecko(),ruf=a.ruf?'er ruft':'er züngelt';
@@ -695,24 +765,27 @@ function kleide(id){
   bilderHolen();
 }
 // Ganz neu hier: nach dem Startbild gleich nach der Geckoart fragen
-let gefragt=false;
-function artFragen(){if(gefragt||!artOffen||startbild_())return;gefragt=true;const w=GECKO.wunsch;
-  if(w){einstellen({art:w});return melde(`Eingestellt: ${ARTEN[w].lang}`,null,null,false,['Ändern',()=>auf('art'),9000])}
+let gefragt=false,eben=''; // eben: die Geckoart aus der Adresse, gerade erst übernommen
+function artFragen(){if(gefragt||!artOffen&&!eben||startbild_())return;gefragt=true;
+  if(eben)return melde(`Eingestellt: ${ARTEN[eben].lang}`,null,null,false,['Ändern',()=>auf('art'),9000]);
   setTimeout(()=>{if(artOffen&&!B&&!blatt.open)auf('art')},RUHE.matches?0:750)}
 // Nach der ersten Wahl einmal von vorn: Jetzt läuft die eigene Art durchs Startbild, und der Browser kennt ihr Symbol für den Home-Bildschirm
 const frisch=()=>{if(WEB&&!RUHE.matches&&C.start)setTimeout(()=>location.reload(),300)};
+let blaettert=false; // solange die Seiten umschlagen, zählt kein zweiter Tipp
+// Ohne Internet geht der Wechsel nur, wenn alle Bilder schon da sind. Sonst sagt das Blatt Bescheid
+const bilderFehlen=async id=>!navigator.onLine&&!await bilderDa(id)&&(fehlerBlatt(`${ARTEN[id].n}: Dafür brauchst du einmal kurz Internet, sonst fehlen die Bilder.`),true);
 // Alle Bilder der Art auf dem Gerät ablegen, damit auch ohne Netz keins fehlt. Was schon da ist, holt sw.js nicht noch einmal
 const bilderDa=async id=>{try{return(await Promise.all(GECKO.bilder(id).map(b=>caches.match(b)))).every(Boolean)}catch{return true}};
 const bilderHolen=()=>{const b=GECKO.bilder();if(b.length&&WEB&&'serviceWorker'in navigator)navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage({bilder:b})).catch(()=>{})};
 // Die neue Farbe breitet sich vom Finger über den ganzen Schirm aus, darunter wechselt alles auf einmal
-function farbwelle(b,id,tu){
-  const w=document.createElement('div');if(RUHE.matches||!w.animate||!w.showPopover)return tu();
+function farbwelle(b,id,tu){return new Promise((fertig,nein)=>{
+  const w=document.createElement('div'),los=()=>{try{fertig(tu())}catch(x){nein(x)}};if(RUHE.matches||!w.animate||!w.showPopover)return los();
   const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,g=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+20;
   w.className='farbwelle';w.dataset.art=id;w.popover='manual';w.inert=true;document.body.append(w);w.showPopover();
   const weg=()=>{w.remove()},auf_=w.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${g}px at ${x}px ${y}px)`}],{duration:430,easing:'cubic-bezier(.45,.05,.55,1)',fill:'both'});
-  let da=false;const wechsle=()=>{if(da)return;da=true;tu();const a=w.animate([{opacity:1},{opacity:0}],{duration:360,delay:60,easing:'ease-out',fill:'both'});a.onfinish=weg;setTimeout(weg,900)};
+  let da=false;const wechsle=()=>{if(da)return;da=true;los();const a=w.animate([{opacity:1},{opacity:0}],{duration:360,delay:60,easing:'ease-out',fill:'both'});a.onfinish=weg;setTimeout(weg,900)};
   auf_.onfinish=wechsle;setTimeout(wechsle,650);
-}
+})}
 
 /* ---------- Die Seite des Tiers: Foto und Kacheln, alles Weitere liegt eine Ebene tiefer ---------- */
 const alter=()=>alterIn(heute());
@@ -796,8 +869,8 @@ const SEITE={
       <div class="btns oben"><button type="button" class="btn hell" data-a="pdf" data-v="urlaub">${ico('zettel')}PDF erstellen</button></div></div><p class="fehler" id="pdf-f" role="alert" hidden style="padding-top:12px"></p>`},
     nach(){const u=urlaub();for(const i of $$('#mehr [data-u]')){const k=i.dataset.u,v=k==='arzt'?C.arzt:u[k];if(document.activeElement!==i&&i.value!==String(v??''))i.value=v??''}vorratHinweis()}},
 
-  einstellungen:{t:'Einstellungen',i:()=>'*Geckoart:* Farben, Bilder und Texte der ganzen App\n*Profil:* Name, Geschlecht und Schlupf\n*Futtertiere:* was beim Füttern zur Auswahl steht\n*Bestäubung:* welches Pulver wie oft dran ist\n*Daten sichern:* alles als Datei speichern oder wieder einlesen\n'+(gecko().ruf?'*Ruf beim Antippen:* ein Tipp auf seinen Kopf spielt seinen Ruf ab\n':'')+`*Startbildschirm:* beim Öffnen läuft ein ${gecko().n} durchs Bild. Ein Tipp überspringt ihn`,h(){const an=C.feeders.filter(f=>f.on&&!f.gone).length;return`<div class="karte himmel zeilen"><button type="button" class="row weiter" data-a="blatt" data-v="art"><span class="bild artbild"><img src="${GECKO.bild('karte')}" alt=""></span><span><b>Geckoart</b><small>${esc(gecko().lang)}</small></span>${ico('rechts')}</button>${
-    [['profil','tokeh','Profil',[C.name.trim(),{m:'Männchen',w:'Weibchen'}[C.sex],alter()].filter(Boolean).join(', ')||'noch leer'],['tiere','futter','Futtertiere',an?`${an===1?'1 Art':an+' Arten'} zur Auswahl`:'keine gewählt'],['pulver','pulver','Bestäubung und Rhythmus',C.dust.filter(x=>!x.gone).map(x=>x.n).join(', ')],['daten','kiste','Daten sichern',C.saved?`zuletzt gesichert ${vor(C.saved)}`:'noch keine Sicherung gespeichert',sicherungFaellig()]].map(a=>reiheKl('blatt',...a)).join('')}
+  einstellungen:{t:'Einstellungen',i:()=>'*Geckoart:* zu einem anderen Gecko wechseln, jede Art hat ihr eigenes Logbuch\n*Profil:* Name, Geschlecht und Schlupf\n*Futtertiere:* was beim Füttern zur Auswahl steht\n*Bestäubung:* welches Pulver wie oft dran ist\n*Daten sichern:* alles als Datei speichern oder wieder einlesen\n'+(gecko().ruf?'*Ruf beim Antippen:* ein Tipp auf seinen Kopf spielt seinen Ruf ab\n':'')+`*Startbildschirm:* beim Öffnen läuft ein ${gecko().n} durchs Bild. Ein Tipp überspringt ihn`,h(){const an=C.feeders.filter(f=>f.on&&!f.gone).length;return`<div class="karte himmel zeilen"><button type="button" class="row weiter" data-a="blatt" data-v="art"><span class="bild artbild"><img src="${GECKO.bild('karte')}" alt=""></span><span><b>Geckoart</b><small>${esc(gecko().lang)}</small></span>${ico('rechts')}</button>${
+    [['profil','tokeh','Profil',[C.name.trim(),{m:'Männchen',w:'Weibchen'}[C.sex],alter()].filter(Boolean).join(', ')||'noch leer'],['tiere','futter','Futtertiere',an?`${an===1?'1 Art':an+' Arten'} zur Auswahl`:'keine gewählt'],['pulver','pulver','Bestäubung und Rhythmus',C.dust.filter(x=>!x.gone).map(x=>x.n).join(', ')],['daten','kiste','Daten sichern',logbuecher().length>1?(n=>n?n===1?'1 Sicherung fällig':n+' Sicherungen fällig':'für jede Geckoart extra')(logbuecher().filter(ungesichert).length):C.saved?`zuletzt gesichert ${vor(C.saved)}`:'noch keine Sicherung gespeichert',sicherungFaellig()]].map(a=>reiheKl('blatt',...a)).join('')}
     ${gecko().ruf?`<label class="row"><span class="bild">${ico('ruf')}</span><span><b>Ruf beim Antippen</b><small>wenn du seinen Kopf antippst</small></span><span class="schalter"><input type="checkbox" data-ein="ruf"${C.ruf?' checked':''}><i></i></span></label>`:''}
     <label class="row"><span class="bild">${ico('start')}</span><span><b>Startbildschirm</b><small>wenn du die App öffnest</small></span><span class="schalter"><input type="checkbox" data-ein="start"${C.start?' checked':''}><i></i></span></label>
     ${reiheKl('seite','nachweis','foto','Bildnachweis','von wem die Fotos der Geckos sind')}${installieren?reiheKl('installieren','','terrarium','App installieren','mit eigenem Symbol und Fenster'):''}</div>`}},
@@ -952,12 +1025,12 @@ const BLATT={
     h:`${S.as||B.d.img?`<div class="fotofeld" data-p="foto"></div>`:''}${S.as?`<label class="btn${B.d.img||B.neuBild?'':' hell'}" style="cursor:pointer">${ico('foto')}<span data-p="fotot">Foto wählen oder aufnehmen</span><input type="file" accept="image/*" id="fotowahl" class="sr"></label>`:''}
       ${textfeld('n','Was war los? (freiwillig)','zum Beispiel: Umzug ins neue Terrarium',60)}${B.alt?'':knoepfe('vorschlag',['Eingezogen','Neues Terrarium','Erste Häutung','Beim Tierarzt'])}${wann()}${notizfeld()}`,
     nach(){fotoZeigen()},
-    async save(){const n=(B.d.n||'').trim(),b=B,alt=B.alt;if(b.laedt)return;if(!n&&!b.neuBild&&!b.d.img)return S.as?'Wähl ein Foto oder schreib auf, was los war.':'Schreib kurz auf, was los war.';
+    async save(){const n=(B.d.n||'').trim(),b=B,alt=B.alt,fuer=GECKO.id;if(b.laedt)return;if(!n&&!b.neuBild&&!b.d.img)return S.as?'Wähl ein Foto oder schreib auf, was los war.':'Schreib kurz auf, was los war.';
       const e={k:'moment',t:zeit(),n:n||null,note:dazu(),img:b.d.img||null,iw:b.d.iw||null,ih:b.d.ih||null};
       if(b.neuBild){const k=$('[data-a=bsave]',blatt);b.laedt=true;k.disabled=true;k.textContent='Foto wird gespeichert';
         try{const c=b.neuBild,bl=await new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(new Error('leer')),'image/jpeg',.86)),r=await S.as.upload(bl);e.img=r.id;e.iw=c.width;e.ih=c.height}
         catch(x){b.laedt=false;if(B!==b)return;k.disabled=false;k.textContent=alt?'Speichern':'Eintragen';return x&&x.code==='quota_exceeded'?'Der Speicher auf diesem Gerät ist voll. Schaff Platz oder trag den Tag ohne Foto ein.':'Das Foto ließ sich nicht speichern. Versuch es noch einmal.'}
-        b.laedt=false;if(B!==b){sichere(e,alt);return melde('Foto eingetragen')}}
+        b.laedt=false;if(B!==b){sichere(e,alt,fuer);return melde('Foto eingetragen')}}
       fertig(e,e.img?'Foto eingetragen':'Meilenstein eingetragen')}}),
   vergleich:()=>{const l=E.filter(e=>e.k==='moment'&&e.img),d=B.d;d.a=finde(d.a)?d.a:l[l.length-1].id;d.b=finde(d.b)?d.b:l[0].id;const fig=k=>{const e=finde(d[k]),g=E.find(x=>x.k==='weight'&&x.t<=e.t),a=alterIn(e.tag);return`<figure>${fotoBild(e.img,`alt="${esc(titel(e))}"`)}<small>${esc([a&&`${a} alt`,g&&de(g.g)+' g'].filter(Boolean).join(', '))||'&nbsp;'}</small><label class="f"><span class="sr">Foto wählen</span><select data-f="${k}" data-neu>${l.map(x=>`<option value="${esc(x.id)}"${x.id===e.id?' selected':''}>${esc(kurz(echt(x))+(x.n?`: ${x.n}`:''))}</option>`).join('')}</select></label></figure>`};
     return{t:'Vergleich',h:`<div class="vergleich">${fig('a')}${fig('b')}</div>`}},
@@ -974,9 +1047,10 @@ const BLATT={
     del:B.alt?()=>{const vorher=C.tasks;einstellen({tasks:C.tasks.map(x=>x.id===B.alt.id?{...x,gone:true}:x)});zu();melde('Aufgabe gelöscht',()=>einstellen({tasks:vorher}))}:null}),
   profil:()=>{const j=new Date().getFullYear();return{t:'Profil',h:textfeld('name','Name',`Wie heißt dein ${gecko().n}?`,30)+`<div class="f"><span>Geschlecht</span><div data-p="sex">${seg('sex',B.d.sex,[['m','Männchen'],['w','Weibchen'],['','unbekannt']])}</div></div><div class="f"><span>Geschlüpft (ungefähr reicht)</span><div class="zwei"><select data-f="bm" aria-label="Monat"><option value="">Monat</option>${MOL.map((m,i)=>`<option value="${p2(i+1)}"${B.d.bm===p2(i+1)?' selected':''}>${m}</option>`).join('')}</select><select data-f="by" aria-label="Jahr"><option value="">Jahr</option>${Array.from({length:31},(_,i)=>`<option${B.d.by===String(j-i)?' selected':''}>${j-i}</option>`).join('')}</select></div></div>`,
     save(){const by=B.d.by,bm=B.d.bm;einstellen({name:(B.d.name||'').trim(),sex:B.d.sex||'',born:by?`${by}-${bm||'01'}`:''});zu();melde('Profil gespeichert')}}},
-  art:()=>{const neu=artOffen;return{t:neu?'Welche Geckoart hast du?':'Geckoart',i:'Die Art bestimmt Farben, Bilder und Texte der ganzen App, dazu die Vorschläge für Futter und Aufgaben. Deine Einträge bleiben, wie sie sind, und du kannst jederzeit wechseln.',
-    h:`<div class="arten" role="group" aria-label="Geckoart">${Object.entries(ARTEN).map(([id,a])=>`<button type="button" class="artk" data-art="${id}" data-a="artwahl" data-v="${id}" aria-pressed="${!artOffen&&id===GECKO.id}"><img src="${GECKO.bild('karte',id)}" width="360" height="250" alt="" decoding="async"><b>${esc(a.kurz||a.lang)}</b><small>${esc(a.lat)}</small><i>${ico('haken')}</i></button>`).join('')}</div><div class="artx" data-p="artx" aria-live="polite">${artOffen?`<button type="button" class="btn" data-a="blatt" data-v="daten">${ico('kiste')}Ich habe schon eine Sicherung</button>`:artText()}</div>`,
-    knopf:'Fertig',save(){if(neu&&artOffen)return'Tippe zuerst auf deine Geckoart.';zu();if(neu)frisch()}}},
+  art:()=>{const neu=artOffen,mein=id=>{const b=logbuch(id);return b&&(b.n||b.z||b.name)?1:0};return{neu, // die eigenen Geckos stehen vorn
+    t:neu?'Welche Geckoart hast du?':'Geckoart',i:'Jede Geckoart hat ihr eigenes Logbuch: Einträge, Fotos, Aufgaben, Vorrat, Tafel und Sicherung sind getrennt. Du kannst jederzeit wechseln, dabei geht nichts verloren.\nDie Art bestimmt auch Farben, Bilder und Texte der App und die Vorschläge für Futter und Aufgaben.',
+    h:`<div class="arten" role="group" aria-label="Geckoart">${Object.entries(ARTEN).sort((a,b)=>mein(b[0])-mein(a[0])).map(([id,a])=>`<button type="button" class="artk" data-art="${id}" data-a="artwahl" data-v="${id}" aria-pressed="${!artOffen&&id===GECKO.id}"><img src="${GECKO.bild('karte',id)}" width="360" height="250" alt="" decoding="async"><b>${esc(a.kurz||a.lang)}</b>${artZeile(id)}<i>${ico('haken')}</i></button>`).join('')}</div><div class="artx" data-p="artx" aria-live="polite">${artOffen?`<button type="button" class="btn" data-a="blatt" data-v="daten">${ico('kiste')}Ich habe schon eine Sicherung</button>`:artText()}</div>`,
+    nach:umsehen,knopf:'Fertig',save(){if(neu&&artOffen)return'Tippe zuerst auf deine Geckoart.';zu();if(neu)frisch()}}},
   ziele:()=>({t:'Zielwerte',i:'Trag ein, was für dein Terrarium gilt. Was du leer lässt, zählt nicht.\nLiegt ein Messwert daneben, meldet sich die App unter „Füttern“.',
     h:HOEHEN.map(([h,n])=>`<div class="messen"><b>${schicht(h)}${n}</b><small>ab</small><small>bis</small>${[['t','Temperatur','°C'],['h','Luft­feuchtigkeit','%']].map(([q,w,u])=>`<span>${w}</span>${[' ab',' bis'].map((x,i)=>messfeld(h+q+i,n+', '+w.replace('\u00ad','')+x,u)).join('')}`).join('')}</div>`).join(''),
     save(){const g={};for(const k of KLIMA){const a=zahl(B.d[k+'0']),b=zahl(B.d[k+'1']);if(a!=null&&b!=null&&a>b)return`${HOEHEN.find(x=>x[0]===k[0])[1]}, ${k[1]==='t'?'Temperatur':'Luftfeuchtigkeit'}: Bei „ab“ muss der kleinere Wert stehen.`;g[k]=[a,b]}einstellen({goal:g});zu();melde('Zielwerte gespeichert')}}),
@@ -984,7 +1058,8 @@ const BLATT={
   pulver:()=>({t:'Bestäubung und Rhythmus',i:'1 Tag heißt: bei jeder Fütterung. Das Pulver ist dann schon vorausgewählt.\nBei mehr Tagen zählt die App ab dem letzten Tag, an dem du es eingetragen hast, und zeigt, wann es wieder dran ist.',h:`${B.d.l.map((x,i)=>`<div class="pzeile"><label class="f"><span>${i?'<span class="sr">Name</span>':'Name'}</span><input type="text" data-i="${i}" data-g="n" maxlength="30" value="${esc(x.n)}"></label><label class="f"><span>${i?'<span class="sr">Kürzel</span>':'Kürzel'}</span><input type="text" data-i="${i}" data-g="s" maxlength="3" value="${esc(x.s)}"></label><label class="f"><span>${i?'<span class="sr">Alle Tage</span>':'Tage'}</span><input inputmode="numeric" data-i="${i}" data-g="d" maxlength="3" value="${esc(x.d)}"></label><button type="button" class="rund" data-a="pulverweg" data-v="${i}" aria-label="${esc(x.n||'Pulver')} entfernen">${ico('weg')}</button></div>`).join('')}<div class="btns"><button type="button" class="btn" data-a="pulverneu">${ico('mehr')}Weiteres Pulver</button></div>`,
     save(){const l=[];for(const x of B.d.l){const n=String(x.n).trim(),d=Math.round(zahl(x.d)||0);if(!n)return'Gib jedem Pulver einen Namen.';if(!(d>=1&&d<=365))return`Gib bei ${n} einen Abstand von 1 bis 365 Tagen ein.`;l.push({id:x.id,n,s:String(x.s).trim()||n.slice(0,2),d})}
       einstellen({dust:[...l,...C.dust.filter(x=>!l.some(y=>y.id===x.id)).map(x=>({...x,gone:true}))]});D.home.dust=null;zu();melde('Rhythmus gespeichert')}}),
-  daten:()=>({t:'Daten sichern',i:'Löschst du die App, sind alle Einträge weg. Leg deshalb ab und zu eine Sicherung ab, zum Beispiel in iCloud Drive. Darin stecken Einträge, Tafel, Einstellungen und Fotos.\nBeim Einlesen kommt nur dazu, was hier noch fehlt.\nDie Tabelle öffnest du mit Excel oder Numbers.',h:`<p class="mute">${E.length?`${E.length===1?'1 Eintrag':E.length+' Einträge'} seit dem ${esc(lang(E[E.length-1].tag))}, nur`:'Alles liegt nur'} auf diesem Gerät</p><div class="karte zeilen"><button type="button" class="row weiter${sicherungFaellig()?' due':''}" data-a="json"><span class="bild">${ico('kiste')}</span><span><b>Sicherung speichern</b><small>${C.saved?`zuletzt ${esc(vor(C.saved))}`:'noch nie gespeichert'}</small></span>${ico('rechts')}</button><label class="row weiter" style="cursor:pointer"><span class="bild">${ico('hoch')}</span><span><b>Sicherung einlesen</b></span><input type="file" accept=".json,application/json" id="einlesen" class="sr">${ico('rechts')}</label><button type="button" class="row weiter" data-a="csv"><span class="bild">${ico('verlauf')}</span><span><b>Als Tabelle speichern</b></span>${ico('rechts')}</button></div>`})};
+  daten:()=>{const l=logbuecher(),mehr=l.length>1,wann=b=>b.saved?`zuletzt ${vor(b.saved)}`:'noch nie gespeichert';return{t:'Daten sichern',i:'Löschst du die App, sind alle Einträge weg. Leg deshalb ab und zu eine Sicherung ab, zum Beispiel in iCloud Drive. Darin stecken Einträge, Tafel, Einstellungen und Fotos.\nJede Geckoart hat ihre eigene Sicherung. Beim Einlesen erkennt die App, zu welcher sie gehört, und es kommt nur dazu, was dort noch fehlt.\nDie Tabelle öffnest du mit Excel oder Numbers.',nach:umsehen,
+    h:`<p class="mute">${!mehr&&E.length?`${E.length===1?'1 Eintrag':E.length+' Einträge'} seit dem ${esc(lang(E[E.length-1].tag))}, nur`:'Alles liegt nur'} auf diesem Gerät</p><div class="karte zeilen">${l.map(b=>`<button type="button" class="row weiter${ungesichert(b)?' due':''}" data-a="json" data-v="${b.id}"><span class="bild${mehr?` artbild" data-art="${b.id}`:''}">${mehr?`<img src="${GECKO.bild('karte',b.id)}" alt="">`:ico('kiste')}</span><span><b>${mehr?esc(ARTEN[b.id].n)+' sichern':'Sicherung speichern'}</b><small>${esc([mehr&&b.name,wann(b)].filter(Boolean).join(', '))}</small></span>${ico('rechts')}</button>`).join('')}<label class="row weiter" style="cursor:pointer"><span class="bild">${ico('hoch')}</span><span><b>Sicherung einlesen</b></span><input type="file" accept=".json,application/json" id="einlesen" class="sr">${ico('rechts')}</label><button type="button" class="row weiter" data-a="csv"><span class="bild">${ico('verlauf')}</span><span><b>Als Tabelle speichern</b>${mehr?`<small>vom ${esc(gecko().n)}</small>`:''}</span>${ico('rechts')}</button></div>`}}};
 const tierListe=()=>C.feeders.filter(f=>!f.gone&&(f.id!=='brei'||f.on||gecko().brei)).map((f,i)=>{const x=tier(f.id);return`<div class="row" style="grid-template-columns:44px minmax(0,1fr) auto auto auto"><span class="bild tier">${art(x.art)}</span><b>${esc(x.liste)}</b>${KAT[f.id]?'<span></span>':`<button type="button" class="rund" data-a="tierweg" data-v="${esc(f.id)}" aria-label="${esc(x.p)} entfernen">${ico('weg')}</button>`}<button type="button" class="rund" data-a="tierhoch" data-v="${esc(f.id)}" aria-label="${esc(x.liste)} nach vorn"${i?'':' style="visibility:hidden"'}>${ico('hoch')}</button><label class="schalter"><input type="checkbox" data-tier="${esc(f.id)}" aria-label="${esc(x.liste)} anbieten"${f.on?' checked':''}><i></i></label></div>`}).join('');
 const zweckWahl=()=>seg('zweckblatt',B.d.w,[['tier','Fürs Tier besorgen'],['kauf','Besorgen'],['tun','Erledigen']]);
 const eintragWeg=e=>{loesche(e);if(e.img&&S.as)muell(e);melde('Gelöscht',()=>sichere(roh(e),e))};
@@ -1024,7 +1099,7 @@ async function fotoWaehlen(file){const b=B;try{const[c,t]=await Promise.all([ver
     $('.fehler',blatt).hidden=true}
   catch{if(B===b)fehlerBlatt('Das Bild ließ sich nicht öffnen. Versuch es mit einem anderen Foto.')}}
 // Ein gelöschtes Foto erst entfernen, wenn „Rückgängig“ nicht mehr zur Wahl steht
-function muell(e){setTimeout(()=>{if(finde(e.id)||E.some(x=>x.img===e.img))return;S.as.delete(e.img).catch(()=>{})},12000)}
+function muell(e){const art=GECKO.id;setTimeout(()=>{if(art!==GECKO.id||finde(e.id)||E.some(x=>x.img===e.img))return;S.as.delete(e.img).catch(()=>{})},12000)}
 
 /* ---------- Hinweis mit Rückgängig ---------- */
 let tzeit=0,tAb=0,tWeg=null;
@@ -1241,15 +1316,16 @@ const A={
   bdel(){B.def.del()},
   sex(b){B.d.sex=b.dataset.v;const w=$('[data-p=sex]',blatt);gleitend(w,()=>{w.innerHTML=seg('sex',B.d.sex,[['m','Männchen'],['w','Weibchen'],['','unbekannt']])})},
   vorratart(b){B.d.art=b.dataset.v;const w=$('[data-p=art]',blatt);gleitend(w,()=>{w.innerHTML=seg('vorratart',B.d.art,[['add','Nachgekauft'],['set','Neu gezählt']])})},
-  // Eine andere Geckoart: Futtertiere und Aufgaben wechseln mit, solange du daran nichts geändert hast
-  async artwahl(b){const id=b.dataset.v;if(!artOffen&&id===GECKO.id)return;$('.fehler',blatt).hidden=true;
-    if(!navigator.onLine&&!await bilderDa(id))return fehlerBlatt(`${ARTEN[id].n}: Dafür brauchst du einmal kurz Internet, sonst fehlen die Bilder.`);
-    const alt=vorgabe(),gleich=(x,y)=>JSON.stringify(x)===JSON.stringify(y),d={art:id};
-    if(S.cfg.tasks&&gleich(C.tasks,alt.tasks))d.tasks=null;if(S.cfg.feeders&&gleich(C.feeders,arten(alt.feeders)))d.feeders=null;
-    else if(S.cfg.feeders&&ARTEN[id].brei&&!C.feeders.some(f=>f.id==='brei'&&f.on))d.feeders=[{id:'brei',on:true},...C.feeders.filter(f=>f.id!=='brei')];
-    else if(S.cfg.feeders&&!ARTEN[id].brei&&C.feeders.some(f=>f.id==='brei'&&f.on)&&!E.some(e=>e.k==='feed'&&portionen(e)))d.feeders=C.feeders.filter(f=>f.id!=='brei'); // nur ausprobiert: Der Brei verschwindet wieder
-    for(const k of $$('.artk',blatt))k.setAttribute('aria-pressed',k===b);
-    farbwelle(b,id,()=>{D.home.food={};D.home.cur=null;einstellen(d);const x=$('[data-p=artx]',blatt);if(x){x.innerHTML=artText();auftauchen(x);$('.fuss',blatt).scrollIntoView({block:'nearest',behavior:sanft()})}const k=$('.artk[aria-pressed=true] img',blatt);regt(k,[{transform:'none'},{transform:'scale(1.1) rotate(-3deg)',offset:.4},{transform:'none'}],420)})},
+  // Eine andere Geckoart: Die App schlägt ihr Logbuch auf. Steht dort schon etwas, ist man am Ziel und das Blatt geht zu
+  async artwahl(b){const id=b.dataset.v,neu=B.def.neu;if(blaettert)return;if(!artOffen&&id===GECKO.id)return neu?undefined:zu();
+    $('.fehler',blatt).hidden=true;blaettert=true;
+    try{if(await bilderFehlen(id))return;
+      if(neu)await mitnehmen(id);const x=await aufschlagen(id);
+      for(const k of $$('.artk',blatt))k.setAttribute('aria-pressed',k===b);
+      await farbwelle(b,id,()=>{umschlagen(id,x,neu);if(!B||B.type!=='art')return;if(!neu&&(E.length||Z.length||C.name.trim()))return zu(true);
+        artZeilen();const t=$('[data-p=artx]',blatt);t.innerHTML=artText();auftauchen(t);$('.fuss',blatt).scrollIntoView({block:'nearest',behavior:sanft()});
+        regt($('.artk[aria-pressed=true] img',blatt),[{transform:'none'},{transform:'scale(1.1) rotate(-3deg)',offset:.4},{transform:'none'}],420)})}
+    catch{fehlerBlatt('Das Logbuch ließ sich nicht öffnen. Versuch es noch einmal.')}finally{blaettert=false}},
   tierhoch(b){const l=[...C.feeders],i=l.findIndex(f=>f.id===b.dataset.v);let j=i-1;while(j>=0&&l[j].gone)j--;if(j<0)return;[l[i],l[j]]=[l[j],l[i]];einstellen({feeders:l});$('[data-p=tl]',blatt).innerHTML=tierListe()},
   tierweg(b){einstellen({feeders:C.feeders.map(f=>f.id===b.dataset.v?{...f,on:false,gone:true}:f)});$('[data-p=tl]',blatt).innerHTML=tierListe()},
   tierneu(){const i=$('#f-neu',blatt),n=i.value.trim();if(!n)return i.focus();einstellen({feeders:[...C.feeders,{id:'x'+neueId(),n,on:true}]});i.value=B.d.neu='';$('[data-p=tl]',blatt).innerHTML=tierListe()},
@@ -1257,11 +1333,12 @@ const A={
   pulverweg(b){B.d.l.splice(+b.dataset.v,1);zeigBlatt()},
   csv(){const z=v=>{const s=String(v??'');return/[;"\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};
     const r=[['Datum','Uhrzeit','Art','Was','Gegeben','Gefressen','Bestäubung','Wie','Notiz'],...[...E].reverse().map(e=>[e.t.slice(0,10).split('-').reverse().join('.'),uhr(e.t),ART_[e.k][0],e.k==='feed'?futterText(e.food):titel(e),...(e.k!=='feed'?['','']:nurBrei(e.food)?[gegeben(e),gefressen(e)]:[gegeben(e)-portionen(e),insekten(e)]),e.dust.map(i=>pulver(i).n).join(', '),WIE[e.via]||'',e.note||''])];
-    datei(gecko().app+'.csv','\ufeff'+r.map(x=>x.map(z).join(';')).join('\r\n'),'Tabelle gespeichert')},
-  async json(){
-    const teile=[JSON.stringify({app:'tokeh-logbuch',v:1,config:Object.fromEntries(Object.keys(VORGABE).filter(k=>k!=='saved').map(k=>[k,C[k]])),log:Object.fromEntries(E.map(e=>[e.id,roh(e)])),tafel:Object.fromEntries(Z.map(({id,...z})=>[id,z]))}).slice(0,-1),',"fotos":{'];
-    try{let n=0;for(const id of new Set(E.filter(e=>e.img).map(e=>e.img))){const t=await GERAET.fotos.alsText(id);if(t)teile.push(`${n++?',':''}${JSON.stringify(id)}:"${t}"`)}}catch{return fehlerBlatt('Die Fotos ließen sich nicht lesen. Versuch es noch einmal.')}
-    datei(`${gecko().reiter}-Sicherung ${heute()}.json`,new Blob([...teile,'}}']),'Sicherung gespeichert',()=>einstellen({saved:heute()}))},
+    datei(gecko().n+'-Logbuch.csv','\ufeff'+r.map(x=>x.map(z).join(';')).join('\r\n'),'Tabelle gespeichert')},
+  async json(b){const id=b.dataset.v,a=ARTEN[id],teile=[];
+    try{let e=E,z=Z,c=C,n=0;if(id!==GECKO.id){const x=await aufschlagen(id),r=auswerten(id,x.months,x.cfg);e=r.e;z=r.z;c=einstellungen(r.c,a)}
+      teile.push(JSON.stringify({app:'tokeh-logbuch',v:1,config:Object.fromEntries(Object.keys(VORGABE).filter(k=>k!=='saved').map(k=>[k,k==='art'?id:c[k]])),log:Object.fromEntries(e.map(e=>[e.id,roh(e)])),tafel:Object.fromEntries(z.map(({id,...z})=>[id,z]))}).slice(0,-1),',"fotos":{');
+      for(const f of new Set(e.filter(e=>e.img).map(e=>e.img))){const t=await GERAET.fotos.alsText(f);if(t)teile.push(`${n++?',':''}${JSON.stringify(f)}:"${t}"`)}}catch{return fehlerBlatt('Die Einträge und Fotos ließen sich nicht lesen. Versuch es noch einmal.')}
+    datei(`${a.n}-Sicherung ${heute()}.json`,new Blob([...teile,'}}']),'Sicherung gespeichert',()=>{schreibe([{p:'config/app',d:{saved:heute()}}],id);umsehen()})},
   hinweisweg(b){try{localStorage.setItem('tokeh.'+b.dataset.v,'1')}catch{}netz()},
   installieren(){if(installieren)installieren.prompt()},
   async pdf(b){const v=b.dataset.v,f=$('#pdf-f'),sag=t=>{f.hidden=false;f.textContent=t;f.scrollIntoView({block:'nearest'})};f.hidden=true;zettelMerken();
@@ -1291,7 +1368,7 @@ document.addEventListener('input',e=>{const t=e.target;
   if(t.dataset.f){const[d,n]=kontext(t);d[t.dataset.f]=t.value;if(n&&t.dataset.f==='when')formZeigen(n);if('neu'in t.dataset)zeigBlatt()}});
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.u)return zettelMerken();
-  if(t.dataset.ein){C[t.dataset.ein]=t.checked;$('#mehr')._h=SEITE.einstellungen.h();return einstellen({[t.dataset.ein]:t.checked})} // Der Schalter ist schon umgelegt, die Seite muss nicht neu gezeichnet werden
+  if(t.dataset.ein){C[t.dataset.ein]=t.checked;if(t.dataset.ein==='start')try{localStorage.setItem('tokeh.start',t.checked?'1':'0')}catch{}$('#mehr')._h=SEITE.einstellungen.h();return einstellen({[t.dataset.ein]:t.checked})} // Der Schalter ist schon umgelegt, die Seite muss nicht neu gezeichnet werden
   if(t.dataset.tier){einstellen({feeders:C.feeders.map(f=>f.id===t.dataset.tier?{...f,on:t.checked}:f)});return}
   if(t.id==='fotowahl'&&t.files[0])return fotoWaehlen(t.files[0]);
   if(t.id==='einlesen'&&t.files[0])t.files[0].text().then(einlesen).catch(()=>fehlerBlatt('Die Datei ließ sich nicht lesen.'))});
@@ -1408,19 +1485,26 @@ function datei(filename,data,text,danach){
 async function einlesen(txt){
   let j;try{j=JSON.parse(txt)}catch{}
   if(!j||j.app!=='tokeh-logbuch'||!j.log||typeof j.log!=='object')return fehlerBlatt('Das ist keine Sicherung aus dieser App.');
+  // Zu welcher Geckoart sie gehört, steht darin. Sicherungen aus der Zeit vor der Auswahl sind vom Tokeh
+  const art=j.config&&ARTEN[j.config.art]&&![...Object.entries(j.log),...Object.entries(j.tafel||{})].some(vorAuswahl)?j.config.art:'tokeh',fremd=art!==GECKO.id;
+  if(fremd&&await bilderFehlen(art))return;
+  if(artOffen)await mitnehmen(art);
+  const x=fremd?await aufschlagen(art):S,r=auswerten(art,x.months,x.cfg),hier=new Map([...r.e,...r.z].map(e=>[e.id,e])),aelter=(id,e)=>hier.has(id)&&(hier.get(id).u||0)>=(e.u||0);
   const da_=new Set(await GERAET.fotos.kennungen());let bilder=0;
   for(const[id,f]of Object.entries(j.fotos||{})){if(!bildId(id)||da_.has(id)||!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(f))continue;await GERAET.fotos.ausText(id,f);da_.add(id);bilder++}
   const ops={};let n=0;
-  for(let[id,e]of Object.entries(j.log)){if(!/^[\w-]{1,40}$/.test(id)||!e||!ART_[e.k]||!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(e.t))continue;const da=finde(id);if(da&&(da.u||0)>=(e.u||0))continue;
+  for(let[id,e]of Object.entries(j.log)){if(!/^[\w-]{1,40}$/.test(id)||!e||!ART_[e.k]||!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(e.t)||aelter(id,e))continue;
     if(e.img&&!da_.has(e.img))e={...e,img:null,iw:null,ih:null}; // Foto liegt der Sicherung nicht bei
     (ops[pfad(e.t)]=ops[pfad(e.t)]||{})[id]=e;n++}
   const l=Object.entries(ops).map(([p,e])=>({p,d:{e}}));
-  for(const[id,z]of Object.entries(j.tafel||{})){if(!/^[\w-]{1,40}$/.test(id)||!z||z.k!=='tafel'||!z.n||!ZWECK[z.w])continue;const da=Z.find(x=>x.id===id);if(da&&(da.u||0)>=(z.u||0))continue;l.push({p:TAFEL,d:{e:{[id]:z}}});n++}
+  for(const[id,z]of Object.entries(j.tafel||{})){if(!/^[\w-]{1,40}$/.test(id)||!z||z.k!=='tafel'||!z.n||!ZWECK[z.w]||aelter(id,z))continue;l.push({p:TAFEL,d:{e:{[id]:z}}});n++}
   // Einstellungen nur dort übernehmen, wo hier noch nichts geändert wurde
-  const c={};if(j.config)for(const k of Object.keys(VORGABE))if(k!=='saved'&&j.config[k]!=null&&typeof j.config[k]===typeof VORGABE[k]&&(S.cfg[k]==null||S.cfg[k]===''))c[k]=j.config[k];
+  const c={};if(j.config)for(const k of Object.keys(VORGABE))if(k!=='saved'&&k!=='art'&&j.config[k]!=null&&typeof j.config[k]===typeof VORGABE[k]&&(r.c[k]==null||r.c[k]===''))c[k]=j.config[k];
   if(Object.keys(c).length)l.push({p:'config/app',d:c});
-  if(l.length)schreibe(l);zu();
-  melde(n?`${n===1?'1 Eintrag':n+' Einträge'}${bilder?` und ${bilder===1?'1 Foto':bilder+' Fotos'}`:''} eingelesen`:bilder?`${bilder===1?'1 Foto':bilder+' Fotos'} eingelesen`:'Alles schon vorhanden');
+  const was=[n&&(n===1?'1 Eintrag':n+' Einträge'),bilder&&(bilder===1?'1 Foto':bilder+' Fotos')].filter(Boolean).join(' und '),wo=fremd?` beim ${ARTEN[art].n}`:'',fertig=()=>{zu();melde(was?`${was}${wo} eingelesen`:`Alles schon${wo} vorhanden`)};
+  GECKO.merke(art);if(l.length)schreibe(l,art);if(!fremd)return fertig();
+  let y=x;try{await leeren();y=await aufschlagen(art)}catch{} // sonst liegt noch alles in S.box und zählt trotzdem mit
+  const k=$('#einlesen',blatt);return farbwelle(k&&k.closest('.row')||blatt,art,()=>{umschlagen(art,y);fertig()});
 }
 
 /* ---------- Zeichnen und Start ---------- */
@@ -1440,13 +1524,13 @@ const ziel_=h=>{if(h==='tafel'||TABS.some(t=>t[0]===h)){T.tab=h;return true}if(S
 addEventListener('hashchange',()=>wechsel(()=>{if(ziel_(location.hash.slice(1)))zeigen()}));
 // Angefangene Eingabe behalten, falls iOS die App im Hintergrund beendet
 const ENT='tokeh.entwurf';
-const entwurfMerken=()=>{try{const d=D.home;summe(d)||d.note?localStorage.setItem(ENT,JSON.stringify({z:Date.now(),d,mehr:!!($('#home details')||{}).open})):localStorage.removeItem(ENT)}catch{}};
+const entwurfMerken=()=>{try{const d=D.home;summe(d)||d.note?localStorage.setItem(ENT,JSON.stringify({z:Date.now(),art:GECKO.id,d,mehr:!!($('#home details')||{}).open})):localStorage.removeItem(ENT)}catch{}};
 let letzterTag=heute(),REG=null,geprueft=Date.now();
 const wachwerden=()=>{
   if(document.visibilityState!=='visible')return entwurfMerken();
   versuch=0;senden();himmelZeigen();
   if(REG&&Date.now()-geprueft>3600000){geprueft=Date.now();REG.update().catch(()=>{})}
-  if(letzterTag!==heute()){letzterTag=heute();V.m=letzterTag.slice(0,7);V.tag=null;alles()}
+  if(letzterTag!==heute()){letzterTag=heute();V.m=letzterTag.slice(0,7);V.tag=null;alles();if(S.bereit)umsehen()}
 };
 document.addEventListener('visibilitychange',wachwerden);addEventListener('pagehide',entwurfMerken);setInterval(wachwerden,300000);
 
@@ -1465,7 +1549,7 @@ async function ablegen(n=0){
 }
 function start(){
   let mehr=false;
-  try{const x=JSON.parse(localStorage.getItem(ENT)||'null');localStorage.removeItem(ENT);if(x&&x.d&&Date.now()-x.z<7200000){D.home=entwurf(x.d);mehr=x.mehr}}catch{}
+  try{const x=JSON.parse(localStorage.getItem(ENT)||'null');localStorage.removeItem(ENT);if(x&&x.d&&Date.now()-x.z<7200000&&(x.art||GECKO.id)===GECKO.id){D.home=entwurf(x.d);mehr=x.mehr}}catch{}
   ziel_(location.hash.slice(1));if(!ANSICHT[T.tab])T.tab='futter';
   rechne();homeNeu();if(mehr)$('#home details').open=true;
   if(WEB&&'serviceWorker'in navigator){

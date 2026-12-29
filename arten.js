@@ -74,9 +74,12 @@ const GECKO={
     document.title=a.app;const m=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(m)m.content=a.reiter;
     l('manifest',id?`arten/${id}/app.webmanifest`:'manifest.webmanifest');l('apple-touch-icon',o?o+'180.png':'icon-kopf-180.png');l('icon',o?o+'192.webp':'icon-kopf-192.png');
   },
-  gemerkt(){try{const id=localStorage.getItem('tokeh.art');return ARTEN[id]?id:''}catch{return''}},
-  merke(id){try{if(localStorage.getItem('tokeh.art')!==id){localStorage.setItem('tokeh.art',id);this.schild()}}catch{}}
+  // Welche Geckoart gerade dran ist. Sie bestimmt auch, welches Logbuch die App aufschlägt
+  wahl:'',
+  gemerkt(){return this.wahl},
+  merke(id){if(this.wahl===id)return;this.wahl=id;try{localStorage.setItem('tokeh.art',id)}catch{}this.schild()}
 };
+try{const id=localStorage.getItem('tokeh.art');if(ARTEN[id])GECKO.wahl=id}catch{}
 // Wer die App mit dem Symbol seiner Art ablegt, startet mit ?art=… in der Adresse. Das gilt, bis etwas gewählt ist
 if(!GECKO.gemerkt()){const w=new URLSearchParams(location.search).get('art');if(ARTEN[w])GECKO.wunsch=w}
 GECKO.setze(GECKO.gemerkt()||GECKO.wunsch||'tokeh');

@@ -3,7 +3,7 @@
    Von den Geckoarten liegen am Anfang nur die Karten für die Auswahl da. Die übrigen Bilder kommen dazu, sobald jemand die Art wählt.
    WICHTIG: Nach jeder Änderung an einer Datei VERSION hochzählen, sonst zeigt die App weiter die alte Fassung.
    Einträge und Fotos liegen in der IndexedDB und bleiben davon unberührt. */
-const VERSION = '13';
+const VERSION = '14';
 const LAGER = 'tokeh-dateien-' + VERSION;
 const SEITE = './';
 const DATEIEN = [

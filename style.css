@@ -352,7 +352,7 @@ figcaption{font-size:14px;color:var(--leise);padding-bottom:2px}
 /* Tokeh: Er hält sich oben an der Karte fest, links hängt der Schwanz herunter. Daneben stehen Name und Daten. --g ist die Breite des Bilds */
 .ganz{--g:min(100% - 22px,440px);display:grid;align-items:end;position:relative;width:calc(100% - 20px);max-width:600px;margin:calc(var(--st) + 8px) auto 0;border-radius:30px;overflow:hidden}
 .ganz>*{grid-area:1/1}.ganz img{display:block;width:var(--g);height:auto;margin:8px 0 7px 4px}
-.ganz .tafelknopf{position:absolute;right:10px;top:10px}
+.ganz .tafelknopf{position:absolute;right:14px;top:14px;padding-right:12px}.ganz .tafelknopf b{position:absolute;right:-7px;top:-7px;box-shadow:0 0 0 2px var(--b18)} /* die Zahl sitzt an der Ecke, sonst verdeckt der Knopf den Fuß */
 .steckbrief{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:0 16px 22px calc(var(--g)*.141 + 20px)}
 .steckbrief p{grid-column:1/-1;color:var(--leise);font-size:15.5px;line-height:1.3;padding-top:3px}
 .steckbrief .link{margin:-8px 0}.steckbrief h1{font-size:clamp(19px,calc((100vw - var(--vor,218px))/(var(--w,1)*.56)),var(--groesse,30px))}
@@ -468,11 +468,11 @@ figcaption{font-size:14px;color:var(--leise);padding-bottom:2px}
 .artk{position:relative;display:grid;align-content:start;border-radius:22px;overflow:hidden;background:var(--blau);color:var(--tinte);text-align:start;padding-bottom:10px;outline:3px solid transparent;outline-offset:-3px;transition:outline-color .2s,outline-offset .3s var(--schwung)}
 .artk img{display:block;width:100%;height:auto;aspect-ratio:480/244;object-fit:cover;pointer-events:none}
 .artk b{padding:7px 12px 0;font-size:16px;line-height:1.15;letter-spacing:-.01em;hyphens:manual}
-.artk small{padding:2px 0 0 12px;font-size:12px;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;font-style:italic;color:var(--tinte2)}
+.artk small{padding:2px 0 0 12px;font-size:12px;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;font-style:italic;color:var(--tinte2)}.artk .mein{overflow:hidden;text-overflow:ellipsis;padding-right:10px;font-size:13px;font-style:normal;font-weight:700;color:var(--tinte)}
 .artk i{position:absolute;right:8px;top:8px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tinte);color:var(--n9);transform:scale(0);transition:transform .35s var(--schwung)}.artk i .ico{width:20px;height:20px;stroke-width:2.6}
 .artk[aria-pressed=true]{outline-color:#fff;outline-offset:1px}.artk[aria-pressed=true] i{transform:none}
 .artx{min-height:66px;padding:0 4px;font-size:15.5px;line-height:1.4}.artx .btn{margin:6px -4px 0}
-@media(max-width:389px){.artk small{font-size:11.2px}}
+@media(max-width:389px){.artk small{font-size:11.2px}.artk .mein{font-size:12.3px}}
 @media(max-width:374px){.artk b{font-size:14.6px}}
 @media(max-width:350px){.artk b,.artk small{padding-inline:9px 4px}.artk b{font-size:13.5px}.artk small{white-space:normal}}
 .artbild img{width:100%;height:100%;object-fit:cover}
