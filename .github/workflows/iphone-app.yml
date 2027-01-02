@@ -22,8 +22,8 @@ on:
         options:
           - Intel
           - Apple
-  # Eine Änderung am Zweig „app-store“ startet die Probe. Steht „Apple-Mac“ in der Beschreibung, dann auf einem mit Apple-Chip,
-  # und mit einer Zeile wie „Nur: Umzug, Alltag“ läuft nur dieser Teil
+  # Eine Änderung am Zweig „app-store“ startet die Probe. Steht „macos-15“ oder „macos-26“ in der Beschreibung, dann auf so einem mit
+  # Apple-Chip, und mit einer Zeile wie „Nur: Umzug, Alltag“ läuft nur dieser Teil
   push:
     branches: [app-store]
 
@@ -34,12 +34,14 @@ jobs:
   probe:
     name: Probe
     if: inputs.was != 'Zu Apple hochladen'
-    runs-on: ${{ (inputs.mac == 'Apple' || contains(github.event.head_commit.message, 'Apple-Mac')) && 'macos-26' || 'macos-26-intel' }}
+    runs-on: ${{ (inputs.mac == 'Apple' || contains(github.event.head_commit.message, 'macos-15')) && 'macos-15' || contains(github.event.head_commit.message, 'macos-26') && 'macos-26' || 'macos-26-intel' }}
     timeout-minutes: 90
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7
+      - name: Neuestes Xcode nehmen
+        run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode_*.app | grep -E '_[0-9.]+\.app$' | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - name: Bauen und durchklicken
         shell: bash
         run: |
@@ -55,13 +57,15 @@ jobs:
   hochladen:
     name: Zu Apple hochladen
     if: inputs.was == 'Zu Apple hochladen'
-    runs-on: ${{ inputs.mac == 'Apple' && 'macos-26' || 'macos-26-intel' }}
+    runs-on: ${{ inputs.mac == 'Apple' && 'macos-15' || 'macos-26-intel' }}
     timeout-minutes: 60
     concurrency: apple
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v7
+      - name: Neuestes Xcode nehmen
+        run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode_*.app | grep -E '_[0-9.]+\.app$' | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - name: Inhalt zusammenstellen
         run: python3 ios/bauen.py --streng
       - name: Bauen, unterschreiben, hochladen
