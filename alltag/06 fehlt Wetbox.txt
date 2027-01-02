@@ -1,0 +1,28 @@
+Attributes: Application, 0x10cc34260, pid: 50760, label: 'Gecko'
+Element subtree:
+ →Application, 0x10cc34260, pid: 50760, label: 'Gecko'
+    Window (Main), 0x10cc32fd0, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10cc32770, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10cc36c60, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x10cc35e60, {{0.0, 0.0}, {440.0, 956.0}}
+            WebView, 0x10cc0cda0, {{0.0, 0.0}, {440.0, 956.0}}
+              WebView, 0x10cc37200, {{0.0, 0.0}, {440.0, 956.0}}
+                WebView, 0x10cc36d80, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x10cc36ea0, {{407.0, 62.0}, {30.0, 832.0}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x10cc36fc0, {{434.0, 65.0}, {3.0, 826.0}}
+                Other, 0x10cc370e0, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x10cc37320, {{65.0, 950.0}, {310.0, 3.0}}
+                Other, 0x10cc37440, {{407.0, 62.0}, {30.0, 832.0}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x10cc37560, {{434.0, 65.0}, {3.0, 826.0}}
+                Other, 0x10cc37680, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x10cc377a0, {{65.0, 950.0}, {310.0, 3.0}}
+    Window, 0x10cc378c0, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10cc38db0, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10cc38ed0, {{0.0, 0.0}, {440.0, 956.0}}
+Path to element:
+ →Application, 0x10cc34260, pid: 50760, label: 'Gecko'
+Query chain:
+ →Find: Target Application 'io.github.yomo99xd.geckologbuch'
+  Output: {
+    Application, 0x10ce356d0, pid: 50760, label: 'Gecko'
+  }

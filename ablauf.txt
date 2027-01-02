@@ -1,81 +1,90 @@
-04:03:27 xcodebuild -version
-04:03:27 sw_vers
-04:03:27 uname -m
-04:03:27 /usr/local/opt/python@3.14/bin/python3.14 /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/bauen.py
-04:03:27 sudo systemsetup -settimezone Asia/Tokyo
-04:03:27 xcrun simctl list devices available --json
+05:13:43 xcodebuild -version
+05:13:44 sw_vers
+05:13:44 uname -m
+05:13:44 /usr/local/opt/python@3.14/bin/python3.14 /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/bauen.py
+05:13:44 sudo systemsetup -settimezone Asia/Tokyo
+05:13:45 xcrun simctl list devices available --json
 Simulator: [26, 5] iPhone 17 Pro Max
-13:03:33 xcodebuild build -project Gecko.xcodeproj -scheme Gecko
-/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/Dateien.swift:27:17: warning: capture of 'urlSchemeTask' with non-Sendable type 'any WKURLSchemeTask' in a '@Sendable' closure
-2027-01-02 13:08:27.271 appintentsmetadataprocessor[29363:81689] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+14:14:03 xcodebuild build -project Gecko.xcodeproj -scheme Gecko
+2027-01-02 14:24:52.539 appintentsmetadataprocessor[22952:71013] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 ** BUILD SUCCEEDED **
-13:08:27 xcodebuild build-for-testing -project Gecko.xcodeproj -scheme Gecko
-/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/Dateien.swift:27:17: warning: capture of 'urlSchemeTask' with non-Sendable type 'any WKURLSchemeTask' in a '@Sendable' closure
-2027-01-02 13:09:34.561 appintentsmetadataprocessor[32334:88761] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2027-01-02 13:09:36.513 appintentsmetadataprocessor[32346:88835] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+14:24:59 xcodebuild build-for-testing -project Gecko.xcodeproj -scheme Gecko
+2027-01-02 14:28:21.555 appintentsmetadataprocessor[29335:86379] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2027-01-02 14:28:24.943 appintentsmetadataprocessor[29355:86551] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 ** TEST BUILD SUCCEEDED **
-13:09:38 xcrun simctl bootstatus 0AA1F280-BBF7-4AF3-B47D-5C7929129639 -b
-13:09:53 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 com.apple.DocumentsApp groups
-13:09:55 sips -s format jpeg /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/Assets.xcassets/Krone.appiconset/symbol.png --out
-13:09:56 xcrun simctl addmedia 0AA1F280-BBF7-4AF3-B47D-5C7929129639 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp_pc3tyiw/gecko.jpg
-13:10:42 xcrun simctl uninstall 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-13:10:44 xcrun simctl install 0AA1F280-BBF7-4AF3-B47D-5C7929129639 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp_pc3tyiw/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
-13:11:02 xcrun simctl ui 0AA1F280-BBF7-4AF3-B47D-5C7929129639 appearance light
-13:11:04 xcrun simctl status_bar 0AA1F280-BBF7-4AF3-B47D-5C7929129639 override --time
-13:11:05 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch data
-13:11:06 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-13:11:07 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
-1-fuettern: nach 66 s fertig
-13:12:16 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-13:12:23 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
-2-arten: nach 56 s fertig
-13:13:21 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-13:13:23 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
-3-kalender: nach 46 s fertig
-13:14:10 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-13:14:12 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
-4-terrarium: nach 20 s fertig
-13:14:33 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-13:14:35 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
-5-wachstum: nach 22 s fertig
-13:14:59 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-13:15:00 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
-6-einstellungen: nach 13 s fertig
-13:15:14 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-13:15:15 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
-7-steckbrief: nach 19 s fertig
-13:15:36 xcrun simctl uninstall 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-13:15:40 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
-Test Case '-[GeckoPruefung.Umzug testSicherungEinlesen]' passed (392.937 seconds).
-Executed 1 test, with 0 failures (0 unexpected) in 392.937 (392.960) seconds
-Executed 1 test, with 0 failures (0 unexpected) in 392.937 (392.962) seconds
-Executed 1 test, with 0 failures (0 unexpected) in 392.937 (392.966) seconds
-** TEST EXECUTE SUCCEEDED **
-13:24:17 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp_pc3tyiw/Umzug.xcresult
-13:24:33 xcrun simctl uninstall 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-13:24:38 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
-/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:170: error: -[GeckoPruefung.Pruefung test1ErsterStart] : Failed to get matching snapshots: Timed out while evaluating UI query.
-Test Case '-[GeckoPruefung.Pruefung test1ErsterStart]' failed (80.686 seconds).
-/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:209: error: -[GeckoPruefung.Pruefung test2Eintragen] : failed - Nicht gefunden: Etwas eintragen
-Test Case '-[GeckoPruefung.Pruefung test2Eintragen]' failed (173.931 seconds).
-/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:209: error: -[GeckoPruefung.Pruefung test3Erinnerungen] : failed - Nicht gefunden: Auf dem iPhone
-Test Case '-[GeckoPruefung.Pruefung test3Erinnerungen]' failed (184.998 seconds).
-/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:209: error: -[GeckoPruefung.Pruefung test4Symbol] : failed - Nicht gefunden: App-Symbol
-Test Case '-[GeckoPruefung.Pruefung test4Symbol]' failed (144.157 seconds).
-/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:209: error: -[GeckoPruefung.Pruefung test5Foto] : failed - Nicht gefunden: Foto wählen
-Test Case '-[GeckoPruefung.Pruefung test5Foto]' failed (172.005 seconds).
-/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:209: error: -[GeckoPruefung.Pruefung test6Sicherung] : failed - Nicht gefunden: Daten sichern
-Test Case '-[GeckoPruefung.Pruefung test6Sicherung]' failed (151.303 seconds).
-/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:209: error: -[GeckoPruefung.Pruefung test7Datenschutz] : failed - Nicht gefunden: Kurz gesagt
-Test Case '-[GeckoPruefung.Pruefung test7Datenschutz]' failed (164.989 seconds).
-/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:209: error: -[GeckoPruefung.Pruefung test8Kurzbefehl] : failed - Nicht gefunden: Bodengrund
-Test Case '-[GeckoPruefung.Pruefung test8Kurzbefehl]' failed (304.620 seconds).
-Executed 8 tests, with 8 failures (0 unexpected) in 1376.688 (1376.718) seconds
-Executed 8 tests, with 8 failures (0 unexpected) in 1376.688 (1376.726) seconds
-Executed 8 tests, with 8 failures (0 unexpected) in 1376.688 (1376.738) seconds
+14:28:26 xcrun simctl bootstatus 0AA1F280-BBF7-4AF3-B47D-5C7929129639 -b
+14:28:34 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 com.apple.DocumentsApp groups
+14:28:34 sips -s format jpeg /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/Assets.xcassets/Krone.appiconset/symbol.png --out
+14:28:35 xcrun simctl addmedia 0AA1F280-BBF7-4AF3-B47D-5C7929129639 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpq_c7y042/gecko.jpg
+14:28:35 xcrun simctl ui 0AA1F280-BBF7-4AF3-B47D-5C7929129639 appearance light
+14:28:36 xcrun simctl status_bar 0AA1F280-BBF7-4AF3-B47D-5C7929129639 override --time
+14:28:36 xcrun simctl uninstall 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+14:28:39 xcrun simctl install 0AA1F280-BBF7-4AF3-B47D-5C7929129639 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpq_c7y042/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+14:28:58 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch data
+14:29:01 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+14:29:02 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+1-fuettern: nach 55 s fertig
+14:29:58 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+14:30:00 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+2-arten: nach 35 s fertig
+14:30:37 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+14:30:39 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+3-kalender: nach 19 s fertig
+14:30:59 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+14:31:02 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+4-terrarium: nach 27 s fertig
+14:31:29 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+14:31:30 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+5-wachstum: nach 11 s fertig
+14:31:43 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+14:31:44 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+6-einstellungen: nach 11 s fertig
+14:31:56 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+14:31:57 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+7-steckbrief: nach 15 s fertig
+14:32:13 xcrun simctl uninstall 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+14:32:15 xcrun simctl install 0AA1F280-BBF7-4AF3-B47D-5C7929129639 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpq_c7y042/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+14:32:19 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch data
+14:32:21 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:17: error: -[GeckoPruefung.Umzug testSicherungEinlesen] : failed: caught error: "Nicht gefunden: Sicherung in Dateien"
+Test Case '-[GeckoPruefung.Umzug testSicherungEinlesen]' failed (391.591 seconds).
+Executed 1 test, with 1 failure (1 unexpected) in 391.591 (391.595) seconds
+Executed 1 test, with 1 failure (1 unexpected) in 391.591 (391.597) seconds
+Executed 1 test, with 1 failure (1 unexpected) in 391.591 (391.601) seconds
 ** TEST EXECUTE FAILED **
-13:48:12 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp_pc3tyiw/Pruefung.xcresult
-Nicht geklappt: pruefung
+14:39:53 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpq_c7y042/Umzug.xcresult
+14:40:01 xcrun simctl uninstall 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+14:40:03 xcrun simctl install 0AA1F280-BBF7-4AF3-B47D-5C7929129639 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpq_c7y042/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+14:40:06 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch data
+14:40:07 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
+Test Case '-[GeckoPruefung.ErsterStart test1Geckoart]' passed (154.349 seconds).
+Test Case '-[GeckoPruefung.ErsterStart test2Eintragen]' passed (306.071 seconds).
+Test Case '-[GeckoPruefung.ErsterStart test3Sicherung]' passed (101.658 seconds).
+Executed 3 tests, with 0 failures (0 unexpected) in 562.079 (562.087) seconds
+Executed 3 tests, with 0 failures (0 unexpected) in 562.079 (562.089) seconds
+Executed 3 tests, with 0 failures (0 unexpected) in 562.079 (562.092) seconds
+** TEST EXECUTE SUCCEEDED **
+14:49:49 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpq_c7y042/ErsterStart.xcresult
+14:50:05 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 com.apple.DocumentsApp groups
+14:50:09 xcrun simctl uninstall 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+14:50:11 xcrun simctl install 0AA1F280-BBF7-4AF3-B47D-5C7929129639 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpq_c7y042/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+14:50:15 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch data
+14:50:17 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:193: error: -[GeckoPruefung.Alltag test1Erinnerungen] : failed: caught error: "Nicht gefunden: Wetbox"
+Test Case '-[GeckoPruefung.Alltag test1Erinnerungen]' failed (461.719 seconds).
+Test Case '-[GeckoPruefung.Alltag test2Symbol]' passed (72.459 seconds).
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:193: error: -[GeckoPruefung.Alltag test3Foto] : failed: caught error: "Nicht gefunden: Anderes Foto"
+Test Case '-[GeckoPruefung.Alltag test3Foto]' failed (467.980 seconds).
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:176: error: -[GeckoPruefung.Alltag test4Datenschutz] : Failed to terminate io.github.yomo99xd.geckologbuch:68670: Failed to terminate io.github.yomo99xd.geckologbuch:0
+Test Case '-[GeckoPruefung.Alltag test4Datenschutz]' failed (71.262 seconds).
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:176: error: -[GeckoPruefung.Alltag test5Kurzbefehl] : Failed to launch <XCUIApplicationImpl: 0x600001749900 io.github.yomo99xd.geckologbuch at /private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpq_c7y042/simulator/Build/Products/Debug-iphonesimulator/Gecko.app> via Xcode: Timed out while launching application via Xcode.
+Test Case '-[GeckoPruefung.Alltag test5Kurzbefehl]' failed (72.035 seconds).
+Executed 5 tests, with 4 failures (2 unexpected) in 1145.455 (1145.477) seconds
+Executed 5 tests, with 4 failures (2 unexpected) in 1145.455 (1151.324) seconds
+Executed 5 tests, with 4 failures (2 unexpected) in 1145.455 (1151.327) seconds
+** TEST EXECUTE FAILED **
+15:10:28 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpq_c7y042/Alltag.xcresult
+Nicht geklappt: umzug, alltag
 
 66 Dateien, 4.2 MB in /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/www
 Xcode 26.6

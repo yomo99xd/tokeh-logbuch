@@ -112,7 +112,7 @@
     22641 AppIcon60x60@2x.png
     35375 AppIcon76x76@2x~ipad.png
   7671080 Assets.car
-   320832 Gecko
+   323432 Gecko
      2186 Info.plist
         8 PkgInfo
       598 PrivacyInfo.xcprivacy
