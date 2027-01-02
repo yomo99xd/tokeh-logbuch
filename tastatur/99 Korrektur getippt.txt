@@ -1,0 +1,96 @@
+Attributes: Application, 0x109e50dc0, pid: 17113, label: 'Gecko'
+Element subtree:
+ →Application, 0x109e50dc0, pid: 17113, label: 'Gecko'
+    Window (Main), 0x109e4a8d0, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x109e47830, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x109e51810, {{0.0, 0.0}, {390.0, 844.0}}
+          Other, 0x109e47f10, {{0.0, 0.0}, {390.0, 844.0}}
+            WebView, 0x109e4ca80, {{0.0, 0.0}, {390.0, 844.0}}
+              WebView, 0x10a238510, {{0.0, 0.0}, {390.0, 844.0}}
+                WebView, 0x10a233a00, {{0.0, 0.0}, {390.0, 844.0}}
+                  Other, 0x10a248220, {{0.0, 0.0}, {390.0, 844.0}}
+                    Other, 0x10a2351b0, {{0.0, 0.0}, {390.0, 844.0}}
+                      Other, 0x10a245c60, {{0.0, -279.0}, {390.0, 844.0}}
+                        Other, 0x10a235860, {{0.0, -279.0}, {390.0, 844.0}}, label: 'Tokeh-Logbuch'
+                          Other, 0x10a238190, {{0.0, 84.0}, {390.0, 481.0}}, label: 'Gewicht, Webdialog'
+                            Other, 0x10a247480, {{0.0, 84.0}, {390.0, 68.0}}, label: 'Banner'
+                              Other, 0x109e4af80, {{16.0, 109.0}, {79.0, 25.0}}, label: 'Gewicht', value: 2
+                                StaticText, 0x109e51490, {{16.0, 109.0}, {79.0, 25.0}}, label: 'Gewicht', value: Gewicht
+                              Button, 0x10a3300c0, {{336.0, 100.0}, {44.0, 44.0}}, label: 'Schließen'
+                            Other, 0x10a333930, {{16.0, 168.0}, {358.0, 77.0}}
+                              StaticText, 0x109e51ba0, {{16.0, 169.0}, {89.0, 19.0}}, label: 'Wie schwer?', value: Wie schwer?
+                              TextField, 0x109e4ac30, {{16.0, 195.0}, {358.0, 50.0}}, label: 'Wie schwer? g', placeholderValue: 'zuletzt 186', value: 191, Keyboard Focused, Focused
+                              StaticText, 0x109e51110, {{349.0, 210.0}, {10.0, 20.0}}, label: 'g', value: g
+                            StaticText, 0x109e50670, {{16.0, 262.0}, {42.0, 19.0}}, label: 'Wann', value: Wann
+                            Switch, 0x109e509f0, {{20.0, 292.0}, {173.0, 42.0}}, label: 'Jetzt', value: 1
+                            Switch, 0x109e4fd70, {{197.0, 292.0}, {173.0, 42.0}}, label: 'Andere Zeit', value: 0
+                            Other, 0x109e50100, {{16.0, 354.0}, {358.0, 103.0}}
+                              StaticText, 0x109e4f670, {{16.0, 355.0}, {37.0, 19.0}}, label: 'Notiz', value: Notiz
+                              TextView, 0x109e4d180, {{16.0, 381.0}, {358.0, 76.0}}, label: 'Notiz'
+                            Button, 0x109e4f2e0, {{16.0, 473.0}, {358.0, 58.0}}, label: 'Eintragen'
+                Other, 0x109e4f9e0, {{357.0, 47.3}, {30.0, 386.7}}, label: 'Vertikaler Rollbalken, 2 Seiten', value: 74 %
+                  Other, 0x109e4ce00, {{384.0, 137.3}, {3.0, 263.3}}
+                Other, 0x109e4ebd0, {{47.3, 401.0}, {295.3, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x109e4e040, {{50.3, 428.0}, {289.3, 3.0}}
+                Other, 0x109e4d500, {{357.0, 47.3}, {30.0, 386.7}}, label: 'Vertikaler Rollbalken, 2 Seiten', value: 74 %
+                  Other, 0x109e522c0, {{384.0, 137.3}, {3.0, 263.3}}
+                Other, 0x109e52640, {{47.3, 401.0}, {295.3, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x109e529d0, {{50.3, 428.0}, {289.3, 3.0}}
+    Window, 0x109e52d50, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x109e530d0, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x109e53450, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x109e51f20, {{0.0, 468.0}, {390.0, 376.0}}
+          Other, 0x109e53b50, {{0.0, 468.0}, {390.0, 68.0}}
+            Other, 0x109e53ee0, {{0.0, 468.0}, {390.0, 68.0}}
+              Toolbar, 0x109e537d0, {{0.0, 478.0}, {390.0, 48.0}}, identifier: 'Toolbar', label: 'Symbolleiste'
+                Other, 0x109e54610, {{0.0, 478.0}, {390.0, 48.0}}
+                  Other, 0x109e55160, {{16.0, 478.0}, {358.0, 48.0}}
+                    Other, 0x109e55500, {{16.0, 478.0}, {358.0, 48.0}}
+                      Other, 0x109e54270, {{16.0, 478.0}, {0.0, 0.0}}
+                        Other, 0x109e55880, {{16.0, 478.0}, {358.0, 48.0}}
+                          Other, 0x109e55bf0, {{16.0, 478.0}, {50.0, 48.0}}
+                            Other, 0x109e55f40, {{21.0, 483.0}, {40.0, 38.0}}
+                              Other, 0x109e562b0, {{21.0, 483.0}, {40.0, 38.0}}
+                                Button, 0x109e56610, {{21.0, 483.0}, {40.0, 38.0}}, label: 'Zurück', Disabled
+                          Other, 0x109e56970, {{70.0, 478.0}, {50.0, 48.0}}
+                            Other, 0x109e56d00, {{75.0, 483.0}, {40.0, 38.0}}
+                              Other, 0x109e57060, {{75.0, 483.0}, {40.0, 38.0}}
+                                Button, 0x109e573f0, {{75.0, 483.0}, {40.0, 38.0}}, label: 'Weiter'
+                          Other, 0x109e57760, {{324.0, 478.0}, {50.0, 48.0}}
+                            Other, 0x109e57ac0, {{329.0, 483.0}, {40.0, 38.0}}
+                              Other, 0x109e57e50, {{329.0, 483.0}, {40.0, 38.0}}
+                                Button, 0x109e581e0, {{329.0, 483.0}, {40.0, 38.0}}, label: 'Fertig'
+          Other, 0x109e58570, {{0.0, 536.0}, {390.0, 308.0}}, identifier: 'inputView'
+    Window, 0x109e588e0, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x109e58c50, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x109e58fc0, {{0.0, 468.0}, {390.0, 376.0}}
+          Other, 0x109e59330, {{0.0, 468.0}, {390.0, 68.0}}
+          Other, 0x109e59680, {{0.0, 536.0}, {390.0, 308.0}}
+            Other, 0x109e59a10, {{0.0, 536.0}, {390.0, 308.0}}
+              Other, 0x109e59d80, {{0.0, 536.0}, {390.0, 308.0}}
+          Other, 0x109e5a0d0, {{0.0, 553.0}, {390.0, 233.0}}
+            Keyboard, 0x109e5a460, {{0.0, 553.0}, {390.0, 233.0}}
+              Other, 0x109e5a7f0, {{0.0, 553.0}, {390.0, 233.0}}
+                Other, 0x109e5ab60, {{0.0, 553.0}, {390.0, 233.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+                  Key, 0x109e5aec0, {{4.7, 560.0}, {128.3, 54.0}}, label: '1'
+                  Key, 0x109e5b210, {{133.0, 560.0}, {128.7, 54.0}}, label: '2'
+                  Key, 0x109e5b5a0, {{261.7, 560.0}, {128.3, 54.0}}, label: '3'
+                  Key, 0x109e5b910, {{4.7, 614.0}, {128.3, 54.0}}, label: '4'
+                  Key, 0x109e5bc70, {{133.0, 614.0}, {128.7, 54.0}}, label: '5'
+                  Key, 0x109e5bfd0, {{261.7, 614.0}, {128.3, 54.0}}, label: '6'
+                  Key, 0x109e5c360, {{4.7, 668.0}, {128.3, 54.0}}, label: '7'
+                  Key, 0x109e5cea0, {{133.0, 668.0}, {128.7, 54.0}}, label: '8'
+                  Key, 0x109e5d1f0, {{261.7, 668.0}, {128.3, 54.0}}, label: '9'
+                  Key, 0x10a247b40, {{4.7, 722.0}, {128.3, 54.0}}, label: ','
+                  Key, 0x10a140d80, {{133.0, 722.0}, {128.7, 54.0}}, label: '0'
+                  Key, 0x10a136830, {{261.7, 722.0}, {128.3, 54.0}}, label: 'Löschen'
+          Other, 0x10a141e50, {{0.0, 553.0}, {390.0, 291.0}}
+            Button, 0x10a141b00, {{313.4, 775.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Diktieren', Disabled
+              StaticText, 0x10a13cfb0, {{313.4, 775.4}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x109e50dc0, pid: 17113, label: 'Gecko'
+Query chain:
+ →Find: Target Application 'io.github.yomo99xd.geckologbuch'
+  Output: {
+    Application, 0x10a1337c0, pid: 17113, label: 'Gecko'
+  }

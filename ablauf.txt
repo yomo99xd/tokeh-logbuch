@@ -1,104 +1,80 @@
-10:35:43 xcodebuild -version
-10:35:48 sw_vers
-10:35:48 uname -m
-10:35:48 /usr/local/opt/python@3.14/bin/python3.14 /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/bauen.py
-10:35:48 sudo systemsetup -settimezone Africa/Algiers
-10:35:48 xcrun simctl list devices available --json
-11:35:59 xcrun simctl create iPhone 14 com.apple.CoreSimulator.SimDeviceType.iPhone-14 com.apple.CoreSimulator.SimRuntime.iOS-26-5
-Simulator: iPhone 14 com.apple.CoreSimulator.SimRuntime.iOS-26-5
-11:35:59 xcodebuild build -project Gecko.xcodeproj -scheme Gecko
-2027-01-02 11:45:40.630 appintentsmetadataprocessor[8156:33751] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-** BUILD SUCCEEDED **
-11:45:42 xcodebuild build-for-testing -project Gecko.xcodeproj -scheme Gecko
-2027-01-02 11:47:54.986 appintentsmetadataprocessor[13217:46001] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2027-01-02 11:48:03.450 appintentsmetadataprocessor[13538:46726] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+10:28:30 xcodebuild -version
+10:28:33 sw_vers
+10:28:33 uname -m
+10:28:33 /usr/local/opt/python@3.14/bin/python3.14 /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/bauen.py
+10:28:33 sudo systemsetup -settimezone Africa/Algiers
+10:28:33 xcrun simctl list devices available --json
+11:28:43 xcrun simctl create iPhone-14 com.apple.CoreSimulator.SimDeviceType.iPhone-14 com.apple.CoreSimulator.SimRuntime.iOS-26-5
+Simulator: iPhone-14 com.apple.CoreSimulator.SimRuntime.iOS-26-5
+11:28:44 xcodebuild build-for-testing -project Gecko.xcodeproj -scheme Gecko
+2027-01-02 11:39:52.290 appintentsmetadataprocessor[9518:37547] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2027-01-02 11:39:55.888 appintentsmetadataprocessor[9778:38186] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 ** TEST BUILD SUCCEEDED **
-11:48:04 xcrun simctl bootstatus D9A59926-695C-4C2F-AEF9-0E0984514B2D -b
-11:48:31 xcrun simctl ui D9A59926-695C-4C2F-AEF9-0E0984514B2D appearance light
-11:48:32 xcrun simctl status_bar D9A59926-695C-4C2F-AEF9-0E0984514B2D override --time
-11:48:33 xcrun simctl get_app_container D9A59926-695C-4C2F-AEF9-0E0984514B2D com.apple.DocumentsApp groups
-11:48:36 sips -s format jpeg /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/Assets.xcassets/Krone.appiconset/symbol.png --out
-11:48:36 xcrun simctl addmedia D9A59926-695C-4C2F-AEF9-0E0984514B2D /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/gecko.jpg
-11:48:40 xcrun simctl uninstall D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch
-11:48:49 xcrun simctl install D9A59926-695C-4C2F-AEF9-0E0984514B2D /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
-11:49:19 xcrun simctl get_app_container D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch data
-11:49:22 xcrun simctl launch D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch
-Erster Start: nach 61 s fertig
-Auslastung: 247 285 238
-11:50:25 xcrun simctl uninstall D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch
-11:50:29 xcrun simctl install D9A59926-695C-4C2F-AEF9-0E0984514B2D /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
-11:50:32 xcrun simctl get_app_container D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch data
-11:50:34 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
-Test Case '-[GeckoPruefung.Umzug testSicherungEinlesen]' passed (301.952 seconds).
-Executed 1 test, with 0 failures (0 unexpected) in 301.952 (301.955) seconds
-Executed 1 test, with 0 failures (0 unexpected) in 301.952 (301.957) seconds
-Executed 1 test, with 0 failures (0 unexpected) in 301.952 (301.959) seconds
-** TEST EXECUTE SUCCEEDED **
-11:56:25 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/Umzug.xcresult
-11:56:37 xcrun simctl uninstall D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch
-11:56:40 xcrun simctl install D9A59926-695C-4C2F-AEF9-0E0984514B2D /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
-11:56:44 xcrun simctl get_app_container D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch data
-11:56:45 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
-Test Case '-[GeckoPruefung.ErsterStart test1Geckoart]' passed (134.931 seconds).
-Test Case '-[GeckoPruefung.ErsterStart test2Eintragen]' passed (550.587 seconds).
-Test Case '-[GeckoPruefung.ErsterStart test3Sicherung]' passed (126.242 seconds).
-Executed 3 tests, with 0 failures (0 unexpected) in 811.761 (811.781) seconds
-Executed 3 tests, with 0 failures (0 unexpected) in 811.761 (811.787) seconds
-Executed 3 tests, with 0 failures (0 unexpected) in 811.761 (811.791) seconds
-** TEST EXECUTE SUCCEEDED **
-12:11:11 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/ErsterStart.xcresult
-12:11:18 xcrun simctl get_app_container D9A59926-695C-4C2F-AEF9-0E0984514B2D com.apple.DocumentsApp groups
-12:11:23 xcrun simctl uninstall D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch
-12:11:25 xcrun simctl install D9A59926-695C-4C2F-AEF9-0E0984514B2D /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
-12:11:28 xcrun simctl get_app_container D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch data
-12:11:29 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
-Test Case '-[GeckoPruefung.Alltag test1Erinnerungen]' passed (269.653 seconds).
-Test Case '-[GeckoPruefung.Alltag test2Symbol]' passed (44.865 seconds).
-Test Case '-[GeckoPruefung.Alltag test3Foto]' passed (350.967 seconds).
-Test Case '-[GeckoPruefung.Alltag test4Datenschutz]' passed (38.425 seconds).
-Test Case '-[GeckoPruefung.Alltag test5Kurzbefehl]' passed (233.885 seconds).
-Executed 5 tests, with 0 failures (0 unexpected) in 937.795 (937.805) seconds
-Executed 5 tests, with 0 failures (0 unexpected) in 937.795 (937.807) seconds
-Executed 5 tests, with 0 failures (0 unexpected) in 937.795 (937.811) seconds
-** TEST EXECUTE SUCCEEDED **
-12:27:41 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/Alltag.xcresult
-12:27:58 xcrun simctl shutdown D9A59926-695C-4C2F-AEF9-0E0984514B2D
-12:28:42 xcrun simctl list devices available --json
-Simulator: iPhone 17 Pro Max com.apple.CoreSimulator.SimRuntime.iOS-26-5
-12:28:47 xcrun simctl bootstatus 0AA1F280-BBF7-4AF3-B47D-5C7929129639 -b
-12:33:13 xcrun simctl ui 0AA1F280-BBF7-4AF3-B47D-5C7929129639 appearance light
-12:35:06 xcrun simctl status_bar 0AA1F280-BBF7-4AF3-B47D-5C7929129639 override --time
-12:35:16 xcrun simctl uninstall 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-12:35:21 xcrun simctl install 0AA1F280-BBF7-4AF3-B47D-5C7929129639 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
-12:36:05 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch data
-12:36:13 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-Erster Start: nach 105 s fertig
-Auslastung: 923 681 471
-12:38:02 xcrun simctl uninstall 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-12:38:11 xcrun simctl install 0AA1F280-BBF7-4AF3-B47D-5C7929129639 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
-12:38:23 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch data
-12:38:26 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-12:38:28 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
-1-fuettern: nach 125 s fertig
-12:40:35 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-12:40:38 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
-2-arten: nach 74 s fertig
-12:41:54 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-12:41:55 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
-3-kalender: nach 34 s fertig
-12:42:32 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-12:42:33 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
-4-terrarium: nach 13 s fertig
-12:42:47 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-12:42:48 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
-5-wachstum: nach 15 s fertig
-12:43:05 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-12:43:06 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
-6-einstellungen: nach 12 s fertig
-12:43:20 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-12:43:21 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
-7-steckbrief: nach 13 s fertig
-Alles hat geklappt.
+11:39:59 xcrun simctl bootstatus ADA76D95-7097-4E00-AFE8-F8B6661E7083 -b
+11:40:23 xcrun simctl ui ADA76D95-7097-4E00-AFE8-F8B6661E7083 appearance light
+11:40:24 xcrun simctl status_bar ADA76D95-7097-4E00-AFE8-F8B6661E7083 override --time
+11:40:25 xcrun simctl get_app_container ADA76D95-7097-4E00-AFE8-F8B6661E7083 com.apple.DocumentsApp groups
+11:40:26 sips -s format jpeg /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/Assets.xcassets/Krone.appiconset/symbol.png --out
+11:40:26 xcrun simctl addmedia ADA76D95-7097-4E00-AFE8-F8B6661E7083 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp2849_7pk/gecko.jpg
+11:40:28 xcrun simctl uninstall ADA76D95-7097-4E00-AFE8-F8B6661E7083 io.github.yomo99xd.geckologbuch
+11:40:32 xcrun simctl install ADA76D95-7097-4E00-AFE8-F8B6661E7083 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp2849_7pk/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+11:40:54 xcrun simctl get_app_container ADA76D95-7097-4E00-AFE8-F8B6661E7083 io.github.yomo99xd.geckologbuch data
+11:40:56 xcrun simctl launch ADA76D95-7097-4E00-AFE8-F8B6661E7083 io.github.yomo99xd.geckologbuch
+Erster Start: nach 45 s fertig
+Auslastung: 176 365 282
+11:41:43 xcrun simctl uninstall ADA76D95-7097-4E00-AFE8-F8B6661E7083 io.github.yomo99xd.geckologbuch
+11:41:48 xcrun simctl install ADA76D95-7097-4E00-AFE8-F8B6661E7083 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp2849_7pk/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+11:41:53 xcrun simctl get_app_container ADA76D95-7097-4E00-AFE8-F8B6661E7083 io.github.yomo99xd.geckologbuch data
+11:42:09 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:477: error: -[GeckoPruefung.Tastatur test1Jetzt] : Failed to get screenshot: Timed out while requesting screenshot.
+Test Case '-[GeckoPruefung.Tastatur test1Jetzt]' failed (1002.378 seconds).
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:383: error: -[GeckoPruefung.Tastatur test2NeueApp] : failed: caught error: "Nicht gefunden: 192 g"
+Test Case '-[GeckoPruefung.Tastatur test2NeueApp]' failed (358.100 seconds).
+Executed 1 test, with 1 failure (1 unexpected) in 358.100 (358.103) seconds
+Executed 1 test, with 1 failure (1 unexpected) in 358.100 (358.105) seconds
+Executed 1 test, with 1 failure (1 unexpected) in 358.100 (358.108) seconds
+** TEST EXECUTE FAILED **
+12:07:36 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp2849_7pk/Tastatur.xcresult
+12:07:52 xcrun simctl get_app_container ADA76D95-7097-4E00-AFE8-F8B6661E7083 com.apple.DocumentsApp groups
+12:07:54 xcrun simctl uninstall ADA76D95-7097-4E00-AFE8-F8B6661E7083 io.github.yomo99xd.geckologbuch
+12:07:56 xcrun simctl install ADA76D95-7097-4E00-AFE8-F8B6661E7083 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp2849_7pk/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+12:07:58 xcrun simctl get_app_container ADA76D95-7097-4E00-AFE8-F8B6661E7083 io.github.yomo99xd.geckologbuch data
+12:07:58 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
+Test Case '-[GeckoPruefung.Tastatur test1Jetzt]' passed (211.592 seconds).
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:383: error: -[GeckoPruefung.Tastatur test2NeueApp] : failed: caught error: "Nicht gefunden: 192 g"
+Test Case '-[GeckoPruefung.Tastatur test2NeueApp]' failed (380.905 seconds).
+Executed 2 tests, with 1 failure (1 unexpected) in 592.496 (592.501) seconds
+Executed 2 tests, with 1 failure (1 unexpected) in 592.496 (592.503) seconds
+Executed 2 tests, with 1 failure (1 unexpected) in 592.496 (592.506) seconds
+** TEST EXECUTE FAILED **
+12:18:16 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp2849_7pk/Tastatur-2.xcresult
+12:18:22 xcrun simctl uninstall ADA76D95-7097-4E00-AFE8-F8B6661E7083 io.github.yomo99xd.geckologbuch
+12:18:30 xcrun simctl install ADA76D95-7097-4E00-AFE8-F8B6661E7083 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp2849_7pk/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+12:18:34 xcrun simctl get_app_container ADA76D95-7097-4E00-AFE8-F8B6661E7083 io.github.yomo99xd.geckologbuch data
+12:18:36 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:250: error: -[GeckoPruefung.Netz test1Jetzt] : failed: caught error: "Nicht gefunden: Teilen"
+Test Case '-[GeckoPruefung.Netz test1Jetzt]' failed (263.582 seconds).
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:307: error: -[GeckoPruefung.Netz test2Neu] : failed: caught error: "Nicht gefunden: Symbol Neu"
+Test Case '-[GeckoPruefung.Netz test2Neu]' failed (596.409 seconds).
+Executed 2 tests, with 2 failures (2 unexpected) in 859.991 (859.999) seconds
+Executed 2 tests, with 2 failures (2 unexpected) in 859.991 (860.004) seconds
+Executed 2 tests, with 2 failures (2 unexpected) in 859.991 (860.007) seconds
+** TEST EXECUTE FAILED **
+12:33:19 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp2849_7pk/Netz.xcresult
+12:33:35 xcrun simctl get_app_container ADA76D95-7097-4E00-AFE8-F8B6661E7083 com.apple.DocumentsApp groups
+12:33:44 xcrun simctl uninstall ADA76D95-7097-4E00-AFE8-F8B6661E7083 io.github.yomo99xd.geckologbuch
+12:33:47 xcrun simctl install ADA76D95-7097-4E00-AFE8-F8B6661E7083 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp2849_7pk/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+12:33:50 xcrun simctl get_app_container ADA76D95-7097-4E00-AFE8-F8B6661E7083 io.github.yomo99xd.geckologbuch data
+12:33:54 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:307: error: -[GeckoPruefung.Netz test1Jetzt] : failed: caught error: "Nicht gefunden: Symbol Jetzt"
+Test Case '-[GeckoPruefung.Netz test1Jetzt]' failed (502.879 seconds).
+Test Case '-[GeckoPruefung.Netz test2Neu]' passed (458.593 seconds).
+Executed 2 tests, with 1 failure (1 unexpected) in 961.472 (961.599) seconds
+Executed 2 tests, with 1 failure (1 unexpected) in 961.472 (961.604) seconds
+Executed 2 tests, with 1 failure (1 unexpected) in 961.472 (961.608) seconds
+** TEST EXECUTE FAILED **
+12:50:57 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp2849_7pk/Netz-2.xcresult
+Nur Tastatur, Netz. Nicht geklappt: Tastatur/test2NeueApp, Netz
 
 66 Dateien, 4.2 MB in /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/www
 Xcode 26.6

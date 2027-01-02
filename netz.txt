@@ -1,0 +1,989 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko -destination id=ADA76D95-7097-4E00-AFE8-F8B6661E7083 -derivedDataPath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp2849_7pk/simulator -resultBundlePath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp2849_7pk/Netz.xcresult -collect-test-diagnostics never "-only-testing:GeckoPruefung/Netz"
+
+Writing result bundle at path:
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp2849_7pk/Netz.xcresult
+
+2027-01-02 12:18:51.149015+0100 GeckoPruefung-Runner[37459:115603] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 12:18:55.597.
+Test Suite 'GeckoPruefung.xctest' started at 2027-01-02 12:18:55.599.
+Test Suite 'Netz' started at 2027-01-02 12:18:55.601.
+Test Case '-[GeckoPruefung.Netz test1Jetzt]' started.
+    t =     0.01s Start Test at 2027-01-02 12:18:55.608
+    t =     0.04s Set Up
+    t =     0.07s Open com.apple.mobilesafari
+    t =     0.14s     Launch com.apple.mobilesafari
+    t =     1.23s         Setting up automation session
+    t =     5.37s         Wait for com.apple.mobilesafari to idle
+    t =    23.45s Opening default application for URL http://localhost:8765/
+    t =    23.94s     Wait for com.apple.mobilesafari to idle
+    t =    61.89s Checking existence of `Any (First Match)`
+    t =    62.74s Checking existence of `Button (First Match)`
+    t =    63.22s Checking existence of `Any (First Match)`
+    t =    77.29s Added attachment named '01 Jetzt in Safari'
+    t =    77.30s Waiting 5.0s for "MoreMenuButton" Button to exist
+    t =    78.32s     Checking `Expect predicate `existsNoRetry == 1` for object "MoreMenuButton" Button`
+    t =    78.32s         Checking existence of `"MoreMenuButton" Button`
+    t =    80.72s Tap "MoreMenuButton" Button
+    t =    80.72s     Wait for com.apple.mobilesafari to idle
+    t =    80.74s     Find the "MoreMenuButton" Button
+    t =    81.79s     Check for interrupting elements affecting "MoreMenuButton" Button
+    t =    82.29s     Synthesize event
+    t =    82.37s         Scroll element to visible
+    t =    82.39s         Find the "MoreMenuButton" Button
+    t =    82.93s         Computed hit point {-1, -1} after scrolling to visible
+    t =    83.35s     Wait for com.apple.mobilesafari to idle
+    t =   109.11s Added attachment named '02 Jetzt Menü'
+    t =   109.12s Requesting snapshot of accessibility hierarchy for app with pid 37528
+    t =   112.54s Requesting snapshot of accessibility hierarchy for app with pid 37528
+    t =   113.15s Added attachment named '99 Jetzt Menü'
+    t =   113.16s Checking existence of `Any (First Match)`
+    t =   113.81s Checking existence of `Any (First Match)`
+    t =   115.91s Checking existence of `Any (First Match)`
+    t =   116.64s Checking existence of `Any (First Match)`
+    t =   118.46s Checking existence of `Any (First Match)`
+    t =   118.99s Checking existence of `Any (First Match)`
+    t =   120.62s Checking existence of `Any (First Match)`
+    t =   121.08s Checking existence of `Any (First Match)`
+    t =   122.45s Checking existence of `Any (First Match)`
+    t =   123.29s Checking existence of `Any (First Match)`
+    t =   124.91s Checking existence of `Any (First Match)`
+    t =   125.57s Checking existence of `Any (First Match)`
+    t =   126.94s Checking existence of `Any (First Match)`
+    t =   127.21s Checking existence of `Any (First Match)`
+    t =   128.83s Checking existence of `Any (First Match)`
+    t =   129.99s Checking existence of `Any (First Match)`
+    t =   132.35s Checking existence of `Any (First Match)`
+    t =   132.84s Checking existence of `Any (First Match)`
+    t =   134.12s Checking existence of `Any (First Match)`
+    t =   134.56s Checking existence of `Any (First Match)`
+    t =   136.43s Checking existence of `Any (First Match)`
+    t =   137.07s Checking existence of `Any (First Match)`
+    t =   138.78s Checking existence of `Any (First Match)`
+    t =   139.17s Checking existence of `Any (First Match)`
+    t =   140.40s Checking existence of `Any (First Match)`
+    t =   140.79s Checking existence of `Any (First Match)`
+    t =   142.39s Checking existence of `Any (First Match)`
+    t =   142.69s Checking existence of `Any (First Match)`
+    t =   144.14s Checking existence of `Any (First Match)`
+    t =   144.67s Checking existence of `Any (First Match)`
+    t =   146.28s Checking existence of `Any (First Match)`
+    t =   146.62s Checking existence of `Any (First Match)`
+    t =   148.39s Checking existence of `Any (First Match)`
+    t =   148.83s Checking existence of `Any (First Match)`
+    t =   150.23s Checking existence of `Any (First Match)`
+    t =   150.81s Checking existence of `Any (First Match)`
+    t =   152.25s Checking existence of `Any (First Match)`
+    t =   153.05s Checking existence of `Any (First Match)`
+    t =   154.55s Checking existence of `Any (First Match)`
+    t =   154.93s Checking existence of `Any (First Match)`
+    t =   156.31s Checking existence of `Any (First Match)`
+    t =   156.81s Checking existence of `Any (First Match)`
+    t =   158.30s Checking existence of `Any (First Match)`
+    t =   158.95s Checking existence of `Any (First Match)`
+    t =   160.37s Checking existence of `Any (First Match)`
+    t =   160.90s Checking existence of `Any (First Match)`
+    t =   162.24s Checking existence of `Any (First Match)`
+    t =   162.54s Checking existence of `Any (First Match)`
+    t =   163.86s Checking existence of `Any (First Match)`
+    t =   164.16s Checking existence of `Any (First Match)`
+    t =   165.46s Checking existence of `Any (First Match)`
+    t =   165.80s Checking existence of `Any (First Match)`
+    t =   167.41s Checking existence of `Any (First Match)`
+    t =   167.98s Checking existence of `Any (First Match)`
+    t =   169.53s Checking existence of `Any (First Match)`
+    t =   169.95s Checking existence of `Any (First Match)`
+    t =   171.75s Checking existence of `Any (First Match)`
+    t =   172.32s Checking existence of `Any (First Match)`
+    t =   173.95s Checking existence of `Any (First Match)`
+    t =   174.77s Checking existence of `Any (First Match)`
+    t =   176.18s Checking existence of `Any (First Match)`
+    t =   177.01s Checking existence of `Any (First Match)`
+    t =   178.65s Checking existence of `Any (First Match)`
+    t =   179.32s Checking existence of `Any (First Match)`
+    t =   180.62s Checking existence of `Any (First Match)`
+    t =   181.06s Checking existence of `Any (First Match)`
+    t =   182.74s Checking existence of `Any (First Match)`
+    t =   183.38s Checking existence of `Any (First Match)`
+    t =   184.97s Checking existence of `Any (First Match)`
+    t =   185.61s Checking existence of `Any (First Match)`
+    t =   187.01s Checking existence of `Any (First Match)`
+    t =   187.49s Checking existence of `Any (First Match)`
+    t =   188.85s Checking existence of `Any (First Match)`
+    t =   189.40s Checking existence of `Any (First Match)`
+    t =   190.79s Checking existence of `Any (First Match)`
+    t =   191.36s Checking existence of `Any (First Match)`
+    t =   193.44s Checking existence of `Any (First Match)`
+    t =   194.21s Checking existence of `Any (First Match)`
+    t =   195.64s Checking existence of `Any (First Match)`
+    t =   196.19s Checking existence of `Any (First Match)`
+    t =   197.37s Checking existence of `Any (First Match)`
+    t =   197.94s Checking existence of `Any (First Match)`
+    t =   199.41s Checking existence of `Any (First Match)`
+    t =   200.11s Checking existence of `Any (First Match)`
+    t =   201.68s Checking existence of `Any (First Match)`
+    t =   202.16s Checking existence of `Any (First Match)`
+    t =   203.60s Checking existence of `Any (First Match)`
+    t =   204.02s Checking existence of `Any (First Match)`
+    t =   205.42s Checking existence of `Any (First Match)`
+    t =   206.02s Checking existence of `Any (First Match)`
+    t =   207.91s Checking existence of `Any (First Match)`
+    t =   208.74s Checking existence of `Any (First Match)`
+    t =   210.34s Checking existence of `Any (First Match)`
+    t =   210.79s Checking existence of `Any (First Match)`
+    t =   212.14s Checking existence of `Any (First Match)`
+    t =   212.75s Checking existence of `Any (First Match)`
+    t =   214.35s Checking existence of `Any (First Match)`
+    t =   214.85s Checking existence of `Any (First Match)`
+    t =   216.17s Checking existence of `Any (First Match)`
+    t =   216.61s Checking existence of `Any (First Match)`
+    t =   217.86s Checking existence of `Any (First Match)`
+    t =   218.42s Checking existence of `Any (First Match)`
+    t =   220.14s Checking existence of `Any (First Match)`
+    t =   220.76s Checking existence of `Any (First Match)`
+    t =   222.27s Checking existence of `Any (First Match)`
+    t =   222.89s Checking existence of `Any (First Match)`
+    t =   224.33s Checking existence of `Any (First Match)`
+    t =   224.88s Checking existence of `Any (First Match)`
+    t =   226.13s Checking existence of `Any (First Match)`
+    t =   226.49s Checking existence of `Any (First Match)`
+    t =   228.02s Checking existence of `Any (First Match)`
+    t =   228.55s Checking existence of `Any (First Match)`
+    t =   230.01s Checking existence of `Any (First Match)`
+    t =   230.40s Checking existence of `Any (First Match)`
+    t =   231.75s Checking existence of `Any (First Match)`
+    t =   232.38s Checking existence of `Any (First Match)`
+    t =   246.84s Added attachment named '03 fehlt Teilen'
+    t =   246.87s Requesting snapshot of accessibility hierarchy for app with pid 37528
+    t =   250.57s Requesting snapshot of accessibility hierarchy for app with pid 37528
+    t =   250.98s Added attachment named '04 fehlt Teilen'
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:250: error: -[GeckoPruefung.Netz test1Jetzt] : failed: caught error: "Nicht gefunden: Teilen"
+    t =   251.77s Tear Down
+Test Case '-[GeckoPruefung.Netz test1Jetzt]' failed (263.582 seconds).
+Test Case '-[GeckoPruefung.Netz test2Neu]' started.
+    t =     0.00s Start Test at 2027-01-02 12:23:19.191
+    t =     0.04s Set Up
+    t =     0.04s Open com.apple.mobilesafari
+    t =     0.04s     Launch com.apple.mobilesafari
+    t =     0.05s         Terminate com.apple.mobilesafari:37528
+    t =    10.80s         Setting up automation session
+    t =    12.32s         Wait for com.apple.mobilesafari to idle
+    t =    25.08s Opening default application for URL http://localhost:8766/
+    t =    25.32s     Wait for com.apple.mobilesafari to idle
+    t =    51.40s Checking existence of `Any (First Match)`
+    t =    52.48s Checking existence of `Button (First Match)`
+    t =    54.04s Checking existence of `Any (First Match)`
+    t =    70.44s Added attachment named '05 Neu in Safari'
+    t =    70.45s Waiting 5.0s for "MoreMenuButton" Button to exist
+    t =    71.46s     Checking `Expect predicate `existsNoRetry == 1` for object "MoreMenuButton" Button`
+    t =    71.46s         Checking existence of `"MoreMenuButton" Button`
+    t =    71.72s Tap "MoreMenuButton" Button
+    t =    71.73s     Wait for com.apple.mobilesafari to idle
+    t =    71.73s     Find the "MoreMenuButton" Button
+    t =    71.99s     Check for interrupting elements affecting "MoreMenuButton" Button
+    t =    72.37s     Synthesize event
+    t =    72.84s     Wait for com.apple.mobilesafari to idle
+    t =   102.18s Added attachment named '06 Neu Menü'
+    t =   102.22s Requesting snapshot of accessibility hierarchy for app with pid 38433
+    t =   108.08s Requesting snapshot of accessibility hierarchy for app with pid 38433
+    t =   108.59s Added attachment named '99 Neu Menü'
+    t =   108.60s Checking existence of `Any (First Match)`
+    t =   108.95s Tap Any (First Match)
+    t =   108.95s     Wait for com.apple.mobilesafari to idle
+    t =   109.11s     Find the Any (First Match)
+    t =   109.55s     Check for interrupting elements affecting "ShareButton" Button
+    t =   110.10s     Synthesize event
+    t =   111.02s     Wait for com.apple.mobilesafari to idle
+    t =   184.21s Added attachment named '07 Neu Teilen'
+    t =   184.22s Requesting snapshot of accessibility hierarchy for app with pid 38433
+    t =   192.42s Requesting snapshot of accessibility hierarchy for app with pid 38433
+    t =   193.08s Added attachment named '99 Neu Teilen'
+    t =   193.08s Checking existence of `Any (First Match)`
+    t =   193.85s Checking existence of `Any (First Match)`
+    t =   194.18s Checking existence of `Any (First Match)`
+    t =   194.89s Tap Any (First Match)
+    t =   194.89s     Wait for com.apple.mobilesafari to idle
+    t =   194.91s     Find the Any (First Match)
+    t =   196.32s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =   196.83s     Synthesize event
+    t =   197.76s     Wait for com.apple.mobilesafari to idle
+    t =   229.29s Checking existence of `Any (First Match)`
+    t =   230.97s Tap Any (First Match)
+    t =   230.97s     Wait for com.apple.mobilesafari to idle
+    t =   230.98s     Find the Any (First Match)
+    t =   233.09s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =   234.51s     Synthesize event
+    t =   235.77s     Wait for com.apple.mobilesafari to idle
+    t =   255.92s Added attachment named '08 Neu Zum Home-Bildschirm'
+    t =   255.95s Requesting snapshot of accessibility hierarchy for app with pid 38433
+    t =   271.70s Requesting snapshot of accessibility hierarchy for app with pid 38433
+    t =   273.97s Added attachment named '99 Neu Zum Home-Bildschirm'
+    t =   273.97s Checking existence of `Any (First Match)`
+    t =   274.52s Tap Any (First Match)
+    t =   274.52s     Wait for com.apple.mobilesafari to idle
+    t =   274.54s     Find the Any (First Match)
+    t =   274.96s     Check for interrupting elements affecting "Hinzufügen" Button
+    t =   276.14s     Synthesize event
+    t =   277.05s     Wait for com.apple.mobilesafari to idle
+    t =   285.16s Pressing Home button
+    t =   305.91s Waiting 5.0s for Icon (First Match) to exist
+    t =   306.94s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   306.95s         Checking existence of `Icon (First Match)`
+    t =   307.23s         Capturing element debug description
+    t =   307.93s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   307.93s         Checking existence of `Icon (First Match)`
+    t =   308.16s         Capturing element debug description
+    t =   308.92s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   308.92s         Checking existence of `Icon (First Match)`
+    t =   309.16s         Capturing element debug description
+    t =   309.99s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   309.99s         Checking existence of `Icon (First Match)`
+    t =   310.26s         Capturing element debug description
+    t =   310.92s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   310.92s         Checking existence of `Icon (First Match)`
+    t =   311.21s         Capturing element debug description
+    t =   311.22s     Checking existence of `Icon (First Match)`
+    t =   311.84s Collecting debug information to assist test failure triage
+    t =   311.84s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   312.76s Waiting 5.0s for Icon (First Match) to exist
+    t =   313.81s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   313.81s         Checking existence of `Icon (First Match)`
+    t =   314.27s         Capturing element debug description
+    t =   314.78s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   314.78s         Checking existence of `Icon (First Match)`
+    t =   315.38s         Capturing element debug description
+    t =   315.78s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   315.78s         Checking existence of `Icon (First Match)`
+    t =   316.13s         Capturing element debug description
+    t =   316.86s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   316.86s         Checking existence of `Icon (First Match)`
+    t =   317.51s         Capturing element debug description
+    t =   317.77s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   317.77s         Checking existence of `Icon (First Match)`
+    t =   318.06s         Capturing element debug description
+    t =   318.06s     Checking existence of `Icon (First Match)`
+    t =   318.58s Collecting debug information to assist test failure triage
+    t =   318.58s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   319.11s Waiting 5.0s for Icon (First Match) to exist
+    t =   320.16s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   320.16s         Checking existence of `Icon (First Match)`
+    t =   320.56s         Capturing element debug description
+    t =   321.16s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   321.16s         Checking existence of `Icon (First Match)`
+    t =   321.65s         Capturing element debug description
+    t =   322.16s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   322.16s         Checking existence of `Icon (First Match)`
+    t =   322.64s         Capturing element debug description
+    t =   323.15s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   323.15s         Checking existence of `Icon (First Match)`
+    t =   323.40s         Capturing element debug description
+    t =   324.11s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   324.11s         Checking existence of `Icon (First Match)`
+    t =   324.40s         Capturing element debug description
+    t =   324.40s     Checking existence of `Icon (First Match)`
+    t =   325.25s Collecting debug information to assist test failure triage
+    t =   325.25s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   325.67s Waiting 5.0s for Icon (First Match) to exist
+    t =   326.68s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   326.68s         Checking existence of `Icon (First Match)`
+    t =   327.05s         Capturing element debug description
+    t =   327.76s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   327.76s         Checking existence of `Icon (First Match)`
+    t =   328.00s         Capturing element debug description
+    t =   328.71s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   328.71s         Checking existence of `Icon (First Match)`
+    t =   328.95s         Capturing element debug description
+    t =   329.68s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   329.68s         Checking existence of `Icon (First Match)`
+    t =   330.02s         Capturing element debug description
+    t =   330.68s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   330.69s         Checking existence of `Icon (First Match)`
+    t =   330.98s         Capturing element debug description
+    t =   330.98s     Checking existence of `Icon (First Match)`
+    t =   331.68s Collecting debug information to assist test failure triage
+    t =   331.68s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   332.12s Waiting 5.0s for Icon (First Match) to exist
+    t =   333.13s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   333.13s         Checking existence of `Icon (First Match)`
+    t =   333.43s         Capturing element debug description
+    t =   334.14s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   334.15s         Checking existence of `Icon (First Match)`
+    t =   334.35s         Capturing element debug description
+    t =   335.16s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   335.16s         Checking existence of `Icon (First Match)`
+    t =   335.39s         Capturing element debug description
+    t =   336.20s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   336.21s         Checking existence of `Icon (First Match)`
+    t =   336.42s         Capturing element debug description
+    t =   337.13s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   337.13s         Checking existence of `Icon (First Match)`
+    t =   337.33s         Capturing element debug description
+    t =   337.33s     Checking existence of `Icon (First Match)`
+    t =   337.55s Collecting debug information to assist test failure triage
+    t =   337.55s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   338.06s Waiting 5.0s for Icon (First Match) to exist
+    t =   339.08s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   339.08s         Checking existence of `Icon (First Match)`
+    t =   339.29s         Capturing element debug description
+    t =   340.11s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   340.11s         Checking existence of `Icon (First Match)`
+    t =   340.30s         Capturing element debug description
+    t =   341.13s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   341.13s         Checking existence of `Icon (First Match)`
+    t =   341.70s         Capturing element debug description
+    t =   342.06s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   342.06s         Checking existence of `Icon (First Match)`
+    t =   342.26s         Capturing element debug description
+    t =   343.06s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   343.06s         Checking existence of `Icon (First Match)`
+    t =   343.30s         Capturing element debug description
+    t =   343.30s     Checking existence of `Icon (First Match)`
+    t =   343.71s Collecting debug information to assist test failure triage
+    t =   343.71s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   344.28s Waiting 5.0s for Icon (First Match) to exist
+    t =   345.33s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   345.33s         Checking existence of `Icon (First Match)`
+    t =   347.54s         Capturing element debug description
+    t =   348.29s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   348.30s         Checking existence of `Icon (First Match)`
+    t =   348.92s         Capturing element debug description
+    t =   349.29s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   349.29s         Checking existence of `Icon (First Match)`
+    t =   349.58s         Capturing element debug description
+    t =   349.58s     Checking existence of `Icon (First Match)`
+    t =   350.19s Collecting debug information to assist test failure triage
+    t =   350.19s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   350.62s Waiting 5.0s for Icon (First Match) to exist
+    t =   351.63s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   351.63s         Checking existence of `Icon (First Match)`
+    t =   351.79s         Capturing element debug description
+    t =   352.62s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   352.62s         Checking existence of `Icon (First Match)`
+    t =   352.83s         Capturing element debug description
+    t =   353.63s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   353.63s         Checking existence of `Icon (First Match)`
+    t =   353.85s         Capturing element debug description
+    t =   354.63s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   354.63s         Checking existence of `Icon (First Match)`
+    t =   354.79s         Capturing element debug description
+    t =   355.62s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   355.62s         Checking existence of `Icon (First Match)`
+    t =   355.78s         Capturing element debug description
+    t =   355.78s     Checking existence of `Icon (First Match)`
+    t =   356.00s Collecting debug information to assist test failure triage
+    t =   356.00s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   356.42s Waiting 5.0s for Icon (First Match) to exist
+    t =   357.44s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   357.45s         Checking existence of `Icon (First Match)`
+    t =   357.64s         Capturing element debug description
+    t =   358.48s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   358.48s         Checking existence of `Icon (First Match)`
+    t =   358.64s         Capturing element debug description
+    t =   359.46s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   359.46s         Checking existence of `Icon (First Match)`
+    t =   359.70s         Capturing element debug description
+    t =   360.43s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   360.43s         Checking existence of `Icon (First Match)`
+    t =   360.64s         Capturing element debug description
+    t =   361.43s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   361.43s         Checking existence of `Icon (First Match)`
+    t =   361.63s         Capturing element debug description
+    t =   361.64s     Checking existence of `Icon (First Match)`
+    t =   361.88s Collecting debug information to assist test failure triage
+    t =   361.88s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   362.26s Waiting 5.0s for Icon (First Match) to exist
+    t =   363.29s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   363.29s         Checking existence of `Icon (First Match)`
+    t =   363.48s         Capturing element debug description
+    t =   364.26s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   364.26s         Checking existence of `Icon (First Match)`
+    t =   364.48s         Capturing element debug description
+    t =   365.26s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   365.26s         Checking existence of `Icon (First Match)`
+    t =   365.47s         Capturing element debug description
+    t =   366.26s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   366.26s         Checking existence of `Icon (First Match)`
+    t =   366.47s         Capturing element debug description
+    t =   367.26s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   367.26s         Checking existence of `Icon (First Match)`
+    t =   367.47s         Capturing element debug description
+    t =   367.47s     Checking existence of `Icon (First Match)`
+    t =   367.83s Collecting debug information to assist test failure triage
+    t =   367.83s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   368.23s Waiting 5.0s for Icon (First Match) to exist
+    t =   369.26s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   369.26s         Checking existence of `Icon (First Match)`
+    t =   369.45s         Capturing element debug description
+    t =   370.28s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   370.28s         Checking existence of `Icon (First Match)`
+    t =   370.50s         Capturing element debug description
+    t =   371.23s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   371.24s         Checking existence of `Icon (First Match)`
+    t =   371.45s         Capturing element debug description
+    t =   372.26s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   372.26s         Checking existence of `Icon (First Match)`
+    t =   372.51s         Capturing element debug description
+    t =   373.23s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   373.23s         Checking existence of `Icon (First Match)`
+    t =   373.46s         Capturing element debug description
+    t =   373.46s     Checking existence of `Icon (First Match)`
+    t =   373.78s Collecting debug information to assist test failure triage
+    t =   373.78s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   374.18s Waiting 5.0s for Icon (First Match) to exist
+    t =   375.21s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   375.21s         Checking existence of `Icon (First Match)`
+    t =   375.44s         Capturing element debug description
+    t =   376.19s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   376.19s         Checking existence of `Icon (First Match)`
+    t =   376.55s         Capturing element debug description
+    t =   377.28s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   377.28s         Checking existence of `Icon (First Match)`
+    t =   377.49s         Capturing element debug description
+    t =   378.19s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   378.20s         Checking existence of `Icon (First Match)`
+    t =   378.43s         Capturing element debug description
+    t =   379.19s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   379.19s         Checking existence of `Icon (First Match)`
+    t =   379.44s         Capturing element debug description
+    t =   379.45s     Checking existence of `Icon (First Match)`
+    t =   379.80s Collecting debug information to assist test failure triage
+    t =   379.81s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   380.23s Waiting 5.0s for Icon (First Match) to exist
+    t =   381.26s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   381.26s         Checking existence of `Icon (First Match)`
+    t =   381.43s         Capturing element debug description
+    t =   382.24s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   382.25s         Checking existence of `Icon (First Match)`
+    t =   382.43s         Capturing element debug description
+    t =   383.24s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   383.25s         Checking existence of `Icon (First Match)`
+    t =   383.44s         Capturing element debug description
+    t =   384.26s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   384.26s         Checking existence of `Icon (First Match)`
+    t =   384.44s         Capturing element debug description
+    t =   385.24s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   385.24s         Checking existence of `Icon (First Match)`
+    t =   385.45s         Capturing element debug description
+    t =   385.45s     Checking existence of `Icon (First Match)`
+    t =   385.65s Collecting debug information to assist test failure triage
+    t =   385.65s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   385.99s Waiting 5.0s for Icon (First Match) to exist
+    t =   387.03s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   387.03s         Checking existence of `Icon (First Match)`
+    t =   387.22s         Capturing element debug description
+    t =   387.99s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   387.99s         Checking existence of `Icon (First Match)`
+    t =   388.20s         Capturing element debug description
+    t =   388.99s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   388.99s         Checking existence of `Icon (First Match)`
+    t =   389.17s         Capturing element debug description
+    t =   389.99s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   389.99s         Checking existence of `Icon (First Match)`
+    t =   390.18s         Capturing element debug description
+    t =   391.00s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   391.00s         Checking existence of `Icon (First Match)`
+    t =   391.21s         Capturing element debug description
+    t =   391.21s     Checking existence of `Icon (First Match)`
+    t =   391.41s Collecting debug information to assist test failure triage
+    t =   391.41s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   391.74s Waiting 5.0s for Icon (First Match) to exist
+    t =   392.76s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   392.76s         Checking existence of `Icon (First Match)`
+    t =   392.97s         Capturing element debug description
+    t =   393.79s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   393.79s         Checking existence of `Icon (First Match)`
+    t =   393.96s         Capturing element debug description
+    t =   394.76s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   394.76s         Checking existence of `Icon (First Match)`
+    t =   394.97s         Capturing element debug description
+    t =   395.76s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   395.76s         Checking existence of `Icon (First Match)`
+    t =   395.97s         Capturing element debug description
+    t =   396.74s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   396.75s         Checking existence of `Icon (First Match)`
+    t =   396.96s         Capturing element debug description
+    t =   396.97s     Checking existence of `Icon (First Match)`
+    t =   397.29s Collecting debug information to assist test failure triage
+    t =   397.30s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   397.64s Waiting 5.0s for Icon (First Match) to exist
+    t =   398.66s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   398.66s         Checking existence of `Icon (First Match)`
+    t =   398.88s         Capturing element debug description
+    t =   399.69s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   399.69s         Checking existence of `Icon (First Match)`
+    t =   399.84s         Capturing element debug description
+    t =   400.67s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   400.67s         Checking existence of `Icon (First Match)`
+    t =   400.89s         Capturing element debug description
+    t =   401.69s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   401.70s         Checking existence of `Icon (First Match)`
+    t =   401.88s         Capturing element debug description
+    t =   402.64s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   402.64s         Checking existence of `Icon (First Match)`
+    t =   402.84s         Capturing element debug description
+    t =   402.85s     Checking existence of `Icon (First Match)`
+    t =   403.19s Collecting debug information to assist test failure triage
+    t =   403.19s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   403.60s Waiting 5.0s for Icon (First Match) to exist
+    t =   404.63s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   404.63s         Checking existence of `Icon (First Match)`
+    t =   404.91s         Capturing element debug description
+    t =   405.61s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   405.62s         Checking existence of `Icon (First Match)`
+    t =   405.84s         Capturing element debug description
+    t =   406.66s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   406.66s         Checking existence of `Icon (First Match)`
+    t =   406.86s         Capturing element debug description
+    t =   407.63s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   407.63s         Checking existence of `Icon (First Match)`
+    t =   407.78s         Capturing element debug description
+    t =   408.60s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   408.60s         Checking existence of `Icon (First Match)`
+    t =   408.82s         Capturing element debug description
+    t =   408.82s     Checking existence of `Icon (First Match)`
+    t =   409.12s Collecting debug information to assist test failure triage
+    t =   409.13s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   409.61s Waiting 5.0s for Icon (First Match) to exist
+    t =   410.63s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   410.63s         Checking existence of `Icon (First Match)`
+    t =   410.83s         Capturing element debug description
+    t =   411.63s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   411.63s         Checking existence of `Icon (First Match)`
+    t =   411.83s         Capturing element debug description
+    t =   412.63s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   412.63s         Checking existence of `Icon (First Match)`
+    t =   412.81s         Capturing element debug description
+    t =   413.63s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   413.63s         Checking existence of `Icon (First Match)`
+    t =   413.82s         Capturing element debug description
+    t =   414.62s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   414.62s         Checking existence of `Icon (First Match)`
+    t =   414.78s         Capturing element debug description
+    t =   414.78s     Checking existence of `Icon (First Match)`
+    t =   414.94s Collecting debug information to assist test failure triage
+    t =   414.94s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   415.36s Waiting 5.0s for Icon (First Match) to exist
+    t =   416.38s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   416.38s         Checking existence of `Icon (First Match)`
+    t =   416.59s         Capturing element debug description
+    t =   417.39s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   417.40s         Checking existence of `Icon (First Match)`
+    t =   417.59s         Capturing element debug description
+    t =   418.41s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   418.41s         Checking existence of `Icon (First Match)`
+    t =   418.57s         Capturing element debug description
+    t =   419.39s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   419.39s         Checking existence of `Icon (First Match)`
+    t =   419.62s         Capturing element debug description
+    t =   420.37s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   420.37s         Checking existence of `Icon (First Match)`
+    t =   420.53s         Capturing element debug description
+    t =   420.53s     Checking existence of `Icon (First Match)`
+    t =   420.72s Collecting debug information to assist test failure triage
+    t =   420.72s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   421.16s Waiting 5.0s for Icon (First Match) to exist
+    t =   422.19s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   422.20s         Checking existence of `Icon (First Match)`
+    t =   422.44s         Capturing element debug description
+    t =   423.17s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   423.17s         Checking existence of `Icon (First Match)`
+    t =   423.38s         Capturing element debug description
+    t =   424.19s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   424.19s         Checking existence of `Icon (First Match)`
+    t =   424.41s         Capturing element debug description
+    t =   425.24s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   425.25s         Checking existence of `Icon (First Match)`
+    t =   425.45s         Capturing element debug description
+    t =   426.17s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   426.17s         Checking existence of `Icon (First Match)`
+    t =   426.37s         Capturing element debug description
+    t =   426.38s     Checking existence of `Icon (First Match)`
+    t =   426.56s Collecting debug information to assist test failure triage
+    t =   426.56s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   426.87s Waiting 5.0s for Icon (First Match) to exist
+    t =   427.92s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   427.92s         Checking existence of `Icon (First Match)`
+    t =   428.12s         Capturing element debug description
+    t =   428.93s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   428.93s         Checking existence of `Icon (First Match)`
+    t =   429.14s         Capturing element debug description
+    t =   429.93s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   429.93s         Checking existence of `Icon (First Match)`
+    t =   430.13s         Capturing element debug description
+    t =   430.96s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   430.96s         Checking existence of `Icon (First Match)`
+    t =   431.19s         Capturing element debug description
+    t =   431.88s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   431.88s         Checking existence of `Icon (First Match)`
+    t =   432.09s         Capturing element debug description
+    t =   432.10s     Checking existence of `Icon (First Match)`
+    t =   432.35s Collecting debug information to assist test failure triage
+    t =   432.35s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   432.73s Waiting 5.0s for Icon (First Match) to exist
+    t =   433.76s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   433.76s         Checking existence of `Icon (First Match)`
+    t =   433.94s         Capturing element debug description
+    t =   434.78s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   434.78s         Checking existence of `Icon (First Match)`
+    t =   435.01s         Capturing element debug description
+    t =   435.74s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   435.75s         Checking existence of `Icon (First Match)`
+    t =   435.97s         Capturing element debug description
+    t =   436.79s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   436.80s         Checking existence of `Icon (First Match)`
+    t =   437.03s         Capturing element debug description
+    t =   437.74s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   437.74s         Checking existence of `Icon (First Match)`
+    t =   437.97s         Capturing element debug description
+    t =   437.97s     Checking existence of `Icon (First Match)`
+    t =   438.32s Collecting debug information to assist test failure triage
+    t =   438.32s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   438.74s Waiting 5.0s for Icon (First Match) to exist
+    t =   439.76s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   439.76s         Checking existence of `Icon (First Match)`
+    t =   439.98s         Capturing element debug description
+    t =   440.76s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   440.76s         Checking existence of `Icon (First Match)`
+    t =   440.96s         Capturing element debug description
+    t =   441.76s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   441.76s         Checking existence of `Icon (First Match)`
+    t =   441.98s         Capturing element debug description
+    t =   442.81s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   442.81s         Checking existence of `Icon (First Match)`
+    t =   443.03s         Capturing element debug description
+    t =   443.74s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   443.75s         Checking existence of `Icon (First Match)`
+    t =   443.98s         Capturing element debug description
+    t =   443.99s     Checking existence of `Icon (First Match)`
+    t =   444.32s Collecting debug information to assist test failure triage
+    t =   444.32s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   444.71s Waiting 5.0s for Icon (First Match) to exist
+    t =   445.73s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   445.73s         Checking existence of `Icon (First Match)`
+    t =   445.95s         Capturing element debug description
+    t =   446.73s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   446.73s         Checking existence of `Icon (First Match)`
+    t =   446.95s         Capturing element debug description
+    t =   447.76s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   447.76s         Checking existence of `Icon (First Match)`
+    t =   447.97s         Capturing element debug description
+    t =   448.76s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   448.76s         Checking existence of `Icon (First Match)`
+    t =   448.97s         Capturing element debug description
+    t =   449.72s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   449.72s         Checking existence of `Icon (First Match)`
+    t =   449.92s         Capturing element debug description
+    t =   449.93s     Checking existence of `Icon (First Match)`
+    t =   450.15s Collecting debug information to assist test failure triage
+    t =   450.16s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   450.52s Waiting 5.0s for Icon (First Match) to exist
+    t =   451.53s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   451.53s         Checking existence of `Icon (First Match)`
+    t =   451.74s         Capturing element debug description
+    t =   452.56s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   452.56s         Checking existence of `Icon (First Match)`
+    t =   452.79s         Capturing element debug description
+    t =   453.53s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   453.53s         Checking existence of `Icon (First Match)`
+    t =   453.79s         Capturing element debug description
+    t =   454.61s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   454.61s         Checking existence of `Icon (First Match)`
+    t =   454.86s         Capturing element debug description
+    t =   455.52s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   455.52s         Checking existence of `Icon (First Match)`
+    t =   455.74s         Capturing element debug description
+    t =   455.74s     Checking existence of `Icon (First Match)`
+    t =   455.99s Collecting debug information to assist test failure triage
+    t =   455.99s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   456.43s Waiting 5.0s for Icon (First Match) to exist
+    t =   457.46s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   457.46s         Checking existence of `Icon (First Match)`
+    t =   457.70s         Capturing element debug description
+    t =   458.49s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   458.50s         Checking existence of `Icon (First Match)`
+    t =   458.72s         Capturing element debug description
+    t =   459.46s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   459.46s         Checking existence of `Icon (First Match)`
+    t =   459.67s         Capturing element debug description
+    t =   460.46s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   460.46s         Checking existence of `Icon (First Match)`
+    t =   460.69s         Capturing element debug description
+    t =   461.44s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   461.44s         Checking existence of `Icon (First Match)`
+    t =   461.67s         Capturing element debug description
+    t =   461.67s     Checking existence of `Icon (First Match)`
+    t =   462.01s Collecting debug information to assist test failure triage
+    t =   462.02s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   462.38s Waiting 5.0s for Icon (First Match) to exist
+    t =   463.39s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   463.39s         Checking existence of `Icon (First Match)`
+    t =   463.64s         Capturing element debug description
+    t =   464.46s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   464.46s         Checking existence of `Icon (First Match)`
+    t =   464.68s         Capturing element debug description
+    t =   465.39s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   465.39s         Checking existence of `Icon (First Match)`
+    t =   465.60s         Capturing element debug description
+    t =   466.41s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   466.42s         Checking existence of `Icon (First Match)`
+    t =   466.63s         Capturing element debug description
+    t =   467.39s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   467.39s         Checking existence of `Icon (First Match)`
+    t =   467.62s         Capturing element debug description
+    t =   467.63s     Checking existence of `Icon (First Match)`
+    t =   467.91s Collecting debug information to assist test failure triage
+    t =   467.91s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   468.46s Waiting 5.0s for Icon (First Match) to exist
+    t =   469.46s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   469.46s         Checking existence of `Icon (First Match)`
+    t =   469.69s         Capturing element debug description
+    t =   470.46s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   470.46s         Checking existence of `Icon (First Match)`
+    t =   470.77s         Capturing element debug description
+    t =   471.48s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   471.48s         Checking existence of `Icon (First Match)`
+    t =   471.71s         Capturing element debug description
+    t =   472.49s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   472.50s         Checking existence of `Icon (First Match)`
+    t =   472.72s         Capturing element debug description
+    t =   473.46s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   473.46s         Checking existence of `Icon (First Match)`
+    t =   473.61s         Capturing element debug description
+    t =   473.62s     Checking existence of `Icon (First Match)`
+    t =   473.81s Collecting debug information to assist test failure triage
+    t =   473.81s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   474.20s Waiting 5.0s for Icon (First Match) to exist
+    t =   475.23s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   475.23s         Checking existence of `Icon (First Match)`
+    t =   475.49s         Capturing element debug description
+    t =   476.21s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   476.21s         Checking existence of `Icon (First Match)`
+    t =   476.44s         Capturing element debug description
+    t =   477.23s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   477.23s         Checking existence of `Icon (First Match)`
+    t =   477.42s         Capturing element debug description
+    t =   478.23s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   478.23s         Checking existence of `Icon (First Match)`
+    t =   478.46s         Capturing element debug description
+    t =   479.21s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   479.21s         Checking existence of `Icon (First Match)`
+    t =   479.42s         Capturing element debug description
+    t =   479.42s     Checking existence of `Icon (First Match)`
+    t =   479.72s Collecting debug information to assist test failure triage
+    t =   479.72s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   480.09s Waiting 5.0s for Icon (First Match) to exist
+    t =   481.09s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   481.09s         Checking existence of `Icon (First Match)`
+    t =   481.33s         Capturing element debug description
+    t =   482.09s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   482.10s         Checking existence of `Icon (First Match)`
+    t =   482.40s         Capturing element debug description
+    t =   483.11s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   483.11s         Checking existence of `Icon (First Match)`
+    t =   483.32s         Capturing element debug description
+    t =   484.15s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   484.15s         Checking existence of `Icon (First Match)`
+    t =   484.40s         Capturing element debug description
+    t =   485.10s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   485.10s         Checking existence of `Icon (First Match)`
+    t =   485.35s         Capturing element debug description
+    t =   485.35s     Checking existence of `Icon (First Match)`
+    t =   485.82s Collecting debug information to assist test failure triage
+    t =   485.82s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   486.33s Waiting 5.0s for Icon (First Match) to exist
+    t =   487.36s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   487.36s         Checking existence of `Icon (First Match)`
+    t =   487.59s         Capturing element debug description
+    t =   488.36s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   488.36s         Checking existence of `Icon (First Match)`
+    t =   488.58s         Capturing element debug description
+    t =   489.42s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   489.42s         Checking existence of `Icon (First Match)`
+    t =   489.66s         Capturing element debug description
+    t =   490.33s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   490.33s         Checking existence of `Icon (First Match)`
+    t =   490.57s         Capturing element debug description
+    t =   491.34s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   491.34s         Checking existence of `Icon (First Match)`
+    t =   491.60s         Capturing element debug description
+    t =   491.60s     Checking existence of `Icon (First Match)`
+    t =   492.08s Collecting debug information to assist test failure triage
+    t =   492.08s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   493.37s Waiting 5.0s for Icon (First Match) to exist
+    t =   494.39s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   494.40s         Checking existence of `Icon (First Match)`
+    t =   495.44s         Capturing element debug description
+    t =   496.42s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   496.45s         Checking existence of `Icon (First Match)`
+    t =   496.76s         Capturing element debug description
+    t =   497.39s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   497.40s         Checking existence of `Icon (First Match)`
+    t =   497.67s         Capturing element debug description
+    t =   498.38s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   498.38s         Checking existence of `Icon (First Match)`
+    t =   498.64s         Capturing element debug description
+    t =   498.64s     Checking existence of `Icon (First Match)`
+    t =   499.95s Collecting debug information to assist test failure triage
+    t =   499.95s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   501.01s Waiting 5.0s for Icon (First Match) to exist
+    t =   502.03s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   502.03s         Checking existence of `Icon (First Match)`
+    t =   502.24s         Capturing element debug description
+    t =   503.03s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   503.04s         Checking existence of `Icon (First Match)`
+    t =   503.55s         Capturing element debug description
+    t =   504.03s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   504.03s         Checking existence of `Icon (First Match)`
+    t =   504.31s         Capturing element debug description
+    t =   505.06s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   505.06s         Checking existence of `Icon (First Match)`
+    t =   505.56s         Capturing element debug description
+    t =   506.02s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   506.02s         Checking existence of `Icon (First Match)`
+    t =   506.28s         Capturing element debug description
+    t =   506.28s     Checking existence of `Icon (First Match)`
+    t =   506.75s Collecting debug information to assist test failure triage
+    t =   506.75s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   507.60s Waiting 5.0s for Icon (First Match) to exist
+    t =   508.64s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   508.65s         Checking existence of `Icon (First Match)`
+    t =   508.87s         Capturing element debug description
+    t =   509.69s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   509.70s         Checking existence of `Icon (First Match)`
+    t =   509.94s         Capturing element debug description
+    t =   510.66s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   510.66s         Checking existence of `Icon (First Match)`
+    t =   510.87s         Capturing element debug description
+    t =   511.63s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   511.63s         Checking existence of `Icon (First Match)`
+    t =   511.89s         Capturing element debug description
+    t =   512.61s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   512.61s         Checking existence of `Icon (First Match)`
+    t =   512.88s         Capturing element debug description
+    t =   512.89s     Checking existence of `Icon (First Match)`
+    t =   513.34s Collecting debug information to assist test failure triage
+    t =   513.34s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   514.47s Waiting 5.0s for Icon (First Match) to exist
+    t =   515.49s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   515.50s         Checking existence of `Icon (First Match)`
+    t =   515.87s         Capturing element debug description
+    t =   516.50s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   516.50s         Checking existence of `Icon (First Match)`
+    t =   516.96s         Capturing element debug description
+    t =   517.48s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   517.48s         Checking existence of `Icon (First Match)`
+    t =   517.99s         Capturing element debug description
+    t =   518.55s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   518.55s         Checking existence of `Icon (First Match)`
+    t =   518.89s         Capturing element debug description
+    t =   519.48s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   519.48s         Checking existence of `Icon (First Match)`
+    t =   519.76s         Capturing element debug description
+    t =   519.76s     Checking existence of `Icon (First Match)`
+    t =   520.38s Collecting debug information to assist test failure triage
+    t =   520.39s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   521.50s Waiting 5.0s for Icon (First Match) to exist
+    t =   522.53s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   522.53s         Checking existence of `Icon (First Match)`
+    t =   522.80s         Capturing element debug description
+    t =   523.51s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   523.51s         Checking existence of `Icon (First Match)`
+    t =   524.04s         Capturing element debug description
+    t =   524.54s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   524.55s         Checking existence of `Icon (First Match)`
+    t =   524.82s         Capturing element debug description
+    t =   525.54s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   525.55s         Checking existence of `Icon (First Match)`
+    t =   525.83s         Capturing element debug description
+    t =   526.51s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   526.51s         Checking existence of `Icon (First Match)`
+    t =   526.73s         Capturing element debug description
+    t =   526.73s     Checking existence of `Icon (First Match)`
+    t =   527.37s Collecting debug information to assist test failure triage
+    t =   527.37s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   528.07s Waiting 5.0s for Icon (First Match) to exist
+    t =   529.16s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   529.16s         Checking existence of `Icon (First Match)`
+    t =   529.53s         Capturing element debug description
+    t =   530.13s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   530.13s         Checking existence of `Icon (First Match)`
+    t =   530.46s         Capturing element debug description
+    t =   531.10s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   531.10s         Checking existence of `Icon (First Match)`
+    t =   531.51s         Capturing element debug description
+    t =   532.09s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   532.09s         Checking existence of `Icon (First Match)`
+    t =   532.36s         Capturing element debug description
+    t =   533.08s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   533.08s         Checking existence of `Icon (First Match)`
+    t =   533.39s         Capturing element debug description
+    t =   533.39s     Checking existence of `Icon (First Match)`
+    t =   533.93s Collecting debug information to assist test failure triage
+    t =   533.93s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   534.63s Waiting 5.0s for Icon (First Match) to exist
+    t =   535.66s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   535.66s         Checking existence of `Icon (First Match)`
+    t =   535.94s         Capturing element debug description
+    t =   536.66s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   536.66s         Checking existence of `Icon (First Match)`
+    t =   537.06s         Capturing element debug description
+    t =   537.66s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   537.66s         Checking existence of `Icon (First Match)`
+    t =   538.24s         Capturing element debug description
+    t =   538.64s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   538.65s         Checking existence of `Icon (First Match)`
+    t =   539.13s         Capturing element debug description
+    t =   539.63s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   539.63s         Checking existence of `Icon (First Match)`
+    t =   539.89s         Capturing element debug description
+    t =   539.90s     Checking existence of `Icon (First Match)`
+    t =   540.68s Collecting debug information to assist test failure triage
+    t =   540.68s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   541.47s Waiting 5.0s for Icon (First Match) to exist
+    t =   542.49s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   542.50s         Checking existence of `Icon (First Match)`
+    t =   542.91s         Capturing element debug description
+    t =   543.53s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   543.53s         Checking existence of `Icon (First Match)`
+    t =   543.95s         Capturing element debug description
+    t =   544.49s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   544.49s         Checking existence of `Icon (First Match)`
+    t =   544.78s         Capturing element debug description
+    t =   545.50s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   545.50s         Checking existence of `Icon (First Match)`
+    t =   545.73s         Capturing element debug description
+    t =   546.48s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   546.48s         Checking existence of `Icon (First Match)`
+    t =   546.76s         Capturing element debug description
+    t =   546.76s     Checking existence of `Icon (First Match)`
+    t =   547.29s Collecting debug information to assist test failure triage
+    t =   547.29s     Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   560.44s Added attachment named '09 fehlt Symbol Neu'
+    t =   560.51s Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   563.27s Requesting snapshot of accessibility hierarchy for app with pid 2932
+    t =   563.84s Added attachment named '10 fehlt Symbol Neu'
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:307: error: -[GeckoPruefung.Netz test2Neu] : failed: caught error: "Nicht gefunden: Symbol Neu"
+    t =   563.90s Tear Down
+    t =   576.40s Checking for crash reports corresponding to unexpected termination of com.apple.mobilesafari
+Test Case '-[GeckoPruefung.Netz test2Neu]' failed (596.409 seconds).
+Test Suite 'Netz' failed at 2027-01-02 12:33:15.600.
+	 Executed 2 tests, with 2 failures (2 unexpected) in 859.991 (859.999) seconds
+Test Suite 'GeckoPruefung.xctest' failed at 2027-01-02 12:33:15.603.
+	 Executed 2 tests, with 2 failures (2 unexpected) in 859.991 (860.004) seconds
+Test Suite 'Selected tests' failed at 2027-01-02 12:33:15.604.
+	 Executed 2 tests, with 2 failures (2 unexpected) in 859.991 (860.007) seconds
+2027-01-02 12:33:18.599 xcodebuild[36839:113996] [MT] IDETestOperationsObserverDebug: 873.359 elapsed -- Testing started completed.
+2027-01-02 12:33:18.599 xcodebuild[36839:113996] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 12:33:18.599 xcodebuild[36839:113996] [MT] IDETestOperationsObserverDebug: 873.359 sec, +873.359 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp2849_7pk/Netz.xcresult
+
+Failing tests:
+	Netz.test1Jetzt()
+	Netz.test2Neu()
+
+** TEST EXECUTE FAILED **
+
+Testing started

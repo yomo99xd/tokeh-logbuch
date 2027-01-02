@@ -1,0 +1,66 @@
+Attributes: Application, 0x10eeffce0, pid: 65505, label: 'Web'
+Element subtree:
+ →Application, 0x10eeffce0, pid: 65505, label: 'Web'
+    Window (Main), 0x10eeff0a0, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x10eefe220, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x10eeec9b0, {{0.0, 0.0}, {390.0, 844.0}}
+          Other, 0x10eedfae0, {{0.0, 0.0}, {390.0, 844.0}}
+            Other, 0x10eefc520, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x10eef7410, {{0.0, 0.0}, {390.0, 844.0}}
+                Other, 0x10eef7c50, {{0.0, 0.0}, {780.0, 1688.0}}
+                  Other, 0x10eef7830, {{0.0, 0.0}, {390.0, 844.0}}
+                    Other, 0x10eeeedf0, {{0.0, 0.0}, {390.0, 844.0}}
+                      Other, 0x10eeb7040, {{0.0, 0.0}, {390.0, 844.0}}
+                        Other, 0x10eef88b0, {{0.0, 0.0}, {390.0, 844.0}}
+                          Other, 0x10eef8490, {{0.0, 0.0}, {390.0, 844.0}}
+                            Other, 0x10eef8070, {{0.0, 0.0}, {390.0, 844.0}}
+                              Other, 0x10eef9510, {{0.0, 0.0}, {390.0, 844.0}}
+                                Other, 0x10eeef210, {{0.0, 0.0}, {390.0, 844.0}}, identifier: 'BrowserView?IsPageLoaded=true&WebViewProcessID=65583'
+                                  Other, 0x10eeff8c0, {{0.0, 0.0}, {390.0, 20.0}}
+                                  Other, 0x10eef8cd0, {{0.0, 0.0}, {390.0, 47.0}}
+                                  Other, 0x10eeff4a0, {{0.0, 0.0}, {390.0, 844.0}}
+                                    Other, 0x10eefea60, {{0.0, 0.0}, {390.0, 844.0}}
+                                      WebView, 0x10eefe640, {{0.0, 0.0}, {390.0, 844.0}}
+                                        WebView, 0x10eefdbe0, {{0.0, 0.0}, {390.0, 844.0}}
+                                          Other, 0x10eefd530, {{0.0, 0.0}, {390.0, 47.0}}
+                                          Other, 0x10eefc920, {{0.0, 0.0}, {390.0, 844.0}}
+                                          Other, 0x10eefbee0, {{0.0, 0.0}, {390.0, 844.0}}
+                                          WebView, 0x10eefbac0, {{0.0, 0.0}, {390.0, 844.0}}
+                                            Other, 0x10eefb6a0, {{0.0, 0.0}, {390.0, 844.0}}
+                                              Other, 0x10eefb280, {{0.0, 0.0}, {390.0, 844.0}}
+                                                Other, 0x10eefaad0, {{0.0, 47.0}, {390.0, 844.0}}
+                                                  Other, 0x10eefa6b0, {{0.0, 47.0}, {390.0, 797.0}}, label: 'Gecko-Logbuch'
+                                                    Other, 0x10eefa290, {{0.0, 126.0}, {390.0, 719.0}}, label: 'Welche Geckoart hast du?, Webdialog'
+                                                      Other, 0x10eef90f0, {{0.0, 126.0}, {390.0, 69.0}}, label: 'Banner'
+                                                        Other, 0x10eef9d50, {{16.0, 151.0}, {246.0, 26.0}}, label: 'Welche Geckoart hast du?', value: 2, Focused
+                                                          StaticText, 0x10eef9930, {{16.0, 151.0}, {246.0, 26.0}}, label: 'Welche Geckoart hast du?', value: Welche Geckoart ha..., Focused
+                                                        Button, 0x10eedf8a0, {{290.0, 142.0}, {44.0, 45.0}}, label: 'Erklärung: Welche Geckoart hast du?'
+                                                        Button, 0x10eedf9c0, {{336.0, 142.0}, {44.0, 45.0}}, label: 'Schließen'
+                                                      Other, 0x10eeaf4e0, {{16.0, 210.0}, {358.0, 474.0}}, label: 'Geckoart'
+                                                        Switch, 0x10eeaf600, {{19.0, 213.0}, {171.0, 139.0}}, label: 'Leopardgecko Eublepharis macularius', value: 0
+                                                        Switch, 0x10eeaf720, {{200.0, 213.0}, {171.0, 139.0}}, label: 'Kronengecko Correlophus ciliatus', value: 0
+                                                        Switch, 0x10eeaf840, {{19.0, 361.0}, {171.0, 157.0}}, label: 'Madagaskar-Taggecko Phelsuma grandis', value: 0
+                                                        Switch, 0x10eeaf960, {{200.0, 361.0}, {171.0, 157.0}}, label: 'Afrikanischer Fettschwanzgecko Hemitheconyx caudicinctus', value: 0
+                                                        Switch, 0x10eeafa80, {{19.0, 527.0}, {171.0, 157.0}}, label: 'Tokeh Gekko gecko', value: 0
+                                                        Switch, 0x10eeafba0, {{200.0, 527.0}, {171.0, 157.0}}, label: 'Neukaledonischer Riesengecko Rhacodactylus leachianus', value: 0
+                                                      Other, 0x10eeafcc0, {{16.0, 699.0}, {358.0, 67.0}}
+                                                        Button, 0x10eeafde0, {{16.0, 705.0}, {294.0, 49.0}}, label: 'Ich habe schon eine Sicherung'
+                                                      Button, 0x10eeaff00, {{16.0, 781.0}, {358.0, 59.0}}, label: 'Fertig'
+                                          Other, 0x10eeb0020, {{357.0, 47.0}, {30.0, 797.0}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 %
+                                            Other, 0x10eeb0140, {{384.0, 50.0}, {3.0, 791.0}}
+                                          Other, 0x10eeb0260, {{0.0, 811.0}, {390.0, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                                            Other, 0x10eeb0380, {{3.0, 838.0}, {384.0, 3.0}}
+                                          Other, 0x10eeb04a0, {{357.0, 47.0}, {30.0, 797.0}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 %
+                                            Other, 0x10eebaa00, {{384.0, 50.0}, {3.0, 791.0}}
+                                          Other, 0x10eebab20, {{0.0, 811.0}, {390.0, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                                            Other, 0x10eebac40, {{3.0, 838.0}, {384.0, 3.0}}
+                  Other, 0x10eebad60, {{0.0, 0.0}, {390.0, 844.0}}
+                    Other, 0x10eebae80, {{0.0, 0.0}, {390.0, 844.0}}
+                      Other, 0x10eebafa0, {{0.0, 0.0}, {390.0, 844.0}}
+Path to element:
+ →Application, 0x10eeffce0, pid: 65505, label: 'Web'
+Query chain:
+ →Find: Application 'com.apple.webapp'
+  Output: {
+    Application, 0x10f34ae70, pid: 65505, label: 'Web'
+  }

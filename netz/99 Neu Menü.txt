@@ -1,0 +1,130 @@
+Attributes: Application, 0x103921df0, pid: 38433, label: 'Safari'
+Element subtree:
+ →Application, 0x103921df0, pid: 38433, label: 'Safari'
+    Window (Main), 0x10394e910, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x1039573b0, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x103954670, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x103941c60, {{0.0, 0.0}, {390.0, 844.0}}
+          Other, 0x103957e70, {{0.0, 0.0}, {390.0, 844.0}}
+            Other, 0x10394fa50, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x103942a70, {{0.0, 0.0}, {390.0, 844.0}}
+                Other, 0x103959d60, {{0.0, 0.0}, {390.0, 844.0}}
+                  Other, 0x10395a0c0, {{0.0, 0.0}, {390.0, 844.0}}
+                    Other, 0x10395a770, {{0.0, 0.0}, {390.0, 844.0}}
+                      Other, 0x10395a400, {{0.0, 0.0}, {390.0, 844.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=80780894-57EF-4E7F-99C3-6299D5E37A61&UsingLoweredBar=true&IsSecure=false&IsTabBarAvailable=false'
+                        Other, 0x10395ae10, {{0.0, 0.0}, {390.0, 844.0}}
+                          Other, 0x10395aac0, {{0.0, 0.0}, {390.0, 844.0}}
+                            Other, 0x10395b160, {{0.0, 0.0}, {390.0, 34.0}}
+                              Other, 0x10395b4c0, {{0.0, 0.0}, {390.0, 34.0}}
+                              Other, 0x10395b820, {{0.0, 0.0}, {390.0, 34.0}}
+                            Other, 0x10395bba0, {{0.0, 0.0}, {390.0, 47.0}}
+                            ScrollView, 0x10395bf30, {{0.0, 0.0}, {390.0, 844.0}}
+                              Other, 0x10395c290, {{0.0, 0.0}, {390.0, 844.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=DDBDC134-6182-4CA4-8E8C-6C20622D3B25&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=38717'
+                                WebView, 0x10395c630, {{0.0, 0.0}, {390.0, 844.0}}, identifier: 'WebView'
+                                  WebView, 0x10395c980, {{0.0, 0.0}, {390.0, 844.0}}
+                                    Other, 0x10395cd10, {{0.0, 0.0}, {390.0, 47.0}}
+                                    Other, 0x10395d090, {{0.0, 0.0}, {390.0, 844.0}}
+                                    WebView, 0x10395d3e0, {{0.0, 0.0}, {390.0, 844.0}}
+                                      Other, 0x10395d780, {{0.0, 0.0}, {390.0, 844.0}}
+                                        Other, 0x10395db00, {{0.0, 0.0}, {390.0, 844.0}}
+                                          Other, 0x10395de50, {{0.0, 47.0}, {390.0, 844.0}}
+                                            Other, 0x10395e1b0, {{0.0, 47.0}, {390.0, 699.0}}, label: 'Gecko-Logbuch'
+                                              Other, 0x10395e530, {{0.0, 116.0}, {390.0, 630.0}}, label: 'Welche Geckoart hast du?, Webdialog'
+                                                Other, 0x10395e890, {{0.0, 116.0}, {390.0, 69.0}}, label: 'Banner'
+                                                  Other, 0x10395ebe0, {{16.0, 141.0}, {246.0, 26.0}}, label: 'Welche Geckoart hast du?', value: 2, Focused
+                                                    StaticText, 0x10395ef40, {{16.0, 141.0}, {246.0, 26.0}}, label: 'Welche Geckoart hast du?', value: Welche Geckoart ha..., Focused
+                                                  Button, 0x10395f2c0, {{290.0, 132.0}, {44.0, 45.0}}, label: 'Erklärung: Welche Geckoart hast du?'
+                                                  Button, 0x10395f640, {{336.0, 132.0}, {44.0, 45.0}}, label: 'Schließen'
+                                                Other, 0x10395f9b0, {{16.0, 200.0}, {358.0, 474.0}}, label: 'Geckoart'
+                                                  Switch, 0x10395fd20, {{19.0, 203.0}, {171.0, 139.0}}, label: 'Leopardgecko Eublepharis macularius', value: 0
+                                                  Switch, 0x103960080, {{200.0, 203.0}, {171.0, 139.0}}, label: 'Kronengecko Correlophus ciliatus', value: 0
+                                                  Switch, 0x1039603e0, {{19.0, 351.0}, {171.0, 157.0}}, label: 'Madagaskar-Taggecko Phelsuma grandis', value: 0
+                                                  Switch, 0x103960740, {{200.0, 351.0}, {171.0, 157.0}}, label: 'Afrikanischer Fettschwanzgecko Hemitheconyx caudicinctus', value: 0
+                                                  Switch, 0x103960ac0, {{19.0, 517.0}, {171.0, 157.0}}, label: 'Tokeh Gekko gecko', value: 0
+                                                  Switch, 0x10373ae90, {{200.0, 517.0}, {171.0, 157.0}}, label: 'Neukaledonischer Riesengecko Rhacodactylus leachianus', value: 0
+                                                Other, 0x10373ab00, {{16.0, 689.0}, {358.0, 67.0}}
+                                                  Button, 0x1037373d0, {{16.0, 695.0}, {294.0, 49.0}}, label: 'Ich habe schon eine Sicherung'
+                                                Button, 0x103737750, {{16.0, 771.0}, {358.0, 59.0}}, label: 'Fertig'
+                                    Other, 0x103733070, {{0.0, 0.0}, {390.0, 844.0}}
+                                    Other, 0x103736320, {{0.0, 746.0}, {390.0, 98.0}}
+                                    Other, 0x10373a0b0, {{357.0, 47.3}, {30.0, 749.3}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 %
+                                      Other, 0x10373a420, {{384.0, 50.3}, {3.0, 634.3}}
+                                    Other, 0x10373b880, {{47.3, 811.0}, {295.3, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                                      Other, 0x103739630, {{50.3, 838.0}, {289.3, 3.0}}
+                                    Other, 0x103735250, {{357.0, 47.3}, {30.0, 749.3}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 %
+                                      Other, 0x1037344a0, {{384.0, 50.3}, {3.0, 634.3}}
+                                    Other, 0x103732260, {{47.3, 811.0}, {295.3, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                                      Other, 0x1037355b0, {{50.3, 838.0}, {289.3, 3.0}}
+                              Other, 0x103737e20, {{47.3, 811.0}, {295.3, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                                Other, 0x103738f70, {{44.3, 838.0}, {301.0, 3.0}}
+                              Other, 0x103737080, {{47.3, 811.0}, {295.3, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                                Other, 0x103738180, {{44.3, 838.0}, {301.0, 3.0}}
+                        Other, 0x103735c40, {{0.0, 0.0}, {390.0, 844.0}}, identifier: 'CapsuleViewController'
+                          Other, 0x1037384f0, {{0.0, 746.0}, {390.0, 98.0}}
+                            Other, 0x103732d00, {{0.0, 746.0}, {390.0, 98.0}}
+                            Other, 0x10373d0a0, {{90.0, 762.0}, {210.0, 48.0}}
+                              Other, 0x10373d430, {{90.0, 762.0}, {210.0, 48.0}}
+                                Other, 0x10373c9d0, {{90.0, 762.0}, {210.0, 48.0}}
+                            Other, 0x103735fb0, {{308.0, 762.0}, {48.0, 48.0}}
+                              Other, 0x10373cd40, {{308.0, 762.0}, {48.0, 48.0}}
+                                Button, 0x103736d20, {{308.0, 762.0}, {48.0, 48.0}}, identifier: 'MoreMenuButton', label: 'Weitere'
+                  Other, 0x10373c650, {{0.0, 0.0}, {390.0, 844.0}}
+                    Other, 0x103735900, {{0.0, 0.0}, {390.0, 844.0}}
+            Other, 0x1037369d0, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x103736670, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x10371f940, {{0.0, 0.0}, {390.0, 844.0}}, identifier: 'TabBarMoreMenu'
+        Other, 0x103734f00, {{0.0, 0.0}, {390.0, 844.0}}
+          Other, 0x103739d30, {{106.0, 441.0}, {250.0, 369.0}}
+            Other, 0x1037333c0, {{106.0, 441.0}, {250.0, 369.0}}
+              Other, 0x103734b80, {{106.0, 441.0}, {250.0, 369.0}}
+                Other, 0x10373e1d0, {{106.0, 441.0}, {250.0, 369.0}}
+                CollectionView, 0x10373c2c0, {{106.0, 441.0}, {250.0, 844.0}}
+                  Cell, 0x103750d20, {{106.0, 451.0}, {250.0, 42.0}}
+                    Button, 0x1037513f0, {{106.0, 451.0}, {250.0, 42.0}}, identifier: 'ShareButton', label: 'Teilen'
+                      Image, 0x10373daf0, {{136.7, 460.0}, {19.0, 22.0}}, identifier: 'square.and.arrow.up', label: 'Teilen'
+                  Cell, 0x103751090, {{106.0, 493.0}, {250.0, 62.0}}
+                    Button, 0x10373de60, {{106.0, 493.0}, {250.0, 62.0}}, label: 'Zu Lesezeichen hinzufügen'
+                      Image, 0x10373d780, {{137.3, 514.3}, {17.3, 20.0}}, identifier: 'bookmark', label: 'Lesezeichen'
+                  Cell, 0x10373e890, {{106.0, 555.0}, {250.0, 62.0}}
+                    Button, 0x1037493a0, {{106.0, 555.0}, {250.0, 62.0}}, label: 'Lesezeichen hinzufügen zu …'
+                      Image, 0x1037502f0, {{134.7, 577.3}, {22.7, 17.7}}, identifier: 'book', label: 'Lesezeichen'
+                  Other, 0x1037509a0, {{130.0, 627.0}, {202.0, 1.0}}
+                  Cell, 0x10374d900, {{106.0, 638.0}, {250.0, 42.0}}
+                    Button, 0x103749710, {{106.0, 638.0}, {250.0, 42.0}}, identifier: 'NewTabButton', label: 'Neuer Tab'
+                      Image, 0x10374dc70, {{137.0, 651.3}, {18.0, 16.0}}, identifier: 'plus', label: 'hinzufügen'
+                  Cell, 0x10374e6b0, {{106.0, 680.0}, {250.0, 42.0}}
+                    Button, 0x10374ea50, {{106.0, 680.0}, {250.0, 42.0}}, identifier: 'NewPrivateTabButton', label: 'Neuer privater Tab'
+                      Image, 0x103750640, {{136.0, 690.7}, {20.3, 20.3}}, identifier: 'hand.raised', label: 'stoppen'
+                  Cell, 0x10374ffa0, {{114.0, 733.0}, {117.0, 77.0}}
+                    Button, 0x10374fc20, {{114.0, 733.0}, {117.0, 77.0}}, identifier: 'SidebarButton', label: 'Lesezeichen'
+                      Image, 0x10374edd0, {{161.0, 752.7}, {23.3, 17.3}}, identifier: 'book.fill', label: 'Lesezeichen'
+                  Other, 0x10374f130, {{130.0, 732.0}, {202.0, 1.0}}
+                  Cell, 0x10374ce70, {{231.0, 733.0}, {117.0, 77.0}}
+                    Button, 0x10374d210, {{231.0, 733.0}, {117.0, 77.0}}, identifier: 'TabOverviewButton', label: 'Alle Tabs'
+                      Image, 0x10374d590, {{278.7, 751.7}, {22.0, 20.7}}, identifier: 'square.fill.on.square.fill', label: 'square.fill.on.square.fill'
+                  Other, 0x103748cc0, {{323.0, 471.0}, {30.0, 309.0}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 %
+                    Other, 0x10374a750, {{350.0, 474.0}, {3.0, 303.0}}
+                  Other, 0x10374aac0, {{153.3, 747.0}, {202.7, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                    Other, 0x10374c760, {{156.3, 774.0}, {196.7, 3.0}}
+                  Other, 0x10374cae0, {{323.0, 471.0}, {30.0, 309.0}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 %
+                    Other, 0x10374ae30, {{350.0, 474.0}, {3.0, 303.0}}
+                  Other, 0x10374b1b0, {{153.3, 747.0}, {202.7, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                    Other, 0x10374c3d0, {{156.3, 774.0}, {196.7, 3.0}}
+              Other, 0x10373ebe0, {{106.0, 441.0}, {250.0, 369.0}}
+                Other, 0x10373e550, {{106.0, 441.0}, {250.0, 369.0}}
+                  Other, 0x10373fd00, {{106.0, 441.0}, {250.0, 369.0}}
+                    Other, 0x1037485d0, {{106.0, 441.0}, {250.0, 369.0}}
+                      Other, 0x103749020, {{106.0, 441.0}, {250.0, 369.0}}
+                        Other, 0x103747820, {{106.0, 441.0}, {250.0, 44.0}}
+                    Other, 0x103748950, {{106.0, 441.0}, {250.0, 369.0}}
+                      Other, 0x1037403c0, {{106.0, 441.0}, {250.0, 44.0}}
+    Window, 0x103740060, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x103960e40, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x1039611d0, {{0.0, 0.0}, {390.0, 844.0}}
+Path to element:
+ →Application, 0x103921df0, pid: 38433, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x103bac060, pid: 38433, label: 'Safari'
+  }

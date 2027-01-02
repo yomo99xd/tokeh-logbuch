@@ -1,0 +1,50 @@
+Attributes: Application, 0x10253c5e0, pid: 23641, label: 'Gecko'
+Element subtree:
+ →Application, 0x10253c5e0, pid: 23641, label: 'Gecko'
+    Window (Main), 0x10223cbf0, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x10223c310, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x102288cb0, {{0.0, 0.0}, {390.0, 844.0}}
+          Other, 0x1022541e0, {{0.0, 0.0}, {390.0, 844.0}}
+            WebView, 0x10253ebe0, {{0.0, 0.0}, {390.0, 844.0}}
+              WebView, 0x102534ca0, {{0.0, 0.0}, {390.0, 844.0}}
+                WebView, 0x10253d320, {{0.0, 0.0}, {390.0, 844.0}}
+                  Other, 0x1025418f0, {{0.0, 0.0}, {390.0, 844.0}}
+                    Other, 0x102541fd0, {{0.0, 0.0}, {390.0, 844.0}}
+                      Other, 0x1025356d0, {{0.0, 0.0}, {390.0, 844.0}}
+                        Other, 0x102253100, {{0.0, 0.0}, {390.0, 844.0}}, label: 'Tokeh-Logbuch'
+                          Other, 0x102253520, {{0.0, 303.0}, {390.0, 541.0}}, label: 'Gewicht, Webdialog', Focused
+                            Other, 0x102253940, {{0.0, 303.0}, {390.0, 68.0}}, label: 'Banner', Focused
+                              Other, 0x10243dae0, {{16.0, 328.0}, {79.0, 25.0}}, label: 'Gewicht', value: 2, Focused
+                                StaticText, 0x10245a170, {{16.0, 328.0}, {79.0, 25.0}}, label: 'Gewicht', value: Gewicht, Focused
+                              Button, 0x102539900, {{336.0, 319.0}, {44.0, 44.0}}, label: 'Schließen', Focused
+                            Other, 0x102253d60, {{16.0, 387.0}, {358.0, 77.0}}, Focused
+                              StaticText, 0x102253e80, {{16.0, 388.0}, {89.0, 19.0}}, label: 'Wie schwer?', value: Wie schwer?, Focused
+                              TextField, 0x10243fcd0, {{16.0, 414.0}, {358.0, 50.0}}, label: 'Wie schwer? g', placeholderValue: 'zuletzt 186', value: zuletzt 186, Focused
+                              StaticText, 0x102440fd0, {{349.0, 429.0}, {10.0, 20.0}}, label: 'g', value: g, Focused
+                            StaticText, 0x102535360, {{16.0, 481.0}, {42.0, 19.0}}, label: 'Wann', value: Wann, Focused
+                            Switch, 0x10253cc60, {{20.0, 511.0}, {173.0, 42.0}}, label: 'Jetzt', value: 1, Focused
+                            Switch, 0x102253fa0, {{197.0, 511.0}, {173.0, 42.0}}, label: 'Andere Zeit', value: 0, Focused
+                            Other, 0x1022540c0, {{16.0, 573.0}, {358.0, 103.0}}, Focused
+                              StaticText, 0x10243e290, {{16.0, 574.0}, {37.0, 19.0}}, label: 'Notiz', value: Notiz, Focused
+                              TextView, 0x102540b10, {{16.0, 600.0}, {358.0, 76.0}}, label: 'Notiz', Focused
+                            Other, 0x1025400a0, {{16.0, 692.0}, {358.0, 44.0}}, label: 'Hinweis', Focused
+                              StaticText, 0x10224a6c0, {{16.0, 693.0}, {331.0, 42.0}}, label: 'Gib das Gewicht in Gramm ein, zum Beispiel 180.', value: Gib das Gewicht in..., Focused
+                            Button, 0x10224a7e0, {{16.0, 752.0}, {358.0, 58.0}}, label: 'Eintragen', Focused
+                Other, 0x10243f290, {{357.0, 47.3}, {30.0, 749.3}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x102541200, {{384.0, 786.7}, {3.0, 7.0}}
+                Other, 0x102538e70, {{47.3, 811.0}, {295.3, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x10224a900, {{332.7, 838.0}, {7.0, 3.0}}
+                Other, 0x10224aa20, {{357.0, 47.3}, {30.0, 749.3}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x10243d7c0, {{384.0, 786.7}, {3.0, 7.0}}
+                Other, 0x1024413f0, {{47.3, 811.0}, {295.3, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x102441510, {{332.7, 838.0}, {7.0, 3.0}}
+    Window, 0x102539c60, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x102536100, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x10253dde0, {{0.0, 0.0}, {390.0, 844.0}}
+Path to element:
+ →Application, 0x10253c5e0, pid: 23641, label: 'Gecko'
+Query chain:
+ →Find: Target Application 'io.github.yomo99xd.geckologbuch'
+  Output: {
+    Application, 0x102281570, pid: 23641, label: 'Gecko'
+  }
