@@ -1,0 +1,8 @@
+Nicht geklappt: pruefung
+
+66 Dateien, 4.2 MB in /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/www
+Xcode 26.6
+Build version 17F113
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342

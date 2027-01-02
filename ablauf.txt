@@ -1,0 +1,169 @@
+$ xcodebuild -version
+$ sw_vers
+$ /usr/local/opt/python@3.14/bin/python3.14 /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/bauen.py
+$ sudo systemsetup -settimezone Asia/Tokyo
+$ xcrun simctl list devices available --json
+Simulator: [26, 5] iPhone 17 Pro Max
+$ xcodebuild build -project Gecko.xcodeproj -scheme Gecko
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/Dateien.swift:27:17: warning: capture of 'urlSchemeTask' with non-Sendable type 'any WKURLSchemeTask' in a '@Sendable' closure
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/Dateien.swift:2:1: warning: add '@preconcurrency' to suppress 'Sendable'-related warnings from module 'WebKit'
+2027-01-02 12:25:49.278 appintentsmetadataprocessor[8778:30277] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+** BUILD SUCCEEDED **
+$ xcodebuild test -project Gecko.xcodeproj -scheme Gecko
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/Dateien.swift:27:17: warning: capture of 'urlSchemeTask' with non-Sendable type 'any WKURLSchemeTask' in a '@Sendable' closure
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/Dateien.swift:2:1: warning: add '@preconcurrency' to suppress 'Sendable'-related warnings from module 'WebKit'
+2027-01-02 12:26:50.873 appintentsmetadataprocessor[10469:34520] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2027-01-02 12:26:51.801 appintentsmetadataprocessor[10485:34582] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'GeckoPruefung' from project 'Gecko')
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework/XCUnit (in target 'GeckoPruefung' from project 'Gecko')
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/XCUIAutomation (in target 'GeckoPruefung' from project 'Gecko')
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework/XCTestSupport (in target 'GeckoPruefung' from project 'Gecko')
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore (in target 'GeckoPruefung' from project 'Gecko')
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/XCTest (in target 'GeckoPruefung' from project 'Gecko')
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework/XCTAutomationSupport (in target 'GeckoPruefung' from project 'Gecko')
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Testing (in target 'GeckoPruefung' from project 'Gecko')
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:16: error: -[GeckoPruefung.Pruefung testDurchDieApp] : XCTAssertTrue failed - Die App öffnet und fragt nach der Geckoart
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:107: error: -[GeckoPruefung.Pruefung testDurchDieApp] : failed - Knopf fehlt: Kronengecko
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:107: error: -[GeckoPruefung.Pruefung testDurchDieApp] : failed - Knopf fehlt: Fertig
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:21: error: -[GeckoPruefung.Pruefung testDurchDieApp] : XCTAssertTrue failed - Nach der Wahl geht es mit Füttern los
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:107: error: -[GeckoPruefung.Pruefung testDurchDieApp] : failed - Knopf fehlt: Etwas eintragen
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:107: error: -[GeckoPruefung.Pruefung testDurchDieApp] : failed - Knopf fehlt: Gewicht
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:28: error: -[GeckoPruefung.Pruefung testDurchDieApp] : XCTAssertTrue failed - Feld für das Gewicht
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:29: error: -[GeckoPruefung.Pruefung testDurchDieApp] : Failed to tap TextField (First Match): Timed out while evaluating UI query.
+Test Case '-[GeckoPruefung.Pruefung testDurchDieApp]' failed (386.253 seconds).
+Executed 1 test, with 8 failures (0 unexpected) in 386.253 (386.268) seconds
+Executed 1 test, with 8 failures (0 unexpected) in 386.253 (386.272) seconds
+Executed 1 test, with 8 failures (0 unexpected) in 386.253 (386.277) seconds
+** TEST FAILED **
+$ xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpaltstcg3/pruefung.xcresult
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ sips -s format jpeg -s formatOptions
+$ xcrun simctl bootstatus 0AA1F280-BBF7-4AF3-B47D-5C7929129639 -b
+$ xcrun simctl uninstall 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+$ xcrun simctl install 0AA1F280-BBF7-4AF3-B47D-5C7929129639 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpaltstcg3/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+$ xcrun simctl ui 0AA1F280-BBF7-4AF3-B47D-5C7929129639 appearance light
+$ xcrun simctl status_bar 0AA1F280-BBF7-4AF3-B47D-5C7929129639 override --time
+$ xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch data
+$ xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+$ xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+$ xcrun simctl io 0AA1F280-BBF7-4AF3-B47D-5C7929129639 screenshot --type=png
+$ xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+$ xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+$ xcrun simctl io 0AA1F280-BBF7-4AF3-B47D-5C7929129639 screenshot --type=png
+$ xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+$ xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+$ xcrun simctl io 0AA1F280-BBF7-4AF3-B47D-5C7929129639 screenshot --type=png
+$ xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+$ xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+$ xcrun simctl io 0AA1F280-BBF7-4AF3-B47D-5C7929129639 screenshot --type=png
+$ xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+$ xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+$ xcrun simctl io 0AA1F280-BBF7-4AF3-B47D-5C7929129639 screenshot --type=png
+$ xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+$ xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+$ xcrun simctl io 0AA1F280-BBF7-4AF3-B47D-5C7929129639 screenshot --type=png
+$ xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+$ xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+$ xcrun simctl io 0AA1F280-BBF7-4AF3-B47D-5C7929129639 screenshot --type=png
+Nicht geklappt: pruefung
+
+66 Dateien, 4.2 MB in /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/www
+Xcode 26.6
+Build version 17F113
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+
