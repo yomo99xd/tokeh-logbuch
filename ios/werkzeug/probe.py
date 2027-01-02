@@ -56,13 +56,9 @@ def simulator(klein=False):
         sys.exit('Kein passender Simulator da: ' + ', '.join(alle))
     _, name, nr, os_ = max(wahl)
     if klein:
-        for art in 'iPhone-14', 'iPhone-16e', 'iPhone-13':
-            r = simctl('create', art, 'com.apple.CoreSimulator.SimDeviceType.' + art, os_)
-            neu = re.search(r'[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}', r.stdout)
-            if neu:
-                name, nr = art, neu[0]
-                break
-            print(r.stdout, flush=True)
+        r = simctl('create', 'iPhone 11', 'com.apple.CoreSimulator.SimDeviceType.iPhone-11', os_)
+        neu = re.search(r'[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}', r.stdout)
+        name, nr = ('iPhone 11', neu[0]) if neu else (name, nr)
     print('Simulator:', name, os_, flush=True)
     sprache = Path.home() / f'Library/Developer/CoreSimulator/Devices/{nr}/data/Library/Preferences/.GlobalPreferences.plist'
     sprache.parent.mkdir(parents=True, exist_ok=True)
@@ -220,17 +216,6 @@ def nachlesen(ziel, nr):
     fehler.append('Sicherung fehlt oder ist leer')
 
 
-def netz(ziel, bau, nr, app):
-    """Vorübergehend: die Web-App über Safari auf den Home-Bildschirm legen und von dort öffnen, einmal Version 14, einmal mit der Korrektur. Beide liegen auf diesem Mac"""
-    dienste = [subprocess.Popen([sys.executable, '-m', 'http.server', tor, '--bind', '127.0.0.1', '--directory', bau / wie], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-               for tor, wie in (('8765', 'Jetzt'), ('8766', 'Neu'))]
-    try:
-        bedienen(ziel, bau, nr, app, 'Netz')
-    finally:
-        for d in dienste:
-            d.terminate()
-
-
 def abstuerze(ziel, seit):
     for d in (Path.home() / 'Library/Logs/DiagnosticReports').rglob('*.ips'):
         if d.stat().st_mtime > seit and re.match(r'Gecko|com\.apple\.WebKit', d.name):
@@ -245,25 +230,9 @@ def main():
     ziel, bau, seit = Path(sys.argv[1]).resolve(), Path(tempfile.mkdtemp()), time.time()
     ziel.mkdir(parents=True, exist_ok=True)
     version = lauf('xcodebuild', '-version').stdout + lauf('sw_vers').stdout + lauf('uname', '-m').stdout
-    for wie in 'Jetzt', 'Neu':
-        for d in (IOS / 'werkzeug/neu').iterdir() if wie == 'Neu' else []:
-            shutil.copy(d, IOS.parent / d.name)
-        shutil.copytree(IOS.parent, bau / wie, ignore=shutil.ignore_patterns('ios', '.git*'))
-        seite = bau / wie / 'index.html'  # so heißt dann das Symbol
-        seite.write_text(re.sub('(apple-mobile-web-app-title" content=")[^"]*', r'\g<1>' + wie, seite.read_text('utf-8')), 'utf-8')
-        arten = bau / wie / 'arten.js'
-        arten.write_text(arten.read_text('utf-8').replace('m.content=a.reiter', f"m.content='{wie}'"), 'utf-8')
-        zettel = bau / wie / 'manifest.webmanifest'
-        zettel.write_text(json.dumps(json.loads(zettel.read_text('utf-8')) | {'name': wie, 'short_name': wie}), 'utf-8')
     r = lauf(sys.executable, IOS / 'bauen.py')
     if r.returncode:
         sys.exit(r.stdout)
-    # In der App: beim ersten Öffnen von „Gewicht“ wie in Version 14, danach mit der Korrektur
-    skript = IOS / 'Gecko/www/app.js'
-    s = skript.read_text('utf-8')
-    if s.count('.focus({preventScroll:!f})') != 1:
-        sys.exit('app.js sieht anders aus')
-    skript.write_text(s.replace('.focus({preventScroll:!f})', ".focus({preventScroll:!f||k==='weight'&&(window.MAL=(window.MAL||0)+1)<2})"), 'utf-8')
     # Der Himmel in der App richtet sich nach der Uhr. In einer dieser drei Gegenden ist immer gerade Tag
     stunde = time.gmtime().tm_hour
     lauf('sudo', 'systemsetup', '-settimezone', 'Africa/Algiers' if 7 <= stunde < 15 else 'America/Phoenix' if 15 <= stunde < 23 else 'Asia/Tokyo')
@@ -278,7 +247,6 @@ def main():
                           ('Umzug', lambda: bedienen(ziel, bau, nr, app, 'Umzug')),
                           ('ErsterStart', lambda: bedienen(ziel, bau, nr, app, 'ErsterStart')), ('ErsterStart', lambda: nachlesen(ziel, nr)),
                           ('Alltag', lambda: bedienen(ziel, bau, nr, app, 'Alltag', 'tokeh')),
-                          ('Tastatur', lambda: bedienen(ziel, bau, nr, app, 'Tastatur', 'tokeh')), ('Netz', lambda: netz(ziel, bau, nr, app)),
                           ('Laden', lambda: laden(ziel, nr, app, bau)), ('', lambda: abstuerze(ziel, seit))):
         if nur and teil and teil not in nur:
             continue
@@ -291,7 +259,7 @@ def main():
             + (' Erst beim zweiten Versuch: ' + ', '.join(zweite) if zweite else '') + '\n\n' + r.stdout + version)
     (ziel / 'ergebnis.txt').write_text(text, 'utf-8')
     print(text)
-    # Nur zum Nachsehen: Was nicht geklappt hat, steht im Ergebnis
+    sys.exit(bool(fehler))
 
 
 if __name__ == '__main__':

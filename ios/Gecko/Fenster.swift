@@ -42,7 +42,7 @@ final class Fenster: UIViewController, WKNavigationDelegate {
         if #available(iOS 16.4, *) { web.isInspectable = true }
         #endif
         view.addSubview(web)
-        if !UserDefaults.standard.bool(forKey: "tastaturAlt") { tastatur() } // nur für die Fehlersuche
+        tastatur()
         faerben(UIColor(named: "Start"))
         farbe = web.observe(\.themeColor) { [weak self] web, _ in
             MainActor.assumeIsolated { self?.faerben(web.themeColor) }
