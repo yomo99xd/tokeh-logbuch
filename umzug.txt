@@ -1,0 +1,25 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko -destination id=0AA1F280-BBF7-4AF3-B47D-5C7929129639 -derivedDataPath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/simulator -resultBundlePath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/Umzug.xcresult -collect-test-diagnostics never "-only-testing:GeckoPruefung/Umzug"
+
+Writing result bundle at path:
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/Umzug.xcresult
+
+2027-01-02 09:27:05.618060+0100 GeckoPruefung-Runner[48269:136005] [Default] Running tests...
+2027-01-02 09:28:17.197412+0100 GeckoPruefung-Runner[48269:136005] [Default] Failed to initialize for UI testing: Error Domain=com.apple.dt.XCTest.XCTFuture Code=1000 "Timed out while loading Accessibility." UserInfo={NSLocalizedDescription=Timed out while loading Accessibility.}
+
+
+*** If you believe this error represents a bug, please attach the result bundle at /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/Umzug.xcresult
+
+2027-01-02 09:28:17.892 xcodebuild[46563:131962] [MT] IDETestOperationsObserverDebug: 87.003 elapsed -- Testing started completed.
+2027-01-02 09:28:17.893 xcodebuild[46563:131962] [MT] IDETestOperationsObserverDebug: 0.001 sec, +0.001 sec -- start
+2027-01-02 09:28:17.893 xcodebuild[46563:131962] [MT] IDETestOperationsObserverDebug: 87.003 sec, +87.002 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/Umzug.xcresult
+
+Testing failed:
+	GeckoPruefung-Runner (48269) encountered an error (The test runner failed to initialize for UI testing. (Underlying Error: Timed out while loading Accessibility.))
+
+** TEST EXECUTE FAILED **
+
+Testing started

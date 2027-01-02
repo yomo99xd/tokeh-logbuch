@@ -1,0 +1,1446 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko -destination id=0AA1F280-BBF7-4AF3-B47D-5C7929129639 -derivedDataPath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/simulator -resultBundlePath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/Alltag.xcresult -collect-test-diagnostics never "-only-testing:GeckoPruefung/Alltag"
+
+Writing result bundle at path:
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/Alltag.xcresult
+
+2027-01-02 09:57:02.390637+0100 GeckoPruefung-Runner[76880:209544] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 09:57:10.823.
+Test Suite 'GeckoPruefung.xctest' started at 2027-01-02 09:57:10.826.
+Test Suite 'Alltag' started at 2027-01-02 09:57:10.828.
+Test Case '-[GeckoPruefung.Alltag test1Erinnerungen]' started.
+    t =     0.01s Start Test at 2027-01-02 09:57:10.838
+    t =     0.66s Set Up
+    t =     0.69s Open io.github.yomo99xd.geckologbuch
+    t =     0.70s     Launch io.github.yomo99xd.geckologbuch
+2027-01-02 09:57:11.929 xcodebuild[75626:206546] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 09:57:11.930 xcodebuild[75626:206546] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     8.75s         Setting up automation session
+    t =    15.75s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    21.49s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =    47.15s Checking existence of `Any (First Match)`
+    t =    49.60s Tap Any (First Match)
+    t =    49.60s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    49.61s     Find the Any (First Match)
+    t =    49.86s     Check for interrupting elements affecting "Erinnerungen" StaticText
+    t =    50.08s     Synthesize event
+    t =    50.46s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    62.26s Checking existence of `Any (First Match)`
+    t =    62.49s Checking existence of `Any (First Match)`
+    t =    69.25s Added attachment named '01 Mitteilungen erlauben'
+    t =    69.26s Tap Any (First Match)
+    t =    69.26s     Wait for com.apple.springboard to idle
+    t =    69.27s     Find the Any (First Match)
+    t =    69.61s     Check for interrupting elements affecting "Erlauben" Button
+    t =    70.05s     Synthesize event
+    t =    70.43s     Wait for com.apple.springboard to idle
+    t =    77.69s Waiting 5.0s for Any (First Match) to exist
+    t =    78.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    78.73s         Checking existence of `Any (First Match)`
+    t =    85.03s Added attachment named '02 Erinnerungen an'
+    t =    85.03s Pressing Home button
+    t =    85.52s Waiting 5.0s for Any (First Match) to exist
+    t =    86.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    86.53s         Checking existence of `Any (First Match)`
+    t =    87.61s         Capturing element debug description
+    t =    88.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    88.60s         Checking existence of `Any (First Match)`
+    t =    89.02s         Capturing element debug description
+    t =    89.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    89.55s         Checking existence of `Any (First Match)`
+    t =    90.13s         Capturing element debug description
+    t =    90.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    90.53s         Checking existence of `Any (First Match)`
+    t =    90.78s         Capturing element debug description
+    t =    90.78s     Checking existence of `Any (First Match)`
+    t =    91.52s Collecting debug information to assist test failure triage
+    t =    91.52s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =    92.05s Waiting 5.0s for Any (First Match) to exist
+    t =    93.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    93.07s         Checking existence of `Any (First Match)`
+    t =    93.42s         Capturing element debug description
+    t =    94.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    94.05s         Checking existence of `Any (First Match)`
+    t =    94.52s         Capturing element debug description
+    t =    95.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    95.05s         Checking existence of `Any (First Match)`
+    t =    95.52s         Capturing element debug description
+    t =    96.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    96.10s         Checking existence of `Any (First Match)`
+    t =    96.55s         Capturing element debug description
+    t =    97.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    97.05s         Checking existence of `Any (First Match)`
+    t =    97.35s         Capturing element debug description
+    t =    97.35s     Checking existence of `Any (First Match)`
+    t =    97.72s Collecting debug information to assist test failure triage
+    t =    97.72s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =    98.19s Waiting 5.0s for Any (First Match) to exist
+    t =    99.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    99.20s         Checking existence of `Any (First Match)`
+    t =    99.54s         Capturing element debug description
+    t =   100.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   100.23s         Checking existence of `Any (First Match)`
+    t =   100.52s         Capturing element debug description
+    t =   101.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   101.25s         Checking existence of `Any (First Match)`
+    t =   101.68s         Capturing element debug description
+    t =   102.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   102.27s         Checking existence of `Any (First Match)`
+    t =   102.82s         Capturing element debug description
+    t =   103.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   103.20s         Checking existence of `Any (First Match)`
+    t =   103.45s         Capturing element debug description
+    t =   103.46s     Checking existence of `Any (First Match)`
+    t =   104.02s Collecting debug information to assist test failure triage
+    t =   104.02s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   104.49s Waiting 5.0s for Any (First Match) to exist
+    t =   105.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   105.53s         Checking existence of `Any (First Match)`
+    t =   105.91s         Capturing element debug description
+    t =   106.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   106.53s         Checking existence of `Any (First Match)`
+    t =   106.89s         Capturing element debug description
+    t =   107.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   107.50s         Checking existence of `Any (First Match)`
+    t =   107.92s         Capturing element debug description
+    t =   108.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   108.53s         Checking existence of `Any (First Match)`
+    t =   109.11s         Capturing element debug description
+    t =   109.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   109.49s         Checking existence of `Any (First Match)`
+    t =   109.76s         Capturing element debug description
+    t =   109.76s     Checking existence of `Any (First Match)`
+    t =   110.07s Collecting debug information to assist test failure triage
+    t =   110.07s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   110.61s Waiting 5.0s for Any (First Match) to exist
+    t =   111.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   111.65s         Checking existence of `Any (First Match)`
+    t =   111.96s         Capturing element debug description
+    t =   112.63s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   112.63s         Checking existence of `Any (First Match)`
+    t =   112.93s         Capturing element debug description
+    t =   113.63s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   113.63s         Checking existence of `Any (First Match)`
+    t =   113.93s         Capturing element debug description
+    t =   114.63s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   114.63s         Checking existence of `Any (First Match)`
+    t =   114.93s         Capturing element debug description
+    t =   115.62s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   115.62s         Checking existence of `Any (First Match)`
+    t =   115.91s         Capturing element debug description
+    t =   115.91s     Checking existence of `Any (First Match)`
+    t =   116.26s Collecting debug information to assist test failure triage
+    t =   116.26s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   116.68s Waiting 5.0s for Any (First Match) to exist
+    t =   117.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   117.70s         Checking existence of `Any (First Match)`
+    t =   118.04s         Capturing element debug description
+    t =   118.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   118.76s         Checking existence of `Any (First Match)`
+    t =   119.06s         Capturing element debug description
+    t =   119.68s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   119.68s         Checking existence of `Any (First Match)`
+    t =   120.05s         Capturing element debug description
+    t =   120.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   120.77s         Checking existence of `Any (First Match)`
+    t =   121.10s         Capturing element debug description
+    t =   121.68s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   121.68s         Checking existence of `Any (First Match)`
+    t =   121.97s         Capturing element debug description
+    t =   121.97s     Checking existence of `Any (First Match)`
+    t =   122.51s Collecting debug information to assist test failure triage
+    t =   122.51s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   123.00s Waiting 5.0s for Any (First Match) to exist
+    t =   124.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   124.00s         Checking existence of `Any (First Match)`
+    t =   124.36s         Capturing element debug description
+    t =   125.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   125.07s         Checking existence of `Any (First Match)`
+    t =   125.39s         Capturing element debug description
+    t =   126.02s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   126.02s         Checking existence of `Any (First Match)`
+    t =   126.33s         Capturing element debug description
+    t =   127.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   127.03s         Checking existence of `Any (First Match)`
+    t =   127.39s         Capturing element debug description
+    t =   128.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   128.00s         Checking existence of `Any (First Match)`
+    t =   128.26s         Capturing element debug description
+    t =   128.26s     Checking existence of `Any (First Match)`
+    t =   128.70s Collecting debug information to assist test failure triage
+    t =   128.70s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   129.19s Waiting 5.0s for Any (First Match) to exist
+    t =   130.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   130.23s         Checking existence of `Any (First Match)`
+    t =   130.70s         Capturing element debug description
+    t =   131.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   131.20s         Checking existence of `Any (First Match)`
+    t =   131.86s         Capturing element debug description
+    t =   132.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   132.20s         Checking existence of `Any (First Match)`
+    t =   132.59s         Capturing element debug description
+    t =   133.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   133.20s         Checking existence of `Any (First Match)`
+    t =   133.83s         Capturing element debug description
+    t =   134.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   134.20s         Checking existence of `Any (First Match)`
+    t =   134.50s         Capturing element debug description
+    t =   134.51s     Checking existence of `Any (First Match)`
+    t =   135.42s Collecting debug information to assist test failure triage
+    t =   135.42s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   136.16s Waiting 5.0s for Any (First Match) to exist
+    t =   137.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   137.17s         Checking existence of `Any (First Match)`
+    t =   137.73s         Capturing element debug description
+    t =   138.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   138.25s         Checking existence of `Any (First Match)`
+    t =   139.00s         Capturing element debug description
+    t =   139.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   139.20s         Checking existence of `Any (First Match)`
+    t =   139.71s         Capturing element debug description
+    t =   140.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   140.20s         Checking existence of `Any (First Match)`
+    t =   141.08s         Capturing element debug description
+    t =   141.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   141.17s         Checking existence of `Any (First Match)`
+    t =   141.41s         Capturing element debug description
+    t =   141.42s     Checking existence of `Any (First Match)`
+    t =   142.80s Collecting debug information to assist test failure triage
+    t =   142.80s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   143.57s Waiting 5.0s for Any (First Match) to exist
+    t =   144.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   144.58s         Checking existence of `Any (First Match)`
+    t =   145.22s         Capturing element debug description
+    t =   145.63s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   145.63s         Checking existence of `Any (First Match)`
+    t =   146.52s         Capturing element debug description
+    t =   146.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   146.60s         Checking existence of `Any (First Match)`
+    t =   147.39s         Capturing element debug description
+    t =   147.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   147.58s         Checking existence of `Any (First Match)`
+    t =   148.27s         Capturing element debug description
+    t =   148.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   148.57s         Checking existence of `Any (First Match)`
+    t =   148.82s         Capturing element debug description
+    t =   148.83s     Checking existence of `Any (First Match)`
+    t =   149.80s Collecting debug information to assist test failure triage
+    t =   149.81s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   150.52s Waiting 5.0s for Any (First Match) to exist
+    t =   151.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   151.57s         Checking existence of `Any (First Match)`
+    t =   152.05s         Capturing element debug description
+    t =   152.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   152.57s         Checking existence of `Any (First Match)`
+    t =   152.98s         Capturing element debug description
+    t =   153.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   153.60s         Checking existence of `Any (First Match)`
+    t =   154.13s         Capturing element debug description
+    t =   154.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   154.53s         Checking existence of `Any (First Match)`
+    t =   154.93s         Capturing element debug description
+    t =   155.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   155.52s         Checking existence of `Any (First Match)`
+    t =   155.83s         Capturing element debug description
+    t =   155.83s     Checking existence of `Any (First Match)`
+    t =   156.81s Collecting debug information to assist test failure triage
+    t =   156.81s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   157.75s Waiting 5.0s for Any (First Match) to exist
+    t =   158.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   158.77s         Checking existence of `Any (First Match)`
+    t =   159.25s         Capturing element debug description
+    t =   159.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   159.76s         Checking existence of `Any (First Match)`
+    t =   160.38s         Capturing element debug description
+    t =   160.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   160.77s         Checking existence of `Any (First Match)`
+    t =   161.47s         Capturing element debug description
+    t =   161.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   161.77s         Checking existence of `Any (First Match)`
+    t =   162.58s         Capturing element debug description
+    t =   162.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   162.75s         Checking existence of `Any (First Match)`
+    t =   163.04s         Capturing element debug description
+    t =   163.04s     Checking existence of `Any (First Match)`
+    t =   164.47s Collecting debug information to assist test failure triage
+    t =   164.47s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   165.21s Waiting 5.0s for Any (First Match) to exist
+    t =   166.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   166.25s         Checking existence of `Any (First Match)`
+    t =   167.02s         Capturing element debug description
+    t =   167.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   167.22s         Checking existence of `Any (First Match)`
+    t =   168.01s         Capturing element debug description
+    t =   168.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   168.22s         Checking existence of `Any (First Match)`
+    t =   168.97s         Capturing element debug description
+    t =   169.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   169.23s         Checking existence of `Any (First Match)`
+    t =   170.26s         Capturing element debug description
+    t =   170.27s     Checking existence of `Any (First Match)`
+    t =   170.98s Collecting debug information to assist test failure triage
+    t =   170.98s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   171.68s Waiting 5.0s for Any (First Match) to exist
+    t =   172.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   172.73s         Checking existence of `Any (First Match)`
+    t =   173.34s         Capturing element debug description
+    t =   173.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   173.73s         Checking existence of `Any (First Match)`
+    t =   174.48s         Capturing element debug description
+    t =   174.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   174.73s         Checking existence of `Any (First Match)`
+    t =   175.48s         Capturing element debug description
+    t =   175.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   175.69s         Checking existence of `Any (First Match)`
+    t =   176.32s         Capturing element debug description
+    t =   176.68s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   176.69s         Checking existence of `Any (First Match)`
+    t =   176.95s         Capturing element debug description
+    t =   176.96s     Checking existence of `Any (First Match)`
+    t =   178.08s Collecting debug information to assist test failure triage
+    t =   178.08s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   178.86s Waiting 5.0s for Any (First Match) to exist
+    t =   179.88s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   179.88s         Checking existence of `Any (First Match)`
+    t =   180.59s         Capturing element debug description
+    t =   180.88s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   180.88s         Checking existence of `Any (First Match)`
+    t =   181.35s         Capturing element debug description
+    t =   181.86s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   181.87s         Checking existence of `Any (First Match)`
+    t =   182.30s         Capturing element debug description
+    t =   182.92s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   182.92s         Checking existence of `Any (First Match)`
+    t =   183.43s         Capturing element debug description
+    t =   183.86s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   183.86s         Checking existence of `Any (First Match)`
+    t =   184.17s         Capturing element debug description
+    t =   184.17s     Checking existence of `Any (First Match)`
+    t =   185.35s Collecting debug information to assist test failure triage
+    t =   185.35s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   185.99s Waiting 5.0s for Any (First Match) to exist
+    t =   187.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   187.00s         Checking existence of `Any (First Match)`
+    t =   187.38s         Capturing element debug description
+    t =   188.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   188.00s         Checking existence of `Any (First Match)`
+    t =   188.44s         Capturing element debug description
+    t =   189.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   189.05s         Checking existence of `Any (First Match)`
+    t =   189.60s         Capturing element debug description
+    t =   190.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   190.00s         Checking existence of `Any (First Match)`
+    t =   190.53s         Capturing element debug description
+    t =   191.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   191.00s         Checking existence of `Any (First Match)`
+    t =   191.30s         Capturing element debug description
+    t =   191.31s     Checking existence of `Any (First Match)`
+    t =   192.54s Collecting debug information to assist test failure triage
+    t =   192.54s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   193.16s Waiting 5.0s for Any (First Match) to exist
+    t =   194.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   194.17s         Checking existence of `Any (First Match)`
+    t =   194.85s         Capturing element debug description
+    t =   195.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   195.16s         Checking existence of `Any (First Match)`
+    t =   195.67s         Capturing element debug description
+    t =   196.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   196.17s         Checking existence of `Any (First Match)`
+    t =   196.75s         Capturing element debug description
+    t =   197.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   197.17s         Checking existence of `Any (First Match)`
+    t =   197.91s         Capturing element debug description
+    t =   198.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   198.17s         Checking existence of `Any (First Match)`
+    t =   198.44s         Capturing element debug description
+    t =   198.44s     Checking existence of `Any (First Match)`
+    t =   199.69s Collecting debug information to assist test failure triage
+    t =   199.70s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   200.39s Waiting 5.0s for Any (First Match) to exist
+    t =   201.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   201.40s         Checking existence of `Any (First Match)`
+    t =   202.05s         Capturing element debug description
+    t =   202.43s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   202.43s         Checking existence of `Any (First Match)`
+    t =   203.02s         Capturing element debug description
+    t =   203.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   203.44s         Checking existence of `Any (First Match)`
+    t =   204.08s         Capturing element debug description
+    t =   204.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   204.40s         Checking existence of `Any (First Match)`
+    t =   204.87s         Capturing element debug description
+    t =   205.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   205.40s         Checking existence of `Any (First Match)`
+    t =   205.65s         Capturing element debug description
+    t =   205.65s     Checking existence of `Any (First Match)`
+    t =   206.68s Collecting debug information to assist test failure triage
+    t =   206.68s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   207.46s Waiting 5.0s for Any (First Match) to exist
+    t =   208.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   208.47s         Checking existence of `Any (First Match)`
+    t =   209.02s         Capturing element debug description
+    t =   209.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   209.47s         Checking existence of `Any (First Match)`
+    t =   210.00s         Capturing element debug description
+    t =   210.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   210.50s         Checking existence of `Any (First Match)`
+    t =   211.23s         Capturing element debug description
+    t =   211.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   211.50s         Checking existence of `Any (First Match)`
+    t =   212.01s         Capturing element debug description
+    t =   212.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   212.47s         Checking existence of `Any (First Match)`
+    t =   212.77s         Capturing element debug description
+    t =   212.78s     Checking existence of `Any (First Match)`
+    t =   214.05s Collecting debug information to assist test failure triage
+    t =   214.05s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   214.68s Waiting 5.0s for Any (First Match) to exist
+    t =   215.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   215.72s         Checking existence of `Any (First Match)`
+    t =   216.31s         Capturing element debug description
+    t =   216.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   216.70s         Checking existence of `Any (First Match)`
+    t =   217.60s         Capturing element debug description
+    t =   217.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   217.70s         Checking existence of `Any (First Match)`
+    t =   218.40s         Capturing element debug description
+    t =   218.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   218.70s         Checking existence of `Any (First Match)`
+    t =   219.14s         Capturing element debug description
+    t =   219.68s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   219.68s         Checking existence of `Any (First Match)`
+    t =   219.97s         Capturing element debug description
+    t =   219.97s     Checking existence of `Any (First Match)`
+    t =   221.28s Collecting debug information to assist test failure triage
+    t =   221.28s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   222.11s Waiting 5.0s for Any (First Match) to exist
+    t =   223.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   223.13s         Checking existence of `Any (First Match)`
+    t =   223.79s         Capturing element debug description
+    t =   224.12s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   224.12s         Checking existence of `Any (First Match)`
+    t =   224.72s         Capturing element debug description
+    t =   225.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   225.13s         Checking existence of `Any (First Match)`
+    t =   225.84s         Capturing element debug description
+    t =   226.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   226.13s         Checking existence of `Any (First Match)`
+    t =   226.84s         Capturing element debug description
+    t =   227.12s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   227.12s         Checking existence of `Any (First Match)`
+    t =   227.36s         Capturing element debug description
+    t =   227.37s     Checking existence of `Any (First Match)`
+    t =   228.65s Collecting debug information to assist test failure triage
+    t =   228.65s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   229.39s Waiting 5.0s for Any (First Match) to exist
+    t =   230.43s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   230.43s         Checking existence of `Any (First Match)`
+    t =   231.06s         Capturing element debug description
+    t =   231.43s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   231.43s         Checking existence of `Any (First Match)`
+    t =   232.21s         Capturing element debug description
+    t =   232.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   232.40s         Checking existence of `Any (First Match)`
+    t =   233.20s         Capturing element debug description
+    t =   233.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   233.40s         Checking existence of `Any (First Match)`
+    t =   234.06s         Capturing element debug description
+    t =   234.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   234.40s         Checking existence of `Any (First Match)`
+    t =   234.67s         Capturing element debug description
+    t =   234.68s     Checking existence of `Any (First Match)`
+    t =   236.04s Collecting debug information to assist test failure triage
+    t =   236.04s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   236.76s Waiting 5.0s for Any (First Match) to exist
+    t =   237.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   237.78s         Checking existence of `Any (First Match)`
+    t =   238.40s         Capturing element debug description
+    t =   238.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   238.77s         Checking existence of `Any (First Match)`
+    t =   239.29s         Capturing element debug description
+    t =   239.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   239.77s         Checking existence of `Any (First Match)`
+    t =   240.48s         Capturing element debug description
+    t =   240.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   240.77s         Checking existence of `Any (First Match)`
+    t =   241.46s         Capturing element debug description
+    t =   241.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   241.77s         Checking existence of `Any (First Match)`
+    t =   242.05s         Capturing element debug description
+    t =   242.05s     Checking existence of `Any (First Match)`
+    t =   242.85s Collecting debug information to assist test failure triage
+    t =   242.85s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   243.47s Waiting 5.0s for Any (First Match) to exist
+    t =   244.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   244.50s         Checking existence of `Any (First Match)`
+    t =   245.21s         Capturing element debug description
+    t =   245.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   245.50s         Checking existence of `Any (First Match)`
+    t =   245.95s         Capturing element debug description
+    t =   246.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   246.50s         Checking existence of `Any (First Match)`
+    t =   247.05s         Capturing element debug description
+    t =   247.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   247.53s         Checking existence of `Any (First Match)`
+    t =   247.98s         Capturing element debug description
+    t =   248.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   248.48s         Checking existence of `Any (First Match)`
+    t =   248.76s         Capturing element debug description
+    t =   248.77s     Checking existence of `Any (First Match)`
+    t =   249.63s Collecting debug information to assist test failure triage
+    t =   249.63s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   250.26s Waiting 5.0s for Any (First Match) to exist
+    t =   251.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   251.28s         Checking existence of `Any (First Match)`
+    t =   251.92s         Capturing element debug description
+    t =   252.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   252.27s         Checking existence of `Any (First Match)`
+    t =   252.86s         Capturing element debug description
+    t =   253.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   253.27s         Checking existence of `Any (First Match)`
+    t =   253.84s         Capturing element debug description
+    t =   254.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   254.26s         Checking existence of `Any (First Match)`
+    t =   255.00s         Capturing element debug description
+    t =   255.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   255.27s         Checking existence of `Any (First Match)`
+    t =   255.53s         Capturing element debug description
+    t =   255.53s     Checking existence of `Any (First Match)`
+    t =   256.99s Collecting debug information to assist test failure triage
+    t =   256.99s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   257.59s Waiting 5.0s for Any (First Match) to exist
+    t =   258.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   258.60s         Checking existence of `Any (First Match)`
+    t =   259.29s         Capturing element debug description
+    t =   259.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   259.60s         Checking existence of `Any (First Match)`
+    t =   260.30s         Capturing element debug description
+    t =   260.62s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   260.62s         Checking existence of `Any (First Match)`
+    t =   261.11s         Capturing element debug description
+    t =   261.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   261.60s         Checking existence of `Any (First Match)`
+    t =   262.19s         Capturing element debug description
+    t =   262.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   262.60s         Checking existence of `Any (First Match)`
+    t =   262.86s         Capturing element debug description
+    t =   262.86s     Checking existence of `Any (First Match)`
+    t =   263.96s Collecting debug information to assist test failure triage
+    t =   263.96s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   264.62s Waiting 5.0s for Any (First Match) to exist
+    t =   265.63s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   265.63s         Checking existence of `Any (First Match)`
+    t =   265.95s         Capturing element debug description
+    t =   266.63s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   266.63s         Checking existence of `Any (First Match)`
+    t =   267.41s         Capturing element debug description
+    t =   267.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   267.67s         Checking existence of `Any (First Match)`
+    t =   268.17s         Capturing element debug description
+    t =   268.66s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   268.67s         Checking existence of `Any (First Match)`
+    t =   269.13s         Capturing element debug description
+    t =   269.63s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   269.63s         Checking existence of `Any (First Match)`
+    t =   269.93s         Capturing element debug description
+    t =   269.93s     Checking existence of `Any (First Match)`
+    t =   270.62s Collecting debug information to assist test failure triage
+    t =   270.62s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   271.40s Waiting 5.0s for Any (First Match) to exist
+    t =   272.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   272.40s         Checking existence of `Any (First Match)`
+    t =   272.95s         Capturing element debug description
+    t =   273.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   273.47s         Checking existence of `Any (First Match)`
+    t =   274.08s         Capturing element debug description
+    t =   274.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   274.40s         Checking existence of `Any (First Match)`
+    t =   275.04s         Capturing element debug description
+    t =   275.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   275.40s         Checking existence of `Any (First Match)`
+    t =   275.85s         Capturing element debug description
+    t =   276.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   276.40s         Checking existence of `Any (First Match)`
+    t =   276.67s         Capturing element debug description
+    t =   276.68s     Checking existence of `Any (First Match)`
+    t =   277.63s Collecting debug information to assist test failure triage
+    t =   277.63s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   278.54s Waiting 5.0s for Any (First Match) to exist
+    t =   279.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   279.57s         Checking existence of `Any (First Match)`
+    t =   279.94s         Capturing element debug description
+    t =   280.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   280.57s         Checking existence of `Any (First Match)`
+    t =   281.13s         Capturing element debug description
+    t =   281.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   281.57s         Checking existence of `Any (First Match)`
+    t =   282.36s         Capturing element debug description
+    t =   282.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   282.57s         Checking existence of `Any (First Match)`
+    t =   283.04s         Capturing element debug description
+    t =   283.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   283.55s         Checking existence of `Any (First Match)`
+    t =   283.84s         Capturing element debug description
+    t =   283.84s     Checking existence of `Any (First Match)`
+    t =   284.46s Collecting debug information to assist test failure triage
+    t =   284.47s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   285.30s Waiting 5.0s for Any (First Match) to exist
+    t =   286.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   286.32s         Checking existence of `Any (First Match)`
+    t =   286.80s         Capturing element debug description
+    t =   287.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   287.32s         Checking existence of `Any (First Match)`
+    t =   287.88s         Capturing element debug description
+    t =   288.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   288.33s         Checking existence of `Any (First Match)`
+    t =   289.09s         Capturing element debug description
+    t =   289.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   289.40s         Checking existence of `Any (First Match)`
+    t =   290.14s         Capturing element debug description
+    t =   290.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   290.31s         Checking existence of `Any (First Match)`
+    t =   290.56s         Capturing element debug description
+    t =   290.56s     Checking existence of `Any (First Match)`
+    t =   291.91s Collecting debug information to assist test failure triage
+    t =   291.92s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   292.66s Waiting 5.0s for Any (First Match) to exist
+    t =   293.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   293.67s         Checking existence of `Any (First Match)`
+    t =   294.27s         Capturing element debug description
+    t =   294.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   294.67s         Checking existence of `Any (First Match)`
+    t =   295.20s         Capturing element debug description
+    t =   295.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   295.67s         Checking existence of `Any (First Match)`
+    t =   296.18s         Capturing element debug description
+    t =   296.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   296.67s         Checking existence of `Any (First Match)`
+    t =   297.24s         Capturing element debug description
+    t =   297.66s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   297.66s         Checking existence of `Any (First Match)`
+    t =   298.00s         Capturing element debug description
+    t =   298.00s     Checking existence of `Any (First Match)`
+    t =   306.18s Added attachment named '03 Mitteilung'
+    t =   306.23s Tap Application 'com.apple.springboard'[0.50, 0.10]
+    t =   306.23s     Wait for com.apple.springboard to idle
+    t =   307.36s     Find the Application 'com.apple.springboard'
+    t =   308.04s     Check for interrupting elements affecting " " Application
+    t =   308.32s     Synthesize event
+    t =   308.33s         Find the Application 'com.apple.springboard'
+    t =   308.62s         Find the Application 'com.apple.springboard'
+    t =   308.94s         Find the Application 'com.apple.springboard'
+    t =   309.47s     Wait for com.apple.springboard to idle
+    t =   309.48s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =   339.52s Press Application 'com.apple.springboard'[0.30, 0.00] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.30, 0.90] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   339.52s     Wait for com.apple.springboard to idle
+    t =   339.53s     Find the Application 'com.apple.springboard'
+    t =   339.68s     Check for interrupting elements affecting " " Application
+    t =   339.94s     Synthesize event
+    t =   339.95s         Find the Application 'com.apple.springboard'
+    t =   340.10s         Find the Application 'com.apple.springboard'
+    t =   340.33s         Find the Application 'com.apple.springboard'
+    t =   340.50s         Find the Application 'com.apple.springboard'
+    t =   340.83s         Find the Application 'com.apple.springboard'
+    t =   348.23s     Wait for com.apple.springboard to idle
+    t =   375.95s Added attachment named '04 Mitteilungszentrale'
+    t =   375.97s Waiting 5.0s for Any (First Match) to exist
+    t =   376.97s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   376.97s         Checking existence of `Any (First Match)`
+    t =   377.72s Tap Any (First Match)[0.50, 0.00] -> (0.0, 30.0)
+    t =   377.73s     Wait for com.apple.springboard to idle
+    t =   378.09s     Find the Any (First Match)
+    t =   378.69s     Check for interrupting elements affecting "ListCell" Button
+    t =   379.51s     Synthesize event
+    t =   379.51s         Find the "ListCell" Button
+    t =   380.22s         Find the "ListCell" Button
+    t =   381.03s         Find the "ListCell" Button
+    t =   382.20s     Wait for com.apple.springboard to idle
+    t =   383.18s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =   422.88s Added attachment named '05 Mitteilungszentrale'
+    t =   422.90s Waiting 5.0s for "ListCell" Button to exist
+    t =   423.93s     Checking `Expect predicate `existsNoRetry == 1` for object "ListCell" Button`
+    t =   423.93s         Checking existence of `"ListCell" Button`
+    t =   424.45s Tap "ListCell" Button[0.50, 0.00] -> (0.0, 30.0)
+    t =   424.46s     Wait for com.apple.springboard to idle
+    t =   424.47s     Find the "ListCell" Button
+    t =   425.13s     Check for interrupting elements affecting "ListCell" Button
+    t =   425.67s     Synthesize event
+    t =   425.68s         Find the "ListCell" Button
+    t =   426.33s         Find the "ListCell" Button
+    t =   427.05s         Find the "ListCell" Button
+    t =   428.11s     Wait for com.apple.springboard to idle
+    t =   428.97s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =   468.24s Added attachment named '06 Mitteilungszentrale'
+    t =   468.27s Waiting 5.0s for "ListCell" Button to exist
+    t =   469.30s     Checking `Expect predicate `existsNoRetry == 1` for object "ListCell" Button`
+    t =   469.30s         Checking existence of `"ListCell" Button`
+    t =   469.92s Tap "ListCell" Button[0.50, 0.00] -> (0.0, 30.0)
+    t =   469.93s     Wait for com.apple.springboard to idle
+    t =   469.94s     Find the "ListCell" Button
+    t =   470.66s     Check for interrupting elements affecting "ListCell" Button
+    t =   471.19s     Synthesize event
+    t =   471.20s         Find the "ListCell" Button
+    t =   471.82s         Find the "ListCell" Button
+    t =   472.48s         Find the "ListCell" Button
+    t =   473.57s     Wait for com.apple.springboard to idle
+    t =   474.54s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =   512.27s Added attachment named '07 Mitteilungszentrale'
+    t =   512.30s Waiting 5.0s for "ListCell" Button to exist
+    t =   513.33s     Checking `Expect predicate `existsNoRetry == 1` for object "ListCell" Button`
+    t =   513.33s         Checking existence of `"ListCell" Button`
+    t =   513.69s Tap "ListCell" Button[0.50, 0.00] -> (0.0, 30.0)
+    t =   513.69s     Wait for com.apple.springboard to idle
+    t =   513.70s     Find the "ListCell" Button
+    t =   514.20s     Check for interrupting elements affecting "ListCell" Button
+    t =   514.67s     Synthesize event
+    t =   514.67s         Find the "ListCell" Button
+    t =   515.11s         Find the "ListCell" Button
+    t =   515.62s         Find the "ListCell" Button
+    t =   516.42s     Wait for com.apple.springboard to idle
+    t =   517.35s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =   547.38s Waiting 5.0s for Any (First Match) to exist
+    t =   548.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   548.40s         Checking existence of `Any (First Match)`
+    t =   548.52s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   548.54s         Capturing element debug description
+    t =   549.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   549.40s         Checking existence of `Any (First Match)`
+    t =   549.52s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   549.54s         Capturing element debug description
+    t =   550.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   550.38s         Checking existence of `Any (First Match)`
+    t =   550.51s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   550.53s         Capturing element debug description
+    t =   551.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   551.40s         Checking existence of `Any (First Match)`
+    t =   551.62s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   551.64s         Capturing element debug description
+    t =   552.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   552.38s         Checking existence of `Any (First Match)`
+    t =   552.64s         Capturing element debug description
+    t =   552.65s     Checking existence of `Any (First Match)`
+    t =   552.94s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   552.95s Collecting debug information to assist test failure triage
+    t =   552.96s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   553.03s Waiting 5.0s for Any (First Match) to exist
+    t =   554.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   554.07s         Checking existence of `Any (First Match)`
+    t =   554.19s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   554.21s         Capturing element debug description
+    t =   555.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   555.03s         Checking existence of `Any (First Match)`
+    t =   555.19s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   555.21s         Capturing element debug description
+    t =   556.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   556.05s         Checking existence of `Any (First Match)`
+    t =   556.35s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   556.37s         Capturing element debug description
+    t =   557.11s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   557.11s         Checking existence of `Any (First Match)`
+    t =   557.45s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   557.47s         Capturing element debug description
+    t =   558.04s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   558.04s         Checking existence of `Any (First Match)`
+    t =   558.17s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   558.18s         Capturing element debug description
+    t =   558.19s     Checking existence of `Any (First Match)`
+    t =   558.62s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   558.64s Collecting debug information to assist test failure triage
+    t =   558.64s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   558.71s Waiting 5.0s for Any (First Match) to exist
+    t =   559.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   559.75s         Checking existence of `Any (First Match)`
+    t =   560.01s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   560.03s         Capturing element debug description
+    t =   560.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   560.76s         Checking existence of `Any (First Match)`
+    t =   561.14s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   561.15s         Capturing element debug description
+    t =   561.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   561.73s         Checking existence of `Any (First Match)`
+    t =   561.84s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   561.86s         Capturing element debug description
+    t =   562.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   562.78s         Checking existence of `Any (First Match)`
+    t =   562.98s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   562.99s         Capturing element debug description
+    t =   563.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   563.72s         Checking existence of `Any (First Match)`
+    t =   563.83s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   563.85s         Capturing element debug description
+    t =   563.85s     Checking existence of `Any (First Match)`
+    t =   564.32s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   564.35s Collecting debug information to assist test failure triage
+    t =   564.35s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   564.43s Waiting 5.0s for Any (First Match) to exist
+    t =   565.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   565.47s         Checking existence of `Any (First Match)`
+    t =   565.59s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   565.61s         Capturing element debug description
+    t =   566.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   566.44s         Checking existence of `Any (First Match)`
+    t =   566.57s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   566.59s         Capturing element debug description
+    t =   567.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   567.44s         Checking existence of `Any (First Match)`
+    t =   567.58s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   567.59s         Capturing element debug description
+    t =   568.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   568.47s         Checking existence of `Any (First Match)`
+    t =   568.74s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   568.76s         Capturing element debug description
+    t =   569.43s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   569.43s         Checking existence of `Any (First Match)`
+    t =   569.57s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   569.58s         Capturing element debug description
+    t =   569.59s     Checking existence of `Any (First Match)`
+    t =   569.84s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   569.86s Collecting debug information to assist test failure triage
+    t =   569.86s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   569.93s Waiting 5.0s for Any (First Match) to exist
+    t =   570.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   570.93s         Checking existence of `Any (First Match)`
+    t =   571.05s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   571.06s         Capturing element debug description
+    t =   572.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   572.00s         Checking existence of `Any (First Match)`
+    t =   572.12s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   572.14s         Capturing element debug description
+    t =   572.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   572.96s         Checking existence of `Any (First Match)`
+    t =   573.07s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   573.19s         Capturing element debug description
+    t =   573.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   573.93s         Checking existence of `Any (First Match)`
+    t =   574.08s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   574.10s         Capturing element debug description
+    t =   574.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   574.93s         Checking existence of `Any (First Match)`
+    t =   575.06s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   575.08s         Capturing element debug description
+    t =   575.09s     Checking existence of `Any (First Match)`
+    t =   575.42s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   575.44s Collecting debug information to assist test failure triage
+    t =   575.44s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   575.51s Waiting 5.0s for Any (First Match) to exist
+    t =   576.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   576.53s         Checking existence of `Any (First Match)`
+    t =   576.64s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   576.65s         Capturing element debug description
+    t =   577.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   577.58s         Checking existence of `Any (First Match)`
+    t =   577.87s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   577.89s         Capturing element debug description
+    t =   578.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   578.52s         Checking existence of `Any (First Match)`
+    t =   578.84s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   578.85s         Capturing element debug description
+    t =   579.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   579.56s         Checking existence of `Any (First Match)`
+    t =   579.84s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   579.86s         Capturing element debug description
+    t =   580.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   580.52s         Checking existence of `Any (First Match)`
+    t =   580.63s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   580.65s         Capturing element debug description
+    t =   580.66s     Checking existence of `Any (First Match)`
+    t =   581.20s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   581.23s Collecting debug information to assist test failure triage
+    t =   581.24s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   581.40s Waiting 5.0s for Any (First Match) to exist
+    t =   582.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   582.40s         Checking existence of `Any (First Match)`
+    t =   582.52s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   582.54s         Capturing element debug description
+    t =   583.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   583.47s         Checking existence of `Any (First Match)`
+    t =   583.80s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   583.82s         Capturing element debug description
+    t =   584.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   584.40s         Checking existence of `Any (First Match)`
+    t =   584.53s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   584.55s         Capturing element debug description
+    t =   585.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   585.47s         Checking existence of `Any (First Match)`
+    t =   585.76s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   585.78s         Capturing element debug description
+    t =   586.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   586.40s         Checking existence of `Any (First Match)`
+    t =   586.67s         Capturing element debug description
+    t =   586.67s     Checking existence of `Any (First Match)`
+    t =   587.24s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   587.26s Collecting debug information to assist test failure triage
+    t =   587.27s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   587.33s Waiting 5.0s for Any (First Match) to exist
+    t =   588.37s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   588.37s         Checking existence of `Any (First Match)`
+    t =   588.68s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   588.70s         Capturing element debug description
+    t =   589.41s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   589.41s         Checking existence of `Any (First Match)`
+    t =   589.69s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   589.70s         Capturing element debug description
+    t =   590.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   590.34s         Checking existence of `Any (First Match)`
+    t =   590.57s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   590.59s         Capturing element debug description
+    t =   591.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   591.40s         Checking existence of `Any (First Match)`
+    t =   591.65s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   591.66s         Capturing element debug description
+    t =   592.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   592.34s         Checking existence of `Any (First Match)`
+    t =   592.46s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   592.47s         Capturing element debug description
+    t =   592.48s     Checking existence of `Any (First Match)`
+    t =   593.10s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   593.12s Collecting debug information to assist test failure triage
+    t =   593.12s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   593.18s Waiting 5.0s for Any (First Match) to exist
+    t =   594.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   594.20s         Checking existence of `Any (First Match)`
+    t =   594.31s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   594.33s         Capturing element debug description
+    t =   595.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   595.20s         Checking existence of `Any (First Match)`
+    t =   595.32s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   595.33s         Capturing element debug description
+    t =   596.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   596.20s         Checking existence of `Any (First Match)`
+    t =   596.47s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   596.49s         Capturing element debug description
+    t =   597.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   597.22s         Checking existence of `Any (First Match)`
+    t =   597.70s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   597.72s         Capturing element debug description
+    t =   598.19s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   598.19s         Checking existence of `Any (First Match)`
+    t =   598.34s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   598.36s         Capturing element debug description
+    t =   598.37s     Checking existence of `Any (First Match)`
+    t =   599.08s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   599.11s Collecting debug information to assist test failure triage
+    t =   599.11s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   599.20s Waiting 5.0s for Any (First Match) to exist
+    t =   600.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   600.22s         Checking existence of `Any (First Match)`
+    t =   600.36s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   600.37s         Capturing element debug description
+    t =   601.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   601.20s         Checking existence of `Any (First Match)`
+    t =   601.34s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   601.36s         Capturing element debug description
+    t =   602.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   602.27s         Checking existence of `Any (First Match)`
+    t =   602.60s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   602.61s         Capturing element debug description
+    t =   603.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   603.20s         Checking existence of `Any (First Match)`
+    t =   603.32s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   603.34s         Capturing element debug description
+    t =   604.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   604.20s         Checking existence of `Any (First Match)`
+    t =   604.33s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   604.35s         Capturing element debug description
+    t =   604.35s     Checking existence of `Any (First Match)`
+    t =   604.66s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   604.68s Collecting debug information to assist test failure triage
+    t =   604.69s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   604.75s Waiting 5.0s for Any (First Match) to exist
+    t =   605.79s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   605.80s         Checking existence of `Any (First Match)`
+    t =   606.11s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   606.13s         Capturing element debug description
+    t =   606.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   606.76s         Checking existence of `Any (First Match)`
+    t =   607.03s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   607.05s         Capturing element debug description
+    t =   607.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   607.76s         Checking existence of `Any (First Match)`
+    t =   607.95s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   607.97s         Capturing element debug description
+    t =   608.80s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   608.80s         Checking existence of `Any (First Match)`
+    t =   609.05s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   609.07s         Capturing element debug description
+    t =   609.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   609.76s         Checking existence of `Any (First Match)`
+    t =   610.03s         Capturing element debug description
+    t =   610.04s     Checking existence of `Any (First Match)`
+    t =   610.45s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   610.47s Collecting debug information to assist test failure triage
+    t =   610.47s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   610.56s Waiting 5.0s for Any (First Match) to exist
+    t =   611.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   611.60s         Checking existence of `Any (First Match)`
+    t =   611.70s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   611.72s         Capturing element debug description
+    t =   612.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   612.60s         Checking existence of `Any (First Match)`
+    t =   612.73s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   612.75s         Capturing element debug description
+    t =   613.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   613.60s         Checking existence of `Any (First Match)`
+    t =   615.87s         Capturing element debug description
+    t =   615.87s     Checking existence of `Any (First Match)`
+    t =   619.08s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   619.11s Collecting debug information to assist test failure triage
+    t =   619.11s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   619.19s Waiting 5.0s for Any (First Match) to exist
+    t =   620.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   620.22s         Checking existence of `Any (First Match)`
+    t =   620.49s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   620.50s         Capturing element debug description
+    t =   621.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   621.20s         Checking existence of `Any (First Match)`
+    t =   621.66s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   621.68s         Capturing element debug description
+    t =   622.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   622.20s         Checking existence of `Any (First Match)`
+    t =   622.63s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   622.65s         Capturing element debug description
+    t =   623.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   623.20s         Checking existence of `Any (First Match)`
+    t =   624.19s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   624.20s         Capturing element debug description
+    t =   624.21s     Checking existence of `Any (First Match)`
+    t =   624.66s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   624.73s Collecting debug information to assist test failure triage
+    t =   624.73s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   624.88s Waiting 5.0s for Any (First Match) to exist
+    t =   625.89s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   625.89s         Checking existence of `Any (First Match)`
+    t =   626.05s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   626.06s         Capturing element debug description
+    t =   626.88s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   626.88s         Checking existence of `Any (First Match)`
+    t =   627.15s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   627.17s         Capturing element debug description
+    t =   627.88s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   627.89s         Checking existence of `Any (First Match)`
+    t =   628.16s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   628.18s         Capturing element debug description
+    t =   628.88s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   628.88s         Checking existence of `Any (First Match)`
+    t =   629.17s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   629.19s         Capturing element debug description
+    t =   629.88s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   629.88s         Checking existence of `Any (First Match)`
+    t =   630.07s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   630.09s         Capturing element debug description
+    t =   630.09s     Checking existence of `Any (First Match)`
+    t =   630.98s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   631.00s Collecting debug information to assist test failure triage
+    t =   631.00s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   631.07s Waiting 5.0s for Any (First Match) to exist
+    t =   632.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   632.08s         Checking existence of `Any (First Match)`
+    t =   632.52s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   632.54s         Capturing element debug description
+    t =   633.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   633.16s         Checking existence of `Any (First Match)`
+    t =   633.81s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   633.82s         Capturing element debug description
+    t =   634.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   634.08s         Checking existence of `Any (First Match)`
+    t =   634.48s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   634.50s         Capturing element debug description
+    t =   635.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   635.08s         Checking existence of `Any (First Match)`
+    t =   635.27s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   635.28s         Capturing element debug description
+    t =   636.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   636.07s         Checking existence of `Any (First Match)`
+    t =   636.19s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   636.21s         Capturing element debug description
+    t =   636.21s     Checking existence of `Any (First Match)`
+    t =   637.03s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   637.05s Collecting debug information to assist test failure triage
+    t =   637.05s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   637.10s Waiting 5.0s for Any (First Match) to exist
+    t =   638.12s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   638.12s         Checking existence of `Any (First Match)`
+    t =   638.43s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   638.45s         Capturing element debug description
+    t =   639.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   639.13s         Checking existence of `Any (First Match)`
+    t =   639.41s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   639.43s         Capturing element debug description
+    t =   640.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   640.16s         Checking existence of `Any (First Match)`
+    t =   640.74s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   640.76s         Capturing element debug description
+    t =   641.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   641.13s         Checking existence of `Any (First Match)`
+    t =   641.35s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   641.36s         Capturing element debug description
+    t =   642.11s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   642.11s         Checking existence of `Any (First Match)`
+    t =   642.42s         Capturing element debug description
+    t =   642.43s     Checking existence of `Any (First Match)`
+    t =   643.06s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   643.08s Collecting debug information to assist test failure triage
+    t =   643.08s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   643.15s Waiting 5.0s for Any (First Match) to exist
+    t =   644.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   644.15s         Checking existence of `Any (First Match)`
+    t =   644.57s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   644.59s         Capturing element debug description
+    t =   645.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   645.20s         Checking existence of `Any (First Match)`
+    t =   645.33s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   645.35s         Capturing element debug description
+    t =   646.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   646.15s         Checking existence of `Any (First Match)`
+    t =   646.76s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   646.78s         Capturing element debug description
+    t =   647.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   647.21s         Checking existence of `Any (First Match)`
+    t =   647.65s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   647.66s         Capturing element debug description
+    t =   648.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   648.15s         Checking existence of `Any (First Match)`
+    t =   648.47s         Capturing element debug description
+    t =   648.47s     Checking existence of `Any (First Match)`
+    t =   648.59s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   648.61s Collecting debug information to assist test failure triage
+    t =   648.61s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   648.75s Waiting 5.0s for Any (First Match) to exist
+    t =   649.80s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   649.80s         Checking existence of `Any (First Match)`
+    t =   650.44s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   650.46s         Capturing element debug description
+    t =   650.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   650.76s         Checking existence of `Any (First Match)`
+    t =   651.27s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   651.29s         Capturing element debug description
+    t =   651.80s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   651.80s         Checking existence of `Any (First Match)`
+    t =   652.29s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   652.30s         Capturing element debug description
+    t =   652.80s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   652.80s         Checking existence of `Any (First Match)`
+    t =   653.10s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   653.12s         Capturing element debug description
+    t =   653.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   653.76s         Checking existence of `Any (First Match)`
+    t =   653.85s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   653.87s         Capturing element debug description
+    t =   653.87s     Checking existence of `Any (First Match)`
+    t =   654.26s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   654.27s Collecting debug information to assist test failure triage
+    t =   654.28s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   654.34s Waiting 5.0s for Any (First Match) to exist
+    t =   655.35s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   655.35s         Checking existence of `Any (First Match)`
+    t =   655.52s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   655.54s         Capturing element debug description
+    t =   656.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   656.36s         Checking existence of `Any (First Match)`
+    t =   656.47s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   656.49s         Capturing element debug description
+    t =   657.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   657.42s         Checking existence of `Any (First Match)`
+    t =   657.50s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   657.51s         Capturing element debug description
+    t =   658.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   658.34s         Checking existence of `Any (First Match)`
+    t =   658.85s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   658.86s         Capturing element debug description
+    t =   659.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   659.34s         Checking existence of `Any (First Match)`
+    t =   659.60s         Capturing element debug description
+    t =   659.61s     Checking existence of `Any (First Match)`
+    t =   660.04s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   660.06s Collecting debug information to assist test failure triage
+    t =   660.06s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   660.21s Waiting 5.0s for Any (First Match) to exist
+    t =   661.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   661.22s         Checking existence of `Any (First Match)`
+    t =   661.80s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   661.82s         Capturing element debug description
+    t =   662.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   662.22s         Checking existence of `Any (First Match)`
+    t =   662.54s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   662.56s         Capturing element debug description
+    t =   663.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   663.27s         Checking existence of `Any (First Match)`
+    t =   663.79s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   663.81s         Capturing element debug description
+    t =   664.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   664.22s         Checking existence of `Any (First Match)`
+    t =   664.67s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   664.68s         Capturing element debug description
+    t =   665.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   665.21s         Checking existence of `Any (First Match)`
+    t =   665.43s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   665.45s         Capturing element debug description
+    t =   665.46s     Checking existence of `Any (First Match)`
+    t =   666.10s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   666.11s Collecting debug information to assist test failure triage
+    t =   666.12s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   666.18s Waiting 5.0s for Any (First Match) to exist
+    t =   667.24s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   667.27s         Checking existence of `Any (First Match)`
+    t =   667.67s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   667.69s         Capturing element debug description
+    t =   668.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   668.20s         Checking existence of `Any (First Match)`
+    t =   668.39s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   668.41s         Capturing element debug description
+    t =   669.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   669.22s         Checking existence of `Any (First Match)`
+    t =   669.46s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   669.48s         Capturing element debug description
+    t =   670.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   670.20s         Checking existence of `Any (First Match)`
+    t =   670.54s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   670.56s         Capturing element debug description
+    t =   671.18s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   671.19s         Checking existence of `Any (First Match)`
+    t =   671.49s         Capturing element debug description
+    t =   671.49s     Checking existence of `Any (First Match)`
+    t =   671.89s Ignoring failure to get hierarchy for remote element in process 78052 (Error getting main window kAXErrorServerNotFound)
+    t =   671.91s Collecting debug information to assist test failure triage
+    t =   671.91s     Requesting snapshot of accessibility hierarchy for app with pid 77489
+    t =   683.08s Added attachment named '08 fehlt Wetbox'
+    t =   683.09s Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   688.69s Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   689.25s Added attachment named '09 fehlt Wetbox'
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:220: error: -[GeckoPruefung.Alltag test1Erinnerungen] : failed: caught error: "Nicht gefunden: Wetbox"
+    t =   690.64s Tear Down
+Test Case '-[GeckoPruefung.Alltag test1Erinnerungen]' failed (691.882 seconds).
+Test Case '-[GeckoPruefung.Alltag test2Symbol]' started.
+    t =     0.00s Start Test at 2027-01-02 10:08:42.721
+    t =     0.05s Set Up
+    t =     0.05s Open io.github.yomo99xd.geckologbuch
+    t =     0.05s     Launch io.github.yomo99xd.geckologbuch
+    t =     0.05s         Terminate io.github.yomo99xd.geckologbuch:77489
+2027-01-02 10:08:46.788 xcodebuild[75626:206546] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 10:08:46.788 xcodebuild[75626:206546] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     6.46s         Setting up automation session
+    t =    14.88s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    19.90s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =    34.17s Checking existence of `Any (First Match)`
+    t =    34.61s Tap Any (First Match)
+    t =    34.61s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    34.63s     Find the Any (First Match)
+    t =    35.22s     Check for interrupting elements affecting "App-Symbol Tokeh" Button
+    t =    35.44s     Synthesize event
+    t =    35.96s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    52.49s Added attachment named '10 App-Symbol'
+    t =    52.49s Checking existence of `Any (First Match)`
+    t =    52.72s Tap Any (First Match)
+    t =    52.72s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    52.73s     Find the Any (First Match)
+    t =    53.03s     Check for interrupting elements affecting "Kronengecko" Switch
+    t =    53.17s     Synthesize event
+    t =    53.57s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    61.03s Checking existence of `Any (First Match)`
+    t =    61.24s Checking existence of `Any (First Match)`
+    t =    62.06s Checking existence of `Any (First Match)`
+    t =    62.49s Checking existence of `Any (First Match)`
+    t =    64.01s Checking existence of `Any (First Match)`
+    t =    66.04s Checking existence of `Any (First Match)`
+    t =    74.94s Added attachment named '11 Symbol gewechselt'
+    t =    74.95s Tap Any (First Match)
+    t =    74.95s     Wait for com.apple.springboard to idle
+    t =    74.96s     Find the Any (First Match)
+    t =    75.51s     Check for interrupting elements affecting "OK" Button
+    t =    75.97s     Synthesize event
+    t =    76.42s     Wait for com.apple.springboard to idle
+    t =    83.71s Waiting 5.0s for Any (First Match) to exist
+    t =    84.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    84.71s         Checking existence of `Any (First Match)`
+    t =    85.02s Tear Down
+Test Case '-[GeckoPruefung.Alltag test2Symbol]' passed (86.497 seconds).
+Test Case '-[GeckoPruefung.Alltag test3Foto]' started.
+    t =     0.00s Start Test at 2027-01-02 10:10:09.220
+    t =     0.04s Set Up
+    t =     0.04s Open io.github.yomo99xd.geckologbuch
+    t =     0.05s     Launch io.github.yomo99xd.geckologbuch
+    t =     0.05s         Terminate io.github.yomo99xd.geckologbuch:99275
+2027-01-02 10:10:10.297 xcodebuild[75626:206546] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 10:10:10.297 xcodebuild[75626:206546] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.95s         Setting up automation session
+    t =    10.75s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    14.03s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =    35.00s Checking existence of `Any (First Match)`
+    t =    39.76s Tap Any (First Match)
+    t =    39.76s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    39.77s     Find the Any (First Match)
+    t =    41.04s     Check for interrupting elements affecting "Foto wählen oder aufnehmen" StaticText
+    t =    43.64s     Synthesize event
+    t =    44.77s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    86.58s Checking existence of `Any (First Match)`
+    t =   117.66s Checking existence of `Any (First Match)` (retry 1)
+    t =   147.82s Added attachment named '12 Foto wählen'
+    t =   147.82s Waiting 5.0s for StaticText (First Match) to exist
+    t =   148.83s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   148.84s         Checking existence of `StaticText (First Match)`
+    t =   153.08s         Capturing element debug description
+    t =   153.09s     Checking existence of `StaticText (First Match)`
+    t =   159.17s Find the StaticText (First Match)
+    t =   165.39s Find the "Foto oder Meilenstein" StaticText
+    t =   169.09s Find the "Foto oder Meilenstein" StaticText
+    t =   177.62s Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   179.02s Tap Any (First Match)
+    t =   179.02s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   179.04s     Find the Any (First Match)
+    t =   184.31s     Check for interrupting elements affecting "Fotomediathek" Button
+    t =   188.75s     Synthesize event
+    t =   191.60s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   216.45s Waiting 5.0s for Image (First Match) to exist
+    t =   217.51s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =   217.51s         Checking existence of `Image (First Match)`
+    t =   221.85s         Capturing element debug description
+    t =   221.87s     Checking existence of `Image (First Match)`
+    t =   253.01s     Checking existence of `Image (First Match)` (retry 1)
+    t =   284.52s     Checking existence of `Image (First Match)` (retry 2)
+    t =   314.60s Collecting debug information to assist test failure triage
+    t =   314.60s     Requesting snapshot of accessibility hierarchy for app with pid 2162
+    t =   351.64s Added attachment named '13 Mediathek'
+    t =   351.66s Tap Target Application 'io.github.yomo99xd.geckologbuch'[0.17, 0.60]
+    t =   351.66s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   351.68s     Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   359.40s     Check for interrupting elements affecting "Gecko" Application
+    t =   364.44s     Synthesize event
+    t =   364.92s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   369.02s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   374.33s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   382.42s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   412.02s Waiting 5.0s for Any (First Match) to exist
+    t =   413.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   413.17s         Checking existence of `Any (First Match)`
+    t =   417.48s         Capturing element debug description
+    t =   417.48s     Checking existence of `Any (First Match)`
+    t =   448.52s     Checking existence of `Any (First Match)` (retry 1)
+    t =   466.28s Tap Any (First Match)
+    t =   466.29s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   466.58s     Find the Any (First Match)
+    t =   472.07s     Check for interrupting elements affecting "PUOneUpBarButtonItemIdentifierAssetExplorerReviewScreenDone" Button
+    t =   483.52s     Synthesize event
+    t =   484.40s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   519.75s Waiting 5.0s for Any (First Match) to exist
+    t =   520.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   520.76s         Checking existence of `Any (First Match)`
+    t =   524.26s Checking existence of `Any (First Match)`
+    t =   528.61s Tap Any (First Match)
+    t =   528.61s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   528.62s     Find the Any (First Match)
+    t =   530.88s     Check for interrupting elements affecting "Erste Häutung" Button
+    t =   531.74s     Synthesize event
+    t =   532.50s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   564.16s Added attachment named '14 Foto gewählt'
+    t =   564.17s Checking existence of `Any (First Match)`
+    t =   565.18s Tap Any (First Match)
+    t =   565.18s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   565.19s     Find the Any (First Match)
+    t =   569.81s     Check for interrupting elements affecting "Eintragen" Button
+    t =   571.03s     Synthesize event
+    t =   571.33s         Scroll element to visible
+    t =   571.34s         Find the "Eintragen" Button
+    t =   572.83s         Computed hit point {220, 893} after scrolling to visible
+    t =   573.30s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   600.22s Checking existence of `Any (First Match)`
+    t =   602.36s Open io.github.yomo99xd.geckologbuch
+    t =   602.50s     Launch io.github.yomo99xd.geckologbuch
+    t =   602.50s         Terminate io.github.yomo99xd.geckologbuch:2162
+2027-01-02 10:20:22.750 xcodebuild[75626:206546] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 10:20:22.750 xcodebuild[75626:206546] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   615.01s         Setting up automation session
+    t =   624.32s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   628.58s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =   641.00s Waiting 5.0s for Any (First Match) to exist
+    t =   642.02s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   642.02s         Checking existence of `Any (First Match)`
+    t =   650.65s Added attachment named '15 Fotos'
+    t =   650.67s Tear Down
+Test Case '-[GeckoPruefung.Alltag test3Foto]' passed (659.001 seconds).
+Test Case '-[GeckoPruefung.Alltag test4Datenschutz]' started.
+    t =     0.00s Start Test at 2027-01-02 10:21:08.223
+    t =     0.06s Set Up
+    t =     0.07s Open io.github.yomo99xd.geckologbuch
+    t =     0.07s     Launch io.github.yomo99xd.geckologbuch
+    t =     0.07s         Terminate io.github.yomo99xd.geckologbuch:3917
+2027-01-02 10:21:10.345 xcodebuild[75626:206546] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 10:21:10.345 xcodebuild[75626:206546] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     5.40s         Setting up automation session
+    t =    13.47s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    17.33s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =    33.91s Waiting 5.0s for Any (First Match) to exist
+    t =    34.91s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    34.92s         Checking existence of `Any (First Match)`
+    t =    44.09s Added attachment named '16 Datenschutz'
+    t =    44.10s Tear Down
+Test Case '-[GeckoPruefung.Alltag test4Datenschutz]' passed (57.163 seconds).
+Test Case '-[GeckoPruefung.Alltag test5Kurzbefehl]' started.
+    t =     0.00s Start Test at 2027-01-02 10:22:05.387
+    t =     0.05s Set Up
+    t =     0.05s Open io.github.yomo99xd.geckologbuch
+    t =     0.06s     Launch io.github.yomo99xd.geckologbuch
+    t =     0.06s         Terminate io.github.yomo99xd.geckologbuch:5216
+2027-01-02 10:22:07.612 xcodebuild[75626:206546] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 10:22:07.612 xcodebuild[75626:206546] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.66s         Setting up automation session
+    t =    13.41s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    17.70s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =    47.87s Pressing Home button
+    t =    61.09s Waiting 5.0s for "Gecko" Icon to exist
+    t =    62.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Gecko" Icon`
+    t =    62.15s         Checking existence of `"Gecko" Icon`
+    t =    62.52s Find the "Gecko" Icon
+    t =    63.49s Find the "Gecko" Icon
+    t =    64.55s Find the "Gecko" Icon
+    t =    65.31s Find the "Gecko" Icon
+    t =    75.95s Added attachment named '17 Home-Bildschirm'
+    t =    75.97s Press "Gecko" Icon for 1.5 seconds
+    t =    75.97s     Wait for com.apple.springboard to idle
+    t =    75.98s     Find the "Gecko" Icon
+    t =    76.44s     Check for interrupting elements affecting "Gecko" Icon
+    t =    76.80s     Synthesize event
+    t =    80.76s     Wait for com.apple.springboard to idle
+    t =   140.81s App animations complete notification not received, will attempt to continue.
+    t =   140.82s Checking existence of `Any (First Match)`
+    t =   140.93s Ignoring failure to get hierarchy for remote element in process 6656 (Error getting main window kAXErrorServerNotFound)
+    t =   140.95s Checking existence of `Any (First Match)`
+    t =   142.24s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   142.26s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   151.16s Added attachment named '18 Kurzbefehle'
+    t =   151.17s Tap Any (First Match)
+    t =   151.17s     Wait for com.apple.springboard to idle
+    t =   211.22s App animations complete notification not received, will attempt to continue.
+    t =   211.23s     Find the Any (First Match)
+    t =   211.97s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   211.98s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   212.06s     Check for interrupting elements affecting "blatt:climate" Button
+    t =   212.68s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   212.69s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   212.77s     Synthesize event
+    t =   215.22s     Wait for com.apple.springboard to idle
+    t =   237.97s Waiting 5.0s for Any (First Match) to exist
+    t =   238.99s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   238.99s         Checking existence of `Any (First Match)`
+    t =   259.21s Added attachment named '19 Klima über Kurzbefehl'
+    t =   259.25s Tear Down
+Test Case '-[GeckoPruefung.Alltag test5Kurzbefehl]' passed (271.878 seconds).
+Test Suite 'Alltag' failed at 2027-01-02 10:26:37.266.
+	 Executed 5 tests, with 1 failure (1 unexpected) in 1766.421 (1766.438) seconds
+Test Suite 'GeckoPruefung.xctest' failed at 2027-01-02 10:26:37.270.
+	 Executed 5 tests, with 1 failure (1 unexpected) in 1766.421 (1766.444) seconds
+Test Suite 'Selected tests' failed at 2027-01-02 10:26:37.273.
+	 Executed 5 tests, with 1 failure (1 unexpected) in 1766.421 (1766.449) seconds
+2027-01-02 10:26:45.504 xcodebuild[75626:206546] [MT] IDETestOperationsObserverDebug: 1796.334 elapsed -- Testing started completed.
+2027-01-02 10:26:45.505 xcodebuild[75626:206546] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 10:26:45.505 xcodebuild[75626:206546] [MT] IDETestOperationsObserverDebug: 1796.335 sec, +1796.335 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/Alltag.xcresult
+
+Failing tests:
+	Alltag.test1Erinnerungen()
+
+** TEST EXECUTE FAILED **
+
+Testing started

@@ -1,0 +1,609 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko -destination id=0AA1F280-BBF7-4AF3-B47D-5C7929129639 -derivedDataPath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/simulator -resultBundlePath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/Alltag-2.xcresult -collect-test-diagnostics never "-only-testing:GeckoPruefung/Alltag/test1Erinnerungen"
+
+Writing result bundle at path:
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/Alltag-2.xcresult
+
+2027-01-02 10:29:19.999283+0100 GeckoPruefung-Runner[15991:302769] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 10:29:30.577.
+Test Suite 'GeckoPruefung.xctest' started at 2027-01-02 10:29:30.580.
+Test Suite 'Alltag' started at 2027-01-02 10:29:30.585.
+Test Case '-[GeckoPruefung.Alltag test1Erinnerungen]' started.
+    t =     0.13s Start Test at 2027-01-02 10:29:30.727
+    t =     0.19s Set Up
+    t =     0.39s Open io.github.yomo99xd.geckologbuch
+    t =     0.39s     Launch io.github.yomo99xd.geckologbuch
+2027-01-02 10:29:32.334 xcodebuild[14218:298729] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 10:29:32.346 xcodebuild[14218:298729] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    16.80s         Setting up automation session
+    t =    24.67s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    29.11s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =    73.79s Checking existence of `Any (First Match)`
+    t =    74.24s Tap Any (First Match)
+    t =    74.24s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    74.25s     Find the Any (First Match)
+    t =    75.04s     Check for interrupting elements affecting "Erinnerungen" StaticText
+    t =    75.36s     Synthesize event
+    t =    75.76s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    85.29s Checking existence of `Any (First Match)`
+    t =    85.96s Checking existence of `Any (First Match)`
+    t =    86.58s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =    86.59s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =    95.72s Added attachment named '01 Mitteilungen erlauben'
+    t =    95.93s Tap Any (First Match)
+    t =    95.93s     Wait for com.apple.springboard to idle
+    t =    95.95s     Find the Any (First Match)
+    t =    96.74s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =    96.75s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =    96.82s     Check for interrupting elements affecting "Erlauben" Button
+    t =    97.18s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =    97.19s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =    97.52s     Synthesize event
+    t =    98.35s     Wait for com.apple.springboard to idle
+    t =   107.51s Waiting 5.0s for Any (First Match) to exist
+    t =   108.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   108.57s         Checking existence of `Any (First Match)`
+    t =   118.44s Added attachment named '02 Erinnerungen an'
+    t =   118.45s Pressing Home button
+    t =   118.92s Waiting 5.0s for Any (First Match) to exist
+    t =   120.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   120.01s         Checking existence of `Any (First Match)`
+    t =   124.19s         Capturing element debug description
+    t =   124.20s     Checking existence of `Any (First Match)`
+    t =   125.98s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   125.99s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   126.02s Collecting debug information to assist test failure triage
+    t =   126.02s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   130.20s Waiting 5.0s for Any (First Match) to exist
+    t =   131.24s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   131.24s         Checking existence of `Any (First Match)`
+    t =   131.80s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   131.81s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   131.83s         Capturing element debug description
+    t =   132.24s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   132.24s         Checking existence of `Any (First Match)`
+    t =   133.20s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   133.21s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   133.23s         Capturing element debug description
+    t =   134.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   134.29s         Checking existence of `Any (First Match)`
+    t =   134.94s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   134.96s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   134.99s         Capturing element debug description
+    t =   135.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   135.21s         Checking existence of `Any (First Match)`
+    t =   135.46s         Capturing element debug description
+    t =   135.47s     Checking existence of `Any (First Match)`
+    t =   137.08s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   137.09s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   137.10s Collecting debug information to assist test failure triage
+    t =   137.11s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   137.85s Waiting 5.0s for Any (First Match) to exist
+    t =   138.89s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   138.89s         Checking existence of `Any (First Match)`
+    t =   139.85s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   139.86s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   139.88s         Capturing element debug description
+    t =   140.87s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   140.87s         Checking existence of `Any (First Match)`
+    t =   141.73s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   141.74s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   141.76s         Capturing element debug description
+    t =   141.85s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   141.85s         Checking existence of `Any (First Match)`
+    t =   142.86s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   142.87s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   142.89s         Capturing element debug description
+    t =   142.89s     Checking existence of `Any (First Match)`
+    t =   144.00s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   144.01s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   144.03s Collecting debug information to assist test failure triage
+    t =   144.03s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   145.04s Waiting 5.0s for Any (First Match) to exist
+    t =   146.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   146.07s         Checking existence of `Any (First Match)`
+    t =   146.68s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   146.68s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   146.70s         Capturing element debug description
+    t =   147.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   147.07s         Checking existence of `Any (First Match)`
+    t =   147.80s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   147.87s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   147.89s         Capturing element debug description
+    t =   148.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   148.07s         Checking existence of `Any (First Match)`
+    t =   149.12s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   149.13s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   149.16s         Capturing element debug description
+    t =   150.04s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   150.05s         Checking existence of `Any (First Match)`
+    t =   150.36s         Capturing element debug description
+    t =   150.37s     Checking existence of `Any (First Match)`
+    t =   151.99s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   152.00s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   152.02s Collecting debug information to assist test failure triage
+    t =   152.03s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   153.14s Waiting 5.0s for Any (First Match) to exist
+    t =   154.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   154.17s         Checking existence of `Any (First Match)`
+    t =   155.01s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   155.01s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   155.03s         Capturing element debug description
+    t =   155.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   155.20s         Checking existence of `Any (First Match)`
+    t =   155.92s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   155.93s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   155.95s         Capturing element debug description
+    t =   156.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   156.16s         Checking existence of `Any (First Match)`
+    t =   156.84s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   156.85s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   156.87s         Capturing element debug description
+    t =   157.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   157.17s         Checking existence of `Any (First Match)`
+    t =   158.20s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   158.21s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   158.24s         Capturing element debug description
+    t =   158.24s     Checking existence of `Any (First Match)`
+    t =   159.00s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   159.01s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   159.03s Collecting debug information to assist test failure triage
+    t =   159.03s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   159.93s Waiting 5.0s for Any (First Match) to exist
+    t =   160.97s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   160.97s         Checking existence of `Any (First Match)`
+    t =   162.08s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   162.08s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   162.10s         Capturing element debug description
+    t =   162.94s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   162.94s         Checking existence of `Any (First Match)`
+    t =   163.61s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   163.62s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   163.64s         Capturing element debug description
+    t =   163.94s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   163.94s         Checking existence of `Any (First Match)`
+    t =   164.83s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   164.85s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   164.87s         Capturing element debug description
+    t =   164.94s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   164.95s         Checking existence of `Any (First Match)`
+    t =   165.19s         Capturing element debug description
+    t =   165.20s     Checking existence of `Any (First Match)`
+    t =   167.04s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   167.05s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   167.07s Collecting debug information to assist test failure triage
+    t =   167.07s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   167.98s Waiting 5.0s for Any (First Match) to exist
+    t =   169.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   169.00s         Checking existence of `Any (First Match)`
+    t =   170.18s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   170.19s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   170.21s         Capturing element debug description
+    t =   171.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   171.00s         Checking existence of `Any (First Match)`
+    t =   171.76s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   171.80s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   171.82s         Capturing element debug description
+    t =   172.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   172.00s         Checking existence of `Any (First Match)`
+    t =   172.96s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   172.97s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   172.99s         Capturing element debug description
+    t =   172.99s     Checking existence of `Any (First Match)`
+    t =   174.25s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   174.26s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   174.28s Collecting debug information to assist test failure triage
+    t =   174.29s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   175.31s Waiting 5.0s for Any (First Match) to exist
+    t =   176.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   176.34s         Checking existence of `Any (First Match)`
+    t =   177.14s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   177.14s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   177.16s         Capturing element debug description
+    t =   177.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   177.37s         Checking existence of `Any (First Match)`
+    t =   178.24s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   178.24s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   178.26s         Capturing element debug description
+    t =   178.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   178.34s         Checking existence of `Any (First Match)`
+    t =   179.43s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   179.43s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   179.45s         Capturing element debug description
+    t =   180.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   180.31s         Checking existence of `Any (First Match)`
+    t =   180.59s         Capturing element debug description
+    t =   180.59s     Checking existence of `Any (First Match)`
+    t =   182.58s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   182.59s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   182.77s Collecting debug information to assist test failure triage
+    t =   182.78s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   184.05s Waiting 5.0s for Any (First Match) to exist
+    t =   185.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   185.08s         Checking existence of `Any (First Match)`
+    t =   185.98s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   185.99s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   186.01s         Capturing element debug description
+    t =   186.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   186.10s         Checking existence of `Any (First Match)`
+    t =   187.12s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   187.12s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   187.14s         Capturing element debug description
+    t =   188.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   188.06s         Checking existence of `Any (First Match)`
+    t =   189.10s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   189.10s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   189.13s         Capturing element debug description
+    t =   189.13s     Checking existence of `Any (First Match)`
+    t =   190.03s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   190.04s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   190.06s Collecting debug information to assist test failure triage
+    t =   190.06s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   191.21s Waiting 5.0s for Any (First Match) to exist
+    t =   192.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   192.29s         Checking existence of `Any (First Match)`
+    t =   193.13s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   193.13s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   193.15s         Capturing element debug description
+    t =   193.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   193.25s         Checking existence of `Any (First Match)`
+    t =   194.08s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   194.09s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   194.11s         Capturing element debug description
+    t =   194.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   194.22s         Checking existence of `Any (First Match)`
+    t =   195.03s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   195.05s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   195.11s         Capturing element debug description
+    t =   195.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   195.22s         Checking existence of `Any (First Match)`
+    t =   196.12s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   196.13s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   196.15s         Capturing element debug description
+    t =   196.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   196.22s         Checking existence of `Any (First Match)`
+    t =   196.49s         Capturing element debug description
+    t =   196.50s     Checking existence of `Any (First Match)`
+    t =   197.53s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   197.54s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   197.57s Collecting debug information to assist test failure triage
+    t =   197.57s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   198.47s Waiting 5.0s for Any (First Match) to exist
+    t =   199.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   199.50s         Checking existence of `Any (First Match)`
+    t =   200.27s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   200.27s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   200.30s         Capturing element debug description
+    t =   200.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   200.47s         Checking existence of `Any (First Match)`
+    t =   201.16s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   201.17s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   201.19s         Capturing element debug description
+    t =   201.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   201.47s         Checking existence of `Any (First Match)`
+    t =   202.29s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   202.32s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   202.34s         Capturing element debug description
+    t =   202.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   202.47s         Checking existence of `Any (First Match)`
+    t =   203.64s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   203.65s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   203.66s         Capturing element debug description
+    t =   203.67s     Checking existence of `Any (First Match)`
+    t =   204.44s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   204.44s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   204.46s Collecting debug information to assist test failure triage
+    t =   204.47s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   205.28s Waiting 5.0s for Any (First Match) to exist
+    t =   206.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   206.30s         Checking existence of `Any (First Match)`
+    t =   206.84s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   206.85s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   206.87s         Capturing element debug description
+    t =   207.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   207.29s         Checking existence of `Any (First Match)`
+    t =   207.80s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   207.81s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   207.83s         Capturing element debug description
+    t =   208.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   208.31s         Checking existence of `Any (First Match)`
+    t =   209.16s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   209.17s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   209.19s         Capturing element debug description
+    t =   209.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   209.29s         Checking existence of `Any (First Match)`
+    t =   210.19s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   210.24s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   210.26s         Capturing element debug description
+    t =   210.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   210.29s         Checking existence of `Any (First Match)`
+    t =   210.56s         Capturing element debug description
+    t =   210.56s     Checking existence of `Any (First Match)`
+    t =   212.67s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   212.68s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   212.70s Collecting debug information to assist test failure triage
+    t =   212.70s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   213.64s Waiting 5.0s for Any (First Match) to exist
+    t =   214.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   214.72s         Checking existence of `Any (First Match)`
+    t =   215.31s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   215.33s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   215.35s         Capturing element debug description
+    t =   215.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   215.66s         Checking existence of `Any (First Match)`
+    t =   216.42s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   216.44s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   216.46s         Capturing element debug description
+    t =   216.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   216.65s         Checking existence of `Any (First Match)`
+    t =   217.57s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   217.58s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   217.60s         Capturing element debug description
+    t =   217.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   217.70s         Checking existence of `Any (First Match)`
+    t =   218.72s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   218.80s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   218.82s         Capturing element debug description
+    t =   218.83s     Checking existence of `Any (First Match)`
+    t =   219.44s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   219.46s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   219.49s Collecting debug information to assist test failure triage
+    t =   219.49s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   220.27s Waiting 5.0s for Any (First Match) to exist
+    t =   221.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   221.30s         Checking existence of `Any (First Match)`
+    t =   221.99s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   221.99s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   222.01s         Capturing element debug description
+    t =   222.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   222.30s         Checking existence of `Any (First Match)`
+    t =   223.32s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   223.33s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   223.35s         Capturing element debug description
+    t =   224.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   224.29s         Checking existence of `Any (First Match)`
+    t =   224.95s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   224.97s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   224.99s         Capturing element debug description
+    t =   225.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   225.28s         Checking existence of `Any (First Match)`
+    t =   225.53s         Capturing element debug description
+    t =   225.53s     Checking existence of `Any (First Match)`
+    t =   226.53s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   226.54s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   226.56s Collecting debug information to assist test failure triage
+    t =   226.56s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   227.41s Waiting 5.0s for Any (First Match) to exist
+    t =   228.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   228.44s         Checking existence of `Any (First Match)`
+    t =   229.27s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   229.32s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   229.34s         Capturing element debug description
+    t =   229.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   229.44s         Checking existence of `Any (First Match)`
+    t =   230.22s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   230.23s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   230.25s         Capturing element debug description
+    t =   230.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   230.44s         Checking existence of `Any (First Match)`
+    t =   231.23s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   231.24s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   231.26s         Capturing element debug description
+    t =   231.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   231.44s         Checking existence of `Any (First Match)`
+    t =   232.17s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   232.22s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   232.24s         Capturing element debug description
+    t =   232.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   232.42s         Checking existence of `Any (First Match)`
+    t =   232.73s         Capturing element debug description
+    t =   232.74s     Checking existence of `Any (First Match)`
+    t =   234.38s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   234.38s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   234.40s Collecting debug information to assist test failure triage
+    t =   234.40s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   235.20s Waiting 5.0s for Any (First Match) to exist
+    t =   236.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   236.20s         Checking existence of `Any (First Match)`
+    t =   237.25s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   237.26s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   237.29s         Capturing element debug description
+    t =   238.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   238.23s         Checking existence of `Any (First Match)`
+    t =   239.03s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   239.04s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   239.06s         Capturing element debug description
+    t =   239.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   239.20s         Checking existence of `Any (First Match)`
+    t =   239.97s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   239.98s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   240.00s         Capturing element debug description
+    t =   240.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   240.20s         Checking existence of `Any (First Match)`
+    t =   240.45s         Capturing element debug description
+    t =   240.46s     Checking existence of `Any (First Match)`
+    t =   242.06s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   242.06s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   242.08s Collecting debug information to assist test failure triage
+    t =   242.08s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   242.98s Waiting 5.0s for Any (First Match) to exist
+    t =   244.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   244.01s         Checking existence of `Any (First Match)`
+    t =   244.80s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   244.80s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   244.82s         Capturing element debug description
+    t =   245.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   245.00s         Checking existence of `Any (First Match)`
+    t =   245.70s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   245.71s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   245.73s         Capturing element debug description
+    t =   246.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   246.00s         Checking existence of `Any (First Match)`
+    t =   246.72s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   246.72s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   246.74s         Capturing element debug description
+    t =   247.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   247.00s         Checking existence of `Any (First Match)`
+    t =   247.81s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   247.82s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   247.84s         Capturing element debug description
+    t =   247.99s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   247.99s         Checking existence of `Any (First Match)`
+    t =   248.25s         Capturing element debug description
+    t =   248.25s     Checking existence of `Any (First Match)`
+    t =   249.44s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   249.45s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   249.47s Collecting debug information to assist test failure triage
+    t =   249.47s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   250.24s Waiting 5.0s for Any (First Match) to exist
+    t =   251.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   251.27s         Checking existence of `Any (First Match)`
+    t =   252.08s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   252.09s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   252.11s         Capturing element debug description
+    t =   252.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   252.32s         Checking existence of `Any (First Match)`
+    t =   253.02s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   253.03s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   253.05s         Capturing element debug description
+    t =   253.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   253.25s         Checking existence of `Any (First Match)`
+    t =   254.03s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   254.04s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   254.06s         Capturing element debug description
+    t =   254.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   254.25s         Checking existence of `Any (First Match)`
+    t =   254.99s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   254.99s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   255.02s         Capturing element debug description
+    t =   255.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   255.25s         Checking existence of `Any (First Match)`
+    t =   255.50s         Capturing element debug description
+    t =   255.51s     Checking existence of `Any (First Match)`
+    t =   256.63s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   256.64s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   256.66s Collecting debug information to assist test failure triage
+    t =   256.66s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   257.55s Waiting 5.0s for Any (First Match) to exist
+    t =   258.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   258.57s         Checking existence of `Any (First Match)`
+    t =   259.47s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   259.47s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   259.49s         Capturing element debug description
+    t =   259.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   259.57s         Checking existence of `Any (First Match)`
+    t =   260.55s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   260.56s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   260.58s         Capturing element debug description
+    t =   261.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   261.57s         Checking existence of `Any (First Match)`
+    t =   262.10s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   262.11s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   262.15s         Capturing element debug description
+    t =   262.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   262.56s         Checking existence of `Any (First Match)`
+    t =   262.84s         Capturing element debug description
+    t =   262.85s     Checking existence of `Any (First Match)`
+    t =   264.65s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   264.65s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   264.67s Collecting debug information to assist test failure triage
+    t =   264.68s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   265.47s Waiting 5.0s for Any (First Match) to exist
+    t =   266.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   266.50s         Checking existence of `Any (First Match)`
+    t =   267.39s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   267.40s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   267.42s         Capturing element debug description
+    t =   267.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   267.52s         Checking existence of `Any (First Match)`
+    t =   268.55s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   268.56s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   268.59s         Capturing element debug description
+    t =   269.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   269.54s         Checking existence of `Any (First Match)`
+    t =   270.72s         Capturing element debug description
+    t =   270.73s     Checking existence of `Any (First Match)`
+    t =   271.76s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   271.76s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   271.78s Collecting debug information to assist test failure triage
+    t =   271.79s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   272.76s Waiting 5.0s for Any (First Match) to exist
+    t =   273.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   273.77s         Checking existence of `Any (First Match)`
+    t =   274.93s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   274.93s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   274.95s         Capturing element debug description
+    t =   275.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   275.77s         Checking existence of `Any (First Match)`
+    t =   276.70s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   276.71s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   276.73s         Capturing element debug description
+    t =   276.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   276.77s         Checking existence of `Any (First Match)`
+    t =   277.52s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   277.53s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   277.56s         Capturing element debug description
+    t =   277.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   277.77s         Checking existence of `Any (First Match)`
+    t =   278.07s         Capturing element debug description
+    t =   278.08s     Checking existence of `Any (First Match)`
+    t =   279.55s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   279.56s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   279.58s Collecting debug information to assist test failure triage
+    t =   279.59s     Requesting snapshot of accessibility hierarchy for app with pid 1809
+    t =   280.34s Waiting 5.0s for Any (First Match) to exist
+    t =   281.37s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   281.37s         Checking existence of `Any (First Match)`
+    t =   282.12s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   282.13s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   282.15s         Capturing element debug description
+    t =   282.35s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   282.35s         Checking existence of `Any (First Match)`
+    t =   282.80s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   282.81s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   287.63s Added attachment named '03 Mitteilung'
+    t =   287.66s Tap Application 'com.apple.springboard'[0.50, 0.10]
+    t =   287.66s     Wait for com.apple.springboard to idle
+    t =   287.67s     Find the Application 'com.apple.springboard'
+    t =   287.95s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   287.95s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   288.04s     Check for interrupting elements affecting " " Application
+    t =   288.40s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   288.41s Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   288.49s     Synthesize event
+    t =   288.50s         Find the Application 'com.apple.springboard'
+    t =   288.81s             Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   288.82s             Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   288.83s         Find the Application 'com.apple.springboard'
+    t =   289.21s             Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   289.22s             Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   289.26s         Find the Application 'com.apple.springboard'
+    t =   289.64s             Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   289.64s             Ignoring failure to get hierarchy for remote element in process 7124 (Error getting main window kAXErrorServerNotFound)
+    t =   290.53s     Wait for com.apple.springboard to idle
+    t =   290.55s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =   292.12s Waiting 5.0s for Any (First Match) to exist
+    t =   293.14s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   293.19s         Checking existence of `Any (First Match)`
+    t =   297.40s         Capturing element debug description
+    t =   297.41s     Checking existence of `Any (First Match)`
+    t =   306.66s Added attachment named '04 Mitteilung angetippt'
+    t =   306.68s Tear Down
+Test Case '-[GeckoPruefung.Alltag test1Erinnerungen]' passed (311.987 seconds).
+Test Suite 'Alltag' passed at 2027-01-02 10:34:42.714.
+	 Executed 1 test, with 0 failures (0 unexpected) in 311.987 (312.129) seconds
+Test Suite 'GeckoPruefung.xctest' passed at 2027-01-02 10:34:42.717.
+	 Executed 1 test, with 0 failures (0 unexpected) in 311.987 (312.137) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 10:34:42.721.
+	 Executed 1 test, with 0 failures (0 unexpected) in 311.987 (312.144) seconds
+2027-01-02 10:34:45.006 xcodebuild[14218:298729] [MT] IDETestOperationsObserverDebug: 343.774 elapsed -- Testing started completed.
+2027-01-02 10:34:45.006 xcodebuild[14218:298729] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 10:34:45.006 xcodebuild[14218:298729] [MT] IDETestOperationsObserverDebug: 343.774 sec, +343.774 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/Alltag-2.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
