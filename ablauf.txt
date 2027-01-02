@@ -1,36 +1,34 @@
-06:27:51 xcodebuild -version
-06:27:51 sw_vers
-06:27:51 uname -m
-06:27:51 /usr/local/opt/python@3.14/bin/python3.14 /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/bauen.py
-06:27:51 sudo systemsetup -settimezone Asia/Tokyo
-06:27:51 xcrun simctl list devices available --json
+06:53:09 xcodebuild -version
+06:53:14 sw_vers
+06:53:14 uname -m
+06:53:14 /usr/local/opt/python@3.14/bin/python3.14 /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/bauen.py
+06:53:14 sudo systemsetup -settimezone Asia/Tokyo
+06:53:14 xcrun simctl list devices available --json
 Simulator: [26, 5] iPhone 17 Pro Max
-15:28:01 xcodebuild build-for-testing -project Gecko.xcodeproj -scheme Gecko
-2027-01-02 15:37:44.683 appintentsmetadataprocessor[9307:35947] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2027-01-02 15:37:49.193 appintentsmetadataprocessor[9383:36216] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+15:53:21 xcodebuild build-for-testing -project Gecko.xcodeproj -scheme Gecko
+2027-01-02 16:01:50.921 appintentsmetadataprocessor[49652:129364] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2027-01-02 16:01:55.087 appintentsmetadataprocessor[49987:130166] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 ** TEST BUILD SUCCEEDED **
-15:38:08 xcrun simctl bootstatus 0AA1F280-BBF7-4AF3-B47D-5C7929129639 -b
-15:38:31 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 com.apple.DocumentsApp groups
-15:38:33 sips -s format jpeg /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/Assets.xcassets/Krone.appiconset/symbol.png --out
-15:38:34 xcrun simctl addmedia 0AA1F280-BBF7-4AF3-B47D-5C7929129639 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgrz1ckhp/gecko.jpg
-15:39:48 xcrun simctl ui 0AA1F280-BBF7-4AF3-B47D-5C7929129639 appearance light
-15:39:49 xcrun simctl status_bar 0AA1F280-BBF7-4AF3-B47D-5C7929129639 override --time
-15:39:50 xcrun simctl uninstall 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
-15:39:52 xcrun simctl install 0AA1F280-BBF7-4AF3-B47D-5C7929129639 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgrz1ckhp/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
-15:40:14 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch data
-15:40:16 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
-Test Case '-[GeckoPruefung.Lupe test1Gewicht]' passed (429.099 seconds).
-/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:195: error: -[GeckoPruefung.Lupe test2Foto] : Failed to synthesize event: Timed out while synthesizing event.
-Test Case '-[GeckoPruefung.Lupe test2Foto]' failed (704.767 seconds).
-/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:332: error: -[GeckoPruefung.Lupe test3Safari] : failed: caught error: "Nicht gefunden: Etwas eintragen"
-Test Case '-[GeckoPruefung.Lupe test3Safari]' failed (344.648 seconds).
-Executed 3 tests, with 2 failures (1 unexpected) in 1478.513 (1478.526) seconds
-Executed 3 tests, with 2 failures (1 unexpected) in 1478.513 (1478.538) seconds
-Executed 3 tests, with 2 failures (1 unexpected) in 1478.513 (1478.548) seconds
-** TEST EXECUTE FAILED **
-16:06:31 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgrz1ckhp/Lupe.xcresult
-16:07:59 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch data
-Nur Lupe. Nicht geklappt: lupe
+16:01:57 xcrun simctl bootstatus 0AA1F280-BBF7-4AF3-B47D-5C7929129639 -b
+16:02:10 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 com.apple.DocumentsApp groups
+16:02:11 sips -s format jpeg /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/Assets.xcassets/Krone.appiconset/symbol.png --out
+16:02:11 xcrun simctl addmedia 0AA1F280-BBF7-4AF3-B47D-5C7929129639 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpyrgp4742/gecko.jpg
+16:02:12 xcrun simctl ui 0AA1F280-BBF7-4AF3-B47D-5C7929129639 appearance light
+16:02:13 xcrun simctl status_bar 0AA1F280-BBF7-4AF3-B47D-5C7929129639 override --time
+16:02:14 xcrun simctl uninstall 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+16:02:19 xcrun simctl install 0AA1F280-BBF7-4AF3-B47D-5C7929129639 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpyrgp4742/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+16:03:03 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch data
+16:03:12 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
+Test Case '-[GeckoPruefung.ErsterStart test1Geckoart]' passed (246.912 seconds).
+Test Case '-[GeckoPruefung.ErsterStart test2Eintragen]' passed (411.218 seconds).
+Test Case '-[GeckoPruefung.ErsterStart test3Sicherung]' passed (165.866 seconds).
+Executed 3 tests, with 0 failures (0 unexpected) in 823.995 (824.004) seconds
+Executed 3 tests, with 0 failures (0 unexpected) in 823.995 (824.007) seconds
+Executed 3 tests, with 0 failures (0 unexpected) in 823.995 (824.010) seconds
+** TEST EXECUTE SUCCEEDED **
+16:18:32 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpyrgp4742/ErsterStart.xcresult
+16:18:50 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 com.apple.DocumentsApp groups
+Nur ErsterStart. Alles hat geklappt.
 
 66 Dateien, 4.2 MB in /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/www
 Xcode 26.6
