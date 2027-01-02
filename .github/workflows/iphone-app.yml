@@ -15,14 +15,14 @@ on:
           - Probe
           - Zu Apple hochladen
       mac:
-        description: Auf welchem Mac? Intel ist langsamer, dafür manchmal eher frei
+        description: Auf welchem Mac? Intel ist langsamer, aber meistens sofort frei
         type: choice
         required: true
-        default: Apple
+        default: Intel
         options:
-          - Apple
           - Intel
-  # Eine Änderung am Zweig „app-store“ startet die Probe. Steht „Intel-Mac“ in der Beschreibung, dann auf einem solchen
+          - Apple
+  # Eine Änderung am Zweig „app-store“ startet die Probe. Steht „Apple-Mac“ in der Beschreibung, dann auf einem mit Apple-Chip
   push:
     branches: [app-store]
 
@@ -33,7 +33,7 @@ jobs:
   probe:
     name: Probe
     if: inputs.was != 'Zu Apple hochladen'
-    runs-on: ${{ (inputs.mac == 'Intel' || contains(github.event.head_commit.message, 'Intel-Mac')) && 'macos-26-intel' || 'macos-26' }}
+    runs-on: ${{ (inputs.mac == 'Apple' || contains(github.event.head_commit.message, 'Apple-Mac')) && 'macos-26' || 'macos-26-intel' }}
     timeout-minutes: 90
     permissions:
       contents: write
@@ -52,7 +52,7 @@ jobs:
   hochladen:
     name: Zu Apple hochladen
     if: inputs.was == 'Zu Apple hochladen'
-    runs-on: ${{ inputs.mac == 'Intel' && 'macos-26-intel' || 'macos-26' }}
+    runs-on: ${{ inputs.mac == 'Apple' && 'macos-26' || 'macos-26-intel' }}
     timeout-minutes: 60
     concurrency: apple
     permissions:

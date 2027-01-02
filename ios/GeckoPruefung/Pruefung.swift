@@ -1,125 +1,217 @@
 import XCTest
 
-/// Einmal durch die App wie ein Mensch: im iPhone-Simulator, mit dem echten Speicher und den echten Fenstern von iOS.
-/// Zu jedem Schritt gibt es ein Bild. Der Reihe nach, denn jeder Schritt baut auf dem davor auf.
-@MainActor
-final class Pruefung: XCTestCase {
-    private let app = XCUIApplication()
-    private let iOS = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-    private var nummer = 0
-
-    func testDurchDieApp() {
-        continueAfterFailure = true
-
-        // Erster Start: Geckoart wählen
-        app.launch()
-        XCTAssertTrue(da("Welche Geckoart"), "Die App öffnet und fragt nach der Geckoart")
+/// Bedient die App wie ein Mensch: im iPhone-Simulator, mit dem echten Speicher und den echten Fenstern von iOS.
+/// Zu jedem Schritt gibt es ein Bild. Die Prüfungen laufen der Reihe nach und beginnen mit einer frisch geladenen App.
+final class Pruefung: Mensch {
+    func test1ErsterStart() {
+        oeffnen()
+        erwarte("Welche Geckoart hast du", frist: 400)
         bild("Geckoart wählen")
         tipp("Kronengecko")
         bild("Kronengecko gewählt")
         tipp("Fertig")
-        XCTAssertTrue(da("Was gab es", frist: 15), "Nach der Wahl geht es mit Füttern los")
-        sleep(5) // so lange läuft der Gecko durchs Startbild
+        erwarte("Was gab es")
+        sleep(8) // so lange läuft der Gecko durchs Startbild
         bild("Füttern")
+    }
 
-        // Eintragen, App beenden, wieder öffnen: Der Eintrag ist noch da
-        neu("Gewicht")
+    /// Eintragen, App beenden, wieder öffnen: Der Eintrag ist noch da
+    func test2Eintragen() {
+        oeffnen("seite:futter")
+        tipp("Etwas eintragen")
+        bild("Etwas eintragen")
+        tipp("Gewicht")
         let feld = app.webViews.textFields.firstMatch
-        XCTAssertTrue(feld.waitForExistence(timeout: 5), "Feld für das Gewicht")
+        guard feld.waitForExistence(timeout: 90) else { return fehlt("Feld für das Gewicht") }
+        ruhig(feld)
         feld.tap()
         feld.typeText("41")
         bild("Gewicht")
         tipp("Eintragen", genau: true)
-        XCTAssertTrue(da("41 g"), "Gewicht eingetragen")
-        sleep(1)
-        app.terminate()
-        app.launchArguments = ["-ziel", "seite:futter"] // überspringt das Startbild
-        app.launch()
-        XCTAssertTrue(da("41 g", frist: 15), "Der Eintrag ist nach dem Neustart noch da")
+        erwarte("41 g")
+        sleep(2)
+        oeffnen("seite:futter")
+        erwarte("41 g")
         bild("Nach dem Neustart")
+        app.swipeLeft()
+        sleep(3)
+        bild("Nach dem Wischen")
+    }
 
-        // Einstellungen: Erinnerungen, App-Symbol, Sicherung, Datenschutz
-        app.terminate()
-        app.launchArguments = ["-ziel", "seite:einstellungen"]
-        app.launch()
-        XCTAssertTrue(da("Auf dem iPhone"), "Einstellungen mit dem Teil fürs iPhone")
+    func test3Erinnerungen() {
+        oeffnen("seite:einstellungen")
+        erwarte("Auf dem iPhone")
         app.swipeUp()
-        bild("Einstellungen")
-        app.webViews.switches.matching(enthaelt("Erinnerungen")).firstMatch.tap()
-        let erlauben = iOS.buttons.matching(NSPredicate(format: "label IN %@", ["Erlauben", "Allow"])).firstMatch
-        XCTAssertTrue(erlauben.waitForExistence(timeout: 8), "iOS fragt, ob die App Mitteilungen zeigen darf")
-        bild("Mitteilungen erlauben")
-        erlauben.tap()
-        XCTAssertTrue(da("Uhrzeit"), "Danach steht die Uhrzeit da")
+        tipp("Erinnerungen")
+        vonIOS("Erlauben", "Allow", bild: "Mitteilungen erlauben")
+        erwarte("Uhrzeit")
         bild("Erinnerungen an")
+    }
 
+    func test4Symbol() {
+        oeffnen("seite:einstellungen")
         tipp("App-Symbol")
         bild("App-Symbol")
         tipp("Kronengecko")
-        let gut = iOS.buttons["OK"]
-        if gut.waitForExistence(timeout: 8) { bild("Symbol gewechselt"); gut.tap() }
-        XCTAssertTrue(da("Auf dem iPhone"), "Zurück in den Einstellungen")
+        vonIOS("OK", bild: "Symbol gewechselt")
+        erwarte("Auf dem iPhone")
+    }
 
-        app.swipeDown()
+    func test5Foto() {
+        oeffnen("blatt:moment")
+        tipp("Foto wählen")
+        vonIOS("Fotomediathek", "Photo Library", bild: "Foto wählen")
+        let fotos = app.images.matching(NSPredicate(format: "identifier CONTAINS 'PXGGridLayout' OR label BEGINSWITH 'Foto,' OR label BEGINSWITH 'Photo,'"))
+        guard fotos.firstMatch.waitForExistence(timeout: 90) else { return fehlt("Fotos in der Mediathek") }
+        sleep(3)
+        bild("Mediathek")
+        fotos.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        erwarte("Anderes Foto")
+        sleep(3)
+        bild("Foto gewählt")
+        tipp("Eintragen", genau: true)
+        sleep(5)
+        oeffnen("seite:fotos")
+        sleep(5)
+        bild("Fotos")
+    }
+
+    func test6Sicherung() {
+        oeffnen("seite:einstellungen")
         tipp("Daten sichern")
         tipp("Sicherung speichern")
-        let teilen = app.otherElements["ActivityListView"]
-        XCTAssertTrue(teilen.waitForExistence(timeout: 15), "Das Teilen-Menü von iOS öffnet sich")
-        bild("Sicherung teilen")
+        vonIOS("In Dateien sichern", "Save to Files", bild: "Sicherung teilen")
+        vonIOS("Sichern", "Save", bild: "In Dateien sichern")
+        erwarte("gesichert heute")
+        bild("Gesichert")
+    }
 
-        app.terminate()
-        app.launchArguments = ["-ziel", "seite:datenschutz"]
-        app.launch()
-        XCTAssertTrue(da("Kurz gesagt"), "Datenschutz in der App")
+    func test7Datenschutz() {
+        oeffnen("seite:datenschutz")
+        erwarte("Kurz gesagt")
         bild("Datenschutz")
+    }
 
-        // Kurzbefehl: langer Druck auf das Symbol
-        app.terminate()
-        app.launchArguments = []
+    /// Langer Druck auf das Symbol
+    func test8Kurzbefehl() {
+        oeffnen()
         XCUIDevice.shared.press(.home)
+        sleep(3)
         let symbol = iOS.icons["Gecko"]
-        if symbol.waitForExistence(timeout: 5) {
-            symbol.press(forDuration: 1.3)
-            bild("Kurzbefehle")
-            let klima = iOS.buttons.matching(enthaelt("Klima messen")).firstMatch
-            XCTAssertTrue(klima.waitForExistence(timeout: 5), "Kurzbefehle am Symbol")
-            klima.tap()
-            XCTAssertTrue(da("Bodengrund", frist: 15), "Der Kurzbefehl öffnet das Blatt fürs Klima")
-            bild("Klima über Kurzbefehl")
-        } else {
-            XCTFail("Symbol auf dem Home-Bildschirm nicht gefunden")
+        guard symbol.waitForExistence(timeout: 60) else { return fehlt("Symbol auf dem Home-Bildschirm") }
+        for _ in 0..<4 where !symbol.isHittable { iOS.swipeLeft(); sleep(2) }
+        bild("Home-Bildschirm")
+        symbol.press(forDuration: 1.5)
+        vonIOS("Klima messen", bild: "Kurzbefehle")
+        erwarte("Bodengrund")
+        bild("Klima über Kurzbefehl")
+    }
+}
+
+/// Der Weg von der Web-App hierher: Die Sicherung liegt schon in „Dateien“, dorthin legt sie probe.py.
+final class Umzug: Mensch {
+    func testSicherungEinlesen() {
+        oeffnen()
+        erwarte("Welche Geckoart hast du", frist: 400)
+        tipp("Ich habe schon eine Sicherung")
+        tipp("Sicherung einlesen")
+        sleep(5)
+        let datei = app.descendants(matching: .any).matching(enthaelt("Umzug")).firstMatch
+        // „Dateien“ beginnt mal hier, mal dort
+        for weg in [["Durchsuchen", "Browse"], ["Auf meinem iPhone", "On My iPhone"]] where !datei.waitForExistence(timeout: 15) {
+            bild("Dateien")
+            let k = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", NSArray(array: weg))).firstMatch
+            if k.exists { k.tap(); sleep(3) }
+        }
+        guard datei.waitForExistence(timeout: 30) else { return fehlt("Sicherung in Dateien") }
+        bild("Sicherung in Dateien")
+        datei.tap()
+        sleep(4)
+        let oeffne = app.buttons.matching(NSPredicate(format: "label IN %@", NSArray(array: ["Öffnen", "Open"]))).firstMatch
+        if oeffne.exists { oeffne.tap() }
+        sleep(8)
+        bild("Eingelesen")
+        oeffnen("seite:tokeh")
+        erwarte("Gigi")
+        bild("Steckbrief nach dem Umzug")
+        oeffnen("seite:fotos")
+        sleep(5)
+        bild("Fotos nach dem Umzug")
+    }
+}
+
+// MARK: - Werkzeug
+
+@MainActor
+class Mensch: XCTestCase {
+    let app = XCUIApplication()
+    let iOS = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    private static var nummer = 0
+
+    /// Öffnet die App neu. Mit einem Ziel beginnt sie dort und ohne Startbild.
+    func oeffnen(_ ziel: String? = nil) {
+        continueAfterFailure = false
+        app.launchArguments = ziel.map { ["-ziel", $0] } ?? []
+        app.launch()
+    }
+
+    func enthaelt(_ text: String) -> NSPredicate { NSPredicate(format: "label CONTAINS[c] %@", text) }
+
+    /// Wartet, bis die Seite diesen Text zeigt. Auf einem Mac ohne Grafikkarte dauert das.
+    func erwarte(_ text: String, frist: TimeInterval = 120) {
+        if !app.webViews.descendants(matching: .any).matching(enthaelt(text)).firstMatch.waitForExistence(timeout: frist) { fehlt(text) }
+    }
+
+    /// Tippt auf einen Knopf oder Schalter der Seite, sonst auf den Text
+    func tipp(_ text: String, genau: Bool = false) {
+        let arten = [XCUIElement.ElementType.button, .switch, .toggle, .checkBox, .link, .staticText].map { NSNumber(value: $0.rawValue) }
+        let ding = app.webViews.descendants(matching: .any)
+            .matching(NSPredicate(format: genau ? "label == %@ AND elementType IN %@" : "label CONTAINS[c] %@ AND elementType IN %@", text, NSArray(array: arten))).firstMatch
+        guard ding.waitForExistence(timeout: 120) else { return fehlt(text) }
+        ruhig(ding)
+        ding.tap()
+        sleep(2)
+    }
+
+    /// Ein Fenster von iOS: erst ein Bild, dann der Knopf. Mal gehört er zur App, mal zum Home-Bildschirm.
+    func vonIOS(_ namen: String..., bild name: String) {
+        let passt = NSPredicate(format: "label IN %@", NSArray(array: namen)), ende = Date() + 90
+        while Date() < ende {
+            for wo in [app, iOS] {
+                let knopf = wo.descendants(matching: .any).matching(passt).firstMatch
+                guard knopf.exists else { continue }
+                sleep(2)
+                bild(name)
+                return knopf.tap()
+            }
+            usleep(500_000)
+        }
+        fehlt(namen[0])
+    }
+
+    /// Blätter schieben sich erst ins Bild: weiter, sobald das Ding stillsteht
+    func ruhig(_ ding: XCUIElement) {
+        var alt = CGRect.null
+        for _ in 0..<30 {
+            sleep(1)
+            let neu = ding.frame
+            if neu == alt { return }
+            alt = neu
         }
     }
 
-    // MARK: Werkzeug
+    func bild(_ name: String) { ablegen(XCTAttachment(screenshot: XCUIScreen.main.screenshot()), name) }
 
-    private func enthaelt(_ text: String) -> NSPredicate { NSPredicate(format: "label CONTAINS[c] %@", text) }
-
-    private func da(_ text: String, frist: TimeInterval = 20) -> Bool {
-        app.webViews.descendants(matching: .any).matching(enthaelt(text)).firstMatch.waitForExistence(timeout: frist)
+    /// Bricht diese Prüfung ab. Im Ergebnis liegen dann ein Bild und alles, was in dem Moment da war.
+    func fehlt(_ text: String) {
+        bild("fehlt " + text)
+        ablegen(XCTAttachment(string: app.debugDescription), "fehlt " + text)
+        XCTFail("Nicht gefunden: \(text)")
     }
 
-    private func tipp(_ text: String, genau: Bool = false) {
-        let passt = genau ? NSPredicate(format: "label == %@", text) : enthaelt(text)
-        let knopf = app.webViews.buttons.matching(passt).firstMatch
-        guard knopf.waitForExistence(timeout: 20) else {
-            bild("fehlt " + text)
-            return XCTFail("Knopf fehlt: \(text)")
-        }
-        knopf.tap()
-        sleep(1)
-    }
-
-    private func neu(_ was: String) {
-        tipp("Etwas eintragen")
-        bild("Etwas eintragen")
-        tipp(was)
-    }
-
-    private func bild(_ name: String) {
-        nummer += 1
-        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        a.name = String(format: "%02d %@", nummer, name)
+    private func ablegen(_ a: XCTAttachment, _ name: String) {
+        Self.nummer += 1
+        a.name = String(format: "%02d %@", Self.nummer, name)
         a.lifetime = .keepAlways
         add(a)
     }

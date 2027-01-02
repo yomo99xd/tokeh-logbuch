@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Schreibt sechs erfundene Logbücher, je Geckoart eins, für Bilder von der App und zum Ausprobieren.
 
-    python3 ios/werkzeug/beispiel.py <Ordner>      legt dort Logbuch/logbuch.json an, so wie Speicher.swift es liest
+    python3 ios/werkzeug/beispiel.py <Ordner>      legt dort Logbuch/logbuch.json an, so wie Speicher.swift es liest,
+                                                   und Umzug.json, eine Sicherung, wie die Web-App sie schreibt
 
 Die Tage zählen rückwärts ab jetzt. Alle Tiere und Werte sind ausgedacht und keine Empfehlung.
 """
-import json, random, sys, time
+import base64, json, random, sys, time
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -91,7 +92,20 @@ def schreiben(ordner, art='tokeh', jetzt=None):
     (ziel / 'logbuch.json').write_text(json.dumps({'app': 'gecko-logbuch', 'v': 1, 'art': art, 'blaetter': blaetter}, ensure_ascii=False), 'utf-8')
 
 
+def sicherung(ordner, art='tokeh', jetzt=None):
+    """Ein Logbuch als Sicherung, mit einem Foto"""
+    jetzt, vor = jetzt or datetime.now(), '' if art == 'tokeh' else art + '/'
+    b = logbuch(art, jetzt)
+    bild = Path(__file__).resolve().parent.parent.parent / 'arten' / art / 'karte.webp'
+    log = {id_: e for p, m in b.items() if '/20' in p for id_, e in m['e'].items()}
+    log['umzugfoto'] = {'k': 'moment', 't': (jetzt - timedelta(days=2)).strftime('%Y-%m-%dT%H:%M'), 'n': 'Eingezogen', 'note': None, 'img': 'umzugsbild1', 'iw': 480, 'ih': 340, 'u': 1}
+    Path(ordner, 'Umzug.json').write_text(json.dumps({
+        'app': 'tokeh-logbuch', 'v': 1, 'config': {**b[vor + 'config/app'], 'art': art}, 'log': log, 'tafel': b['log/tafel' if 'log/tafel' in b else vor + 'log/tafel']['e'],
+        'fotos': {'umzugsbild1': 'data:image/webp;base64,' + base64.b64encode(bild.read_bytes()).decode()}}, ensure_ascii=False), 'utf-8')
+
+
 if __name__ == '__main__':
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     schreiben(sys.argv[1])
+    sicherung(sys.argv[1])

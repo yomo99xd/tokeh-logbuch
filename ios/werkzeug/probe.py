@@ -4,10 +4,10 @@
     python3 ios/werkzeug/probe.py <Ordner für das Ergebnis>
 
 1. Baut die App für echte iPhones, nur ohne Unterschrift.
-2. Bedient sie im iPhone-Simulator wie ein Mensch (GeckoPruefung/Pruefung.swift), mit einem Bild zu jedem Schritt.
-3. Öffnet sie mit erfundenen Beispieldaten und macht Bilder für die Seite im App Store, in der Größe, die Apple verlangt.
+2. Öffnet sie im iPhone-Simulator mit erfundenen Beispieldaten und macht Bilder in der Größe, die der App Store verlangt.
+3. Bedient sie wie ein Mensch (GeckoPruefung/Pruefung.swift), mit einem Bild zu jedem Schritt.
 """
-import json, plistlib, re, subprocess, sys, tempfile, time
+import json, plistlib, re, shutil, struct, subprocess, sys, tempfile, time
 from pathlib import Path
 
 IOS = Path(__file__).resolve().parent.parent
@@ -21,8 +21,9 @@ LADEN = [('1-fuettern', 'tokeh', 'seite:futter'), ('2-arten', 'tokeh', 'blatt:ar
 fehler = []
 
 
-def lauf(*b, frist=600, **rest):
-    print('$', *b[:6], flush=True)
+def lauf(*b, frist=600, leise=False, **rest):
+    if not leise:
+        print(time.strftime('%H:%M:%S'), *b[:6], flush=True)
     return subprocess.run([str(x) for x in b], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace', timeout=frist, **rest)
 
 
@@ -30,31 +31,35 @@ def simctl(*b, **rest):
     return lauf('xcrun', 'simctl', *b, **rest)
 
 
-def xcode(name, ziel, *b, frist=2400):
+def xcode(name, ziel, was, *b, frist=2400):
     """Das Protokoll kommt ganz ins Ergebnis, auf dem Bildschirm stehen nur Fehler und Warnungen aus unserem Code"""
-    r = lauf('xcodebuild', *b, cwd=IOS, frist=frist)
+    r = lauf('xcodebuild', was, '-project', 'Gecko.xcodeproj', '-scheme', 'Gecko', *b, cwd=IOS, frist=frist)
     (ziel / f'{name}.txt').write_text(r.stdout, 'utf-8')
-    print('\n'.join(dict.fromkeys(z.strip() for z in r.stdout.splitlines() if re.search(r'(error|warning):|\*\* .* \*\*|Test Case .*(passed|failed)|Executed \d', z)))[-6000:], flush=True)
+    print('\n'.join(dict.fromkeys(z.strip() for z in r.stdout.splitlines()
+                                  if re.search(r'(error|warning):|\*\* .* \*\*|Test Case .*(passed|failed)|Executed \d', z) and 'not stripping' not in z))[-6000:], flush=True)
     if r.returncode:
         fehler.append(name)
     return not r.returncode
 
 
 def simulator():
-    """Das größte iPhone mit dem neuesten iOS: Seine Bilder haben 1320 x 2868 Punkte"""
+    """Das größte iPhone mit dem neuesten iOS: Seine Bilder haben 1320 x 2868 Punkte. Es startet im Hintergrund, auf Deutsch."""
     alle = json.loads(simctl('list', 'devices', 'available', '--json').stdout)['devices']
     wahl = [([int(z) for z in re.findall(r'\d+', os_)], g['name'], g['udid']) for os_, l in alle.items() if '.iOS-' in os_ for g in l if re.fullmatch(r'iPhone \d+ Pro Max', g['name'])]
     if not wahl:
         sys.exit('Kein passender Simulator da: ' + ', '.join(alle))
     _, name, nr = max(wahl)
     print('Simulator:', *max(wahl)[:2], flush=True)
+    sprache = Path.home() / f'Library/Developer/CoreSimulator/Devices/{nr}/data/Library/Preferences/.GlobalPreferences.plist'
+    sprache.parent.mkdir(parents=True, exist_ok=True)
+    sprache.write_bytes(plistlib.dumps((plistlib.loads(sprache.read_bytes()) if sprache.exists() else {}) | {'AppleLanguages': ['de-DE'], 'AppleLocale': 'de_DE'}))
+    subprocess.Popen(['xcrun', 'simctl', 'bootstatus', nr, '-b'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return nr
 
 
 def ohne_unterschrift(ziel, bau):
     """So baut sie auch der Lauf zu Apple. Danach steht in inhalt.txt, was wirklich in der App liegt."""
-    if not xcode('bau-iphone', ziel, 'build', '-project', 'Gecko.xcodeproj', '-scheme', 'Gecko', '-configuration', 'Release', '-destination', 'generic/platform=iOS',
-                 '-derivedDataPath', bau / 'iphone', 'CODE_SIGNING_ALLOWED=NO'):
+    if not xcode('bau-iphone', ziel, 'build', '-configuration', 'Release', '-destination', 'generic/platform=iOS', '-derivedDataPath', bau / 'iphone', 'CODE_SIGNING_ALLOWED=NO'):
         return
     app = bau / 'iphone/Build/Products/Release-iphoneos/Gecko.app'
     info = plistlib.loads((app / 'Info.plist').read_bytes())
@@ -63,53 +68,100 @@ def ohne_unterschrift(ziel, bau):
                                      + f'\n\nzusammen {sum(d.stat().st_size for d in dateien) / 1e6:.1f} MB\n', 'utf-8')
 
 
-def bedienen(ziel, bau, nr):
-    ergebnis = bau / 'pruefung.xcresult'
-    xcode('pruefung', ziel, 'test', '-project', 'Gecko.xcodeproj', '-scheme', 'Gecko', '-destination', f'id={nr}', '-derivedDataPath', bau / 'simulator', '-resultBundlePath', ergebnis)
-    roh = bau / 'bilder'
-    lauf('xcrun', 'xcresulttool', 'export', 'attachments', '--path', ergebnis, '--output-path', roh)
-    (ziel / 'schritte').mkdir()
-    if (roh / 'manifest.json').exists():
-        for t in json.loads((roh / 'manifest.json').read_text()):
-            for a in t.get('attachments', []):
-                name = re.sub(r'_\d+_[0-9A-F-]{36}(?=\.\w+$)', '', a.get('suggestedHumanReadableName') or a['exportedFileName'])
-                klein(roh / a['exportedFileName'], ziel / 'schritte' / (Path(name).stem + '.jpg'))
+def punkte(bild):
+    """Das Bild klein und in Grau, Zeile für Zeile, ohne die Statusleiste"""
+    klein = bild.with_suffix('.bmp')
+    lauf('sips', '-s', 'format', 'bmp', '--resampleWidth', 66, bild, '--out', klein, leise=True)
+    b = klein.read_bytes()
+    klein.unlink()
+    (ab,), (breit, hoch), (tief,) = struct.unpack_from('<I', b, 10), struct.unpack_from('<ii', b, 18), struct.unpack_from('<H', b, 28)
+    je, zeile = tief // 8, (breit * tief + 31) // 32 * 4
+    reihen = [[sum(b[i:i + 3]) / 3 for i in range(ab + y * zeile, ab + y * zeile + breit * je, je)] for y in range(abs(hoch))]
+    return (reihen[::-1] if hoch > 0 else reihen)[abs(hoch) // 12:]
 
 
-def klein(von, nach, breite=660):
-    lauf('sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '82', '--resampleWidth', breite, von, '--out', nach)
+def foto(nr, nach, frist=400):
+    """Wartet, bis die Seite ganz da ist: Es ist etwas zu sehen, und es ändert sich nicht mehr. Ohne Grafikkarte dauert das."""
+    mittel, ab, alt = lambda l: sum(l) / len(l), time.time(), None
+    while time.time() - ab < frist:
+        simctl('io', nr, 'screenshot', '--type=png', nach, leise=True)
+        neu = punkte(nach)
+        if alt and mittel([abs(a - b) for r in neu for a, b in zip(r, r[1:])]) > 2.5 and mittel([abs(a - b) for r, s in zip(neu, alt) for a, b in zip(r, s)]) < .5:
+            return print(f'{nach.stem}: nach {time.time() - ab:.0f} s fertig', flush=True)
+        alt = neu
+        time.sleep(1.5)
+    fehler.append(f'{nach.stem} blieb leer')
 
 
-def laden(ziel, bau, nr):
+def laden(ziel, nr, app):
     """Beispieldaten in den Speicher der App legen und jede Seite einmal öffnen"""
     (ziel / 'laden').mkdir()
-    app = bau / 'simulator/Build/Products/Debug-iphonesimulator/Gecko.app'
-    simctl('bootstatus', nr, '-b')
     simctl('uninstall', nr, BUND)
     r = simctl('install', nr, app)
     if r.returncode:
         fehler.append('laden')
         return print(r.stdout)
     simctl('ui', nr, 'appearance', 'light')
-    simctl('status_bar', nr, 'override', '--time', '9:41', '--batteryState', 'charged', '--batteryLevel', '100', '--cellularBars', '4', '--wifiBars', '3')
+    simctl('status_bar', nr, 'override', '--time', '9:41', '--batteryState', 'discharging', '--batteryLevel', '100', '--cellularBars', '4', '--wifiBars', '3')
     ordner = Path(simctl('get_app_container', nr, BUND, 'data').stdout.strip()) / 'Library/Application Support'
     for name, art, wohin in LADEN:
         simctl('terminate', nr, BUND)
         beispiel.schreiben(ordner, art)
         r = simctl('launch', nr, BUND, '-ziel', f'art:{art}/{wohin}')
-        time.sleep(8)
-        simctl('io', nr, 'screenshot', '--type=png', ziel / 'laden' / f'{name}.png')
         if r.returncode:
             fehler.append('laden ' + name)
             print(r.stdout)
+            continue
+        foto(nr, ziel / 'laden' / f'{name}.png')
+
+
+def bedienen(ziel, bau, nr, name):
+    """Lässt eine Klasse aus Pruefung.swift laufen, mit einer frisch geladenen App"""
+    simctl('uninstall', nr, BUND)
+    ergebnis, roh, nach = bau / f'{name}.xcresult', bau / name, ziel / name.lower()
+    xcode(name.lower(), ziel, 'test-without-building', '-destination', f'id={nr}', '-derivedDataPath', bau / 'simulator', '-resultBundlePath', ergebnis,
+          '-collect-test-diagnostics', 'never', f'-only-testing:GeckoPruefung/{name}')
+    lauf('xcrun', 'xcresulttool', 'export', 'attachments', '--path', ergebnis, '--output-path', roh)
+    nach.mkdir()
+    for t in json.loads((roh / 'manifest.json').read_text()):
+        for a in t.get('attachments', []):
+            wie = Path(re.sub(r'_\d+_[0-9A-F-]{36}(?=\.\w+$)', '', a.get('suggestedHumanReadableName') or a['exportedFileName']))
+            if not re.match(r'\d\d ', wie.name):
+                continue  # was Xcode von sich aus dazulegt
+            if wie.suffix == '.txt':
+                shutil.copy(roh / a['exportedFileName'], nach / wie.name)
+            else:
+                lauf('sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '82', '--resampleWidth', 660, roh / a['exportedFileName'], '--out', nach / (wie.stem + '.jpg'), leise=True)
+
+
+def in_dateien(nr, bau):
+    """Eine Sicherung aus der Web-App unter „Auf meinem iPhone“ ablegen und ein Foto in die Mediathek"""
+    r = simctl('get_app_container', nr, 'com.apple.DocumentsApp', 'groups')
+    wo = re.search(r'group\.com\.apple\.FileProvider\.LocalStorage\s+(/.+)', r.stdout)
+    if not wo:
+        return fehler.append('Dateien nicht gefunden: ' + r.stdout[-300:])
+    ordner = Path(wo[1].strip()) / 'File Provider Storage'
+    ordner.mkdir(exist_ok=True)
+    beispiel.sicherung(ordner)
+    jpg = bau / 'gecko.jpg'
+    lauf('sips', '-s', 'format', 'jpeg', next((IOS / 'Gecko/Assets.xcassets/Krone.appiconset').glob('*.png')), '--out', jpg)
+    simctl('addmedia', nr, jpg)
+
+
+def abstuerze(ziel, seit):
+    for d in (Path.home() / 'Library/Logs/DiagnosticReports').rglob('*.ips'):
+        if d.stat().st_mtime > seit and re.match(r'Gecko|com\.apple\.WebKit', d.name):
+            (ziel / 'abstuerze').mkdir(exist_ok=True)
+            shutil.copy(d, ziel / 'abstuerze')
+            fehler.append('Absturz ' + d.name)
 
 
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
-    ziel, bau = Path(sys.argv[1]).resolve(), Path(tempfile.mkdtemp())
+    ziel, bau, seit = Path(sys.argv[1]).resolve(), Path(tempfile.mkdtemp()), time.time()
     ziel.mkdir(parents=True, exist_ok=True)
-    version = lauf('xcodebuild', '-version').stdout + lauf('sw_vers').stdout
+    version = lauf('xcodebuild', '-version').stdout + lauf('sw_vers').stdout + lauf('uname', '-m').stdout
     r = lauf(sys.executable, IOS / 'bauen.py')
     if r.returncode:
         sys.exit(r.stdout)
@@ -118,7 +170,11 @@ def main():
     lauf('sudo', 'systemsetup', '-settimezone', 'Africa/Algiers' if 7 <= stunde < 15 else 'America/Phoenix' if 15 <= stunde < 23 else 'Asia/Tokyo')
     time.tzset()
     nr = simulator()
-    for schritt in (lambda: ohne_unterschrift(ziel, bau), lambda: bedienen(ziel, bau, nr), lambda: laden(ziel, bau, nr)):
+    app = bau / 'simulator/Build/Products/Debug-iphonesimulator/Gecko.app'
+    for schritt in (lambda: ohne_unterschrift(ziel, bau),
+                    lambda: xcode('bau-simulator', ziel, 'build-for-testing', '-destination', f'id={nr}', '-derivedDataPath', bau / 'simulator'),
+                    lambda: simctl('bootstatus', nr, '-b', frist=900), lambda: in_dateien(nr, bau),
+                    lambda: laden(ziel, nr, app), lambda: bedienen(ziel, bau, nr, 'Umzug'), lambda: bedienen(ziel, bau, nr, 'Pruefung'), lambda: abstuerze(ziel, seit)):
         try:
             schritt()
         except Exception as e:  # der Rest soll trotzdem laufen

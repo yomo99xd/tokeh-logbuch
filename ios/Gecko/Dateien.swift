@@ -1,5 +1,5 @@
 import UIKit
-import WebKit
+@preconcurrency import WebKit // Mit WKURLSchemeTask arbeitet nur der Hauptthread, das sieht der Übersetzer nicht
 
 /// Gibt der Seite ihre Dateien: gecko://localhost/… liegt in der App, gecko://localhost/foto/… im Speicher.
 /// Nichts davon kommt aus dem Internet.
