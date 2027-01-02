@@ -26,6 +26,7 @@ final class Umzug: Mensch {
         oeffnen("seite:fotos")
         try erwarte("Eingezogen")
         bild("Fotos nach dem Umzug")
+        fertig()
     }
 }
 
@@ -40,6 +41,7 @@ final class ErsterStart: Mensch {
         try tipp("Fertig")
         try erwarte("Was gab es")
         bild("Füttern")
+        fertig()
     }
 
     /// Eintragen, App beenden, wieder öffnen: Der Eintrag ist noch da
@@ -65,6 +67,7 @@ final class ErsterStart: Mensch {
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.42))
             .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.42)))
         bild("Nach dem Wischen")
+        fertig()
     }
 
     func test3Sicherung() throws {
@@ -75,6 +78,7 @@ final class ErsterStart: Mensch {
         try vonIOS("Sichern", "Save", bild: "In Dateien sichern")
         try erwarte("gesichert heute")
         bild("Gesichert")
+        fertig()
     }
 }
 
@@ -93,17 +97,20 @@ final class Alltag: Mensch {
         let meldung = iOS.descendants(matching: .any).matching(enthaelt("Wetbox")).firstMatch // diese Aufgabe ist beim Fettschwanzgecko fällig
         guard da(meldung, frist: 420) else { throw fehlt("Mitteilung") }
         bild("Mitteilung", sofort: true)
-        sleep(8) // dann ist sie oben weg und liegt in der Mitteilungszentrale
-        iOS.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0))
-            .press(forDuration: 0.1, thenDragTo: iOS.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.9)))
-        bild("Mitteilungszentrale")
-        guard da(meldung, frist: 30) else { throw fehlt("Mitteilung in der Mitteilungszentrale") }
-        for _ in 0..<3 where app.state != .runningForeground { // liegt sie in einem Stapel, klappt der erste Tipp ihn nur auf
-            meldung.tap()
-            ruhe()
+        iOS.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1)).tap() // dort steht sie. Eine Frage, wo genau, dauert zu lange
+        if !app.wait(for: .runningForeground, timeout: 30) { // zu spät, sie ist oben schon weg und liegt jetzt in der Mitteilungszentrale
+            iOS.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0))
+                .press(forDuration: 0.1, thenDragTo: iOS.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.9)))
+            for _ in 0..<4 where app.state != .runningForeground { // liegt sie in einem Stapel, klappt der erste Tipp ihn nur auf
+                bild("Mitteilungszentrale")
+                guard da(meldung, frist: 30) else { throw fehlt("Mitteilung in der Mitteilungszentrale") }
+                meldung.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0)).withOffset(CGVector(dx: 0, dy: 30)).tap()
+                _ = app.wait(for: .runningForeground, timeout: 30)
+            }
         }
         try erwarte("Wetbox")
         bild("Mitteilung angetippt")
+        fertig()
     }
 
     func test2Symbol() throws {
@@ -113,6 +120,7 @@ final class Alltag: Mensch {
         try tipp("Kronengecko")
         try vonIOS("OK", bild: "Symbol gewechselt")
         try erwarte("Auf dem iPhone")
+        fertig()
     }
 
     func test3Foto() throws {
@@ -134,12 +142,14 @@ final class Alltag: Mensch {
         oeffnen("seite:fotos")
         try erwarte("Erste Häutung")
         bild("Fotos")
+        fertig()
     }
 
     func test4Datenschutz() throws {
         oeffnen("seite:datenschutz")
         try erwarte("Kurz gesagt")
         bild("Datenschutz")
+        fertig()
     }
 
     /// Langer Druck auf das Symbol
@@ -155,6 +165,72 @@ final class Alltag: Mensch {
         try vonIOS("Klima messen", bild: "Kurzbefehle")
         try erwarte("Bodengrund")
         bild("Klima über Kurzbefehl")
+        fertig()
+    }
+}
+
+// MARK: - Die Web-App in Safari, nur für die Fehlersuche
+
+final class Netz: Mensch {
+    func test1Jetzt() throws { try durch("Jetzt", "http://localhost:8765/") }
+    func test2Neu() throws { try durch("Neu", "http://localhost:8766/") }
+
+    /// Ein Knopf der Seite. Hinweise von Safari selbst kommen vorher weg
+    private func seite(_ text: String, genau: Bool = false) throws {
+        let hinweis = app.buttons.matching(NSPredicate(format: "identifier == %@", "xmark.circle.fill")).firstMatch
+        if hinweis.exists { hinweis.tap(); ruhe() }
+        try tipp(text, genau: genau)
+    }
+
+    /// Bild, und wo Feld, Tastatur und die Leiste darüber liegen
+    private func mitBaum(_ name: String) {
+        bild(name)
+        let t = XCTAttachment(string: app.debugDescription)
+        t.name = "99 " + name
+        t.lifetime = .keepAlways
+        add(t)
+    }
+
+    private func durch(_ name: String, _ adresse: String) throws {
+        app = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        app.launch()
+        ruhe()
+        // Die Tastatur einmal aufklappen: Beim ersten Mal steht dieser Mac eine halbe Minute still, und danach fehlt auf der Seite etwas
+        let adressfeld = app.textFields.firstMatch
+        if da(adressfeld, frist: 30) { adressfeld.tap(); ruhe(); ruhe() }
+        bild(name + " Tastatur aufgewärmt")
+        XCUIDevice.shared.system.open(URL(string: adresse)!)
+        try erwarte("Welche Geckoart", frist: 400)
+        ruhe(voll: true)
+        try seite("Tokeh Gekko")
+        try seite("Fertig")
+        try erwarte("Was gab es")
+        bild(name + " Füttern")
+        try seite("Etwas eintragen")
+        try seite("Gewicht")
+        ruhe()
+        mitBaum(name + " Plus Gewicht")
+        let feld = app.webViews.textFields.firstMatch
+        if da(feld) { feld.typeText("41") }
+        bild(name + " Plus Gewicht getippt")
+        falls(["Fertig", "Done"])
+        bild(name + " Plus Gewicht Tastatur zu")
+        try seite("Schließen")
+        try seite("Etwas eintragen")
+        try seite("Klima")
+        let notiz = app.webViews.textViews.firstMatch
+        if da(notiz) { notiz.tap(); ruhe(); mitBaum(name + " Plus Klima Notiz") }
+        falls(["Fertig", "Done"])
+        bild(name + " Plus Klima Tastatur zu")
+        try seite("Schließen")
+        // Der andere Weg: Seite „Wachstum“, dort „Gewicht“
+        try seite("Tokeh", genau: true)
+        try seite("Wachstum")
+        bild(name + " Wachstum")
+        try seite("Gewicht")
+        ruhe()
+        mitBaum(name + " Wachstum Gewicht")
+        fertig()
     }
 }
 
@@ -162,7 +238,7 @@ final class Alltag: Mensch {
 
 @MainActor
 class Mensch: XCTestCase {
-    let app = XCUIApplication()
+    var app = XCUIApplication()
     let iOS = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private static var nummer = 0
 
@@ -172,6 +248,15 @@ class Mensch: XCTestCase {
     /// Das ist kein Fehler der App: da() und oeffnen() versuchen es noch einmal, und was wirklich fehlt, meldet fehlt().
     nonisolated override func record(_ issue: XCTIssue) {
         if !["Timed out while evaluating UI query", "Failed to terminate", "Failed to launch"].contains(where: issue.compactDescription.contains) { super.record(issue) }
+    }
+
+    private var amEnde = false
+
+    /// Letzte Zeile jeder Prüfung. Bricht Xcode eine unterwegs ab und meldet nichts, fällt das so auf.
+    func fertig() { amEnde = true }
+
+    override func tearDown() async throws {
+        if !amEnde, testRun?.totalFailureCount == 0 { XCTFail("Mittendrin abgebrochen") }
     }
 
     /// Öffnet die App neu und wartet, bis die Seite ganz da ist. Mit einem Ziel beginnt sie dort.
@@ -305,7 +390,7 @@ class Mensch: XCTestCase {
     /// Zum Abbrechen: throw fehlt(…). Im Ergebnis liegen dann ein Bild und alles, was in dem Moment da war.
     func fehlt(_ text: String) -> Fehlt {
         bild("fehlt " + text)
-        ablegen(XCTAttachment(string: app.debugDescription), "fehlt " + text)
+        ablegen(XCTAttachment(string: (app.state == .runningForeground ? app : iOS).debugDescription), "fehlt " + text)
         return Fehlt(description: "Nicht gefunden: " + text)
     }
 

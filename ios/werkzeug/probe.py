@@ -5,7 +5,7 @@
 
 1. Baut die App für echte iPhones, nur ohne Unterschrift.
 2. Öffnet sie im iPhone-Simulator mit erfundenen Beispieldaten und macht Bilder in der Größe, die der App Store verlangt.
-3. Bedient sie wie ein Mensch (GeckoPruefung/Pruefung.swift), mit einem Bild zu jedem Schritt.
+3. Bedient sie wie ein Mensch (GeckoPruefung/Pruefung.swift), mit einem Bild zu jedem Schritt. Was dabei nicht klappt, bekommt einen zweiten Versuch.
 
 Steht in der Beschreibung der Änderung eine Zeile wie „Nur: Umzug, Alltag“, dann laufen nur diese Teile.
 """
@@ -20,7 +20,7 @@ BUND = dict(re.findall(r'^(\w+) *= *(.*?) *$', (IOS / 'Angaben.xcconfig').read_t
 # Name des Bilds, Geckoart, Seite
 LADEN = [('1-fuettern', 'tokeh', 'seite:futter'), ('2-arten', 'tokeh', 'blatt:art'), ('3-kalender', 'krone', 'seite:verlauf'), ('4-terrarium', 'tag', 'seite:terrarium'),
          ('5-wachstum', 'leopard', 'seite:wachstum'), ('6-einstellungen', 'fett', 'seite:einstellungen'), ('7-steckbrief', 'riese', 'seite:tokeh')]
-fehler = []
+fehler, zweite = [], []  # was nicht geklappt hat, und was erst beim zweiten Versuch
 
 
 def lauf(*b, frist=600, leise=False, **rest):
@@ -34,14 +34,17 @@ def simctl(*b, **rest):
 
 
 def xcode(name, ziel, was, *b, frist=2400):
-    """Das Protokoll kommt ganz ins Ergebnis, auf dem Bildschirm stehen nur Fehler und Warnungen aus unserem Code"""
+    """Das Protokoll kommt ganz ins Ergebnis, auf dem Bildschirm stehen nur Fehler und Warnungen aus unserem Code. Zurück kommt es nur, wenn etwas nicht geklappt hat"""
     r = lauf('xcodebuild', was, '-project', 'Gecko.xcodeproj', '-scheme', 'Gecko', *b, cwd=IOS, frist=frist)
     (ziel / f'{name}.txt').write_text(r.stdout, 'utf-8')
     print('\n'.join(dict.fromkeys(z.strip() for z in r.stdout.splitlines()
                                   if re.search(r'(error|warning|Hinweis):|\*\* .* \*\*|Test Case .*(passed|failed)|Executed \d', z) and 'not stripping' not in z))[-6000:], flush=True)
-    if r.returncode:
+    return r.stdout if r.returncode else ''
+
+
+def bauen(name, ziel, was, *b):
+    if xcode(name, ziel, was, *b):
         fehler.append(name)
-    return not r.returncode
 
 
 def simulator():
@@ -61,7 +64,8 @@ def simulator():
 
 def ohne_unterschrift(ziel, bau):
     """So baut sie auch der Lauf zu Apple. Danach steht in inhalt.txt, was wirklich in der App liegt."""
-    if not xcode('bau-iphone', ziel, 'build', '-configuration', 'Release', '-destination', 'generic/platform=iOS', '-derivedDataPath', bau / 'iphone', 'CODE_SIGNING_ALLOWED=NO'):
+    bauen('bau-iphone', ziel, 'build', '-configuration', 'Release', '-destination', 'generic/platform=iOS', '-derivedDataPath', bau / 'iphone', 'CODE_SIGNING_ALLOWED=NO')
+    if fehler:
         return
     app = bau / 'iphone/Build/Products/Release-iphoneos/Gecko.app'
     info = plistlib.loads((app / 'Info.plist').read_bytes())
@@ -120,13 +124,28 @@ def laden(ziel, nr, app):
 
 
 def bedienen(ziel, bau, nr, app, name, art=None):
-    """Lässt eine Klasse aus Pruefung.swift laufen, mit einer frisch geladenen App. Mit „art“ liegen schon Beispieldaten darin"""
-    ordner = frisch(nr, app)
-    if art:
-        beispiel.schreiben(ordner, art)
-    ergebnis, roh, nach = bau / f'{name}.xcresult', bau / name, ziel / name.lower()
-    xcode(name.lower(), ziel, 'test-without-building', '-destination', f'id={nr}', '-derivedDataPath', bau / 'simulator', '-resultBundlePath', ergebnis,
-          '-collect-test-diagnostics', 'never', f'-only-testing:GeckoPruefung/{name}')
+    """Lässt eine Klasse aus Pruefung.swift laufen, mit einer frisch geladenen App. Mit „art“ liegen schon Beispieldaten darin, und jede Prüfung darin steht für sich.
+    Ohne Grafikkarte steht der Simulator manchmal minutenlang still. Deshalb gibt es für das, was nicht geklappt hat, einen zweiten Versuch."""
+    offen = ['']
+    for wie_oft in '', '-2':
+        for d in dateien(nr).rglob('*-Sicherung*.json') if wie_oft else []:
+            d.unlink()
+        ordner = frisch(nr, app)
+        if art:
+            beispiel.schreiben(ordner, art)
+        ergebnis = bau / f'{name}{wie_oft}.xcresult'
+        aus = xcode(name.lower() + wie_oft, ziel, 'test-without-building', '-destination', f'id={nr}', '-derivedDataPath', bau / 'simulator', '-resultBundlePath', ergebnis,
+                    '-collect-test-diagnostics', 'never', *[f'-only-testing:GeckoPruefung/{name}{o}' for o in offen])
+        bilder(ergebnis, bau / (name + wie_oft), ziel / (name.lower() + wie_oft))
+        if not aus:
+            zweite.extend([name + o for o in offen] if wie_oft else [])
+            return
+        offen = art and ['/' + t for t in dict.fromkeys(re.findall(rf"Test Case '-\[GeckoPruefung\.{name} (\w+)\]' failed", aus))] or ['']
+    fehler.extend(name + o for o in offen)
+
+
+def bilder(ergebnis, roh, nach):
+    """Die Bilder und Texte aus einem Ergebnis von Xcode, klein genug für GitHub"""
     lauf('xcrun', 'xcresulttool', 'export', 'attachments', '--path', ergebnis, '--output-path', roh)
     nach.mkdir()
     for t in json.loads((roh / 'manifest.json').read_text()):
@@ -151,6 +170,14 @@ def dateien(nr):
     return ordner
 
 
+def warmlaufen(ziel, nr, app, bau):
+    """Beim allerersten Öffnen nach dem Hochfahren ist der Simulator noch lange mit sich selbst beschäftigt"""
+    frisch(nr, app)
+    simctl('launch', nr, BUND)
+    foto(nr, bau / 'Erster Start.png', frist=900)
+    print('Auslastung:', *(f'{z:.0f}' for z in os.getloadavg()), flush=True)
+
+
 def hinlegen(nr, bau):
     """Eine Sicherung aus der Web-App in „Dateien“ ablegen, ein Foto in die Mediathek, und eine ordentliche Statusleiste"""
     beispiel.sicherung(dateien(nr))
@@ -168,6 +195,22 @@ def nachlesen(ziel, nr):
         if any(e.get('g') == 41 for e in json.loads(d.read_text('utf-8'))['log'].values()):
             return
     fehler.append('Sicherung fehlt oder ist leer')
+
+
+def netz(ziel, bau, nr, app):
+    """Vorübergehend: dieselben Schritte im Safari des Simulators, einmal mit Version 14, einmal mit der Korrektur. Beide liegen auf diesem Mac"""
+    dienste = []
+    for tor, wie in ('8765', 'jetzt'), ('8766', 'neu'):
+        web = bau / wie
+        shutil.copytree(IOS.parent, web, ignore=shutil.ignore_patterns('ios', '.git*'))
+        for d in (IOS / 'werkzeug/neu').iterdir() if wie == 'neu' else []:
+            shutil.copy(d, web / d.name)
+        dienste.append(subprocess.Popen([sys.executable, '-m', 'http.server', tor, '--bind', '127.0.0.1', '--directory', web], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+    try:
+        bedienen(ziel, bau, nr, app, 'Netz')
+    finally:
+        for d in dienste:
+            d.terminate()
 
 
 def abstuerze(ziel, seit):
@@ -196,11 +239,12 @@ def main():
     nur = re.search(r'^Nur: *(.+)', os.environ.get('BESCHREIBUNG', ''), re.M)
     nur = nur and re.findall(r'\w+', nur[1])
     for teil, schritt in (('Bau', lambda: ohne_unterschrift(ziel, bau)),
-                          ('', lambda: xcode('bau-simulator', ziel, 'build-for-testing', '-destination', f'id={nr}', '-derivedDataPath', bau / 'simulator')),
-                          ('', lambda: simctl('bootstatus', nr, '-b', frist=900)), ('', lambda: hinlegen(nr, bau)), ('Laden', lambda: laden(ziel, nr, app)),
+                          ('', lambda: bauen('bau-simulator', ziel, 'build-for-testing', '-destination', f'id={nr}', '-derivedDataPath', bau / 'simulator')),
+                          ('', lambda: simctl('bootstatus', nr, '-b', frist=900)), ('', lambda: hinlegen(nr, bau)), ('', lambda: warmlaufen(ziel, nr, app, bau)),
+                          ('Laden', lambda: laden(ziel, nr, app)),
                           ('Umzug', lambda: bedienen(ziel, bau, nr, app, 'Umzug')),
                           ('ErsterStart', lambda: bedienen(ziel, bau, nr, app, 'ErsterStart')), ('ErsterStart', lambda: nachlesen(ziel, nr)),
-                          ('Alltag', lambda: bedienen(ziel, bau, nr, app, 'Alltag', 'tokeh')), ('', lambda: abstuerze(ziel, seit))):
+                          ('Alltag', lambda: bedienen(ziel, bau, nr, app, 'Alltag', 'tokeh')), ('Netz', lambda: netz(ziel, bau, nr, app)), ('', lambda: abstuerze(ziel, seit))):
         if nur and teil and teil not in nur:
             continue
         try:
@@ -208,7 +252,8 @@ def main():
         except Exception as e:  # der Rest soll trotzdem laufen
             fehler.append(f'{type(e).__name__}: {e}')
             print(fehler[-1], flush=True)
-    text = (f'Nur {", ".join(nur)}. ' if nur else '') + ('Alles hat geklappt.' if not fehler else 'Nicht geklappt: ' + ', '.join(fehler)) + '\n\n' + r.stdout + version
+    text = ((f'Nur {", ".join(nur)}. ' if nur else '') + ('Alles hat geklappt.' if not fehler else 'Nicht geklappt: ' + ', '.join(fehler))
+            + (' Erst beim zweiten Versuch: ' + ', '.join(zweite) if zweite else '') + '\n\n' + r.stdout + version)
     (ziel / 'ergebnis.txt').write_text(text, 'utf-8')
     print(text)
     sys.exit(bool(fehler))
