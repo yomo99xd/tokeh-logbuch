@@ -170,6 +170,10 @@ def nachlesen(ziel, nr):
     fehler.append('Sicherung fehlt oder ist leer')
 
 
+def lupe(ziel, nr):
+    shutil.copy(Path(simctl('get_app_container', nr, BUND, 'data').stdout.strip()) / 'Library/Caches/lupe.txt', ziel / 'lupe.txt')
+
+
 def abstuerze(ziel, seit):
     for d in (Path.home() / 'Library/Logs/DiagnosticReports').rglob('*.ips'):
         if d.stat().st_mtime > seit and re.match(r'Gecko|com\.apple\.WebKit', d.name):
@@ -200,7 +204,8 @@ def main():
                           ('', lambda: simctl('bootstatus', nr, '-b', frist=900)), ('', lambda: hinlegen(nr, bau)), ('Laden', lambda: laden(ziel, nr, app)),
                           ('Umzug', lambda: bedienen(ziel, bau, nr, app, 'Umzug')),
                           ('ErsterStart', lambda: bedienen(ziel, bau, nr, app, 'ErsterStart')), ('ErsterStart', lambda: nachlesen(ziel, nr)),
-                          ('Alltag', lambda: bedienen(ziel, bau, nr, app, 'Alltag', 'tokeh')), ('', lambda: abstuerze(ziel, seit))):
+                          ('Alltag', lambda: bedienen(ziel, bau, nr, app, 'Alltag', 'tokeh')), ('Lupe', lambda: bedienen(ziel, bau, nr, app, 'Lupe', 'tokeh')), ('Lupe', lambda: lupe(ziel, nr)),
+                          ('Varianten', lambda: bedienen(ziel, bau, nr, app, 'Varianten', 'tokeh')), ('', lambda: abstuerze(ziel, seit))):
         if nur and teil and teil not in nur:
             continue
         try:

@@ -156,11 +156,127 @@ final class Alltag: Mensch {
     }
 }
 
+// MARK: - Lupe, nur für die Fehlersuche
+
+class Blick: Mensch {
+    func b(_ name: String) {
+        let uhr = DateFormatter()
+        uhr.dateFormat = "HH.mm.ss"
+        bild(uhr.string(from: Date()) + " " + name, sofort: true)
+    }
+
+    func knopf(_ text: String) -> XCUIElement {
+        app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", text)).firstMatch
+    }
+
+    func reihe(_ name: String, _ n: Int = 5) { for i in 1...n { b("\(name) \(i)"); usleep(1_500_000) } }
+
+    func gewicht(_ name: String) throws {
+        let feld = app.webViews.textFields.firstMatch
+        guard da(feld) else { throw fehlt("Feld") }
+        b(name + " davor")
+        feld.tap()
+        reihe(name + " Feld")
+        ruhe()
+        b(name + " in Ruhe")
+        feld.typeText("41")
+        ruhe()
+        b(name + " getippt")
+    }
+
+    func foto(_ name: String) throws {
+        let w = knopf("Foto wählen")
+        guard da(w) else { throw fehlt("Foto wählen") }
+        b(name + " davor")
+        w.tap()
+        reihe(name + " Menü", 3)
+        ruhe()
+        b(name + " in Ruhe")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.93)).tap()
+        ruhe()
+        b(name + " Menü wieder zu")
+    }
+}
+
+/// So, wie die App ist
+final class Lupe: Blick {
+    func test1Gewicht() throws {
+        oeffnen("seite:futter", "-lupe", "1")
+        try tipp("Etwas eintragen")
+        b("Eintragen")
+        knopf("Gewicht").tap()
+        reihe("Gewicht offen")
+        ruhe()
+        b("Gewicht in Ruhe")
+        try gewicht("Gewicht")
+        falls(["Fertig", "Done"])
+        b("Tastatur weg")
+    }
+
+    func test2Foto() throws {
+        oeffnen("blatt:moment", "-lupe", "1")
+        try foto("Foto")
+    }
+
+    /// Die Web-App, wie sie im Netz steht, im Safari des Simulators
+    func test3Safari() throws {
+        app = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        app.launch()
+        ruhe()
+        b("Safari")
+        XCUIDevice.shared.system.open(URL(string: "https://yomo99xd.github.io/tokeh-logbuch/")!)
+        sleep(10)
+        ruhe(voll: true)
+        b("Seite")
+        try tipp("Fertig")
+        b("Füttern")
+        try tipp("Etwas eintragen")
+        b("Eintragen")
+        knopf("Gewicht").tap()
+        reihe("Safari Gewicht offen", 3)
+        try gewicht("Safari")
+        falls(["Fertig", "Done"])
+        b("Safari Tastatur weg")
+        try tipp("Schließen")
+        try tipp("Etwas eintragen")
+        knopf("Foto").tap()
+        ruhe()
+        try foto("Safari Foto")
+    }
+}
+
+/// Dasselbe mit kleinen Änderungen, um die Ursache einzukreisen
+final class Varianten: Blick {
+    private let alle: [(String, [String])] = [
+        ("A wie bisher", []),
+        ("B kein Rollen", ["-stil", "dialog{overflow:hidden!important}"]),
+        ("C keine Bewegung", ["-stil", "dialog,dialog::backdrop,dialog *{animation:none!important;transition:none!important}"]),
+        ("D Kopf klebt nicht", ["-stil", ".blatt>header{position:relative!important}"]),
+        ("E ohne Rundung", ["-stil", "dialog{border-radius:0!important}"]),
+        ("F deckend", ["-dicht", "1"]),
+        ("G Kanten", ["-kanten", "1"]),
+        ("H Platz", ["-platz", "1"]),
+        ("I ohne Knöpfe", ["-stil", "dialog .seg,dialog textarea{display:none!important}"])
+    ]
+
+    private func los(_ ziel: String, _ tu: (String) throws -> Void) throws {
+        for (name, stil) in alle {
+            app.launchArguments = ["-ziel", ziel] + stil.map { $0.contains("{") ? "\"" + $0 + "\"" : $0 }
+            app.launch()
+            ruhe(voll: true)
+            try? tu(name)
+        }
+    }
+
+    func test1Gewicht() throws { try los("blatt:weight", gewicht) }
+    func test2Foto() throws { try los("blatt:moment", foto) }
+}
+
 // MARK: - Werkzeug
 
 @MainActor
 class Mensch: XCTestCase {
-    let app = XCUIApplication()
+    var app = XCUIApplication()
     let iOS = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private static var nummer = 0
 
