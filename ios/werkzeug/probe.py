@@ -212,17 +212,6 @@ def nachlesen(ziel, nr):
     fehler.append('Sicherung fehlt oder ist leer')
 
 
-def netz(ziel, bau, nr, app):
-    """Vorübergehend: die Web-App über Safari auf den Home-Bildschirm legen und von dort öffnen, einmal Version 14, einmal mit der Korrektur. Beide liegen auf diesem Mac"""
-    dienste = [subprocess.Popen([sys.executable, '-m', 'http.server', tor, '--bind', '127.0.0.1', '--directory', bau / wie], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-               for tor, wie in (('8765', 'Jetzt'), ('8766', 'Neu'))]
-    try:
-        bedienen(ziel, bau, nr, app, 'Netz')
-    finally:
-        for d in dienste:
-            d.terminate()
-
-
 def abstuerze(ziel, seit):
     for d in (Path.home() / 'Library/Logs/DiagnosticReports').rglob('*.ips'):
         if d.stat().st_mtime > seit and re.match(r'Gecko|com\.apple\.WebKit', d.name):
@@ -237,16 +226,6 @@ def main():
     ziel, bau, seit = Path(sys.argv[1]).resolve(), Path(tempfile.mkdtemp()), time.time()
     ziel.mkdir(parents=True, exist_ok=True)
     version = lauf('xcodebuild', '-version').stdout + lauf('sw_vers').stdout + lauf('uname', '-m').stdout
-    for wie in 'Jetzt', 'Neu':
-        for d in (IOS / 'werkzeug/neu').iterdir() if wie == 'Neu' else []:
-            shutil.copy(d, IOS.parent / d.name)
-        shutil.copytree(IOS.parent, bau / wie, ignore=shutil.ignore_patterns('ios', '.git*'))
-        seite = bau / wie / 'index.html'  # so heißt dann das Symbol
-        seite.write_text(re.sub('(apple-mobile-web-app-title" content=")[^"]*', r'\g<1>' + wie, seite.read_text('utf-8')), 'utf-8')
-        arten = bau / wie / 'arten.js'
-        arten.write_text(arten.read_text('utf-8').replace('m.content=a.reiter', f"m.content='{wie}'"), 'utf-8')
-        zettel = bau / wie / 'manifest.webmanifest'
-        zettel.write_text(json.dumps(json.loads(zettel.read_text('utf-8')) | {'name': wie, 'short_name': wie}), 'utf-8')
     r = lauf(sys.executable, IOS / 'bauen.py')
     if r.returncode:
         sys.exit(r.stdout)
@@ -264,7 +243,6 @@ def main():
                           ('Umzug', lambda: bedienen(ziel, bau, nr, app, 'Umzug')),
                           ('ErsterStart', lambda: bedienen(ziel, bau, nr, app, 'ErsterStart')), ('ErsterStart', lambda: nachlesen(ziel, nr)),
                           ('Alltag', lambda: bedienen(ziel, bau, nr, app, 'Alltag', 'tokeh')),
-                          ('Netz', lambda: netz(ziel, bau, nr, app)),
                           ('Laden', lambda: laden(ziel, nr, app, bau)), ('', lambda: abstuerze(ziel, seit))):
         if nur and teil and teil not in nur:
             continue
