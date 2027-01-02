@@ -1,4 +1,4 @@
-Nur Varianten. Nicht geklappt: varianten
+Nur Lupe. Nicht geklappt: lupe
 
 66 Dateien, 4.2 MB in /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/www
 Xcode 26.6
