@@ -49,16 +49,16 @@ def bauen(name, ziel, was, *b):
 
 def simulator(klein=False):
     """Ein iPhone mit dem neuesten iOS. Es startet im Hintergrund, auf Deutsch.
-    Für den App Store das größte: Seine Bilder haben 1320 x 2868 Punkte. Zum Bedienen ein iPhone 11, das hat nur ein Drittel so viele, und ohne Grafikkarte rechnet der Mac jeden einzeln aus."""
+    Für den App Store das größte: Seine Bilder haben 1320 x 2868 Punkte. Zum Bedienen eines der kleineren: Passt dort alles über die Tastatur, dann auch auf den größeren."""
     alle = json.loads(simctl('list', 'devices', 'available', '--json').stdout)['devices']
     wahl = [([int(z) for z in re.findall(r'\d+', os_)], g['name'], g['udid'], os_) for os_, l in alle.items() if '.iOS-' in os_ for g in l if re.fullmatch(r'iPhone \d+ Pro Max', g['name'])]
     if not wahl:
         sys.exit('Kein passender Simulator da: ' + ', '.join(alle))
     _, name, nr, os_ = max(wahl)
     if klein:
-        r = simctl('create', 'iPhone 11', 'com.apple.CoreSimulator.SimDeviceType.iPhone-11', os_)
+        r = simctl('create', 'iPhone 14', 'com.apple.CoreSimulator.SimDeviceType.iPhone-14', os_)
         neu = re.search(r'[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}', r.stdout)
-        name, nr = ('iPhone 11', neu[0]) if neu else (name, nr)
+        name, nr = ('iPhone 14', neu[0]) if neu else (name, nr)
     print('Simulator:', name, os_, flush=True)
     sprache = Path.home() / f'Library/Developer/CoreSimulator/Devices/{nr}/data/Library/Preferences/.GlobalPreferences.plist'
     sprache.parent.mkdir(parents=True, exist_ok=True)

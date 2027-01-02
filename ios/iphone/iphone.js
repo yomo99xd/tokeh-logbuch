@@ -56,9 +56,13 @@ IPHONE.springe=async z=>{
 };
 
 /* ---------- Tastatur ---------- */
-// Fenster.swift meldet, wie viel sie vom unteren Rand verdeckt. Das Eingabefenster gleitet mit nach oben, und das Feld bleibt im Bild
-const imBild=()=>{const f=document.activeElement;if(f&&f.matches('input,textarea')&&document.documentElement.classList.contains('tippt'))f.scrollIntoView({block:'nearest'})};
-IPHONE.tastatur=(h,dauer)=>{const w=document.documentElement,b=document.getElementById('blatt'),oben=()=>b.open?b.getBoundingClientRect().top:0,vorher=oben();
+// Fenster.swift meldet, wie viel sie vom unteren Rand verdeckt. Das Eingabefenster gleitet mit nach oben, und das Feld bleibt im Bild.
+// Passt auch der Knopf zum Eintragen noch darüber, rückt er mit ins Bild. Ein paar Punkte darf er unter den Rand: Dort ist die Leiste über den Tasten durchsichtig
+let tasten=0;
+const imBild=()=>{const f=document.activeElement;if(!tasten||!f||!f.matches('input,textarea'))return;f.scrollIntoView({block:'nearest'});
+  const b=f.closest('#blatt'),k=b&&b.querySelector('[data-a=bsave]');if(!k)return;
+  const o=e=>e.getBoundingClientRect(),fehlt=o(k).bottom-o(b).bottom+tasten,weg=Math.min(fehlt+8,o(f).top-o(b.querySelector('header')).bottom-3);if(weg>0&&fehlt-weg<=20)b.scrollTop+=weg};
+IPHONE.tastatur=(h,dauer)=>{tasten=h;const w=document.documentElement,b=document.getElementById('blatt'),oben=()=>b.open?b.getBoundingClientRect().top:0,vorher=oben();
   w.style.setProperty('--tastatur',h+'px');w.classList.toggle('tippt',h>0);imBild();
   const weg=vorher-oben();if(Math.abs(weg)>1&&dauer>0&&!matchMedia('(prefers-reduced-motion:reduce)').matches)b.animate([{translate:`0 ${weg}px`},{translate:'0 0'}],{duration:dauer*1000,easing:'cubic-bezier(.38,.7,.125,1)'})};
 document.addEventListener('focusin',()=>setTimeout(imBild)); // auch beim Sprung ins nächste Feld
