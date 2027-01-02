@@ -52,6 +52,7 @@ final class ErsterStart: Mensch {
         try tipp("Gewicht")
         let feld = app.webViews.textFields.firstMatch
         guard da(feld) else { throw fehlt("Feld für das Gewicht") }
+        bild("Gewicht gleich nach dem Öffnen")
         feld.tap()
         ruhe()
         feld.typeText("41")
@@ -169,11 +170,109 @@ final class Alltag: Mensch {
     }
 }
 
+// MARK: - Die Web-App vom Home-Bildschirm aus, nur für die Fehlersuche
+
+final class Netz: Mensch {
+    func test1Jetzt() throws { try durch("Jetzt", "http://localhost:8765/") }
+    func test2Neu() throws { try durch("Neu", "http://localhost:8766/") }
+
+    /// Bild, und alles, was in dem Moment da war
+    private func mitBaum(_ name: String) {
+        bild(name)
+        let t = XCTAttachment(string: (app.state == .runningForeground ? app : iOS).debugDescription)
+        t.name = "99 " + name
+        t.lifetime = .keepAlways
+        add(t)
+    }
+
+    /// Ein Knopf oder eine Zeile von iOS, mal in Safari, mal daneben. Die Seite selbst zählt nicht
+    private func knopf(_ wie: NSPredicate) -> XCUIElement? {
+        let arten = [XCUIElement.ElementType.button, .cell, .menuItem].map { NSNumber(value: $0.rawValue) }
+        for wo in [app, iOS] {
+            let k = wo.descendants(matching: .any).matching(NSPredicate(format: "elementType IN %@", NSArray(array: arten))).matching(wie).firstMatch
+            if k.exists { return k }
+        }
+        return nil
+    }
+
+    private func druecke(_ namen: [String]) throws {
+        let ende = Date() + 120
+        while Date() < ende {
+            if let k = knopf(heisst(namen)) { k.tap(); return ruhe() }
+            sleep(1)
+        }
+        throw fehlt(namen[0])
+    }
+
+    /// Ein Knopf der Seite. Gibt die App vom Home-Bildschirm keine Auskunft, dann nach seinem Ort auf einem iPhone 11
+    private func seite(_ text: String, _ x: CGFloat, _ y: CGFloat) {
+        let arten = [XCUIElement.ElementType.button, .switch].map { NSNumber(value: $0.rawValue) }
+        if app.state == .runningForeground {
+            let ding = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@ AND elementType IN %@", text, NSArray(array: arten))).firstMatch
+            if da(ding, frist: 60) { ding.tap(); return ruhe() }
+        }
+        print("Hinweis: „\(text)“ nach dem Ort angetippt")
+        iOS.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y)).tap()
+        ruhe()
+    }
+
+    private func durch(_ name: String, _ adresse: String) throws {
+        app = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        app.launch()
+        ruhe()
+        XCUIDevice.shared.system.open(URL(string: adresse)!)
+        try erwarte("Welche Geckoart", frist: 400)
+        ruhe(voll: true)
+        let mehr = app.buttons["MoreMenuButton"]
+        guard da(mehr) else { throw fehlt("Mehr in Safari") }
+        mehr.tap()
+        ruhe()
+        mitBaum(name + " Menü")
+        try druecke(["Teilen", "Teilen …", "Teilen…", "Share"])
+        mitBaum(name + " Teilen")
+        let ablegen = NSPredicate(format: "label CONTAINS[c] 'Home' AND (label CONTAINS[c] 'Bildschirm' OR label CONTAINS[c] 'Screen')")
+        for runde in 0..<9 {
+            if let k = knopf(ablegen) { k.tap(); ruhe(); break }
+            if runde == 8 { throw fehlt("Zum Home-Bildschirm") }
+            if runde < 2, let k = knopf(heisst(["Mehr anzeigen", "Weitere anzeigen", "View More", "Show More"])) { k.tap(); ruhe(); continue }
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)))
+            bild(name + " Teilen \(runde)")
+        }
+        mitBaum(name + " Zum Home-Bildschirm")
+        try druecke(["Hinzufügen", "Add"])
+        XCUIDevice.shared.press(.home)
+        ruhe()
+        let symbol = iOS.icons.matching(heisst([name])).firstMatch
+        guard da(symbol) else { throw fehlt("Symbol " + name) }
+        bild(name + " Home-Bildschirm")
+        symbol.tap()
+        app = XCUIApplication(bundleIdentifier: "com.apple.webapp")
+        _ = app.wait(for: .runningForeground, timeout: 60)
+        ruhe(voll: true)
+        mitBaum(name + " geöffnet")
+        seite("Tokeh Gekko", 111, 624)
+        seite("Fertig", 207, 833)
+        bild(name + " Füttern")
+        seite("Etwas eintragen", 207, 840)
+        seite("Gewicht", 256, 727)
+        ruhe()
+        mitBaum(name + " Gewicht")
+        if app.state == .runningForeground {
+            let feld = app.webViews.textFields.firstMatch
+            if da(feld) { feld.typeText("41") }
+            bild(name + " Gewicht getippt")
+        }
+        falls(["Fertig", "Done"])
+        bild(name + " Gewicht Tastatur zu")
+        fertig()
+    }
+}
+
 // MARK: - Werkzeug
 
 @MainActor
 class Mensch: XCTestCase {
-    let app = XCUIApplication()
+    var app = XCUIApplication()
     let iOS = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private static var nummer = 0
 

@@ -42,7 +42,7 @@ final class Fenster: UIViewController, WKNavigationDelegate {
         if #available(iOS 16.4, *) { web.isInspectable = true }
         #endif
         view.addSubview(web)
-        tastatur()
+        // Nur für die Fehlersuche: WebKit kümmert sich selbst um die Tastatur
         faerben(UIColor(named: "Start"))
         farbe = web.observe(\.themeColor) { [weak self] web, _ in
             MainActor.assumeIsolated { self?.faerben(web.themeColor) }
@@ -66,7 +66,7 @@ final class Fenster: UIViewController, WKNavigationDelegate {
 
     /// Die Seite rückt ihr Eingabefenster selbst über die Tastatur. WebKit würde sonst die ganze Seite verschieben
     /// und dabei manchmal das Feld verdeckt lassen, deshalb bekommt es von der Tastatur nichts mehr mit.
-    private func tastatur() {
+    func tastatur() {
         let post = NotificationCenter.default
         for name in [UIResponder.keyboardWillShowNotification, UIResponder.keyboardWillHideNotification,
                      UIResponder.keyboardWillChangeFrameNotification, UIResponder.keyboardDidChangeFrameNotification] {
