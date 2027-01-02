@@ -1,265 +1,490 @@
 Command line invocation:
-    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko -destination id=0AA1F280-BBF7-4AF3-B47D-5C7929129639 -derivedDataPath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/simulator -resultBundlePath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/ErsterStart.xcresult -collect-test-diagnostics never "-only-testing:GeckoPruefung/ErsterStart"
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko -destination id=52B6A27E-46C8-45F2-A9B6-91C3002E5B07 -derivedDataPath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgojvte3w/simulator -resultBundlePath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgojvte3w/ErsterStart.xcresult -collect-test-diagnostics never "-only-testing:GeckoPruefung/ErsterStart"
 
 Writing result bundle at path:
-	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/ErsterStart.xcresult
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgojvte3w/ErsterStart.xcresult
 
-2027-01-02 09:38:57.174729+0100 GeckoPruefung-Runner[60131:166506] [Default] Running tests...
-    t =      nans Interface orientation changed to Portrait
-Test Suite 'Selected tests' started at 2027-01-02 09:39:02.965.
-Test Suite 'GeckoPruefung.xctest' started at 2027-01-02 09:39:02.966.
-Test Suite 'ErsterStart' started at 2027-01-02 09:39:02.968.
+2027-01-02 10:33:44.712800+0100 GeckoPruefung-Runner[21408:69112] [Default] Running tests...
+2027-01-02 10:33:45.015835+0100 GeckoPruefung-Runner[21408:69576] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2027-01-02 10:33:45.066245+0100 GeckoPruefung-Runner[21408:69576] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2027-01-02 10:34:13.253.
+Test Suite 'GeckoPruefung.xctest' started at 2027-01-02 10:34:13.255.
+Test Suite 'ErsterStart' started at 2027-01-02 10:34:13.256.
 Test Case '-[GeckoPruefung.ErsterStart test1Geckoart]' started.
-    t =     0.01s Start Test at 2027-01-02 09:39:02.978
-    t =     0.05s Set Up
-    t =     0.06s Open io.github.yomo99xd.geckologbuch
-    t =     0.22s     Launch io.github.yomo99xd.geckologbuch
-2027-01-02 09:39:03.578 xcodebuild[59281:164547] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
-2027-01-02 09:39:03.578 xcodebuild[59281:164547] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     9.02s         Setting up automation session
-    t =    13.66s         Wait for io.github.yomo99xd.geckologbuch to idle
-    t =    16.95s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
-    t =   156.43s Waiting 5.0s for Any (First Match) to exist
-    t =   157.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   157.46s         Checking existence of `Any (First Match)`
-    t =   161.77s         Capturing element debug description
-    t =   161.77s     Checking existence of `Any (First Match)`
-    t =   192.80s     Checking existence of `Any (First Match)` (retry 1)
-    t =   223.83s     Checking existence of `Any (First Match)` (retry 2)
-    t =   269.17s Added attachment named '01 Geckoart wählen'
-    t =   269.19s Checking existence of `Any (First Match)`
-    t =   281.25s Tap Any (First Match)
-    t =   281.25s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   281.26s     Find the Any (First Match)
-    t =   282.66s     Check for interrupting elements affecting "Kronengecko Correlophus ciliatus" Switch
-    t =   284.60s     Synthesize event
-    t =   286.38s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   328.78s Added attachment named '02 Kronengecko gewählt'
-    t =   328.79s Checking existence of `Any (First Match)`
-    t =   338.59s Tap Any (First Match)
-    t =   338.59s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   338.60s     Find the Any (First Match)
-    t =   356.25s     Check for interrupting elements affecting "Fertig" Button
-    t =   357.14s     Synthesize event
-    t =   358.60s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   379.70s Waiting 5.0s for Any (First Match) to exist
-    t =   380.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   380.73s         Checking existence of `Any (First Match)`
-    t =   384.94s     Checking existence of `Any (First Match)`
-    t =   415.33s Added attachment named '03 Füttern'
-    t =   415.37s Tear Down
-Test Case '-[GeckoPruefung.ErsterStart test1Geckoart]' passed (428.142 seconds).
+    t =     0.00s Start Test at 2027-01-02 10:34:13.261
+    t =     7.36s Set Up
+    t =     7.36s Open io.github.yomo99xd.geckologbuch
+    t =     7.37s     Launch io.github.yomo99xd.geckologbuch
+2027-01-02 10:34:24.328 xcodebuild[19575:63949] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 10:34:24.328 xcodebuild[19575:63949] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    22.74s         Setting up automation session
+    t =    30.91s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    35.72s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =    61.52s Waiting 5.0s for Any (First Match) to exist
+    t =    62.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    62.55s         Checking existence of `Any (First Match)`
+    t =    66.84s         Capturing element debug description
+    t =    66.86s     Checking existence of `Any (First Match)`
+    t =    82.03s Added attachment named '01 Geckoart wählen'
+    t =    82.04s Checking existence of `Any (First Match)`
+    t =    82.88s Tap Any (First Match)
+    t =    82.88s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    82.89s     Find the Any (First Match)
+    t =    90.84s     Check for interrupting elements affecting "Kronengecko Correlophus ciliatus" Switch
+    t =    91.73s     Synthesize event
+    t =    92.99s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   117.01s Added attachment named '02 Kronengecko gewählt'
+    t =   117.05s Checking existence of `Any (First Match)`
+    t =   118.92s Tap Any (First Match)
+    t =   118.93s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   119.03s     Find the Any (First Match)
+    t =   122.35s     Check for interrupting elements affecting "Fertig" Button
+    t =   124.61s     Synthesize event
+    t =   125.05s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   138.02s Waiting 5.0s for Any (First Match) to exist
+    t =   139.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   139.13s         Checking existence of `Any (First Match)`
+    t =   143.31s         Capturing element debug description
+    t =   143.31s     Checking existence of `Any (First Match)`
+    t =   152.75s Added attachment named '03 Füttern'
+    t =   152.80s Tear Down
+Test Case '-[GeckoPruefung.ErsterStart test1Geckoart]' passed (165.191 seconds).
 Test Case '-[GeckoPruefung.ErsterStart test2Eintragen]' started.
-    t =     0.00s Start Test at 2027-01-02 09:46:11.122
-    t =     0.04s Set Up
-    t =     0.05s Open io.github.yomo99xd.geckologbuch
-    t =     0.05s     Launch io.github.yomo99xd.geckologbuch
-    t =     0.05s         Terminate io.github.yomo99xd.geckologbuch:60517
-2027-01-02 09:46:26.863 xcodebuild[59281:164547] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
-2027-01-02 09:46:26.863 xcodebuild[59281:164547] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    18.48s         Setting up automation session
-    t =    24.58s         Wait for io.github.yomo99xd.geckologbuch to idle
-    t =    28.63s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
-    t =    52.07s Checking existence of `Any (First Match)`
-    t =    53.55s Tap Any (First Match)
-    t =    53.55s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =    53.57s     Find the Any (First Match)
-    t =    55.53s     Check for interrupting elements affecting "Etwas eintragen" Button
-    t =    56.40s     Synthesize event
-    t =    57.10s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =    89.48s Added attachment named '04 Etwas eintragen'
-    t =    89.49s Checking existence of `Any (First Match)`
-    t =    92.34s Tap Any (First Match)
-    t =    92.34s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =    92.38s     Find the Any (First Match)
-    t =    96.29s     Check for interrupting elements affecting "Gewicht" Button
-    t =    96.92s     Synthesize event
-    t =    97.44s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   117.42s Waiting 5.0s for TextField (First Match) to exist
-    t =   118.45s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
-    t =   118.45s         Checking existence of `TextField (First Match)`
-    t =   122.68s         Capturing element debug description
-    t =   122.69s     Checking existence of `TextField (First Match)`
-    t =   133.59s Tap TextField (First Match)
-    t =   133.59s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   133.68s     Find the TextField (First Match)
-    t =   142.89s     Check for interrupting elements affecting "Wie schwer? g" TextField
-    t =   144.41s     Synthesize event
-    t =   144.91s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   157.40s Type '41' into "Wie schwer? g" TextField
-    t =   157.43s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   157.65s     Find the "Wie schwer? g" TextField
-    t =   167.07s     Check for interrupting elements affecting "Wie schwer? g" TextField
-    t =   168.17s     Synthesize event
-    t =   168.45s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   182.92s Added attachment named '05 Gewicht'
-    t =   182.96s Waiting 5.0s for Keyboard (First Match) to exist
-    t =   183.97s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
-    t =   183.97s         Checking existence of `Keyboard (First Match)`
-    t =   184.24s Find the "Wie schwer? g" TextField
-    t =   190.83s Find the Keyboard (First Match)
-    t =   193.22s Waiting 5.0s for StaticText (First Match) to exist
-    t =   194.23s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
-    t =   194.25s         Checking existence of `StaticText (First Match)`
-    t =   198.50s         Capturing element debug description
-    t =   198.50s     Checking existence of `StaticText (First Match)`
-    t =   207.19s Find the StaticText (First Match)
-    t =   215.33s Find the "Gewicht" StaticText
-    t =   219.52s Find the "Gewicht" StaticText
-    t =   229.24s Find the Target Application 'io.github.yomo99xd.geckologbuch'
-Hinweis: Das Fenster „Gewicht“ war da, aber nicht gezeichnet. Auf einem Mac ohne Grafikkarte kommt das vor.
-    t =   229.48s Checking existence of `Any (First Match)`
-    t =   233.64s Tap Any (First Match)
-    t =   233.65s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   233.69s     Find the Any (First Match)
-    t =   239.59s     Check for interrupting elements affecting "Eintragen" Button
-    t =   240.33s     Synthesize event
-    t =   241.07s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   266.38s Waiting 5.0s for Any (First Match) to exist
-    t =   267.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   267.45s         Checking existence of `Any (First Match)`
-    t =   270.07s Open io.github.yomo99xd.geckologbuch
-    t =   270.07s     Launch io.github.yomo99xd.geckologbuch
-    t =   270.07s         Terminate io.github.yomo99xd.geckologbuch:65961
-2027-01-02 09:50:43.866 xcodebuild[59281:164547] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
-2027-01-02 09:50:43.866 xcodebuild[59281:164547] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   276.10s         Setting up automation session
-    t =   283.67s         Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   288.03s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
-    t =   307.02s Waiting 5.0s for Any (First Match) to exist
-    t =   308.04s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   308.05s         Checking existence of `Any (First Match)`
-    t =   325.83s Added attachment named '06 Nach dem Neustart'
-    t =   325.85s Press Target Application 'io.github.yomo99xd.geckologbuch'[0.90, 0.42] for 0.1 seconds, then drag to Target Application 'io.github.yomo99xd.geckologbuch'[0.10, 0.42] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
-    t =   325.85s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   325.86s     Find the Target Application 'io.github.yomo99xd.geckologbuch'
-    t =   326.19s     Check for interrupting elements affecting "Gecko" Application
-    t =   329.78s     Synthesize event
-    t =   330.00s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
-    t =   330.72s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
-    t =   331.66s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
-    t =   332.25s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
-    t =   332.94s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
-    t =   335.94s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   350.14s Added attachment named '07 Nach dem Wischen'
-    t =   350.15s Tear Down
-Test Case '-[GeckoPruefung.ErsterStart test2Eintragen]' passed (353.210 seconds).
+    t =     0.00s Start Test at 2027-01-02 10:36:58.454
+    t =     0.03s Set Up
+    t =     0.04s Open io.github.yomo99xd.geckologbuch
+    t =     0.04s     Launch io.github.yomo99xd.geckologbuch
+    t =     0.04s         Terminate io.github.yomo99xd.geckologbuch:23065
+2027-01-02 10:37:03.216 xcodebuild[19575:63949] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 10:37:03.216 xcodebuild[19575:63949] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     6.91s         Setting up automation session
+    t =    13.01s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    17.54s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =    26.05s Checking existence of `Any (First Match)`
+    t =    30.03s Tap Any (First Match)
+    t =    30.03s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    30.04s     Find the Any (First Match)
+    t =    34.33s     Check for interrupting elements affecting "Etwas eintragen" Button
+    t =    38.59s     Synthesize event
+    t =    39.10s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    51.05s Added attachment named '04 Etwas eintragen'
+    t =    51.06s Checking existence of `Any (First Match)`
+    t =    54.95s Tap Any (First Match)
+    t =    54.95s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    55.02s     Find the Any (First Match)
+    t =    61.26s     Check for interrupting elements affecting "Gewicht" Button
+    t =    64.47s     Synthesize event
+    t =    64.84s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    72.24s Waiting 5.0s for TextField (First Match) to exist
+    t =    73.30s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    73.30s         Checking existence of `TextField (First Match)`
+    t =    77.62s Added attachment named '05 Gewicht gleich nach dem Öffnen'
+    t =    77.62s Tap TextField (First Match)
+    t =    77.62s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    77.64s     Find the TextField (First Match)
+    t =    78.77s     Check for interrupting elements affecting "Wie schwer? g" TextField
+    t =    79.17s     Synthesize event
+    t =    79.50s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    84.39s Type '41' into "Wie schwer? g" TextField
+    t =    84.39s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    84.47s     Find the "Wie schwer? g" TextField
+    t =    85.21s     Check for interrupting elements affecting "Wie schwer? g" TextField
+    t =    85.59s     Synthesize event
+    t =    85.85s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    89.04s Added attachment named '06 Gewicht'
+    t =    89.05s Waiting 5.0s for Keyboard (First Match) to exist
+    t =    90.11s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    90.11s         Checking existence of `Keyboard (First Match)`
+    t =    90.30s Find the "Wie schwer? g" TextField
+    t =    90.91s Find the Keyboard (First Match)
+    t =    91.29s Waiting 5.0s for StaticText (First Match) to exist
+    t =    92.34s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    92.34s         Checking existence of `StaticText (First Match)`
+    t =    93.25s Find the StaticText (First Match)
+    t =    94.28s Find the "Gewicht" StaticText
+    t =    95.24s Find the "Gewicht" StaticText
+    t =    96.67s Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =    96.83s Checking existence of `Any (First Match)`
+    t =    98.32s Tap Any (First Match)
+    t =    98.32s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    98.34s     Find the Any (First Match)
+    t =    99.70s     Check for interrupting elements affecting "Eintragen" Button
+    t =    99.91s     Synthesize event
+    t =   105.44s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   108.73s Waiting 5.0s for Any (First Match) to exist
+    t =   109.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   109.78s         Checking existence of `Any (First Match)`
+    t =   110.86s         Capturing element debug description
+    t =   111.81s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   111.81s         Checking existence of `Any (First Match)`
+    t =   112.77s         Capturing element debug description
+    t =   113.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   113.73s         Checking existence of `Any (First Match)`
+    t =   114.06s         Capturing element debug description
+    t =   114.06s     Checking existence of `Any (First Match)`
+    t =   114.79s Collecting debug information to assist test failure triage
+    t =   114.79s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   170.69s Waiting 5.0s for Any (First Match) to exist
+    t =   171.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   171.70s         Checking existence of `Any (First Match)`
+    t =   172.98s         Capturing element debug description
+    t =   173.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   173.75s         Checking existence of `Any (First Match)`
+    t =   175.57s         Capturing element debug description
+    t =   175.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   175.72s         Checking existence of `Any (First Match)`
+    t =   175.97s         Capturing element debug description
+    t =   175.98s     Checking existence of `Any (First Match)`
+    t =   182.02s Collecting debug information to assist test failure triage
+    t =   182.02s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   182.29s Waiting 5.0s for Any (First Match) to exist
+    t =   183.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   183.37s         Checking existence of `Any (First Match)`
+    t =   187.54s         Capturing element debug description
+    t =   187.55s     Checking existence of `Any (First Match)`
+    t =   190.94s Collecting debug information to assist test failure triage
+    t =   190.94s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   191.20s Waiting 5.0s for Any (First Match) to exist
+    t =   192.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   192.22s         Checking existence of `Any (First Match)`
+    t =   193.73s         Capturing element debug description
+    t =   194.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   194.23s         Checking existence of `Any (First Match)`
+    t =   195.03s         Capturing element debug description
+    t =   195.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   195.21s         Checking existence of `Any (First Match)`
+    t =   196.33s         Capturing element debug description
+    t =   196.34s     Checking existence of `Any (First Match)`
+    t =   202.37s Collecting debug information to assist test failure triage
+    t =   202.37s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   202.67s Waiting 5.0s for Any (First Match) to exist
+    t =   203.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   203.70s         Checking existence of `Any (First Match)`
+    t =   206.40s         Capturing element debug description
+    t =   206.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   206.73s         Checking existence of `Any (First Match)`
+    t =   207.30s         Capturing element debug description
+    t =   207.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   207.69s         Checking existence of `Any (First Match)`
+    t =   207.96s         Capturing element debug description
+    t =   207.97s     Checking existence of `Any (First Match)`
+    t =   212.03s Collecting debug information to assist test failure triage
+    t =   212.03s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   212.16s Waiting 5.0s for Any (First Match) to exist
+    t =   213.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   213.23s         Checking existence of `Any (First Match)`
+    t =   214.54s         Capturing element debug description
+    t =   215.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   215.21s         Checking existence of `Any (First Match)`
+    t =   216.90s         Capturing element debug description
+    t =   217.18s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   217.21s         Checking existence of `Any (First Match)`
+    t =   217.43s         Capturing element debug description
+    t =   217.44s     Checking existence of `Any (First Match)`
+    t =   220.88s Collecting debug information to assist test failure triage
+    t =   220.88s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   221.06s Waiting 5.0s for Any (First Match) to exist
+    t =   222.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   222.10s         Checking existence of `Any (First Match)`
+    t =   223.12s         Capturing element debug description
+    t =   224.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   224.09s         Checking existence of `Any (First Match)`
+    t =   224.53s         Capturing element debug description
+    t =   225.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   225.10s         Checking existence of `Any (First Match)`
+    t =   226.33s         Capturing element debug description
+    t =   226.33s     Checking existence of `Any (First Match)`
+    t =   228.33s Collecting debug information to assist test failure triage
+    t =   228.33s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   228.48s Waiting 5.0s for Any (First Match) to exist
+    t =   229.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   229.55s         Checking existence of `Any (First Match)`
+    t =   231.09s         Capturing element debug description
+    t =   231.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   231.50s         Checking existence of `Any (First Match)`
+    t =   231.91s         Capturing element debug description
+    t =   232.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   232.55s         Checking existence of `Any (First Match)`
+    t =   233.22s         Capturing element debug description
+    t =   233.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   233.49s         Checking existence of `Any (First Match)`
+    t =   233.80s         Capturing element debug description
+    t =   233.82s     Checking existence of `Any (First Match)`
+    t =   234.31s Collecting debug information to assist test failure triage
+    t =   234.32s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   234.47s Waiting 5.0s for Any (First Match) to exist
+    t =   235.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   235.54s         Checking existence of `Any (First Match)`
+    t =   235.77s         Capturing element debug description
+    t =   236.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   236.52s         Checking existence of `Any (First Match)`
+    t =   237.02s         Capturing element debug description
+    t =   237.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   237.55s         Checking existence of `Any (First Match)`
+    t =   239.27s         Capturing element debug description
+    t =   239.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   239.49s         Checking existence of `Any (First Match)`
+    t =   239.77s         Capturing element debug description
+    t =   239.79s     Checking existence of `Any (First Match)`
+    t =   243.29s Collecting debug information to assist test failure triage
+    t =   243.30s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   243.56s Waiting 5.0s for Any (First Match) to exist
+    t =   244.61s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   244.62s         Checking existence of `Any (First Match)`
+    t =   246.02s         Capturing element debug description
+    t =   246.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   246.57s         Checking existence of `Any (First Match)`
+    t =   247.96s         Capturing element debug description
+    t =   248.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   248.56s         Checking existence of `Any (First Match)`
+    t =   248.87s         Capturing element debug description
+    t =   248.87s     Checking existence of `Any (First Match)`
+    t =   251.37s Collecting debug information to assist test failure triage
+    t =   251.37s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   251.69s Waiting 5.0s for Any (First Match) to exist
+    t =   252.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   252.79s         Checking existence of `Any (First Match)`
+    t =   253.20s         Capturing element debug description
+    t =   253.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   253.73s         Checking existence of `Any (First Match)`
+    t =   254.34s         Capturing element debug description
+    t =   254.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   254.77s         Checking existence of `Any (First Match)`
+    t =   255.43s         Capturing element debug description
+    t =   255.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   255.73s         Checking existence of `Any (First Match)`
+    t =   256.81s         Capturing element debug description
+    t =   256.82s     Checking existence of `Any (First Match)`
+    t =   257.35s Collecting debug information to assist test failure triage
+    t =   257.35s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   257.69s Waiting 5.0s for Any (First Match) to exist
+    t =   258.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   258.69s         Checking existence of `Any (First Match)`
+    t =   258.95s         Capturing element debug description
+    t =   259.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   259.69s         Checking existence of `Any (First Match)`
+    t =   261.35s         Capturing element debug description
+    t =   261.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   261.73s         Checking existence of `Any (First Match)`
+    t =   262.57s         Capturing element debug description
+    t =   262.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   262.69s         Checking existence of `Any (First Match)`
+    t =   262.96s         Capturing element debug description
+    t =   262.97s     Checking existence of `Any (First Match)`
+    t =   263.79s Collecting debug information to assist test failure triage
+    t =   263.79s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   264.00s Waiting 5.0s for Any (First Match) to exist
+    t =   265.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   265.09s         Checking existence of `Any (First Match)`
+    t =   266.36s         Capturing element debug description
+    t =   267.04s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   267.04s         Checking existence of `Any (First Match)`
+    t =   269.30s         Capturing element debug description
+    t =   269.30s     Checking existence of `Any (First Match)`
+    t =   270.43s Collecting debug information to assist test failure triage
+    t =   270.46s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   270.72s Waiting 5.0s for Any (First Match) to exist
+    t =   271.79s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   271.79s         Checking existence of `Any (First Match)`
+    t =   272.45s         Capturing element debug description
+    t =   272.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   272.77s         Checking existence of `Any (First Match)`
+    t =   275.98s         Capturing element debug description
+    t =   275.99s     Checking existence of `Any (First Match)`
+    t =   279.18s Collecting debug information to assist test failure triage
+    t =   279.18s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   279.45s Waiting 5.0s for Any (First Match) to exist
+    t =   280.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   280.52s         Checking existence of `Any (First Match)`
+    t =   281.70s         Capturing element debug description
+    t =   282.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   282.55s         Checking existence of `Any (First Match)`
+    t =   283.97s         Capturing element debug description
+    t =   284.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   284.47s         Checking existence of `Any (First Match)`
+    t =   284.78s         Capturing element debug description
+    t =   284.79s     Checking existence of `Any (First Match)`
+    t =   286.16s Collecting debug information to assist test failure triage
+    t =   286.16s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   286.36s Waiting 5.0s for Any (First Match) to exist
+    t =   287.41s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   287.41s         Checking existence of `Any (First Match)`
+    t =   288.51s         Capturing element debug description
+    t =   289.37s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   289.37s         Checking existence of `Any (First Match)`
+    t =   291.65s         Capturing element debug description
+    t =   291.66s     Checking existence of `Any (First Match)`
+    t =   293.83s Collecting debug information to assist test failure triage
+    t =   293.83s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   294.00s Waiting 5.0s for Any (First Match) to exist
+    t =   295.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   295.08s         Checking existence of `Any (First Match)`
+    t =   296.10s         Capturing element debug description
+    t =   297.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   297.10s         Checking existence of `Any (First Match)`
+    t =   299.15s         Capturing element debug description
+    t =   299.15s     Checking existence of `Any (First Match)`
+    t =   301.82s Collecting debug information to assist test failure triage
+    t =   301.82s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   302.05s Waiting 5.0s for Any (First Match) to exist
+    t =   303.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   303.13s         Checking existence of `Any (First Match)`
+    t =   303.72s         Capturing element debug description
+    t =   304.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   304.09s         Checking existence of `Any (First Match)`
+    t =   304.79s         Capturing element debug description
+    t =   305.12s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   305.14s         Checking existence of `Any (First Match)`
+    t =   305.62s         Capturing element debug description
+    t =   306.06s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   306.06s         Checking existence of `Any (First Match)`
+    t =   307.51s         Capturing element debug description
+    t =   307.60s     Checking existence of `Any (First Match)`
+    t =   309.98s Collecting debug information to assist test failure triage
+    t =   309.98s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   310.13s Waiting 5.0s for Any (First Match) to exist
+    t =   311.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   311.21s         Checking existence of `Any (First Match)`
+    t =   312.90s         Capturing element debug description
+    t =   313.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   313.23s         Checking existence of `Any (First Match)`
+    t =   314.39s         Capturing element debug description
+    t =   315.14s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   315.14s         Checking existence of `Any (First Match)`
+    t =   315.45s         Capturing element debug description
+    t =   315.45s     Checking existence of `Any (First Match)`
+    t =   318.45s Collecting debug information to assist test failure triage
+    t =   318.45s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   318.61s Waiting 5.0s for Any (First Match) to exist
+    t =   319.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   319.70s         Checking existence of `Any (First Match)`
+    t =   321.03s         Capturing element debug description
+    t =   321.66s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   321.66s         Checking existence of `Any (First Match)`
+    t =   323.87s         Capturing element debug description
+    t =   323.88s     Checking existence of `Any (First Match)`
+    t =   325.31s Collecting debug information to assist test failure triage
+    t =   325.32s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   325.49s Waiting 5.0s for Any (First Match) to exist
+    t =   326.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   326.55s         Checking existence of `Any (First Match)`
+    t =   327.77s         Capturing element debug description
+    t =   328.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   328.51s         Checking existence of `Any (First Match)`
+    t =   329.55s         Capturing element debug description
+    t =   330.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   330.50s         Checking existence of `Any (First Match)`
+    t =   330.80s         Capturing element debug description
+    t =   330.81s     Checking existence of `Any (First Match)`
+    t =   335.06s Collecting debug information to assist test failure triage
+    t =   335.06s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   335.29s Waiting 5.0s for Any (First Match) to exist
+    t =   336.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   336.32s         Checking existence of `Any (First Match)`
+    t =   337.44s         Capturing element debug description
+    t =   338.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   338.38s         Checking existence of `Any (First Match)`
+    t =   340.12s         Capturing element debug description
+    t =   340.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   340.30s         Checking existence of `Any (First Match)`
+    t =   340.59s         Capturing element debug description
+    t =   340.59s     Checking existence of `Any (First Match)`
+    t =   347.11s Collecting debug information to assist test failure triage
+    t =   347.11s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   347.29s Waiting 5.0s for Any (First Match) to exist
+    t =   348.35s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   348.35s         Checking existence of `Any (First Match)`
+    t =   351.55s         Capturing element debug description
+    t =   352.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   352.30s         Checking existence of `Any (First Match)`
+    t =   352.62s         Capturing element debug description
+    t =   352.62s     Checking existence of `Any (First Match)`
+    t =   360.70s Collecting debug information to assist test failure triage
+    t =   360.71s     Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   367.49s Added attachment named '07 fehlt 41 g'
+    t =   367.50s Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   369.83s Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   372.56s Added attachment named '08 fehlt 41 g'
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:319: error: -[GeckoPruefung.ErsterStart test2Eintragen] : failed: caught error: "Nicht gefunden: 41 g"
+    t =   809.32s Tear Down
+Test Case '-[GeckoPruefung.ErsterStart test2Eintragen]' failed (817.117 seconds).
 Test Case '-[GeckoPruefung.ErsterStart test3Sicherung]' started.
-    t =     0.00s Start Test at 2027-01-02 09:52:04.333
-    t =     0.09s Set Up
-    t =     0.09s Open io.github.yomo99xd.geckologbuch
-    t =     0.10s     Launch io.github.yomo99xd.geckologbuch
-    t =     0.10s         Terminate io.github.yomo99xd.geckologbuch:67568
-2027-01-02 09:52:05.487 xcodebuild[59281:164547] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
-2027-01-02 09:52:05.487 xcodebuild[59281:164547] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    19.53s         Setting up automation session
-    t =    47.06s         Wait for io.github.yomo99xd.geckologbuch to idle
-    t =    50.61s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
-    t =    63.28s Checking existence of `Any (First Match)`
-    t =    63.63s Tap Any (First Match)
-    t =    63.63s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =    63.64s     Find the Any (First Match)
-    t =    63.89s     Check for interrupting elements affecting "Daten sichern noch keine Sicherung gespeichert" Button
-    t =    64.01s     Synthesize event
-    t =    64.38s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =    71.56s Checking existence of `Any (First Match)`
-    t =    71.90s Tap Any (First Match)
-    t =    71.90s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =    71.91s     Find the Any (First Match)
-    t =    72.89s     Check for interrupting elements affecting "Sicherung speichern noch nie gespeichert" Button
-    t =    73.25s     Synthesize event
-    t =    73.76s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   100.16s Checking existence of `Any (First Match)`
-    t =   117.17s Added attachment named '08 Sicherung teilen'
-    t =   117.17s Tap Any (First Match)
-    t =   117.17s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   117.20s     Find the Any (First Match)
-    t =   126.02s     Check for interrupting elements affecting "actionGroupCell" Cell
-    t =   126.28s     Synthesize event
-    t =   126.61s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   131.02s Checking existence of `Any (First Match)`
-    t =   132.49s Checking existence of `Any (First Match)`
-    t =   136.25s Checking existence of `Any (First Match)`
-    t =   136.78s Checking existence of `Any (First Match)`
-    t =   137.53s Checking existence of `Any (First Match)`
-    t =   137.79s Checking existence of `Any (First Match)`
-    t =   138.54s Checking existence of `Any (First Match)`
-    t =   138.81s Checking existence of `Any (First Match)`
-    t =   139.56s Checking existence of `Any (First Match)`
-    t =   139.90s Checking existence of `Any (First Match)`
-    t =   140.66s Checking existence of `Any (First Match)`
-    t =   140.95s Checking existence of `Any (First Match)`
-    t =   141.65s Checking existence of `Any (First Match)`
-    t =   141.93s Checking existence of `Any (First Match)`
-    t =   142.63s Checking existence of `Any (First Match)`
-    t =   142.99s Checking existence of `Any (First Match)`
-    t =   143.72s Checking existence of `Any (First Match)`
-    t =   144.10s Checking existence of `Any (First Match)`
-    t =   144.81s Checking existence of `Any (First Match)`
-    t =   145.17s Checking existence of `Any (First Match)`
-    t =   145.95s Checking existence of `Any (First Match)`
-    t =   146.49s Checking existence of `Any (First Match)`
-    t =   147.41s Checking existence of `Any (First Match)`
-    t =   147.94s Checking existence of `Any (First Match)`
-    t =   148.76s Checking existence of `Any (First Match)`
-    t =   149.27s Checking existence of `Any (First Match)`
-    t =   150.17s Checking existence of `Any (First Match)`
-    t =   150.57s Checking existence of `Any (First Match)`
-    t =   151.47s Checking existence of `Any (First Match)`
-    t =   151.84s Checking existence of `Any (First Match)`
-    t =   152.76s Checking existence of `Any (First Match)`
-    t =   153.12s Checking existence of `Any (First Match)`
-    t =   154.05s Checking existence of `Any (First Match)`
-    t =   154.64s Checking existence of `Any (First Match)`
-    t =   155.51s Checking existence of `Any (First Match)`
-    t =   155.88s Checking existence of `Any (First Match)`
-    t =   156.64s Checking existence of `Any (First Match)`
-    t =   157.00s Checking existence of `Any (First Match)`
-    t =   157.71s Checking existence of `Any (First Match)`
-    t =   158.08s Checking existence of `Any (First Match)`
-    t =   159.03s Checking existence of `Any (First Match)`
-    t =   159.52s Checking existence of `Any (First Match)`
-    t =   160.21s Checking existence of `Any (First Match)`
-    t =   160.51s Checking existence of `Any (First Match)`
-    t =   161.24s Checking existence of `Any (First Match)`
-    t =   161.93s Checking existence of `Any (First Match)`
-    t =   162.70s Checking existence of `Any (First Match)`
-    t =   163.28s Checking existence of `Any (First Match)`
-    t =   164.00s Checking existence of `Any (First Match)`
-    t =   164.33s Checking existence of `Any (First Match)`
-    t =   165.13s Checking existence of `Any (First Match)`
-    t =   165.77s Checking existence of `Any (First Match)`
-    t =   166.50s Checking existence of `Any (First Match)`
-    t =   168.36s Checking existence of `Any (First Match)`
-    t =   169.44s Checking existence of `Any (First Match)`
-    t =   173.92s Checking existence of `Any (First Match)`
-    t =   174.98s Checking existence of `Any (First Match)`
-    t =   194.47s Added attachment named '09 In Dateien sichern'
-    t =   194.47s Tap Any (First Match)
-    t =   194.47s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   194.49s     Find the Any (First Match)
-    t =   195.66s     Check for interrupting elements affecting "Sichern" Button
-    t =   196.45s     Synthesize event
-    t =   196.95s     Wait for io.github.yomo99xd.geckologbuch to idle
-    t =   215.87s Waiting 5.0s for Any (First Match) to exist
-    t =   216.90s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   216.90s         Checking existence of `Any (First Match)`
-    t =   225.39s Added attachment named '10 Gesichert'
-    t =   225.40s Tear Down
-Test Case '-[GeckoPruefung.ErsterStart test3Sicherung]' passed (226.575 seconds).
-Test Suite 'ErsterStart' passed at 2027-01-02 09:55:50.908.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1007.927 (1007.940) seconds
-Test Suite 'GeckoPruefung.xctest' passed at 2027-01-02 09:55:50.910.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1007.927 (1007.944) seconds
-Test Suite 'Selected tests' passed at 2027-01-02 09:55:50.913.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1007.927 (1007.948) seconds
-2027-01-02 09:55:53.532 xcodebuild[59281:164547] [MT] IDETestOperationsObserverDebug: 1023.250 elapsed -- Testing started completed.
-2027-01-02 09:55:53.533 xcodebuild[59281:164547] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2027-01-02 09:55:53.533 xcodebuild[59281:164547] [MT] IDETestOperationsObserverDebug: 1023.250 sec, +1023.250 sec -- end
+    t =     0.00s Start Test at 2027-01-02 10:50:35.573
+    t =     0.05s Set Up
+    t =     0.05s Open io.github.yomo99xd.geckologbuch
+    t =     0.06s     Launch io.github.yomo99xd.geckologbuch
+    t =     0.06s         Terminate io.github.yomo99xd.geckologbuch:24055
+2027-01-02 10:51:25.507 xcodebuild[19575:63949] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 10:51:25.534 xcodebuild[19575:63949] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   113.44s         Setting up automation session
+    t =   117.22s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   119.79s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =   124.58s Checking existence of `Any (First Match)`
+    t =   125.18s Tap Any (First Match)
+    t =   125.19s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   125.19s     Find the Any (First Match)
+    t =   125.56s     Check for interrupting elements affecting "Daten sichern noch keine Sicherung gespeichert" Button
+    t =   125.96s     Synthesize event
+    t =   126.34s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   129.44s Checking existence of `Any (First Match)`
+    t =   129.55s Tap Any (First Match)
+    t =   129.55s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   129.55s     Find the Any (First Match)
+    t =   129.80s     Check for interrupting elements affecting "Sicherung speichern noch nie gespeichert" Button
+    t =   129.98s     Synthesize event
+    t =   130.35s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   135.28s Checking existence of `Any (First Match)`
+    t =   136.05s Checking existence of `Any (First Match)`
+    t =   136.94s Checking existence of `Any (First Match)`
+    t =   143.09s Added attachment named '09 Sicherung teilen'
+    t =   143.09s Tap Any (First Match)
+    t =   143.09s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   143.10s     Find the Any (First Match)
+    t =   162.35s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =   162.58s     Synthesize event
+    t =   162.91s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   165.96s Checking existence of `Any (First Match)`
+    t =   166.19s Checking existence of `Any (First Match)`
+    t =   166.80s Checking existence of `Any (First Match)`
+    t =   169.85s Checking existence of `Any (First Match)`
+    t =   170.63s Checking existence of `Any (First Match)`
+    t =   170.83s Checking existence of `Any (First Match)`
+    t =   171.40s Checking existence of `Any (First Match)`
+    t =   173.68s Checking existence of `Any (First Match)`
+    t =   174.35s Checking existence of `Any (First Match)`
+    t =   176.28s Checking existence of `Any (First Match)`
+    t =   177.14s Checking existence of `Any (First Match)`
+    t =   180.85s Checking existence of `Any (First Match)`
+    t =   181.84s Checking existence of `Any (First Match)`
+    t =   201.93s Added attachment named '10 In Dateien sichern'
+    t =   201.94s Tap Any (First Match)
+    t =   201.94s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   201.95s     Find the Any (First Match)
+    t =   202.41s     Check for interrupting elements affecting "Sichern" Button
+    t =   202.75s     Synthesize event
+    t =   203.22s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   206.78s Waiting 5.0s for Any (First Match) to exist
+    t =   207.88s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   207.88s         Checking existence of `Any (First Match)`
+    t =   213.72s Added attachment named '11 Gesichert'
+    t =   213.73s Tear Down
+Test Case '-[GeckoPruefung.ErsterStart test3Sicherung]' passed (214.578 seconds).
+Test Suite 'ErsterStart' failed at 2027-01-02 10:54:10.151.
+	 Executed 3 tests, with 1 failure (1 unexpected) in 1196.887 (1196.896) seconds
+Test Suite 'GeckoPruefung.xctest' failed at 2027-01-02 10:54:10.153.
+	 Executed 3 tests, with 1 failure (1 unexpected) in 1196.887 (1196.898) seconds
+Test Suite 'Selected tests' failed at 2027-01-02 10:54:10.154.
+	 Executed 3 tests, with 1 failure (1 unexpected) in 1196.887 (1196.901) seconds
+2027-01-02 10:54:12.413 xcodebuild[19575:63949] [MT] IDETestOperationsObserverDebug: 1272.814 elapsed -- Testing started completed.
+2027-01-02 10:54:12.413 xcodebuild[19575:63949] [MT] IDETestOperationsObserverDebug: 0.001 sec, +0.001 sec -- start
+2027-01-02 10:54:12.413 xcodebuild[19575:63949] [MT] IDETestOperationsObserverDebug: 1272.815 sec, +1272.814 sec -- end
 
 Test session results, code coverage, and logs:
-	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpbhbeu5ld/ErsterStart.xcresult
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgojvte3w/ErsterStart.xcresult
 
-** TEST EXECUTE SUCCEEDED **
+Failing tests:
+	ErsterStart.test2Eintragen()
+
+** TEST EXECUTE FAILED **
 
 Testing started
