@@ -96,9 +96,9 @@ def sicherung(ordner, art='tokeh', jetzt=None):
     """Ein Logbuch als Sicherung, mit einem Foto"""
     jetzt, vor = jetzt or datetime.now(), '' if art == 'tokeh' else art + '/'
     b = logbuch(art, jetzt)
-    bild = Path(__file__).resolve().parent.parent.parent / 'arten' / art / 'karte.webp'
+    bild = Path(__file__).resolve().parent.parent.parent / 'tokeh-haengt.webp'
     log = {id_: e for p, m in b.items() if '/20' in p for id_, e in m['e'].items()}
-    log['umzugfoto'] = {'k': 'moment', 't': (jetzt - timedelta(days=2)).strftime('%Y-%m-%dT%H:%M'), 'n': 'Eingezogen', 'note': None, 'img': 'umzugsbild1', 'iw': 480, 'ih': 340, 'u': 1}
+    log['umzugfoto'] = {'k': 'moment', 't': (jetzt - timedelta(days=2)).strftime('%Y-%m-%dT%H:%M'), 'n': 'Eingezogen', 'note': None, 'img': 'umzugsbild1', 'iw': 690, 'ih': 1044, 'u': 1}
     Path(ordner, 'Umzug.json').write_text(json.dumps({
         'app': 'tokeh-logbuch', 'v': 1, 'config': {**b[vor + 'config/app'], 'art': art}, 'log': log, 'tafel': b['log/tafel' if 'log/tafel' in b else vor + 'log/tafel']['e'],
         'fotos': {'umzugsbild1': 'data:image/webp;base64,' + base64.b64encode(bild.read_bytes()).decode()}}, ensure_ascii=False), 'utf-8')

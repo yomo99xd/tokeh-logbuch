@@ -93,17 +93,21 @@ def foto(nr, nach, frist=400):
     fehler.append(f'{nach.stem} blieb leer')
 
 
-def laden(ziel, nr, app):
-    """Beispieldaten in den Speicher der App legen und jede Seite einmal öffnen"""
-    (ziel / 'laden').mkdir()
+def frisch(nr, app):
+    """Die App neu auf den Simulator legen. Zurück kommt der Ordner, in dem sie ihr Logbuch ablegt"""
     simctl('uninstall', nr, BUND)
     r = simctl('install', nr, app)
     if r.returncode:
-        fehler.append('laden')
-        return print(r.stdout)
+        raise RuntimeError('ließ sich nicht laden: ' + r.stdout[-300:])
+    return Path(simctl('get_app_container', nr, BUND, 'data').stdout.strip()) / 'Library/Application Support'
+
+
+def laden(ziel, nr, app):
+    """Beispieldaten in den Speicher der App legen und jede Seite einmal öffnen"""
+    (ziel / 'laden').mkdir()
     simctl('ui', nr, 'appearance', 'light')
     simctl('status_bar', nr, 'override', '--time', '9:41', '--batteryState', 'discharging', '--batteryLevel', '100', '--cellularBars', '4', '--wifiBars', '3')
-    ordner = Path(simctl('get_app_container', nr, BUND, 'data').stdout.strip()) / 'Library/Application Support'
+    ordner = frisch(nr, app)
     for name, art, wohin in LADEN:
         simctl('terminate', nr, BUND)
         beispiel.schreiben(ordner, art)
@@ -115,9 +119,11 @@ def laden(ziel, nr, app):
         foto(nr, ziel / 'laden' / f'{name}.png')
 
 
-def bedienen(ziel, bau, nr, name):
-    """Lässt eine Klasse aus Pruefung.swift laufen, mit einer frisch geladenen App"""
-    simctl('uninstall', nr, BUND)
+def bedienen(ziel, bau, nr, app, name, art=None):
+    """Lässt eine Klasse aus Pruefung.swift laufen, mit einer frisch geladenen App. Mit „art“ liegen schon Beispieldaten darin"""
+    ordner = frisch(nr, app)
+    if art:
+        beispiel.schreiben(ordner, art)
     ergebnis, roh, nach = bau / f'{name}.xcresult', bau / name, ziel / name.lower()
     xcode(name.lower(), ziel, 'test-without-building', '-destination', f'id={nr}', '-derivedDataPath', bau / 'simulator', '-resultBundlePath', ergebnis,
           '-collect-test-diagnostics', 'never', f'-only-testing:GeckoPruefung/{name}')
@@ -134,18 +140,32 @@ def bedienen(ziel, bau, nr, name):
                 lauf('sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '82', '--resampleWidth', 660, roh / a['exportedFileName'], '--out', nach / (wie.stem + '.jpg'), leise=True)
 
 
-def in_dateien(nr, bau):
-    """Eine Sicherung aus der Web-App unter „Auf meinem iPhone“ ablegen und ein Foto in die Mediathek"""
+def dateien(nr):
+    """Der Ordner hinter „Auf meinem iPhone“ in „Dateien“"""
     r = simctl('get_app_container', nr, 'com.apple.DocumentsApp', 'groups')
     wo = re.search(r'group\.com\.apple\.FileProvider\.LocalStorage\s+(/.+)', r.stdout)
     if not wo:
-        return fehler.append('Dateien nicht gefunden: ' + r.stdout[-300:])
+        raise RuntimeError('„Dateien“ nicht gefunden: ' + r.stdout[-300:])
     ordner = Path(wo[1].strip()) / 'File Provider Storage'
     ordner.mkdir(exist_ok=True)
-    beispiel.sicherung(ordner)
+    return ordner
+
+
+def hinlegen(nr, bau):
+    """Eine Sicherung aus der Web-App in „Dateien“ ablegen und ein Foto in die Mediathek"""
+    beispiel.sicherung(dateien(nr))
     jpg = bau / 'gecko.jpg'
     lauf('sips', '-s', 'format', 'jpeg', next((IOS / 'Gecko/Assets.xcassets/Krone.appiconset').glob('*.png')), '--out', jpg)
     simctl('addmedia', nr, jpg)
+
+
+def nachlesen(ziel, nr):
+    """ErsterStart hat eine Sicherung in „Dateien“ gelegt. Sie muss sich lesen lassen, und das Gewicht von eben steht darin"""
+    for d in dateien(nr).rglob('*-Sicherung*.json'):
+        shutil.copy(d, ziel / 'sicherung.json')
+        if any(e.get('g') == 41 for e in json.loads(d.read_text('utf-8'))['log'].values()):
+            return
+    fehler.append('Sicherung fehlt oder ist leer')
 
 
 def abstuerze(ziel, seit):
@@ -173,8 +193,9 @@ def main():
     app = bau / 'simulator/Build/Products/Debug-iphonesimulator/Gecko.app'
     for schritt in (lambda: ohne_unterschrift(ziel, bau),
                     lambda: xcode('bau-simulator', ziel, 'build-for-testing', '-destination', f'id={nr}', '-derivedDataPath', bau / 'simulator'),
-                    lambda: simctl('bootstatus', nr, '-b', frist=900), lambda: in_dateien(nr, bau),
-                    lambda: laden(ziel, nr, app), lambda: bedienen(ziel, bau, nr, 'Umzug'), lambda: bedienen(ziel, bau, nr, 'Pruefung'), lambda: abstuerze(ziel, seit)):
+                    lambda: simctl('bootstatus', nr, '-b', frist=900), lambda: hinlegen(nr, bau), lambda: laden(ziel, nr, app),
+                    lambda: bedienen(ziel, bau, nr, app, 'Umzug'), lambda: bedienen(ziel, bau, nr, app, 'ErsterStart'), lambda: nachlesen(ziel, nr),
+                    lambda: bedienen(ziel, bau, nr, app, 'Alltag', 'tokeh'), lambda: abstuerze(ziel, seit)):
         try:
             schritt()
         except Exception as e:  # der Rest soll trotzdem laufen
