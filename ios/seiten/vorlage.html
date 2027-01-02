@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>$TITEL: Gecko-Logbuch</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1831">
+<link rel="icon" href="icon-kopf-192.png">
+<style>
+@font-face{font-family:Schrift;font-weight:400;font-display:swap;src:url(schrift-400.woff) format("woff")}
+@font-face{font-family:Schrift;font-weight:700;font-display:swap;src:url(schrift-700.woff) format("woff")}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0a1831;color:#eef8fe;font:17px/1.55 Schrift,-apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:660px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:16px;padding-bottom:12px}
+header img{width:64px;height:64px;border-radius:15px}
+header p{margin:0;color:#a8c9e4;font-size:16px}
+h1{margin:0;font-size:30px;line-height:1.1}
+h2{margin:28px 0 4px;font-size:20px;line-height:1.25;text-wrap:balance}
+section p{margin:0;color:#d3e8f7;text-wrap:pretty}
+section:first-of-type{margin-top:16px;padding:18px 20px;border-radius:24px;background:#8fd0f4}
+section:first-of-type h2{margin-top:0}section:first-of-type h2,section:first-of-type p{color:#0b1f42}
+a{color:#bfe5fa}section:first-of-type a{color:#0b1f42}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid rgb(143 208 244/.2);color:#a8c9e4;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon-kopf-192.png" alt=""><div><p>Gecko-Logbuch</p><h1>$TITEL</h1></div></header>
+$INHALT
+<footer>$FUSS</footer>
+</main>
+</body>
+</html>

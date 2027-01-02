@@ -1,0 +1,29 @@
+Kurz gesagt
+Alles, was du einträgst, bleibt auf deinem iPhone. Die App hat kein Konto und keine Werbung, sie zählt nicht mit und schickt nichts ins Internet.
+
+Was die App speichert
+Deine Einträge, Notizen, Einstellungen und Fotos. Sie liegen nur in der App. Löschst du die App, sind sie weg.
+
+Sicherung des iPhones
+Sicherst du dein iPhone, zum Beispiel in iCloud, sind die Daten der App darin enthalten. Ob und wohin du sicherst, stellst du in den Einstellungen des iPhones ein.
+
+Kamera und Fotos
+Die App sieht nur das Foto, das du gerade aufnimmst oder auswählst.
+
+Erinnerungen
+Die Mitteilungen plant dein iPhone selbst, ohne Internet. Du schaltest sie in der App ein und aus.
+
+Dateien
+Sicherung, Tabelle und PDF verlassen die App nur, wenn du sie selbst speicherst oder teilst.
+
+Links ins Internet
+Im Bildnachweis und in den Einstellungen stehen Links. Erst wenn du einen antippst, öffnet sich Safari. Diese Angaben und die Hilfe liegen dort bei GitHub, und wie jede Internetseite sieht GitHub dabei deine IP-Adresse.
+
+App Store
+Das Laden der App läuft über Apple. Hast du auf deinem iPhone eingestellt, dass Analysedaten mit App-Entwicklern geteilt werden, gibt Apple Absturzberichte ohne deinen Namen weiter.
+
+Deine Rechte
+Der Herausgeber bekommt keine Daten von dir. Ansehen, ändern und löschen kannst du alles selbst in der App. Fragen dazu beantwortet er per E-Mail.
+
+Wer verantwortlich ist
+$ANBIETER, $KONTAKT

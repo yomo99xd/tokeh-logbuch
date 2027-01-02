@@ -1,0 +1,8 @@
+/* Nur in der iPhone-App: die Seiten und Zeilen aus iphone.js */
+.zeit_{min-height:44px;padding:0 12px;border:0;border-radius:14px;background:var(--n3);color:var(--text);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none}
+.fassung{padding:18px 0 4px;text-align:center}
+.lies{line-height:1.5;text-wrap:pretty}.karte.lies{padding:16px 18px}p.lies{color:var(--leise)}
+.symbole{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;padding:4px}
+.symbole button{display:grid;justify-items:center;align-content:start;gap:8px;font-size:14px;line-height:1.2}
+.symbole img{display:block;width:100%;height:auto;border-radius:22.5%;outline:3px solid transparent;outline-offset:3px;transition:outline-color .2s;pointer-events:none}
+.symbole [aria-pressed=true] img{outline-color:var(--n8)}.symbole [aria-pressed=true]{font-weight:700}

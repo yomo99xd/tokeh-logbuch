@@ -1,0 +1,61 @@
+# Baut die iPhone-App auf einem Mac von GitHub. Die Web-App bleibt davon unberührt.
+# Von Hand: Reiter „Actions“, links „iPhone-App“, rechts „Run workflow“.
+name: iPhone-App
+run-name: ${{ inputs.was || 'Probe' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      was:
+        description: Was soll passieren?
+        type: choice
+        required: true
+        default: Probe
+        options:
+          - Probe
+          - Zu Apple hochladen
+  push:
+    branches: [app-store]
+
+permissions: {}
+
+concurrency: iphone-app
+
+jobs:
+  # Ohne Apple-Konto: bauen, im iPhone-Simulator durchklicken, Bilder machen. Das Ergebnis liegt danach im Zweig „probe“
+  probe:
+    name: Probe
+    if: inputs.was != 'Zu Apple hochladen'
+    runs-on: macos-26
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Bauen und durchklicken
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/probe"
+          python3 ios/werkzeug/probe.py "$RUNNER_TEMP/probe" 2>&1 | tee "$RUNNER_TEMP/probe/ablauf.txt"
+      - name: Ergebnis in den Zweig „probe“ legen
+        if: ${{ !cancelled() }}
+        run: ios/werkzeug/ablegen.sh "$RUNNER_TEMP/probe" probe "Probe $GITHUB_RUN_NUMBER"
+
+  # Mit Apple-Konto: bauen, unterschreiben, in App Store Connect ablegen. Was dafür nötig ist, steht in ios/werkzeug/apple.py
+  hochladen:
+    name: Zu Apple hochladen
+    if: inputs.was == 'Zu Apple hochladen'
+    runs-on: macos-26
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Inhalt zusammenstellen
+        run: python3 ios/bauen.py --streng
+      - name: Bauen, unterschreiben, hochladen
+        run: python3 ios/werkzeug/apple.py
+        env:
+          APPLE_KEY_ID: ${{ secrets.APPLE_KEY_ID }}
+          APPLE_ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
+          APPLE_KEY_P8: ${{ secrets.APPLE_KEY_P8 }}

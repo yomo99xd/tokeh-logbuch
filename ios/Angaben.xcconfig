@@ -1,0 +1,18 @@
+// Die Angaben zu deiner App. Du trägst sie nur hier ein, alles andere liest sie von hier.
+
+// Wer die App herausgibt und wie man dich erreicht. Beides steht öffentlich in der Datenschutzerklärung und auf der Hilfe-Seite.
+ANBIETER = DEIN NAME
+KONTAKT = DEINE E-MAIL
+
+// So steht die App unter ihrem Symbol auf dem Home-Bildschirm.
+APP_NAME = Gecko
+
+// Bei jedem Update im App Store erhöhen, zum Beispiel auf 1.1.0
+MARKETING_VERSION = 1.0.0
+
+// Kennung der App bei Apple. Sie ist weltweit einmalig und bleibt nach dem ersten Hochladen für immer so.
+PRODUCT_BUNDLE_IDENTIFIER = io.github.yomo99xd.geckologbuch
+
+// Wo die Web-App und ihre Dateien liegen, ohne https am Anfang. Unter WEB_ADRESSE stehen auch Datenschutz und Hilfe.
+WEB_ADRESSE = yomo99xd.github.io/tokeh-logbuch
+QUELLE = github.com/yomo99xd/tokeh-logbuch

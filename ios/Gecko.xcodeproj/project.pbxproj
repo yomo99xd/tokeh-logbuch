@@ -1,0 +1,374 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		14E2EC1DE0606AFB9F13EAA63F9F3339 /* Dateien.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC8C903FE90A8E2138F4DF7FDFC15AC /* Dateien.swift */; };
+		1748B513DA443F6DE088B7907BF49F6E /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A5BFA0224FE1E5D36620BBF8F9FDD3 /* App.swift */; };
+		27BC00D346A9F8A7C07C9582EA3A1198 /* Speicher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38753143E25C9178B0F03452CE05956D /* Speicher.swift */; };
+		4677BE7972781250FE26A1C06AD66045 /* Pruefung.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51281DB7DD71FE2020DB7223E5CB904D /* Pruefung.swift */; };
+		690AE0A7835163FB115F41E7B4A6557B /* Erinnerungen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D7F91DCC7682C692D468BCEBF8BEDA1 /* Erinnerungen.swift */; };
+		8C95E57221766DA59AD51570E49E00E5 /* www in Resources */ = {isa = PBXBuildFile; fileRef = 3DF3FEA470603C3299C9F2D329C1EC46 /* www */; };
+		AA2CCB2C871F140DBB7DD8ED71C8E596 /* Fenster.swift in Sources */ = {isa = PBXBuildFile; fileRef = 891270638FA91540608822A94ACA04E8 /* Fenster.swift */; };
+		AC9ACEC7EDE0465986C8244097552843 /* Bruecke.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7C20A2BA7CE6CC673166987EA130DC7 /* Bruecke.swift */; };
+		BC90E147609A7E17FBD969F3D3437100 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 62BD9F89645D6C381ADE5910678E8799 /* Assets.xcassets */; };
+		BEDF3AAB942CC3CAAB4289706D797B9C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F00BD17F5E4F237F64EE03DFA0D77DB7 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		22C8173C30800A724CBC2E302A25EE27 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C547BEE764FB16E053F00300F137C42B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0CCAEE688C689B2B1322E4E596000EEB;
+			remoteInfo = Gecko;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		27D538D3A1127CC5DAA2A8BD9C9A9DB7 /* GeckoPruefung.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GeckoPruefung.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		28A5BFA0224FE1E5D36620BBF8F9FDD3 /* App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		38753143E25C9178B0F03452CE05956D /* Speicher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Speicher.swift; sourceTree = "<group>"; };
+		3DF3FEA470603C3299C9F2D329C1EC46 /* www */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = www; sourceTree = "<group>"; };
+		3F5DDE9453CA3ED9550095D62ED3FB97 /* Angaben.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Angaben.xcconfig; sourceTree = "<group>"; };
+		51281DB7DD71FE2020DB7223E5CB904D /* Pruefung.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Pruefung.swift; sourceTree = "<group>"; };
+		62BD9F89645D6C381ADE5910678E8799 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		891270638FA91540608822A94ACA04E8 /* Fenster.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Fenster.swift; sourceTree = "<group>"; };
+		8ADEABF6CD32054BB886545508833CDC /* Gecko.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Gecko.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8D7F91DCC7682C692D468BCEBF8BEDA1 /* Erinnerungen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Erinnerungen.swift; sourceTree = "<group>"; };
+		D7C20A2BA7CE6CC673166987EA130DC7 /* Bruecke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Bruecke.swift; sourceTree = "<group>"; };
+		EEC8C903FE90A8E2138F4DF7FDFC15AC /* Dateien.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Dateien.swift; sourceTree = "<group>"; };
+		F00BD17F5E4F237F64EE03DFA0D77DB7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		FDEE797A6FE54AB7B830E588D81BB344 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		29BF20B1F1783C7454E997D4EB7E3D95 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		342B79A88FE027B4E338228FAC388431 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		034F65F2B3E28594D56BD7EA1E1EBA92 /* GeckoPruefung */ = {
+			isa = PBXGroup;
+			children = (
+				51281DB7DD71FE2020DB7223E5CB904D /* Pruefung.swift */,
+			);
+			name = GeckoPruefung;
+			path = GeckoPruefung;
+			sourceTree = "<group>";
+		};
+		27A8B62C6CEC4B47E273C6203E7953ED /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8ADEABF6CD32054BB886545508833CDC /* Gecko.app */,
+				27D538D3A1127CC5DAA2A8BD9C9A9DB7 /* GeckoPruefung.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D4AACAF5E1CB14542EA8B10188062EB3 = {
+			isa = PBXGroup;
+			children = (
+				27A8B62C6CEC4B47E273C6203E7953ED /* Products */,
+				3F5DDE9453CA3ED9550095D62ED3FB97 /* Angaben.xcconfig */,
+				FF2D9AC1D28A522032052718DC8D6B76 /* Gecko */,
+				034F65F2B3E28594D56BD7EA1E1EBA92 /* GeckoPruefung */,
+			);
+			sourceTree = "<group>";
+		};
+		FF2D9AC1D28A522032052718DC8D6B76 /* Gecko */ = {
+			isa = PBXGroup;
+			children = (
+				28A5BFA0224FE1E5D36620BBF8F9FDD3 /* App.swift */,
+				891270638FA91540608822A94ACA04E8 /* Fenster.swift */,
+				D7C20A2BA7CE6CC673166987EA130DC7 /* Bruecke.swift */,
+				EEC8C903FE90A8E2138F4DF7FDFC15AC /* Dateien.swift */,
+				38753143E25C9178B0F03452CE05956D /* Speicher.swift */,
+				8D7F91DCC7682C692D468BCEBF8BEDA1 /* Erinnerungen.swift */,
+				FDEE797A6FE54AB7B830E588D81BB344 /* Info.plist */,
+				62BD9F89645D6C381ADE5910678E8799 /* Assets.xcassets */,
+				F00BD17F5E4F237F64EE03DFA0D77DB7 /* PrivacyInfo.xcprivacy */,
+				3DF3FEA470603C3299C9F2D329C1EC46 /* www */,
+			);
+			name = Gecko;
+			path = Gecko;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0CCAEE688C689B2B1322E4E596000EEB /* Gecko */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F0E23E878EF42E1B95822043EE58B662 /* Build configuration list for PBXNativeTarget "Gecko" */;
+			buildPhases = (
+				45A3A2AA33657A35248C10A9C816DDE8 /* Sources */,
+				29BF20B1F1783C7454E997D4EB7E3D95 /* Frameworks */,
+				3FF85DE5444C7A245F9324AA59022387 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Gecko;
+			productName = Gecko;
+			productReference = 8ADEABF6CD32054BB886545508833CDC /* Gecko.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B9EBAB08288CD5A200CE00808EC862C0 /* GeckoPruefung */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 939F61EBFCBA9BE87B9352A610283CED /* Build configuration list for PBXNativeTarget "GeckoPruefung" */;
+			buildPhases = (
+				341C5902490E62A158921B926B8F007E /* Sources */,
+				342B79A88FE027B4E338228FAC388431 /* Frameworks */,
+				088533D47BDC4CF57A135E4FFCC2A785 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9BE43EB059B849E0300FE3D2E5368C6B /* PBXTargetDependency */,
+			);
+			name = GeckoPruefung;
+			productName = GeckoPruefung;
+			productReference = 27D538D3A1127CC5DAA2A8BD9C9A9DB7 /* GeckoPruefung.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C547BEE764FB16E053F00300F137C42B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					B9EBAB08288CD5A200CE00808EC862C0 = {
+						TestTargetID = 0CCAEE688C689B2B1322E4E596000EEB;
+					};
+				};
+			};
+			buildConfigurationList = FA4D4F0DC11EC30300F75EC8085AB28D /* Build configuration list for PBXProject "Gecko" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				Base,
+			);
+			mainGroup = D4AACAF5E1CB14542EA8B10188062EB3;
+			productRefGroup = 27A8B62C6CEC4B47E273C6203E7953ED /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0CCAEE688C689B2B1322E4E596000EEB /* Gecko */,
+				B9EBAB08288CD5A200CE00808EC862C0 /* GeckoPruefung */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		088533D47BDC4CF57A135E4FFCC2A785 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3FF85DE5444C7A245F9324AA59022387 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC90E147609A7E17FBD969F3D3437100 /* Assets.xcassets in Resources */,
+				BEDF3AAB942CC3CAAB4289706D797B9C /* PrivacyInfo.xcprivacy in Resources */,
+				8C95E57221766DA59AD51570E49E00E5 /* www in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		341C5902490E62A158921B926B8F007E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4677BE7972781250FE26A1C06AD66045 /* Pruefung.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		45A3A2AA33657A35248C10A9C816DDE8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1748B513DA443F6DE088B7907BF49F6E /* App.swift in Sources */,
+				AA2CCB2C871F140DBB7DD8ED71C8E596 /* Fenster.swift in Sources */,
+				AC9ACEC7EDE0465986C8244097552843 /* Bruecke.swift in Sources */,
+				14E2EC1DE0606AFB9F13EAA63F9F3339 /* Dateien.swift in Sources */,
+				27BC00D346A9F8A7C07C9582EA3A1198 /* Speicher.swift in Sources */,
+				690AE0A7835163FB115F41E7B4A6557B /* Erinnerungen.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9BE43EB059B849E0300FE3D2E5368C6B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Gecko;
+			target = 0CCAEE688C689B2B1322E4E596000EEB /* Gecko */;
+			targetProxy = 22C8173C30800A724CBC2E302A25EE27 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1FA6BE8BA4CC6E78C407AE22BA309B35 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "Fett Krone Leopard Riese Tag";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Gecko/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = Gecko;
+			};
+			name = Release;
+		};
+		716F3763DE601995B4D7F95F4FA3C2BA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(inherited).pruefung";
+				PRODUCT_NAME = GeckoPruefung;
+				TEST_TARGET_NAME = Gecko;
+			};
+			name = Release;
+		};
+		9AFE832F11522264B6EF36C4B2AC5924 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3F5DDE9453CA3ED9550095D62ED3FB97 /* Angaben.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C36962438A383775DEC82DC2EA535AC1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "Fett Krone Leopard Riese Tag";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Gecko/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = Gecko;
+			};
+			name = Debug;
+		};
+		C4AD7C4DF2600462D59518A848F7DD1C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(inherited).pruefung";
+				PRODUCT_NAME = GeckoPruefung;
+				TEST_TARGET_NAME = Gecko;
+			};
+			name = Debug;
+		};
+		E9F1CE7A16D6EE0BE391D805A28007ED /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3F5DDE9453CA3ED9550095D62ED3FB97 /* Angaben.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		939F61EBFCBA9BE87B9352A610283CED /* Build configuration list for PBXNativeTarget "GeckoPruefung" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				716F3763DE601995B4D7F95F4FA3C2BA /* Release */,
+				C4AD7C4DF2600462D59518A848F7DD1C /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F0E23E878EF42E1B95822043EE58B662 /* Build configuration list for PBXNativeTarget "Gecko" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1FA6BE8BA4CC6E78C407AE22BA309B35 /* Release */,
+				C36962438A383775DEC82DC2EA535AC1 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FA4D4F0DC11EC30300F75EC8085AB28D /* Build configuration list for PBXProject "Gecko" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9AFE832F11522264B6EF36C4B2AC5924 /* Debug */,
+				E9F1CE7A16D6EE0BE391D805A28007ED /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C547BEE764FB16E053F00300F137C42B /* Project object */;
+}
