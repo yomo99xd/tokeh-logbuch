@@ -170,6 +170,19 @@ def nachlesen(ziel, nr):
     fehler.append('Sicherung fehlt oder ist leer')
 
 
+def netz(ziel, bau, nr, app):
+    """Vorübergehend: dieselben Schritte im Safari des Simulators, einmal mit der Web-App aus dem Netz, einmal mit dem Vorschlag von diesem Mac"""
+    web = bau / 'netz'
+    shutil.copytree(IOS.parent, web, ignore=shutil.ignore_patterns('ios', '.git*'))
+    for d in (IOS / 'werkzeug/neu').iterdir():
+        shutil.copy(d, web / d.name)
+    dienst = subprocess.Popen([sys.executable, '-m', 'http.server', '8765', '--bind', '127.0.0.1', '--directory', web], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        bedienen(ziel, bau, nr, app, 'Netz')
+    finally:
+        dienst.terminate()
+
+
 def abstuerze(ziel, seit):
     for d in (Path.home() / 'Library/Logs/DiagnosticReports').rglob('*.ips'):
         if d.stat().st_mtime > seit and re.match(r'Gecko|com\.apple\.WebKit', d.name):
@@ -200,7 +213,7 @@ def main():
                           ('', lambda: simctl('bootstatus', nr, '-b', frist=900)), ('', lambda: hinlegen(nr, bau)), ('Laden', lambda: laden(ziel, nr, app)),
                           ('Umzug', lambda: bedienen(ziel, bau, nr, app, 'Umzug')),
                           ('ErsterStart', lambda: bedienen(ziel, bau, nr, app, 'ErsterStart')), ('ErsterStart', lambda: nachlesen(ziel, nr)),
-                          ('Alltag', lambda: bedienen(ziel, bau, nr, app, 'Alltag', 'tokeh')), ('', lambda: abstuerze(ziel, seit))):
+                          ('Alltag', lambda: bedienen(ziel, bau, nr, app, 'Alltag', 'tokeh')), ('Netz', lambda: netz(ziel, bau, nr, app)), ('', lambda: abstuerze(ziel, seit))):
         if nur and teil and teil not in nur:
             continue
         try:

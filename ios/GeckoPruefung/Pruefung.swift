@@ -158,11 +158,53 @@ final class Alltag: Mensch {
     }
 }
 
+// MARK: - Die Web-App in Safari, nur für die Fehlersuche
+
+final class Netz: Mensch {
+    func test1Jetzt() throws { try durch("Jetzt", "https://yomo99xd.github.io/tokeh-logbuch/") }
+    func test2Neu() throws { try durch("Neu", "http://localhost:8765/") }
+
+    /// Ein Knopf der Seite. Hinweise von Safari selbst kommen vorher weg
+    private func seite(_ text: String) throws {
+        let hinweis = app.buttons.matching(NSPredicate(format: "identifier == %@", "xmark.circle.fill")).firstMatch
+        if hinweis.exists { hinweis.tap(); ruhe() }
+        try tipp(text)
+    }
+
+    private func durch(_ name: String, _ adresse: String) throws {
+        app = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        app.launch()
+        ruhe()
+        XCUIDevice.shared.system.open(URL(string: adresse)!)
+        try erwarte("Welche Geckoart", frist: 400)
+        ruhe(voll: true)
+        try seite("Tokeh Gekko")
+        try seite("Fertig")
+        try erwarte("Was gab es")
+        bild(name + " Füttern")
+        try seite("Etwas eintragen")
+        try seite("Gewicht")
+        ruhe()
+        bild(name + " Gewicht")
+        let feld = app.webViews.textFields.firstMatch
+        if da(feld) { feld.typeText("41") }
+        bild(name + " Gewicht getippt")
+        falls(["Fertig", "Done"])
+        bild(name + " Gewicht Tastatur zu")
+        try seite("Schließen")
+        try seite("Etwas eintragen")
+        try seite("Klima")
+        bild(name + " Klima")
+        let notiz = app.webViews.textViews.firstMatch
+        if da(notiz) { notiz.tap(); ruhe(); bild(name + " Klima Notiz") }
+    }
+}
+
 // MARK: - Werkzeug
 
 @MainActor
 class Mensch: XCTestCase {
-    let app = XCUIApplication()
+    var app = XCUIApplication()
     let iOS = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private static var nummer = 0
 
