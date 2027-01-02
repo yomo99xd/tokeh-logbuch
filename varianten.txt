@@ -1,0 +1,335 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko -destination id=0AA1F280-BBF7-4AF3-B47D-5C7929129639 -derivedDataPath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpr2owret_/simulator -resultBundlePath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpr2owret_/Varianten.xcresult -collect-test-diagnostics never "-only-testing:GeckoPruefung/Varianten"
+
+Writing result bundle at path:
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpr2owret_/Varianten.xcresult
+
+2027-01-02 15:41:08.363968+0900 GeckoPruefung-Runner[33248:94324] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 15:41:37.026.
+Test Suite 'GeckoPruefung.xctest' started at 2027-01-02 15:41:37.028.
+Test Suite 'Varianten' started at 2027-01-02 15:41:37.029.
+Test Case '-[GeckoPruefung.Varianten test1Gewicht]' started.
+    t =     0.01s Start Test at 2027-01-02 15:41:37.035
+    t =     2.39s Set Up
+    t =     2.39s Open io.github.yomo99xd.geckologbuch
+    t =     2.40s     Launch io.github.yomo99xd.geckologbuch
+2027-01-02 15:41:58.544 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 15:41:58.544 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   102.53s         Setting up automation session
+    t =   128.39s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   436.84s Waiting 5.0s for TextField (First Match) to exist
+    t =   437.88s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   437.88s         Checking existence of `TextField (First Match)`
+    t =   442.15s         Capturing element debug description
+    t =   442.16s     Checking existence of `TextField (First Match)`
+    t =   473.23s     Checking existence of `TextField (First Match)` (retry 1)
+    t =   504.33s     Checking existence of `TextField (First Match)` (retry 2)
+    t =   534.44s Collecting debug information to assist test failure triage
+    t =   534.45s     Requesting snapshot of accessibility hierarchy for app with pid 35298
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:382: error: -[GeckoPruefung.Varianten test1Gewicht] : Failed to get screenshot: Timed out while requesting screenshot.
+    t =   634.77s Tear Down
+Test Case '-[GeckoPruefung.Varianten test1Gewicht]' failed (665.023 seconds).
+Test Case '-[GeckoPruefung.Varianten test2Foto]' started.
+    t =     0.00s Start Test at 2027-01-02 15:52:42.061
+    t =     0.03s Set Up
+    t =     0.04s Open io.github.yomo99xd.geckologbuch
+    t =     0.04s     Launch io.github.yomo99xd.geckologbuch
+    t =     0.04s         Terminate io.github.yomo99xd.geckologbuch:35298
+2027-01-02 15:52:43.557 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 15:52:43.558 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    15.42s         Setting up automation session
+    t =    32.86s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    45.33s Waiting 5.0s for Any (First Match) to exist
+    t =    46.41s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    46.41s         Checking existence of `Any (First Match)`
+    t =    47.58s Added attachment named '01 15.53.28 A wie bisher davor'
+    t =    47.60s Tap Any (First Match)
+    t =    47.60s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    47.80s     Find the Any (First Match)
+    t =    49.53s     Check for interrupting elements affecting "Foto wählen oder aufnehmen" StaticText
+    t =    49.91s     Synthesize event
+    t =    50.92s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    58.43s Added attachment named '02 15.53.37 A wie bisher Menü 1'
+    t =    61.39s Added attachment named '03 15.53.42 A wie bisher Menü 2'
+    t =    64.09s Added attachment named '04 15.53.44 A wie bisher Menü 3'
+    t =    76.04s Added attachment named '05 15.53.56 A wie bisher in Ruhe'
+    t =    76.05s Tap Target Application 'io.github.yomo99xd.geckologbuch'[0.50, 0.93]
+    t =    76.05s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    76.19s     Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =    76.57s     Check for interrupting elements affecting "Gecko" Application
+    t =    77.24s     Synthesize event
+    t =    77.58s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =    77.85s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =    78.47s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =    79.45s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    88.94s Added attachment named '06 15.54.09 A wie bisher Menü wieder zu'
+    t =    88.95s Open io.github.yomo99xd.geckologbuch
+    t =    89.22s     Launch io.github.yomo99xd.geckologbuch
+    t =    89.23s         Terminate io.github.yomo99xd.geckologbuch:40300
+2027-01-02 15:54:15.842 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 15:54:15.842 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    94.90s         Setting up automation session
+    t =    99.81s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   110.93s Waiting 5.0s for Any (First Match) to exist
+    t =   111.98s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   111.98s         Checking existence of `Any (First Match)`
+    t =   113.23s Added attachment named '07 15.54.34 B kein Rollen davor'
+    t =   113.24s Tap Any (First Match)
+    t =   113.24s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   113.38s     Find the Any (First Match)
+    t =   114.20s     Check for interrupting elements affecting "Foto wählen oder aufnehmen" StaticText
+    t =   114.61s     Synthesize event
+    t =   115.14s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   118.95s Added attachment named '08 15.54.39 B kein Rollen Menü 1'
+    t =   121.48s Added attachment named '09 15.54.42 B kein Rollen Menü 2'
+    t =   123.93s Added attachment named '10 15.54.45 B kein Rollen Menü 3'
+    t =   132.77s Added attachment named '11 15.54.53 B kein Rollen in Ruhe'
+    t =   132.78s Tap Target Application 'io.github.yomo99xd.geckologbuch'[0.50, 0.93]
+    t =   132.78s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   132.97s     Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   133.16s     Check for interrupting elements affecting "Gecko" Application
+    t =   133.45s     Synthesize event
+    t =   133.76s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   134.12s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   134.44s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   134.99s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   142.70s Added attachment named '12 15.55.03 B kein Rollen Menü wieder zu'
+    t =   142.71s Open io.github.yomo99xd.geckologbuch
+    t =   142.82s     Launch io.github.yomo99xd.geckologbuch
+    t =   142.82s         Terminate io.github.yomo99xd.geckologbuch:41837
+2027-01-02 15:55:06.073 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 15:55:06.073 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   147.58s         Setting up automation session
+    t =   151.75s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   164.12s Waiting 5.0s for Any (First Match) to exist
+    t =   165.18s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   165.18s         Checking existence of `Any (First Match)`
+    t =   166.28s Added attachment named '13 15.55.27 C keine Bewegung davor'
+    t =   166.28s Tap Any (First Match)
+    t =   166.28s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   166.50s     Find the Any (First Match)
+    t =   167.13s     Check for interrupting elements affecting "Foto wählen oder aufnehmen" StaticText
+    t =   167.53s     Synthesize event
+    t =   168.14s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   171.58s Added attachment named '14 15.55.31 C keine Bewegung Menü 1'
+    t =   173.99s Added attachment named '15 15.55.35 C keine Bewegung Menü 2'
+    t =   176.34s Added attachment named '16 15.55.37 C keine Bewegung Menü 3'
+    t =   185.08s Added attachment named '17 15.55.45 C keine Bewegung in Ruhe'
+    t =   185.09s Tap Target Application 'io.github.yomo99xd.geckologbuch'[0.50, 0.93]
+    t =   185.09s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   185.29s     Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   185.61s     Check for interrupting elements affecting "Gecko" Application
+    t =   186.00s     Synthesize event
+    t =   186.45s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   186.63s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   186.87s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   187.53s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   195.81s Added attachment named '18 15.55.57 C keine Bewegung Menü wieder zu'
+    t =   195.82s Open io.github.yomo99xd.geckologbuch
+    t =   196.04s     Launch io.github.yomo99xd.geckologbuch
+    t =   196.04s         Terminate io.github.yomo99xd.geckologbuch:42309
+2027-01-02 15:55:59.457 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 15:55:59.457 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   199.58s         Setting up automation session
+    t =   204.17s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   220.13s Waiting 5.0s for Any (First Match) to exist
+    t =   221.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   221.16s         Checking existence of `Any (First Match)`
+    t =   222.68s Added attachment named '19 15.56.23 D Kopf klebt nicht davor'
+    t =   222.69s Tap Any (First Match)
+    t =   222.69s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   222.83s     Find the Any (First Match)
+    t =   224.35s     Check for interrupting elements affecting "Foto wählen oder aufnehmen" StaticText
+    t =   224.74s     Synthesize event
+    t =   225.44s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   229.66s Added attachment named '20 15.56.29 D Kopf klebt nicht Menü 1'
+    t =   232.13s Added attachment named '21 15.56.33 D Kopf klebt nicht Menü 2'
+    t =   234.60s Added attachment named '22 15.56.35 D Kopf klebt nicht Menü 3'
+    t =   251.23s Added attachment named '23 15.56.50 D Kopf klebt nicht in Ruhe'
+    t =   251.24s Tap Target Application 'io.github.yomo99xd.geckologbuch'[0.50, 0.93]
+    t =   251.24s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   251.80s     Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   253.33s     Check for interrupting elements affecting "Gecko" Application
+    t =   254.18s     Synthesize event
+    t =   254.95s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   255.37s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   257.21s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   258.09s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   312.50s Added attachment named '24 15.57.52 D Kopf klebt nicht Menü wieder zu'
+    t =   313.40s Open io.github.yomo99xd.geckologbuch
+    t =   313.87s     Launch io.github.yomo99xd.geckologbuch
+    t =   313.87s         Terminate io.github.yomo99xd.geckologbuch:43346
+2027-01-02 15:58:08.964 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 15:58:08.964 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   333.44s         Setting up automation session
+    t =   343.39s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   371.04s Waiting 5.0s for Any (First Match) to exist
+    t =   372.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   372.08s         Checking existence of `Any (First Match)`
+    t =   373.42s Added attachment named '25 15.58.54 E ohne Rundung davor'
+    t =   373.42s Tap Any (First Match)
+    t =   373.42s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   373.61s     Find the Any (First Match)
+    t =   374.19s     Check for interrupting elements affecting "Foto wählen oder aufnehmen" StaticText
+    t =   374.54s     Synthesize event
+    t =   375.13s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   382.92s Added attachment named '26 15.58.59 E ohne Rundung Menü 1'
+    t =   385.79s Added attachment named '27 15.59.06 E ohne Rundung Menü 2'
+    t =   388.57s Added attachment named '28 15.59.09 E ohne Rundung Menü 3'
+    t =   397.55s Added attachment named '29 15.59.18 E ohne Rundung in Ruhe'
+    t =   397.56s Tap Target Application 'io.github.yomo99xd.geckologbuch'[0.50, 0.93]
+    t =   397.56s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   398.00s     Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   398.24s     Check for interrupting elements affecting "Gecko" Application
+    t =   398.72s     Synthesize event
+    t =   398.94s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   399.30s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   399.57s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   400.12s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   409.27s Added attachment named '30 15.59.30 E ohne Rundung Menü wieder zu'
+    t =   409.27s Open io.github.yomo99xd.geckologbuch
+    t =   409.51s     Launch io.github.yomo99xd.geckologbuch
+    t =   409.51s         Terminate io.github.yomo99xd.geckologbuch:44354
+2027-01-02 15:59:34.161 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 15:59:34.161 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   413.29s         Setting up automation session
+    t =   417.36s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   430.53s Waiting 5.0s for Any (First Match) to exist
+    t =   431.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   431.60s         Checking existence of `Any (First Match)`
+    t =   433.29s Added attachment named '31 15.59.54 F deckend davor'
+    t =   433.29s Tap Any (First Match)
+    t =   433.29s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   433.56s     Find the Any (First Match)
+    t =   435.15s     Check for interrupting elements affecting "Foto wählen oder aufnehmen" StaticText
+    t =   435.48s     Synthesize event
+    t =   436.18s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   441.75s Added attachment named '32 16.00.00 F deckend Menü 1'
+    t =   444.23s Added attachment named '33 16.00.05 F deckend Menü 2'
+    t =   446.80s Added attachment named '34 16.00.07 F deckend Menü 3'
+    t =   455.09s Added attachment named '35 16.00.16 F deckend in Ruhe'
+    t =   455.10s Tap Target Application 'io.github.yomo99xd.geckologbuch'[0.50, 0.93]
+    t =   455.10s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   455.30s     Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   456.09s     Check for interrupting elements affecting "Gecko" Application
+    t =   456.61s     Synthesize event
+    t =   457.08s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   457.31s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   457.67s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   458.50s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   468.68s Added attachment named '36 16.00.29 F deckend Menü wieder zu'
+    t =   468.69s Open io.github.yomo99xd.geckologbuch
+    t =   468.90s     Launch io.github.yomo99xd.geckologbuch
+    t =   468.90s         Terminate io.github.yomo99xd.geckologbuch:45316
+2027-01-02 16:00:42.158 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 16:00:42.158 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   481.54s         Setting up automation session
+    t =   486.57s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   502.88s Waiting 5.0s for Any (First Match) to exist
+    t =   503.90s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   503.90s         Checking existence of `Any (First Match)`
+    t =   508.44s Added attachment named '37 16.01.08 G Kanten davor'
+    t =   508.45s Tap Any (First Match)
+    t =   508.45s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   508.78s     Find the Any (First Match)
+    t =   514.28s     Check for interrupting elements affecting "Foto wählen oder aufnehmen" StaticText
+    t =   514.53s     Synthesize event
+    t =   515.22s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   519.34s Added attachment named '38 16.01.19 G Kanten Menü 1'
+    t =   522.28s Added attachment named '39 16.01.22 G Kanten Menü 2'
+    t =   524.71s Added attachment named '40 16.01.25 G Kanten Menü 3'
+    t =   532.76s Added attachment named '41 16.01.33 G Kanten in Ruhe'
+    t =   532.76s Tap Target Application 'io.github.yomo99xd.geckologbuch'[0.50, 0.93]
+    t =   532.76s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   532.95s     Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   533.11s     Check for interrupting elements affecting "Gecko" Application
+    t =   533.42s     Synthesize event
+    t =   533.83s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   534.08s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   534.30s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   535.07s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   543.85s Added attachment named '42 16.01.45 G Kanten Menü wieder zu'
+    t =   543.85s Open io.github.yomo99xd.geckologbuch
+    t =   543.96s     Launch io.github.yomo99xd.geckologbuch
+    t =   543.97s         Terminate io.github.yomo99xd.geckologbuch:46415
+2027-01-02 16:01:48.187 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 16:01:48.187 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   547.13s         Setting up automation session
+    t =   551.07s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   564.43s Waiting 5.0s for Any (First Match) to exist
+    t =   565.43s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   565.43s         Checking existence of `Any (First Match)`
+    t =   566.66s Added attachment named '43 16.02.07 H Platz davor'
+    t =   566.66s Tap Any (First Match)
+    t =   566.66s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   567.00s     Find the Any (First Match)
+    t =   567.72s     Check for interrupting elements affecting "Foto wählen oder aufnehmen" StaticText
+    t =   568.19s     Synthesize event
+    t =   568.80s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   573.64s Added attachment named '44 16.02.12 H Platz Menü 1'
+    t =   576.10s Added attachment named '45 16.02.17 H Platz Menü 2'
+    t =   578.63s Added attachment named '46 16.02.19 H Platz Menü 3'
+    t =   587.23s Added attachment named '47 16.02.28 H Platz in Ruhe'
+    t =   587.24s Tap Target Application 'io.github.yomo99xd.geckologbuch'[0.50, 0.93]
+    t =   587.24s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   587.37s     Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   587.66s     Check for interrupting elements affecting "Gecko" Application
+    t =   587.79s     Synthesize event
+    t =   588.32s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   588.65s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   589.08s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   589.58s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   597.17s Added attachment named '48 16.02.38 H Platz Menü wieder zu'
+    t =   597.18s Open io.github.yomo99xd.geckologbuch
+    t =   597.61s     Launch io.github.yomo99xd.geckologbuch
+    t =   597.61s         Terminate io.github.yomo99xd.geckologbuch:47311
+2027-01-02 16:02:51.127 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 16:02:51.127 xcodebuild[31121:89100] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   611.13s         Setting up automation session
+    t =   617.12s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   632.66s Waiting 5.0s for Any (First Match) to exist
+    t =   633.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   633.70s         Checking existence of `Any (First Match)`
+    t =   635.48s Added attachment named '49 16.03.16 I ohne Knöpfe davor'
+    t =   635.48s Tap Any (First Match)
+    t =   635.48s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   635.63s     Find the Any (First Match)
+    t =   636.07s     Check for interrupting elements affecting "Foto wählen oder aufnehmen" StaticText
+    t =   636.52s     Synthesize event
+    t =   637.20s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   640.94s Added attachment named '50 16.03.21 I ohne Knöpfe Menü 1'
+    t =   643.69s Added attachment named '51 16.03.24 I ohne Knöpfe Menü 2'
+    t =   646.48s Added attachment named '52 16.03.27 I ohne Knöpfe Menü 3'
+    t =   654.90s Added attachment named '53 16.03.36 I ohne Knöpfe in Ruhe'
+    t =   654.91s Tap Target Application 'io.github.yomo99xd.geckologbuch'[0.50, 0.93]
+    t =   654.91s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   655.12s     Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   655.83s     Check for interrupting elements affecting "Gecko" Application
+    t =   656.33s     Synthesize event
+    t =   656.63s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   656.80s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   657.10s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   657.63s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   666.92s Added attachment named '54 16.03.47 I ohne Knöpfe Menü wieder zu'
+    t =   666.94s Tear Down
+Test Case '-[GeckoPruefung.Varianten test2Foto]' passed (667.141 seconds).
+Test Suite 'Varianten' failed at 2027-01-02 16:03:49.202.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 1332.164 (1332.173) seconds
+Test Suite 'GeckoPruefung.xctest' failed at 2027-01-02 16:03:49.206.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 1332.164 (1332.178) seconds
+Test Suite 'Selected tests' failed at 2027-01-02 16:03:49.208.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 1332.164 (1332.181) seconds
+2027-01-02 16:03:56.725 xcodebuild[31121:89100] [MT] IDETestOperationsObserverDebug: 1397.480 elapsed -- Testing started completed.
+2027-01-02 16:03:56.726 xcodebuild[31121:89100] [MT] IDETestOperationsObserverDebug: 0.001 sec, +0.001 sec -- start
+2027-01-02 16:03:56.726 xcodebuild[31121:89100] [MT] IDETestOperationsObserverDebug: 1397.482 sec, +1397.482 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpr2owret_/Varianten.xcresult
+
+Failing tests:
+	Varianten.test1Gewicht()
+
+** TEST EXECUTE FAILED **
+
+Testing started
