@@ -182,7 +182,7 @@ class Mensch: XCTestCase {
     /// Auf einem Mac ohne Grafikkarte dauert eine Antwort manchmal länger, als Xcode auf sie wartet, und die App geht nicht schnell genug auf oder zu.
     /// Das ist kein Fehler der App: da() und oeffnen() versuchen es noch einmal, und was wirklich fehlt, meldet fehlt().
     nonisolated override func record(_ issue: XCTIssue) {
-        if !["Timed out while evaluating UI query", "Failed to terminate", "Failed to launch"].contains(where: issue.compactDescription.contains) { super.record(issue) }
+        if !["Timed out while evaluating UI query", "Failed to terminate", "Failed to launch", "Failed to get launch progress"].contains(where: issue.compactDescription.contains) { super.record(issue) }
     }
 
     private var amEnde = false
@@ -209,14 +209,14 @@ class Mensch: XCTestCase {
     func aufDerSeite(_ text: String) -> XCUIElement { app.webViews.descendants(matching: .any).matching(enthaelt(text)).firstMatch }
 
     /// Fragt so lange, bis das Ding da ist
-    func da(_ ding: XCUIElement, frist: TimeInterval = 120) -> Bool {
+    func da(_ ding: XCUIElement, frist: TimeInterval = 240) -> Bool {
         let ende = Date() + frist
         repeat { if ding.waitForExistence(timeout: 5) { return true } } while Date() < ende
         return false
     }
 
     /// Wartet, bis die Seite diesen Text zeigt
-    func erwarte(_ text: String, frist: TimeInterval = 120) throws {
+    func erwarte(_ text: String, frist: TimeInterval = 240) throws {
         if !da(aufDerSeite(text), frist: frist) { throw fehlt(text) }
     }
 

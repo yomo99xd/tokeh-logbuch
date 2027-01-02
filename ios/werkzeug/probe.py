@@ -4,8 +4,8 @@
     python3 ios/werkzeug/probe.py <Ordner für das Ergebnis>
 
 1. Baut die App für echte iPhones, nur ohne Unterschrift.
-2. Öffnet sie im iPhone-Simulator mit erfundenen Beispieldaten und macht Bilder in der Größe, die der App Store verlangt.
-3. Bedient sie wie ein Mensch (GeckoPruefung/Pruefung.swift), mit einem Bild zu jedem Schritt. Was dabei nicht klappt, bekommt einen zweiten Versuch.
+2. Bedient sie im iPhone-Simulator wie ein Mensch (GeckoPruefung/Pruefung.swift), mit einem Bild zu jedem Schritt. Was dabei nicht klappt, bekommt einen zweiten Versuch.
+3. Öffnet sie mit erfundenen Beispieldaten und macht Bilder in der Größe, die der App Store verlangt.
 
 Steht in der Beschreibung der Änderung eine Zeile wie „Nur: Umzug, Alltag“, dann laufen nur diese Teile.
 """
@@ -47,14 +47,19 @@ def bauen(name, ziel, was, *b):
         fehler.append(name)
 
 
-def simulator():
-    """Das größte iPhone mit dem neuesten iOS: Seine Bilder haben 1320 x 2868 Punkte. Es startet im Hintergrund, auf Deutsch."""
+def simulator(klein=False):
+    """Ein iPhone mit dem neuesten iOS. Es startet im Hintergrund, auf Deutsch.
+    Für den App Store das größte: Seine Bilder haben 1320 x 2868 Punkte. Zum Bedienen ein iPhone 11, das hat nur ein Drittel so viele, und ohne Grafikkarte rechnet der Mac jeden einzeln aus."""
     alle = json.loads(simctl('list', 'devices', 'available', '--json').stdout)['devices']
-    wahl = [([int(z) for z in re.findall(r'\d+', os_)], g['name'], g['udid']) for os_, l in alle.items() if '.iOS-' in os_ for g in l if re.fullmatch(r'iPhone \d+ Pro Max', g['name'])]
+    wahl = [([int(z) for z in re.findall(r'\d+', os_)], g['name'], g['udid'], os_) for os_, l in alle.items() if '.iOS-' in os_ for g in l if re.fullmatch(r'iPhone \d+ Pro Max', g['name'])]
     if not wahl:
         sys.exit('Kein passender Simulator da: ' + ', '.join(alle))
-    _, name, nr = max(wahl)
-    print('Simulator:', *max(wahl)[:2], flush=True)
+    _, name, nr, os_ = max(wahl)
+    if klein:
+        r = simctl('create', 'iPhone 11', 'com.apple.CoreSimulator.SimDeviceType.iPhone-11', os_)
+        neu = re.search(r'[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}', r.stdout)
+        name, nr = ('iPhone 11', neu[0]) if neu else (name, nr)
+    print('Simulator:', name, os_, flush=True)
     sprache = Path.home() / f'Library/Developer/CoreSimulator/Devices/{nr}/data/Library/Preferences/.GlobalPreferences.plist'
     sprache.parent.mkdir(parents=True, exist_ok=True)
     sprache.write_bytes(plistlib.dumps((plistlib.loads(sprache.read_bytes()) if sprache.exists() else {}) | {'AppleLanguages': ['de-DE'], 'AppleLocale': 'de_DE'}))
@@ -108,9 +113,14 @@ def frisch(nr, app):
     return Path(simctl('get_app_container', nr, BUND, 'data').stdout.strip()) / 'Library/Application Support'
 
 
-def laden(ziel, nr, app):
+def laden(ziel, klein, app, bau):
     """Beispieldaten in den Speicher der App legen und jede Seite einmal öffnen"""
     (ziel / 'laden').mkdir()
+    simctl('shutdown', klein)
+    nr = simulator()
+    simctl('bootstatus', nr, '-b', frist=900)
+    ansehnlich(nr)
+    warmlaufen(nr, app, bau)
     ordner = frisch(nr, app)
     for name, art, wohin in LADEN:
         simctl('terminate', nr, BUND)
@@ -170,7 +180,7 @@ def dateien(nr):
     return ordner
 
 
-def warmlaufen(ziel, nr, app, bau):
+def warmlaufen(nr, app, bau):
     """Beim allerersten Öffnen nach dem Hochfahren ist der Simulator noch lange mit sich selbst beschäftigt"""
     frisch(nr, app)
     simctl('launch', nr, BUND)
@@ -178,14 +188,19 @@ def warmlaufen(ziel, nr, app, bau):
     print('Auslastung:', *(f'{z:.0f}' for z in os.getloadavg()), flush=True)
 
 
+def ansehnlich(nr):
+    """Hell, und oben eine ordentliche Statusleiste"""
+    simctl('ui', nr, 'appearance', 'light')
+    simctl('status_bar', nr, 'override', '--time', '9:41', '--batteryState', 'discharging', '--batteryLevel', '100', '--cellularBars', '4', '--wifiBars', '3')
+
+
 def hinlegen(nr, bau):
-    """Eine Sicherung aus der Web-App in „Dateien“ ablegen, ein Foto in die Mediathek, und eine ordentliche Statusleiste"""
+    """Eine Sicherung aus der Web-App in „Dateien“ ablegen und ein Foto in die Mediathek"""
+    ansehnlich(nr)
     beispiel.sicherung(dateien(nr))
     jpg = bau / 'gecko.jpg'
     lauf('sips', '-s', 'format', 'jpeg', next((IOS / 'Gecko/Assets.xcassets/Krone.appiconset').glob('*.png')), '--out', jpg)
     simctl('addmedia', nr, jpg)
-    simctl('ui', nr, 'appearance', 'light')
-    simctl('status_bar', nr, 'override', '--time', '9:41', '--batteryState', 'discharging', '--batteryLevel', '100', '--cellularBars', '4', '--wifiBars', '3')
 
 
 def nachlesen(ziel, nr):
@@ -218,17 +233,17 @@ def main():
     stunde = time.gmtime().tm_hour
     lauf('sudo', 'systemsetup', '-settimezone', 'Africa/Algiers' if 7 <= stunde < 15 else 'America/Phoenix' if 15 <= stunde < 23 else 'Asia/Tokyo')
     time.tzset()
-    nr = simulator()
+    nr = simulator(klein=True)
     app = bau / 'simulator/Build/Products/Debug-iphonesimulator/Gecko.app'
     nur = re.search(r'^Nur: *(.+)', os.environ.get('BESCHREIBUNG', ''), re.M)
     nur = nur and re.findall(r'\w+', nur[1])
     for teil, schritt in (('Bau', lambda: ohne_unterschrift(ziel, bau)),
                           ('', lambda: bauen('bau-simulator', ziel, 'build-for-testing', '-destination', f'id={nr}', '-derivedDataPath', bau / 'simulator')),
-                          ('', lambda: simctl('bootstatus', nr, '-b', frist=900)), ('', lambda: hinlegen(nr, bau)), ('', lambda: warmlaufen(ziel, nr, app, bau)),
-                          ('Laden', lambda: laden(ziel, nr, app)),
+                          ('', lambda: simctl('bootstatus', nr, '-b', frist=900)), ('', lambda: hinlegen(nr, bau)), ('', lambda: warmlaufen(nr, app, bau)),
                           ('Umzug', lambda: bedienen(ziel, bau, nr, app, 'Umzug')),
                           ('ErsterStart', lambda: bedienen(ziel, bau, nr, app, 'ErsterStart')), ('ErsterStart', lambda: nachlesen(ziel, nr)),
-                          ('Alltag', lambda: bedienen(ziel, bau, nr, app, 'Alltag', 'tokeh')), ('', lambda: abstuerze(ziel, seit))):
+                          ('Alltag', lambda: bedienen(ziel, bau, nr, app, 'Alltag', 'tokeh')),
+                          ('Laden', lambda: laden(ziel, nr, app, bau)), ('', lambda: abstuerze(ziel, seit))):
         if nur and teil and teil not in nur:
             continue
         try:
