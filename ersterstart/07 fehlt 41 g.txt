@@ -1,0 +1,2 @@
+Query chain:
+ →Find: Target Application 'io.github.yomo99xd.geckologbuch'

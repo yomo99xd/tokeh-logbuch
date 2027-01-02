@@ -1,0 +1,66 @@
+Attributes: Application, 0x10c241c00, pid: 82269, label: 'Gecko'
+Element subtree:
+ →Application, 0x10c241c00, pid: 82269, label: 'Gecko'
+    Window (Main), 0x10c23ad30, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10c243df0, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10c2452b0, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10c235570, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x10c244840, {{0.0, 0.0}, {440.0, 956.0}}
+            WebView, 0x10c23e0d0, {{0.0, 0.0}, {440.0, 956.0}}
+              WebView, 0x10c23a680, {{0.0, 0.0}, {440.0, 956.0}}
+                WebView, 0x10c240680, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x10c23e450, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x10c245d00, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x10c240db0, {{0.0, 0.0}, {440.0, 956.0}}
+                        Other, 0x10c244180, {{0.0, 0.0}, {440.0, 956.0}}, label: 'Gecko-Logbuch'
+                          Other, 0x10c246070, {{0.0, 612.0}, {440.0, 344.0}}, label: 'Daten sichern, Webdialog', Focused
+                            Other, 0x10c2425f0, {{0.0, 612.0}, {440.0, 68.0}}, label: 'Banner', Focused
+                              Other, 0x10c2414b0, {{16.0, 637.0}, {130.0, 25.0}}, label: 'Daten sichern', value: 2, Focused
+                                StaticText, 0x10c2444f0, {{16.0, 637.0}, {130.0, 25.0}}, label: 'Daten sichern', value: Daten sichern, Focused
+                              Button, 0x10c243070, {{340.0, 628.0}, {44.0, 44.0}}, label: 'Erklärung: Daten sichern', Focused
+                              Button, 0x10c241130, {{386.0, 628.0}, {44.0, 44.0}}, label: 'Schließen', Focused
+                            Other, 0x10c2433e0, {{16.0, 696.0}, {408.0, 20.0}}, Focused
+                              StaticText, 0x10c242ce0, {{16.0, 696.0}, {360.0, 19.0}}, label: '1 Eintrag seit dem 2. Januar 2027, nur auf diesem Gerät', value: 1 Eintrag seit dem..., Focused
+                            Button, 0x10c245970, {{30.0, 736.0}, {380.0, 60.0}}, label: 'Sicherung speichern noch nie gespeichert', Focused
+                            Other, 0x10c244bd0, {{30.0, 796.0}, {380.0, 61.0}}, Focused
+                              StaticText, 0x10c245620, {{85.0, 817.0}, {147.0, 20.0}}, label: 'Sicherung einlesen', value: Sicherung einlesen, Focused
+                              Button, 0x10c240a20, {{30.0, 826.0}, {1.0, 2.0}}, label: 'Sicherung einlesen', Focused
+                            Button, 0x10c242960, {{30.0, 857.0}, {380.0, 61.0}}, label: 'Als Tabelle speichern', Focused
+                Other, 0x10c241840, {{407.0, 62.0}, {30.0, 832.0}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x10c23d9f0, {{434.0, 884.0}, {3.0, 7.0}}
+                Other, 0x10c244f20, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x10c23a9d0, {{368.0, 950.0}, {7.0, 3.0}}
+                Other, 0x10c23f540, {{407.0, 62.0}, {30.0, 832.0}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x10c23fc10, {{434.0, 884.0}, {3.0, 7.0}}
+                Other, 0x10c235fe0, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x10c214270, {{368.0, 950.0}, {7.0, 3.0}}
+      Other, 0x10c23b760, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10c2340d0, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'PopoverDismissRegion', label: 'Einblendmenü schließen'
+        Popover, 0x10c240300, {{32.0, 387.0}, {375.0, 560.0}}
+          Image, 0x10c2673c0, {{-118.0, 237.0}, {675.0, 860.0}}
+          Other, 0x10c268280, {{32.0, 387.0}, {375.0, 560.0}}
+            Other, 0x10c2683a0, {{32.0, 387.0}, {375.0, 560.0}}
+              Other, 0x10c2684c0, {{32.0, 387.0}, {375.0, 560.0}}
+                Other, 0x10c2685e0, {{32.0, 387.0}, {375.0, 560.0}}
+                  Other, 0x10c268700, {{32.0, 387.0}, {375.0, 560.0}}
+                    Other, 0x10c268820, {{32.0, 387.0}, {375.0, 560.0}}
+                      Other, 0x10c268940, {{32.0, 387.0}, {0.0, 0.0}}
+                        Other, 0x10c268a60, {{32.0, 387.0}, {375.0, 560.0}}
+                          Other, 0x10c268b80, {{32.0, 387.0}, {375.0, 560.0}}
+                            Other, 0x10c268ca0, {{32.0, 387.0}, {375.0, 560.0}}
+                              Other, 0x10c268dc0, {{32.0, 387.0}, {375.0, 560.0}}
+            Other, 0x10c268ee0, {{32.0, 387.0}, {375.0, 560.0}}
+              Other, 0x10c269000, {{32.0, 387.0}, {375.0, 560.0}}, identifier: 'ActivityListView'
+                Other, 0x10c269120, {{32.0, 387.0}, {375.0, 560.0}}, identifier: 'ShareSheet.RemoteContainerView'
+                  Other, 0x10c269240, {{32.0, 387.0}, {375.0, 560.0}}
+                    Other, 0x10c269360, {{32.0, 387.0}, {375.0, 560.0}}
+    Window, 0x10c269480, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10c2695a0, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10c2696c0, {{0.0, 0.0}, {440.0, 956.0}}
+Path to element:
+ →Application, 0x10c241c00, pid: 82269, label: 'Gecko'
+Query chain:
+ →Find: Target Application 'io.github.yomo99xd.geckologbuch'
+  Output: {
+    Application, 0x10c33bf20, pid: 82269, label: 'Gecko'
+  }
