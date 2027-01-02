@@ -22,7 +22,8 @@ on:
         options:
           - Intel
           - Apple
-  # Eine Änderung am Zweig „app-store“ startet die Probe. Steht „Apple-Mac“ in der Beschreibung, dann auf einem mit Apple-Chip
+  # Eine Änderung am Zweig „app-store“ startet die Probe. Steht „Apple-Mac“ in der Beschreibung, dann auf einem mit Apple-Chip,
+  # und mit einer Zeile wie „Nur: Umzug, Alltag“ läuft nur dieser Teil
   push:
     branches: [app-store]
 
@@ -44,6 +45,8 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/probe"
           python3 ios/werkzeug/probe.py "$RUNNER_TEMP/probe" 2>&1 | tee "$RUNNER_TEMP/probe/ablauf.txt"
+        env:
+          BESCHREIBUNG: ${{ github.event.head_commit.message }}
       - name: Ergebnis in den Zweig „probe“ legen
         if: ${{ !cancelled() }}
         run: ios/werkzeug/ablegen.sh "$RUNNER_TEMP/probe" probe "Probe $GITHUB_RUN_NUMBER"

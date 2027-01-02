@@ -6,8 +6,10 @@
 1. Baut die App für echte iPhones, nur ohne Unterschrift.
 2. Öffnet sie im iPhone-Simulator mit erfundenen Beispieldaten und macht Bilder in der Größe, die der App Store verlangt.
 3. Bedient sie wie ein Mensch (GeckoPruefung/Pruefung.swift), mit einem Bild zu jedem Schritt.
+
+Steht in der Beschreibung der Änderung eine Zeile wie „Nur: Umzug, Alltag“, dann laufen nur diese Teile.
 """
-import json, plistlib, re, shutil, struct, subprocess, sys, tempfile, time
+import json, os, plistlib, re, shutil, struct, subprocess, sys, tempfile, time
 from pathlib import Path
 
 IOS = Path(__file__).resolve().parent.parent
@@ -105,8 +107,6 @@ def frisch(nr, app):
 def laden(ziel, nr, app):
     """Beispieldaten in den Speicher der App legen und jede Seite einmal öffnen"""
     (ziel / 'laden').mkdir()
-    simctl('ui', nr, 'appearance', 'light')
-    simctl('status_bar', nr, 'override', '--time', '9:41', '--batteryState', 'discharging', '--batteryLevel', '100', '--cellularBars', '4', '--wifiBars', '3')
     ordner = frisch(nr, app)
     for name, art, wohin in LADEN:
         simctl('terminate', nr, BUND)
@@ -152,11 +152,13 @@ def dateien(nr):
 
 
 def hinlegen(nr, bau):
-    """Eine Sicherung aus der Web-App in „Dateien“ ablegen und ein Foto in die Mediathek"""
+    """Eine Sicherung aus der Web-App in „Dateien“ ablegen, ein Foto in die Mediathek, und eine ordentliche Statusleiste"""
     beispiel.sicherung(dateien(nr))
     jpg = bau / 'gecko.jpg'
     lauf('sips', '-s', 'format', 'jpeg', next((IOS / 'Gecko/Assets.xcassets/Krone.appiconset').glob('*.png')), '--out', jpg)
     simctl('addmedia', nr, jpg)
+    simctl('ui', nr, 'appearance', 'light')
+    simctl('status_bar', nr, 'override', '--time', '9:41', '--batteryState', 'discharging', '--batteryLevel', '100', '--cellularBars', '4', '--wifiBars', '3')
 
 
 def nachlesen(ziel, nr):
@@ -191,17 +193,22 @@ def main():
     time.tzset()
     nr = simulator()
     app = bau / 'simulator/Build/Products/Debug-iphonesimulator/Gecko.app'
-    for schritt in (lambda: ohne_unterschrift(ziel, bau),
-                    lambda: xcode('bau-simulator', ziel, 'build-for-testing', '-destination', f'id={nr}', '-derivedDataPath', bau / 'simulator'),
-                    lambda: simctl('bootstatus', nr, '-b', frist=900), lambda: hinlegen(nr, bau), lambda: laden(ziel, nr, app),
-                    lambda: bedienen(ziel, bau, nr, app, 'Umzug'), lambda: bedienen(ziel, bau, nr, app, 'ErsterStart'), lambda: nachlesen(ziel, nr),
-                    lambda: bedienen(ziel, bau, nr, app, 'Alltag', 'tokeh'), lambda: abstuerze(ziel, seit)):
+    nur = re.search(r'^Nur: *(.+)', os.environ.get('BESCHREIBUNG', ''), re.M)
+    nur = nur and re.findall(r'\w+', nur[1])
+    for teil, schritt in (('Bau', lambda: ohne_unterschrift(ziel, bau)),
+                          ('', lambda: xcode('bau-simulator', ziel, 'build-for-testing', '-destination', f'id={nr}', '-derivedDataPath', bau / 'simulator')),
+                          ('', lambda: simctl('bootstatus', nr, '-b', frist=900)), ('', lambda: hinlegen(nr, bau)), ('Laden', lambda: laden(ziel, nr, app)),
+                          ('Umzug', lambda: bedienen(ziel, bau, nr, app, 'Umzug')),
+                          ('ErsterStart', lambda: bedienen(ziel, bau, nr, app, 'ErsterStart')), ('ErsterStart', lambda: nachlesen(ziel, nr)),
+                          ('Alltag', lambda: bedienen(ziel, bau, nr, app, 'Alltag', 'tokeh')), ('', lambda: abstuerze(ziel, seit))):
+        if nur and teil and teil not in nur:
+            continue
         try:
             schritt()
         except Exception as e:  # der Rest soll trotzdem laufen
             fehler.append(f'{type(e).__name__}: {e}')
             print(fehler[-1], flush=True)
-    text = ('Alles hat geklappt.' if not fehler else 'Nicht geklappt: ' + ', '.join(fehler)) + '\n\n' + r.stdout + version
+    text = (f'Nur {", ".join(nur)}. ' if nur else '') + ('Alles hat geklappt.' if not fehler else 'Nicht geklappt: ' + ', '.join(fehler)) + '\n\n' + r.stdout + version
     (ziel / 'ergebnis.txt').write_text(text, 'utf-8')
     print(text)
     sys.exit(bool(fehler))

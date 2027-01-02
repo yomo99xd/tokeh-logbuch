@@ -96,8 +96,10 @@ final class Alltag: Mensch {
             .press(forDuration: 0.1, thenDragTo: iOS.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.9)))
         bild("Mitteilungszentrale")
         guard da(meldung, frist: 30) else { throw fehlt("Mitteilung in der Mitteilungszentrale") }
-        meldung.tap()
-        ruhe()
+        for _ in 0..<3 where app.state != .runningForeground { // liegt sie in einem Stapel, klappt der erste Tipp ihn nur auf
+            meldung.tap()
+            ruhe()
+        }
         try erwarte("Wetbox")
         bild("Mitteilung angetippt")
     }
@@ -121,7 +123,7 @@ final class Alltag: Mensch {
         bild("Mediathek")
         stelle.tap()
         ruhe()
-        falls(["Hinzufügen", "Add"])
+        falls(["Hinzufügen", "Add", "Fertig", "Done"]) // iOS zeigt das gewählte Foto erst noch einmal groß
         try erwarte("Anderes Foto")
         try tipp("Erste Häutung")
         bild("Foto gewählt")
@@ -164,16 +166,19 @@ class Mensch: XCTestCase {
 
     struct Fehlt: Error, CustomStringConvertible { let description: String }
 
-    /// Auf einem Mac ohne Grafikkarte dauert eine Antwort manchmal länger, als Xcode auf sie wartet.
-    /// Das ist kein Fehler der App: da() fragt noch einmal, und was wirklich fehlt, meldet fehlt().
+    /// Auf einem Mac ohne Grafikkarte dauert eine Antwort manchmal länger, als Xcode auf sie wartet, und die App geht nicht schnell genug auf oder zu.
+    /// Das ist kein Fehler der App: da() und oeffnen() versuchen es noch einmal, und was wirklich fehlt, meldet fehlt().
     nonisolated override func record(_ issue: XCTIssue) {
-        if !issue.compactDescription.contains("Timed out while evaluating UI query") { super.record(issue) }
+        if !["Timed out while evaluating UI query", "Failed to terminate", "Failed to launch"].contains(where: issue.compactDescription.contains) { super.record(issue) }
     }
 
     /// Öffnet die App neu und wartet, bis die Seite ganz da ist. Mit einem Ziel beginnt sie dort.
     func oeffnen(_ ziel: String? = nil, _ mehr: String...) {
         app.launchArguments = (ziel.map { ["-ziel", $0] } ?? []) + mehr
-        app.launch()
+        for _ in 0..<3 {
+            app.launch()
+            if app.wait(for: .runningForeground, timeout: 60) { break }
+        }
         ruhe(voll: true)
     }
 
@@ -231,10 +236,10 @@ class Mensch: XCTestCase {
         throw fehlt(namen[0])
     }
 
-    /// Tippt darauf, falls es gerade da ist
+    /// Tippt darauf, falls es in der nächsten halben Minute da ist
     func falls(_ namen: [String]) {
         let knopf = app.descendants(matching: .any).matching(heisst(namen)).firstMatch
-        if knopf.exists { knopf.tap(); ruhe() }
+        if da(knopf, frist: 30) { knopf.tap(); ruhe() }
     }
 
     /// Weiter, sobald sich auf dem Schirm nichts mehr bewegt, und mit „voll“ erst, wenn auch etwas darauf zu sehen ist.
