@@ -14,20 +14,27 @@ on:
         options:
           - Probe
           - Zu Apple hochladen
+      mac:
+        description: Auf welchem Mac? Intel ist langsamer, dafür manchmal eher frei
+        type: choice
+        required: true
+        default: Apple
+        options:
+          - Apple
+          - Intel
+  # Eine Änderung am Zweig „app-store“ startet die Probe. Steht „Intel-Mac“ in der Beschreibung, dann auf einem solchen
   push:
     branches: [app-store]
 
 permissions: {}
-
-concurrency: iphone-app
 
 jobs:
   # Ohne Apple-Konto: bauen, im iPhone-Simulator durchklicken, Bilder machen. Das Ergebnis liegt danach im Zweig „probe“
   probe:
     name: Probe
     if: inputs.was != 'Zu Apple hochladen'
-    runs-on: macos-26
-    timeout-minutes: 60
+    runs-on: ${{ (inputs.mac == 'Intel' || contains(github.event.head_commit.message, 'Intel-Mac')) && 'macos-26-intel' || 'macos-26' }}
+    timeout-minutes: 90
     permissions:
       contents: write
     steps:
@@ -45,8 +52,9 @@ jobs:
   hochladen:
     name: Zu Apple hochladen
     if: inputs.was == 'Zu Apple hochladen'
-    runs-on: macos-26
+    runs-on: ${{ inputs.mac == 'Intel' && 'macos-26-intel' || 'macos-26' }}
     timeout-minutes: 60
+    concurrency: apple
     permissions:
       contents: read
     steps:

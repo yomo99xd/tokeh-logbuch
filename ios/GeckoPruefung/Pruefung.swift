@@ -95,14 +95,14 @@ final class Pruefung: XCTestCase {
 
     private func enthaelt(_ text: String) -> NSPredicate { NSPredicate(format: "label CONTAINS[c] %@", text) }
 
-    private func da(_ text: String, frist: TimeInterval = 10) -> Bool {
+    private func da(_ text: String, frist: TimeInterval = 20) -> Bool {
         app.webViews.descendants(matching: .any).matching(enthaelt(text)).firstMatch.waitForExistence(timeout: frist)
     }
 
     private func tipp(_ text: String, genau: Bool = false) {
         let passt = genau ? NSPredicate(format: "label == %@", text) : enthaelt(text)
         let knopf = app.webViews.buttons.matching(passt).firstMatch
-        guard knopf.waitForExistence(timeout: 10) else {
+        guard knopf.waitForExistence(timeout: 20) else {
             bild("fehlt " + text)
             return XCTFail("Knopf fehlt: \(text)")
         }

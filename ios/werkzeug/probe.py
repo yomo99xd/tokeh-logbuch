@@ -30,7 +30,7 @@ def simctl(*b, **rest):
     return lauf('xcrun', 'simctl', *b, **rest)
 
 
-def xcode(name, ziel, *b, frist=1500):
+def xcode(name, ziel, *b, frist=2400):
     """Das Protokoll kommt ganz ins Ergebnis, auf dem Bildschirm stehen nur Fehler und Warnungen aus unserem Code"""
     r = lauf('xcodebuild', *b, cwd=IOS, frist=frist)
     (ziel / f'{name}.txt').write_text(r.stdout, 'utf-8')
