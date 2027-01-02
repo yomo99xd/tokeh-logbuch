@@ -1,0 +1,45 @@
+Attributes: Application, 0x101f566b0, pid: 60254, label: 'Gecko'
+Element subtree:
+ →Application, 0x101f566b0, pid: 60254, label: 'Gecko'
+    Window (Main), 0x101e6b800, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x101e65960, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x101e65a80, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x101d5f860, {{0.0, 0.0}, {440.0, 956.0}}
+            WebView, 0x101e656c0, {{0.0, 0.0}, {440.0, 956.0}}
+              WebView, 0x101e657e0, {{0.0, 0.0}, {440.0, 956.0}}
+                WebView, 0x101e27200, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x101e27320, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x101e27440, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x101e27560, {{0.0, 0.0}, {440.0, 956.0}}
+                        Other, 0x101e27680, {{0.0, 0.0}, {440.0, 956.0}}, label: 'Gecko-Logbuch'
+                          Other, 0x101d9aab0, {{0.0, 171.0}, {440.0, 786.0}}, label: 'Welche Geckoart hast du?, Webdialog'
+                            Other, 0x101d8a270, {{0.0, 171.0}, {440.0, 69.0}}, label: 'Banner'
+                              Other, 0x101d721b0, {{16.0, 196.0}, {246.0, 26.0}}, label: 'Welche Geckoart hast du?', value: 2, Focused
+                                StaticText, 0x101e277a0, {{16.0, 196.0}, {246.0, 26.0}}, label: 'Welche Geckoart hast du?', value: Welche Geckoart ha..., Focused
+                              Button, 0x101e278c0, {{340.0, 187.0}, {44.0, 45.0}}, label: 'Erklärung: Welche Geckoart hast du?'
+                              Button, 0x101d36440, {{386.0, 187.0}, {44.0, 45.0}}, label: 'Schließen'
+                            Other, 0x101d36560, {{16.0, 255.0}, {408.0, 512.0}}, label: 'Geckoart'
+                              Switch, 0x101d5f440, {{19.0, 258.0}, {196.0, 151.0}}, label: 'Leopardgecko Eublepharis macularius', value: 0
+                              Switch, 0x101d5f560, {{225.0, 258.0}, {196.0, 151.0}}, label: 'Kronengecko Correlophus ciliatus', value: 0
+                              Switch, 0x101d8aeb0, {{19.0, 418.0}, {196.0, 170.0}}, label: 'Madagaskar-Taggecko Phelsuma grandis', value: 0
+                              Switch, 0x101e69b20, {{225.0, 418.0}, {196.0, 170.0}}, label: 'Afrikanischer Fettschwanzgecko Hemitheconyx caudicinctus', value: 0
+                              Switch, 0x101e69c40, {{19.0, 597.0}, {196.0, 170.0}}, label: 'Tokeh Gekko gecko', value: 0
+                              Switch, 0x101e69d60, {{225.0, 597.0}, {196.0, 170.0}}, label: 'Neukaledonischer Riesengecko Rhacodactylus leachianus', value: 0
+                            Other, 0x101e519f0, {{16.0, 782.0}, {408.0, 66.0}}
+                              Button, 0x101e51b10, {{16.0, 788.0}, {294.0, 48.0}}, label: 'Ich habe schon eine Sicherung'
+                            Button, 0x101e51c30, {{16.0, 864.0}, {408.0, 58.0}}, label: 'Fertig'
+                Other, 0x101e51d50, {{407.0, 62.0}, {30.0, 832.0}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x101e51e70, {{434.0, 884.0}, {3.0, 7.0}}
+                Other, 0x101e51f90, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x101e520b0, {{368.0, 950.0}, {7.0, 3.0}}
+                Other, 0x101e521d0, {{407.0, 62.0}, {30.0, 832.0}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x101e522f0, {{434.0, 884.0}, {3.0, 7.0}}
+                Other, 0x101e52410, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 %
+                  Other, 0x101e52530, {{368.0, 950.0}, {7.0, 3.0}}
+Path to element:
+ →Application, 0x101f566b0, pid: 60254, label: 'Gecko'
+Query chain:
+ →Find: Target Application 'io.github.yomo99xd.geckologbuch'
+  Output: {
+    Application, 0x101f57460, pid: 60254, label: 'Gecko'
+  }

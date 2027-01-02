@@ -1,0 +1,125 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko -destination id=0AA1F280-BBF7-4AF3-B47D-5C7929129639 -derivedDataPath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp_pc3tyiw/simulator -resultBundlePath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp_pc3tyiw/Umzug.xcresult -collect-test-diagnostics never "-only-testing:GeckoPruefung/Umzug"
+
+Writing result bundle at path:
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp_pc3tyiw/Umzug.xcresult
+
+2027-01-02 13:16:32.397106+0900 GeckoPruefung-Runner[45515:122817] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 13:16:58.068.
+Test Suite 'GeckoPruefung.xctest' started at 2027-01-02 13:16:58.070.
+Test Suite 'Umzug' started at 2027-01-02 13:16:58.070.
+Test Case '-[GeckoPruefung.Umzug testSicherungEinlesen]' started.
+    t =     0.02s Start Test at 2027-01-02 13:16:58.093
+2027-01-02 13:17:09.255 xcodebuild[43953:118962] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 13:17:09.256 xcodebuild[43953:118962] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.33s Set Up
+    t =     1.33s Open io.github.yomo99xd.geckologbuch
+    t =     1.33s     Launch io.github.yomo99xd.geckologbuch
+    t =    23.54s         Setting up automation session
+    t =    30.59s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    33.42s Waiting 400.0s for Any (First Match) to exist
+    t =    34.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    34.50s         Checking existence of `Any (First Match)`
+    t =    35.80s         Capturing element debug description
+    t =    36.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    36.45s         Checking existence of `Any (First Match)`
+    t =    50.39s Waiting 120.0s for Any (First Match) to exist
+    t =    51.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    51.45s         Checking existence of `Any (First Match)`
+    t =    55.59s Find the Any (First Match)
+    t =    64.25s Find the "Ich habe schon eine Sicherung" Button
+    t =    69.44s Tap "Ich habe schon eine Sicherung" Button
+    t =    69.44s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    69.51s     Find the "Ich habe schon eine Sicherung" Button
+    t =    77.52s     Check for interrupting elements affecting "Ich habe schon eine Sicherung" Button
+    t =    78.43s     Synthesize event
+    t =    79.17s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    85.52s Waiting 120.0s for Any (First Match) to exist
+    t =    86.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    86.54s         Checking existence of `Any (First Match)`
+    t =    91.97s Find the Any (First Match)
+    t =   101.73s Find the "Sicherung einlesen" StaticText
+    t =   105.00s Tap "Sicherung einlesen" StaticText
+    t =   105.00s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   105.26s     Find the "Sicherung einlesen" StaticText
+    t =   111.82s     Check for interrupting elements affecting "Sicherung einlesen" StaticText
+    t =   113.88s     Synthesize event
+    t =   114.54s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   123.52s Waiting 15.0s for Any (First Match) to exist
+    t =   124.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   124.64s         Checking existence of `Any (First Match)`
+    t =   138.79s         Capturing element debug description
+    t =   138.79s     Checking existence of `Any (First Match)`
+    t =   157.92s Collecting debug information to assist test failure triage
+    t =   157.93s     Requesting snapshot of accessibility hierarchy for app with pid 47392
+    t =   161.34s Added attachment named '01 Dateien'
+    t =   161.34s Checking existence of `Any (First Match)`
+    t =   192.42s Checking existence of `Any (First Match)` (retry 1)
+    t =   218.51s Tap Any (First Match)
+    t =   218.51s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   218.54s     Find the Any (First Match)
+    t =   232.80s     Check for interrupting elements affecting "Durchsuchen" Button
+    t =   248.31s     Synthesize event
+    t =   249.36s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   252.52s Waiting 15.0s for Any (First Match) to exist
+    t =   253.61s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   253.61s         Checking existence of `Any (First Match)`
+    t =   267.80s         Capturing element debug description
+    t =   267.81s     Checking existence of `Any (First Match)`
+    t =   298.88s Waiting 30.0s for Any (First Match) to exist
+    t =   299.90s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   299.91s         Checking existence of `Any (First Match)`
+    t =   313.84s Added attachment named '02 Sicherung in Dateien'
+    t =   313.84s Tap Any (First Match)
+    t =   313.84s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   313.86s     Find the Any (First Match)
+    t =   319.63s     Check for interrupting elements affecting "Umzug.json, json" Cell
+    t =   326.10s     Synthesize event
+    t =   327.22s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   331.24s Checking existence of `Button (First Match)`
+    t =   346.16s Added attachment named '03 Eingelesen'
+    t =   346.17s Open io.github.yomo99xd.geckologbuch
+    t =   346.17s     Launch io.github.yomo99xd.geckologbuch
+    t =   346.17s         Terminate io.github.yomo99xd.geckologbuch:47392
+2027-01-02 13:22:49.194 xcodebuild[43953:118962] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 13:22:49.276 xcodebuild[43953:118962] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   351.86s         Setting up automation session
+    t =   357.33s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   361.30s Waiting 120.0s for Any (First Match) to exist
+    t =   362.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   362.34s         Checking existence of `Any (First Match)`
+    t =   363.21s         Capturing element debug description
+    t =   363.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   363.30s         Checking existence of `Any (First Match)`
+    t =   363.76s         Capturing element debug description
+    t =   364.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   364.38s         Checking existence of `Any (First Match)`
+    t =   368.59s Added attachment named '04 Steckbrief nach dem Umzug'
+    t =   368.84s Open io.github.yomo99xd.geckologbuch
+    t =   368.84s     Launch io.github.yomo99xd.geckologbuch
+    t =   368.85s         Terminate io.github.yomo99xd.geckologbuch:48472
+2027-01-02 13:23:08.282 xcodebuild[43953:118962] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 13:23:08.282 xcodebuild[43953:118962] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   371.61s         Setting up automation session
+    t =   377.48s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   387.67s Added attachment named '05 Fotos nach dem Umzug'
+    t =   387.68s Tear Down
+Test Case '-[GeckoPruefung.Umzug testSicherungEinlesen]' passed (392.937 seconds).
+Test Suite 'Umzug' passed at 2027-01-02 13:23:31.031.
+	 Executed 1 test, with 0 failures (0 unexpected) in 392.937 (392.960) seconds
+Test Suite 'GeckoPruefung.xctest' passed at 2027-01-02 13:23:31.032.
+	 Executed 1 test, with 0 failures (0 unexpected) in 392.937 (392.962) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 13:23:31.033.
+	 Executed 1 test, with 0 failures (0 unexpected) in 392.937 (392.966) seconds
+2027-01-02 13:24:05.944761+0900 GeckoPruefung-Runner[45515:133754] [Default] Xcode took 34.88 seconds to acknowledge that testing finished.
+2027-01-02 13:24:12.177 xcodebuild[43953:118962] [MT] IDETestOperationsObserverDebug: 480.027 elapsed -- Testing started completed.
+2027-01-02 13:24:12.177 xcodebuild[43953:118962] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 13:24:12.185 xcodebuild[43953:118962] [MT] IDETestOperationsObserverDebug: 480.027 sec, +480.027 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp_pc3tyiw/Umzug.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

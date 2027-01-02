@@ -6,3 +6,4 @@ Build version 17F113
 ProductName:		macOS
 ProductVersion:		26.7.3
 BuildVersion:		25G342
+x86_64
