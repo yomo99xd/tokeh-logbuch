@@ -169,76 +169,11 @@ final class Alltag: Mensch {
     }
 }
 
-// MARK: - Die Web-App in Safari, nur für die Fehlersuche
-
-final class Netz: Mensch {
-    func test1Jetzt() throws { try durch("Jetzt", "http://localhost:8765/") }
-    func test2Neu() throws { try durch("Neu", "http://localhost:8766/") }
-
-    /// Ein Knopf der Seite. Hinweise von Safari selbst kommen vorher weg
-    private func seite(_ text: String, genau: Bool = false) throws {
-        let hinweis = app.buttons.matching(NSPredicate(format: "identifier == %@", "xmark.circle.fill")).firstMatch
-        if hinweis.exists { hinweis.tap(); ruhe() }
-        try tipp(text, genau: genau)
-    }
-
-    /// Bild, und wo Feld, Tastatur und die Leiste darüber liegen
-    private func mitBaum(_ name: String) {
-        bild(name)
-        let t = XCTAttachment(string: app.debugDescription)
-        t.name = "99 " + name
-        t.lifetime = .keepAlways
-        add(t)
-    }
-
-    private func durch(_ name: String, _ adresse: String) throws {
-        app = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
-        app.launch()
-        ruhe()
-        // Die Tastatur einmal aufklappen: Beim ersten Mal steht dieser Mac eine halbe Minute still, und danach fehlt auf der Seite etwas
-        let adressfeld = app.textFields.firstMatch
-        if da(adressfeld, frist: 30) { adressfeld.tap(); ruhe(); ruhe() }
-        bild(name + " Tastatur aufgewärmt")
-        XCUIDevice.shared.system.open(URL(string: adresse)!)
-        try erwarte("Welche Geckoart", frist: 400)
-        ruhe(voll: true)
-        try seite("Tokeh Gekko")
-        try seite("Fertig")
-        try erwarte("Was gab es")
-        bild(name + " Füttern")
-        try seite("Etwas eintragen")
-        try seite("Gewicht")
-        ruhe()
-        mitBaum(name + " Plus Gewicht")
-        let feld = app.webViews.textFields.firstMatch
-        if da(feld) { feld.typeText("41") }
-        bild(name + " Plus Gewicht getippt")
-        falls(["Fertig", "Done"])
-        bild(name + " Plus Gewicht Tastatur zu")
-        try seite("Schließen")
-        try seite("Etwas eintragen")
-        try seite("Klima")
-        let notiz = app.webViews.textViews.firstMatch
-        if da(notiz) { notiz.tap(); ruhe(); mitBaum(name + " Plus Klima Notiz") }
-        falls(["Fertig", "Done"])
-        bild(name + " Plus Klima Tastatur zu")
-        try seite("Schließen")
-        // Der andere Weg: Seite „Wachstum“, dort „Gewicht“
-        try seite("Tokeh", genau: true)
-        try seite("Wachstum")
-        bild(name + " Wachstum")
-        try seite("Gewicht")
-        ruhe()
-        mitBaum(name + " Wachstum Gewicht")
-        fertig()
-    }
-}
-
 // MARK: - Werkzeug
 
 @MainActor
 class Mensch: XCTestCase {
-    var app = XCUIApplication()
+    let app = XCUIApplication()
     let iOS = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private static var nummer = 0
 
