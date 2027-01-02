@@ -43,6 +43,7 @@ jobs:
       - name: Neuestes fertiges Xcode nehmen, keine Vorabfassung
         run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode_*.app | xargs -n1 realpath | grep -E '_[0-9.]+\.app$' | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - name: Bauen und durchklicken
+        timeout-minutes: 225 # danach bleibt noch Zeit, das Ergebnis abzulegen
         shell: bash
         run: |
           mkdir "$RUNNER_TEMP/probe"
