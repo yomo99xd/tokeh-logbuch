@@ -1,4 +1,4 @@
-Nicht geklappt: ersterstart, Sicherung fehlt oder ist leer, alltag
+Nur Netz. Nicht geklappt: Netz
 
 66 Dateien, 4.2 MB in /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/www
 Xcode 26.6

@@ -1,0 +1,960 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko -destination id=0AA1F280-BBF7-4AF3-B47D-5C7929129639 -derivedDataPath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpx11nvnca/simulator -resultBundlePath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpx11nvnca/Netz-2.xcresult -collect-test-diagnostics never "-only-testing:GeckoPruefung/Netz"
+
+Writing result bundle at path:
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpx11nvnca/Netz-2.xcresult
+
+2027-01-02 09:45:31.201563+0100 GeckoPruefung-Runner[48534:138678] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 09:45:39.630.
+Test Suite 'GeckoPruefung.xctest' started at 2027-01-02 09:45:39.632.
+Test Suite 'Netz' started at 2027-01-02 09:45:39.633.
+Test Case '-[GeckoPruefung.Netz test1Jetzt]' started.
+    t =     0.02s Start Test at 2027-01-02 09:45:39.650
+    t =     0.18s Set Up
+    t =     0.21s Open com.apple.mobilesafari
+    t =     0.21s     Launch com.apple.mobilesafari
+    t =     0.22s         Terminate com.apple.mobilesafari:27662
+    t =     5.33s         Setting up automation session
+    t =     8.65s         Wait for com.apple.mobilesafari to idle
+    t =    40.11s Waiting 5.0s for TextField (First Match) to exist
+    t =    41.16s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    41.16s         Checking existence of `TextField (First Match)`
+    t =    41.53s Tap TextField (First Match)
+    t =    41.53s     Wait for com.apple.mobilesafari to idle
+    t =    41.74s     Find the TextField (First Match)
+    t =    42.17s     Check for interrupting elements affecting "TabBarItemTitle" TextField
+    t =    42.59s     Synthesize event
+    t =    43.11s     Wait for com.apple.mobilesafari to idle
+    t =    82.37s Added attachment named '01 Jetzt Tastatur aufgewärmt'
+    t =    82.37s Opening default application for URL http://localhost:8765/
+    t =    82.85s     Wait for com.apple.mobilesafari to idle
+    t =    85.60s Waiting 5.0s for Any (First Match) to exist
+    t =    86.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    86.72s         Checking existence of `Any (First Match)`
+    t =    88.04s         Capturing element debug description
+    t =    88.61s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    88.61s         Checking existence of `Any (First Match)`
+    t =    91.47s         Capturing element debug description
+    t =    91.48s     Checking existence of `Any (First Match)`
+    t =    94.26s Collecting debug information to assist test failure triage
+    t =    94.68s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =    96.18s Waiting 5.0s for Any (First Match) to exist
+    t =    97.24s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    97.24s         Checking existence of `Any (First Match)`
+    t =    98.48s         Capturing element debug description
+    t =    99.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    99.21s         Checking existence of `Any (First Match)`
+    t =   100.13s         Capturing element debug description
+    t =   100.41s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   100.41s         Checking existence of `Any (First Match)`
+    t =   102.11s         Capturing element debug description
+    t =   102.12s     Checking existence of `Any (First Match)`
+    t =   103.68s Collecting debug information to assist test failure triage
+    t =   103.68s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   104.54s Waiting 5.0s for Any (First Match) to exist
+    t =   105.61s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   105.61s         Checking existence of `Any (First Match)`
+    t =   106.36s         Capturing element debug description
+    t =   106.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   106.55s         Checking existence of `Any (First Match)`
+    t =   107.48s         Capturing element debug description
+    t =   107.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   107.71s         Checking existence of `Any (First Match)`
+    t =   108.97s         Capturing element debug description
+    t =   109.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   109.54s         Checking existence of `Any (First Match)`
+    t =   109.87s         Capturing element debug description
+    t =   109.87s     Checking existence of `Any (First Match)`
+    t =   111.23s Collecting debug information to assist test failure triage
+    t =   111.23s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   112.24s Waiting 5.0s for Any (First Match) to exist
+    t =   113.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   113.33s         Checking existence of `Any (First Match)`
+    t =   114.86s         Capturing element debug description
+    t =   115.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   115.33s         Checking existence of `Any (First Match)`
+    t =   116.14s         Capturing element debug description
+    t =   116.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   116.28s         Checking existence of `Any (First Match)`
+    t =   117.83s         Capturing element debug description
+    t =   117.93s     Checking existence of `Any (First Match)`
+    t =   119.35s Collecting debug information to assist test failure triage
+    t =   119.35s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   120.17s Waiting 5.0s for Any (First Match) to exist
+    t =   121.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   121.24s         Checking existence of `Any (First Match)`
+    t =   122.08s         Capturing element debug description
+    t =   122.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   122.27s         Checking existence of `Any (First Match)`
+    t =   123.26s         Capturing element debug description
+    t =   124.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   124.31s         Checking existence of `Any (First Match)`
+    t =   125.41s         Capturing element debug description
+    t =   125.41s     Checking existence of `Any (First Match)`
+    t =   126.35s Collecting debug information to assist test failure triage
+    t =   126.35s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   127.25s Waiting 5.0s for Any (First Match) to exist
+    t =   128.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   128.27s         Checking existence of `Any (First Match)`
+    t =   129.22s         Capturing element debug description
+    t =   129.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   129.47s         Checking existence of `Any (First Match)`
+    t =   130.79s         Capturing element debug description
+    t =   131.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   131.31s         Checking existence of `Any (First Match)`
+    t =   132.19s         Capturing element debug description
+    t =   132.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   132.26s         Checking existence of `Any (First Match)`
+    t =   132.64s         Capturing element debug description
+    t =   132.69s     Checking existence of `Any (First Match)`
+    t =   134.47s Collecting debug information to assist test failure triage
+    t =   134.47s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   135.81s Waiting 5.0s for Any (First Match) to exist
+    t =   136.87s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   136.87s         Checking existence of `Any (First Match)`
+    t =   137.61s         Capturing element debug description
+    t =   137.88s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   137.90s         Checking existence of `Any (First Match)`
+    t =   138.85s         Capturing element debug description
+    t =   139.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   139.93s         Checking existence of `Any (First Match)`
+    t =   141.33s         Capturing element debug description
+    t =   141.34s     Checking existence of `Any (First Match)`
+    t =   142.54s Collecting debug information to assist test failure triage
+    t =   142.55s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   143.39s Waiting 5.0s for Any (First Match) to exist
+    t =   144.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   144.44s         Checking existence of `Any (First Match)`
+    t =   145.73s         Capturing element debug description
+    t =   146.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   146.46s         Checking existence of `Any (First Match)`
+    t =   147.69s         Capturing element debug description
+    t =   148.40s     Checking existence of `Any (First Match)`
+    t =   149.23s Collecting debug information to assist test failure triage
+    t =   149.23s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   150.70s Waiting 5.0s for Any (First Match) to exist
+    t =   151.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   151.71s         Checking existence of `Any (First Match)`
+    t =   152.64s         Capturing element debug description
+    t =   152.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   152.74s         Checking existence of `Any (First Match)`
+    t =   154.67s         Capturing element debug description
+    t =   155.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   155.72s         Checking existence of `Any (First Match)`
+    t =   156.01s         Capturing element debug description
+    t =   156.01s     Checking existence of `Any (First Match)`
+    t =   158.05s Collecting debug information to assist test failure triage
+    t =   158.05s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   159.00s Waiting 5.0s for Any (First Match) to exist
+    t =   160.02s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   160.02s         Checking existence of `Any (First Match)`
+    t =   161.86s         Capturing element debug description
+    t =   162.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   162.10s         Checking existence of `Any (First Match)`
+    t =   163.40s         Capturing element debug description
+    t =   164.01s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   164.01s         Checking existence of `Any (First Match)`
+    t =   164.28s         Capturing element debug description
+    t =   164.30s     Checking existence of `Any (First Match)`
+    t =   165.07s Collecting debug information to assist test failure triage
+    t =   165.07s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   166.00s Waiting 5.0s for Any (First Match) to exist
+    t =   167.02s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   167.03s         Checking existence of `Any (First Match)`
+    t =   168.19s         Capturing element debug description
+    t =   169.09s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   169.09s         Checking existence of `Any (First Match)`
+    t =   169.90s         Capturing element debug description
+    t =   170.09s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   170.10s         Checking existence of `Any (First Match)`
+    t =   171.76s         Capturing element debug description
+    t =   171.76s     Checking existence of `Any (First Match)`
+    t =   173.38s Collecting debug information to assist test failure triage
+    t =   173.38s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   173.96s Waiting 5.0s for Any (First Match) to exist
+    t =   174.98s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   174.98s         Checking existence of `Any (First Match)`
+    t =   175.69s         Capturing element debug description
+    t =   176.01s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   176.01s         Checking existence of `Any (First Match)`
+    t =   176.45s         Capturing element debug description
+    t =   176.97s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   176.97s         Checking existence of `Any (First Match)`
+    t =   177.99s         Capturing element debug description
+    t =   178.98s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   178.98s         Checking existence of `Any (First Match)`
+    t =   179.28s         Capturing element debug description
+    t =   179.30s     Checking existence of `Any (First Match)`
+    t =   180.19s Collecting debug information to assist test failure triage
+    t =   180.20s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   181.17s Waiting 5.0s for Any (First Match) to exist
+    t =   182.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   182.17s         Checking existence of `Any (First Match)`
+    t =   182.69s         Capturing element debug description
+    t =   183.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   183.23s         Checking existence of `Any (First Match)`
+    t =   183.92s         Capturing element debug description
+    t =   184.18s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   184.18s         Checking existence of `Any (First Match)`
+    t =   185.72s         Capturing element debug description
+    t =   186.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   186.18s         Checking existence of `Any (First Match)`
+    t =   186.43s         Capturing element debug description
+    t =   186.43s     Checking existence of `Any (First Match)`
+    t =   188.54s Collecting debug information to assist test failure triage
+    t =   188.55s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   189.28s Waiting 5.0s for Any (First Match) to exist
+    t =   190.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   190.31s         Checking existence of `Any (First Match)`
+    t =   191.27s         Capturing element debug description
+    t =   191.37s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   191.38s         Checking existence of `Any (First Match)`
+    t =   192.66s         Capturing element debug description
+    t =   193.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   193.31s         Checking existence of `Any (First Match)`
+    t =   194.66s         Capturing element debug description
+    t =   194.67s     Checking existence of `Any (First Match)`
+    t =   195.53s Collecting debug information to assist test failure triage
+    t =   195.53s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   196.24s Waiting 5.0s for Any (First Match) to exist
+    t =   197.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   197.31s         Checking existence of `Any (First Match)`
+    t =   198.40s         Capturing element debug description
+    t =   199.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   199.31s         Checking existence of `Any (First Match)`
+    t =   200.71s         Capturing element debug description
+    t =   201.24s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   201.25s         Checking existence of `Any (First Match)`
+    t =   202.39s         Capturing element debug description
+    t =   202.40s     Checking existence of `Any (First Match)`
+    t =   203.34s Collecting debug information to assist test failure triage
+    t =   203.36s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   204.31s Waiting 5.0s for Any (First Match) to exist
+    t =   205.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   205.37s         Checking existence of `Any (First Match)`
+    t =   207.56s         Capturing element debug description
+    t =   208.37s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   208.37s         Checking existence of `Any (First Match)`
+    t =   210.21s         Capturing element debug description
+    t =   210.25s     Checking existence of `Any (First Match)`
+    t =   210.90s Collecting debug information to assist test failure triage
+    t =   210.90s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   211.83s Waiting 5.0s for Any (First Match) to exist
+    t =   212.85s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   212.85s         Checking existence of `Any (First Match)`
+    t =   213.93s         Capturing element debug description
+    t =   214.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   214.93s         Checking existence of `Any (First Match)`
+    t =   215.97s         Capturing element debug description
+    t =   216.86s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   216.86s         Checking existence of `Any (First Match)`
+    t =   217.14s         Capturing element debug description
+    t =   217.14s     Checking existence of `Any (First Match)`
+    t =   218.73s Collecting debug information to assist test failure triage
+    t =   218.76s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   219.87s Waiting 5.0s for Any (First Match) to exist
+    t =   220.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   220.97s         Checking existence of `Any (First Match)`
+    t =   222.46s         Capturing element debug description
+    t =   222.90s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   222.91s         Checking existence of `Any (First Match)`
+    t =   224.23s         Capturing element debug description
+    t =   224.87s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   224.88s         Checking existence of `Any (First Match)`
+    t =   225.20s         Capturing element debug description
+    t =   225.20s     Checking existence of `Any (First Match)`
+    t =   225.97s Collecting debug information to assist test failure triage
+    t =   225.98s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   226.90s Waiting 5.0s for Any (First Match) to exist
+    t =   227.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   227.93s         Checking existence of `Any (First Match)`
+    t =   228.74s         Capturing element debug description
+    t =   228.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   228.96s         Checking existence of `Any (First Match)`
+    t =   229.95s         Capturing element debug description
+    t =   230.91s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   230.94s         Checking existence of `Any (First Match)`
+    t =   232.23s         Capturing element debug description
+    t =   232.24s     Checking existence of `Any (First Match)`
+    t =   233.22s Collecting debug information to assist test failure triage
+    t =   233.22s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   234.06s Waiting 5.0s for Any (First Match) to exist
+    t =   235.12s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   235.13s         Checking existence of `Any (First Match)`
+    t =   236.15s         Capturing element debug description
+    t =   237.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   237.13s         Checking existence of `Any (First Match)`
+    t =   238.36s         Capturing element debug description
+    t =   239.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   239.08s         Checking existence of `Any (First Match)`
+    t =   239.34s         Capturing element debug description
+    t =   239.35s     Checking existence of `Any (First Match)`
+    t =   240.58s Collecting debug information to assist test failure triage
+    t =   240.58s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   241.67s Waiting 5.0s for Any (First Match) to exist
+    t =   242.68s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   242.68s         Checking existence of `Any (First Match)`
+    t =   243.41s         Capturing element debug description
+    t =   243.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   243.71s         Checking existence of `Any (First Match)`
+    t =   244.83s         Capturing element debug description
+    t =   245.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   245.73s         Checking existence of `Any (First Match)`
+    t =   246.82s         Capturing element debug description
+    t =   247.02s     Checking existence of `Any (First Match)`
+    t =   247.80s Collecting debug information to assist test failure triage
+    t =   247.82s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   248.73s Waiting 5.0s for Any (First Match) to exist
+    t =   249.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   249.77s         Checking existence of `Any (First Match)`
+    t =   250.89s         Capturing element debug description
+    t =   251.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   251.78s         Checking existence of `Any (First Match)`
+    t =   252.63s         Capturing element debug description
+    t =   253.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   253.73s         Checking existence of `Any (First Match)`
+    t =   254.07s         Capturing element debug description
+    t =   254.08s     Checking existence of `Any (First Match)`
+    t =   254.61s Collecting debug information to assist test failure triage
+    t =   254.62s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   255.98s Waiting 5.0s for Any (First Match) to exist
+    t =   257.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   257.03s         Checking existence of `Any (First Match)`
+    t =   258.53s         Capturing element debug description
+    t =   258.99s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   258.99s         Checking existence of `Any (First Match)`
+    t =   260.32s         Capturing element debug description
+    t =   260.99s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   261.00s         Checking existence of `Any (First Match)`
+    t =   261.30s         Capturing element debug description
+    t =   261.30s     Checking existence of `Any (First Match)`
+    t =   262.79s Collecting debug information to assist test failure triage
+    t =   262.80s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   263.74s Waiting 5.0s for Any (First Match) to exist
+    t =   264.84s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   264.84s         Checking existence of `Any (First Match)`
+    t =   265.82s         Capturing element debug description
+    t =   266.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   266.77s         Checking existence of `Any (First Match)`
+    t =   268.75s         Capturing element debug description
+    t =   268.76s     Checking existence of `Any (First Match)`
+    t =   269.40s Collecting debug information to assist test failure triage
+    t =   269.40s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   270.53s Waiting 5.0s for Any (First Match) to exist
+    t =   271.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   271.54s         Checking existence of `Any (First Match)`
+    t =   273.08s         Capturing element debug description
+    t =   273.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   273.54s         Checking existence of `Any (First Match)`
+    t =   274.73s         Capturing element debug description
+    t =   275.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   275.54s         Checking existence of `Any (First Match)`
+    t =   275.87s         Capturing element debug description
+    t =   275.93s     Checking existence of `Any (First Match)`
+    t =   277.30s Collecting debug information to assist test failure triage
+    t =   277.31s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   278.45s Waiting 5.0s for Any (First Match) to exist
+    t =   279.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   279.54s         Checking existence of `Any (First Match)`
+    t =   280.69s         Capturing element debug description
+    t =   281.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   281.56s         Checking existence of `Any (First Match)`
+    t =   282.49s         Capturing element debug description
+    t =   283.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   283.48s         Checking existence of `Any (First Match)`
+    t =   283.81s         Capturing element debug description
+    t =   283.82s     Checking existence of `Any (First Match)`
+    t =   285.21s Collecting debug information to assist test failure triage
+    t =   285.21s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   286.01s Waiting 5.0s for Any (First Match) to exist
+    t =   287.11s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   287.11s         Checking existence of `Any (First Match)`
+    t =   287.78s         Capturing element debug description
+    t =   288.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   288.08s         Checking existence of `Any (First Match)`
+    t =   288.94s         Capturing element debug description
+    t =   290.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   290.03s         Checking existence of `Any (First Match)`
+    t =   290.68s         Capturing element debug description
+    t =   291.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   291.08s         Checking existence of `Any (First Match)`
+    t =   291.37s         Capturing element debug description
+    t =   291.48s     Checking existence of `Any (First Match)`
+    t =   292.24s Collecting debug information to assist test failure triage
+    t =   292.24s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   293.30s Waiting 5.0s for Any (First Match) to exist
+    t =   294.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   294.33s         Checking existence of `Any (First Match)`
+    t =   295.08s         Capturing element debug description
+    t =   295.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   295.33s         Checking existence of `Any (First Match)`
+    t =   296.17s         Capturing element debug description
+    t =   296.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   296.41s         Checking existence of `Any (First Match)`
+    t =   297.61s         Capturing element debug description
+    t =   298.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   298.36s         Checking existence of `Any (First Match)`
+    t =   298.57s         Capturing element debug description
+    t =   298.58s     Checking existence of `Any (First Match)`
+    t =   300.56s Collecting debug information to assist test failure triage
+    t =   300.57s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   302.93s Waiting 5.0s for Any (First Match) to exist
+    t =   303.97s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   303.97s         Checking existence of `Any (First Match)`
+    t =   305.65s         Capturing element debug description
+    t =   305.98s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   306.03s         Checking existence of `Any (First Match)`
+    t =   306.76s         Capturing element debug description
+    t =   307.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   307.16s         Checking existence of `Any (First Match)`
+    t =   308.68s         Capturing element debug description
+    t =   308.69s     Checking existence of `Any (First Match)`
+    t =   310.17s Collecting debug information to assist test failure triage
+    t =   310.17s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   311.00s Waiting 5.0s for Any (First Match) to exist
+    t =   312.01s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   312.01s         Checking existence of `Any (First Match)`
+    t =   312.63s         Capturing element debug description
+    t =   313.01s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   313.01s         Checking existence of `Any (First Match)`
+    t =   314.21s         Capturing element debug description
+    t =   315.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   315.03s         Checking existence of `Any (First Match)`
+    t =   315.78s         Capturing element debug description
+    t =   316.02s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   316.03s         Checking existence of `Any (First Match)`
+    t =   316.30s         Capturing element debug description
+    t =   316.31s     Checking existence of `Any (First Match)`
+    t =   317.72s Collecting debug information to assist test failure triage
+    t =   317.73s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   318.64s Waiting 5.0s for Any (First Match) to exist
+    t =   319.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   319.69s         Checking existence of `Any (First Match)`
+    t =   320.91s         Capturing element debug description
+    t =   321.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   321.69s         Checking existence of `Any (First Match)`
+    t =   322.26s         Capturing element debug description
+    t =   322.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   322.67s         Checking existence of `Any (First Match)`
+    t =   323.37s         Capturing element debug description
+    t =   323.68s     Checking existence of `Any (First Match)`
+    t =   324.60s Collecting debug information to assist test failure triage
+    t =   324.60s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   325.39s Waiting 5.0s for Any (First Match) to exist
+    t =   326.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   326.43s         Checking existence of `Any (First Match)`
+    t =   327.36s         Capturing element debug description
+    t =   327.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   327.45s         Checking existence of `Any (First Match)`
+    t =   328.37s         Capturing element debug description
+    t =   328.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   328.45s         Checking existence of `Any (First Match)`
+    t =   329.49s         Capturing element debug description
+    t =   330.39s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   330.42s         Checking existence of `Any (First Match)`
+    t =   330.69s         Capturing element debug description
+    t =   330.73s     Checking existence of `Any (First Match)`
+    t =   331.78s Collecting debug information to assist test failure triage
+    t =   331.78s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   333.84s Waiting 5.0s for Any (First Match) to exist
+    t =   334.89s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   334.90s         Checking existence of `Any (First Match)`
+    t =   336.28s         Capturing element debug description
+    t =   336.86s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   336.86s         Checking existence of `Any (First Match)`
+    t =   338.46s         Capturing element debug description
+    t =   338.84s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   338.84s         Checking existence of `Any (First Match)`
+    t =   339.11s         Capturing element debug description
+    t =   339.11s     Checking existence of `Any (First Match)`
+    t =   340.50s Collecting debug information to assist test failure triage
+    t =   340.54s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   341.54s Waiting 5.0s for Any (First Match) to exist
+    t =   342.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   342.55s         Checking existence of `Any (First Match)`
+    t =   343.98s         Capturing element debug description
+    t =   344.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   344.71s         Checking existence of `Any (First Match)`
+    t =   346.03s         Capturing element debug description
+    t =   346.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   346.55s         Checking existence of `Any (First Match)`
+    t =   346.85s         Capturing element debug description
+    t =   346.85s     Checking existence of `Any (First Match)`
+    t =   348.53s Collecting debug information to assist test failure triage
+    t =   348.53s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   349.44s Waiting 5.0s for Any (First Match) to exist
+    t =   350.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   350.44s         Checking existence of `Any (First Match)`
+    t =   351.49s         Capturing element debug description
+    t =   352.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   352.46s         Checking existence of `Any (First Match)`
+    t =   353.90s         Capturing element debug description
+    t =   354.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   354.47s         Checking existence of `Any (First Match)`
+    t =   354.78s         Capturing element debug description
+    t =   354.80s     Checking existence of `Any (First Match)`
+    t =   356.50s Collecting debug information to assist test failure triage
+    t =   356.62s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   357.57s Waiting 5.0s for Any (First Match) to exist
+    t =   358.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   358.59s         Checking existence of `Any (First Match)`
+    t =   359.48s         Capturing element debug description
+    t =   359.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   359.83s         Checking existence of `Any (First Match)`
+    t =   360.78s         Capturing element debug description
+    t =   361.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   361.65s         Checking existence of `Any (First Match)`
+    t =   362.75s         Capturing element debug description
+    t =   362.75s     Checking existence of `Any (First Match)`
+    t =   363.49s Collecting debug information to assist test failure triage
+    t =   363.49s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   365.60s Waiting 5.0s for Any (First Match) to exist
+    t =   366.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   366.70s         Checking existence of `Any (First Match)`
+    t =   367.80s         Capturing element debug description
+    t =   368.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   368.67s         Checking existence of `Any (First Match)`
+    t =   370.73s         Capturing element debug description
+    t =   370.75s     Checking existence of `Any (First Match)`
+    t =   373.59s Collecting debug information to assist test failure triage
+    t =   373.62s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   374.72s Waiting 5.0s for Any (First Match) to exist
+    t =   375.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   375.79s         Checking existence of `Any (First Match)`
+    t =   377.15s         Capturing element debug description
+    t =   377.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   377.76s         Checking existence of `Any (First Match)`
+    t =   379.09s         Capturing element debug description
+    t =   379.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   379.75s         Checking existence of `Any (First Match)`
+    t =   379.99s         Capturing element debug description
+    t =   380.00s     Checking existence of `Any (First Match)`
+    t =   382.52s Collecting debug information to assist test failure triage
+    t =   382.52s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   383.24s Waiting 5.0s for Any (First Match) to exist
+    t =   384.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   384.28s         Checking existence of `Any (First Match)`
+    t =   384.98s         Capturing element debug description
+    t =   385.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   385.31s         Checking existence of `Any (First Match)`
+    t =   386.65s         Capturing element debug description
+    t =   387.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   387.27s         Checking existence of `Any (First Match)`
+    t =   387.95s         Capturing element debug description
+    t =   388.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   388.27s         Checking existence of `Any (First Match)`
+    t =   388.60s         Capturing element debug description
+    t =   388.62s     Checking existence of `Any (First Match)`
+    t =   389.79s Collecting debug information to assist test failure triage
+    t =   389.79s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   390.89s Waiting 5.0s for Any (First Match) to exist
+    t =   391.89s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   391.89s         Checking existence of `Any (First Match)`
+    t =   393.02s         Capturing element debug description
+    t =   393.89s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   393.89s         Checking existence of `Any (First Match)`
+    t =   394.76s         Capturing element debug description
+    t =   394.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   394.93s         Checking existence of `Any (First Match)`
+    t =   396.32s         Capturing element debug description
+    t =   396.32s     Checking existence of `Any (First Match)`
+    t =   397.67s Collecting debug information to assist test failure triage
+    t =   397.67s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   398.73s Waiting 5.0s for Any (First Match) to exist
+    t =   399.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   399.74s         Checking existence of `Any (First Match)`
+    t =   400.84s         Capturing element debug description
+    t =   401.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   401.79s         Checking existence of `Any (First Match)`
+    t =   403.75s         Capturing element debug description
+    t =   403.76s     Checking existence of `Any (First Match)`
+    t =   405.25s Collecting debug information to assist test failure triage
+    t =   405.26s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   407.45s Waiting 5.0s for Any (First Match) to exist
+    t =   408.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   408.50s         Checking existence of `Any (First Match)`
+    t =   409.85s         Capturing element debug description
+    t =   410.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   410.56s         Checking existence of `Any (First Match)`
+    t =   411.90s         Capturing element debug description
+    t =   412.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   412.47s         Checking existence of `Any (First Match)`
+    t =   412.73s         Capturing element debug description
+    t =   412.73s     Checking existence of `Any (First Match)`
+    t =   415.37s Collecting debug information to assist test failure triage
+    t =   415.43s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   417.16s Waiting 5.0s for Any (First Match) to exist
+    t =   418.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   418.21s         Checking existence of `Any (First Match)`
+    t =   420.01s         Capturing element debug description
+    t =   420.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   420.23s         Checking existence of `Any (First Match)`
+    t =   421.51s         Capturing element debug description
+    t =   422.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   422.17s         Checking existence of `Any (First Match)`
+    t =   422.46s         Capturing element debug description
+    t =   422.48s     Checking existence of `Any (First Match)`
+    t =   424.64s Collecting debug information to assist test failure triage
+    t =   424.64s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   426.32s Waiting 5.0s for Any (First Match) to exist
+    t =   427.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   427.33s         Checking existence of `Any (First Match)`
+    t =   429.90s         Capturing element debug description
+    t =   430.37s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   430.38s         Checking existence of `Any (First Match)`
+    t =   431.63s         Capturing element debug description
+    t =   432.02s     Checking existence of `Any (First Match)`
+    t =   433.43s Collecting debug information to assist test failure triage
+    t =   433.43s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   434.15s Waiting 5.0s for Any (First Match) to exist
+    t =   435.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   435.16s         Checking existence of `Any (First Match)`
+    t =   435.63s         Capturing element debug description
+    t =   436.24s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   436.27s         Checking existence of `Any (First Match)`
+    t =   437.74s         Capturing element debug description
+    t =   438.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   438.21s         Checking existence of `Any (First Match)`
+    t =   438.67s         Capturing element debug description
+    t =   439.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   439.16s         Checking existence of `Any (First Match)`
+    t =   439.46s         Capturing element debug description
+    t =   439.47s     Checking existence of `Any (First Match)`
+    t =   439.89s Collecting debug information to assist test failure triage
+    t =   439.98s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   440.79s Waiting 5.0s for Any (First Match) to exist
+    t =   441.86s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   441.86s         Checking existence of `Any (First Match)`
+    t =   442.43s         Capturing element debug description
+    t =   442.80s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   442.80s         Checking existence of `Any (First Match)`
+    t =   443.34s         Capturing element debug description
+    t =   443.86s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   443.86s         Checking existence of `Any (First Match)`
+    t =   444.70s         Capturing element debug description
+    t =   444.80s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   444.81s         Checking existence of `Any (First Match)`
+    t =   445.44s         Capturing element debug description
+    t =   445.79s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   445.79s         Checking existence of `Any (First Match)`
+    t =   446.26s         Capturing element debug description
+    t =   446.27s     Checking existence of `Any (First Match)`
+    t =   446.76s Collecting debug information to assist test failure triage
+    t =   446.76s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   447.35s Waiting 5.0s for Any (First Match) to exist
+    t =   448.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   448.44s         Checking existence of `Any (First Match)`
+    t =   448.90s         Capturing element debug description
+    t =   449.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   449.36s         Checking existence of `Any (First Match)`
+    t =   450.17s         Capturing element debug description
+    t =   450.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   450.38s         Checking existence of `Any (First Match)`
+    t =   450.87s         Capturing element debug description
+    t =   451.37s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   451.37s         Checking existence of `Any (First Match)`
+    t =   451.96s         Capturing element debug description
+    t =   452.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   452.36s         Checking existence of `Any (First Match)`
+    t =   453.19s         Capturing element debug description
+    t =   453.19s     Checking existence of `Any (First Match)`
+    t =   453.78s Collecting debug information to assist test failure triage
+    t =   454.04s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   454.56s Waiting 5.0s for Any (First Match) to exist
+    t =   455.61s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   455.61s         Checking existence of `Any (First Match)`
+    t =   456.15s         Capturing element debug description
+    t =   456.61s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   456.61s         Checking existence of `Any (First Match)`
+    t =   457.01s         Capturing element debug description
+    t =   457.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   457.64s         Checking existence of `Any (First Match)`
+    t =   458.11s         Capturing element debug description
+    t =   458.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   458.58s         Checking existence of `Any (First Match)`
+    t =   458.88s         Capturing element debug description
+    t =   459.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   459.57s         Checking existence of `Any (First Match)`
+    t =   459.89s         Capturing element debug description
+    t =   459.89s     Checking existence of `Any (First Match)`
+    t =   460.38s Collecting debug information to assist test failure triage
+    t =   460.38s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   460.99s Waiting 5.0s for Any (First Match) to exist
+    t =   462.04s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   462.05s         Checking existence of `Any (First Match)`
+    t =   462.54s         Capturing element debug description
+    t =   463.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   463.07s         Checking existence of `Any (First Match)`
+    t =   463.56s         Capturing element debug description
+    t =   464.01s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   464.03s         Checking existence of `Any (First Match)`
+    t =   464.67s         Capturing element debug description
+    t =   465.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   465.00s         Checking existence of `Any (First Match)`
+    t =   465.44s         Capturing element debug description
+    t =   466.01s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   466.01s         Checking existence of `Any (First Match)`
+    t =   466.30s         Capturing element debug description
+    t =   466.30s     Checking existence of `Any (First Match)`
+    t =   466.89s Collecting debug information to assist test failure triage
+    t =   466.89s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   467.49s Waiting 5.0s for Any (First Match) to exist
+    t =   468.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   468.57s         Checking existence of `Any (First Match)`
+    t =   469.30s         Capturing element debug description
+    t =   469.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   469.57s         Checking existence of `Any (First Match)`
+    t =   469.91s         Capturing element debug description
+    t =   470.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   470.59s         Checking existence of `Any (First Match)`
+    t =   471.27s         Capturing element debug description
+    t =   471.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   471.50s         Checking existence of `Any (First Match)`
+    t =   471.92s         Capturing element debug description
+    t =   472.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   472.49s         Checking existence of `Any (First Match)`
+    t =   472.90s         Capturing element debug description
+    t =   472.90s     Checking existence of `Any (First Match)`
+    t =   473.30s Collecting debug information to assist test failure triage
+    t =   473.30s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   473.89s Waiting 5.0s for Any (First Match) to exist
+    t =   474.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   474.97s         Checking existence of `Any (First Match)`
+    t =   476.01s         Capturing element debug description
+    t =   476.91s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   476.91s         Checking existence of `Any (First Match)`
+    t =   477.44s         Capturing element debug description
+    t =   477.99s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   477.99s         Checking existence of `Any (First Match)`
+    t =   478.44s         Capturing element debug description
+    t =   478.92s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   478.92s         Checking existence of `Any (First Match)`
+    t =   479.16s         Capturing element debug description
+    t =   479.17s     Checking existence of `Any (First Match)`
+    t =   479.78s Collecting debug information to assist test failure triage
+    t =   479.78s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   480.30s Waiting 5.0s for Any (First Match) to exist
+    t =   481.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   481.38s         Checking existence of `Any (First Match)`
+    t =   481.79s         Capturing element debug description
+    t =   482.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   482.38s         Checking existence of `Any (First Match)`
+    t =   482.68s         Capturing element debug description
+    t =   483.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   483.33s         Checking existence of `Any (First Match)`
+    t =   483.91s         Capturing element debug description
+    t =   484.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   484.31s         Checking existence of `Any (First Match)`
+    t =   484.81s         Capturing element debug description
+    t =   485.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   485.33s         Checking existence of `Any (First Match)`
+    t =   485.58s         Capturing element debug description
+    t =   485.61s     Checking existence of `Any (First Match)`
+    t =   486.62s Collecting debug information to assist test failure triage
+    t =   486.62s     Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   496.40s Added attachment named '02 fehlt Welche Geckoart'
+    t =   496.44s Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   502.92s Requesting snapshot of accessibility hierarchy for app with pid 48882
+    t =   503.30s Added attachment named '03 fehlt Welche Geckoart'
+/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:285: error: -[GeckoPruefung.Netz test1Jetzt] : failed: caught error: "Nicht gefunden: Welche Geckoart"
+    t =   503.98s Tear Down
+Test Case '-[GeckoPruefung.Netz test1Jetzt]' failed (517.187 seconds).
+Test Case '-[GeckoPruefung.Netz test2Neu]' started.
+    t =     0.00s Start Test at 2027-01-02 09:54:16.838
+    t =     0.03s Set Up
+    t =     0.04s Open com.apple.mobilesafari
+    t =     0.04s     Launch com.apple.mobilesafari
+    t =     0.04s         Terminate com.apple.mobilesafari:48882
+    t =     4.36s         Setting up automation session
+    t =    33.35s         Wait for com.apple.mobilesafari to idle
+    t =   103.08s Waiting 5.0s for TextField (First Match) to exist
+    t =   104.26s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   104.26s         Checking existence of `TextField (First Match)`
+    t =   104.44s Tap TextField (First Match)
+    t =   104.44s     Wait for com.apple.mobilesafari to idle
+    t =   104.46s     Find the TextField (First Match)
+    t =   104.78s     Check for interrupting elements affecting "TabBarItemTitle" TextField
+    t =   105.15s     Synthesize event
+    t =   105.57s     Wait for com.apple.mobilesafari to idle
+    t =   139.21s Added attachment named '04 Neu Tastatur aufgewärmt'
+    t =   139.22s Opening default application for URL http://localhost:8766/
+    t =   139.52s     Wait for com.apple.mobilesafari to idle
+    t =   141.91s Waiting 5.0s for Any (First Match) to exist
+    t =   143.06s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   143.06s         Checking existence of `Any (First Match)`
+    t =   156.97s Checking existence of `Button (First Match)`
+    t =   157.36s Checking existence of `Any (First Match)`
+    t =   157.73s Tap Any (First Match)
+    t =   157.73s     Wait for com.apple.mobilesafari to idle
+    t =   157.83s     Find the Any (First Match)
+    t =   158.24s     Check for interrupting elements affecting "Tokeh Gekko gecko" Switch
+    t =   158.57s     Synthesize event
+    t =   159.12s     Wait for com.apple.mobilesafari to idle
+    t =   170.96s Checking existence of `Button (First Match)`
+    t =   171.28s Checking existence of `Any (First Match)`
+    t =   171.45s Tap Any (First Match)
+    t =   171.46s     Wait for com.apple.mobilesafari to idle
+    t =   171.46s     Find the Any (First Match)
+    t =   172.01s     Check for interrupting elements affecting "Fertig" Button
+    t =   172.24s     Synthesize event
+    t =   172.59s     Wait for com.apple.mobilesafari to idle
+    t =   186.57s Waiting 5.0s for Any (First Match) to exist
+    t =   187.62s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   187.63s         Checking existence of `Any (First Match)`
+    t =   196.06s Added attachment named '05 Neu Füttern'
+    t =   196.07s Checking existence of `Button (First Match)`
+    t =   196.39s Checking existence of `Any (First Match)`
+    t =   196.68s Tap Any (First Match)
+    t =   196.68s     Wait for com.apple.mobilesafari to idle
+    t =   196.69s     Find the Any (First Match)
+    t =   197.10s     Check for interrupting elements affecting "Etwas eintragen" Button
+    t =   197.58s     Synthesize event
+    t =   198.05s     Wait for com.apple.mobilesafari to idle
+    t =   205.06s Checking existence of `Button (First Match)`
+    t =   205.28s Checking existence of `Any (First Match)`
+    t =   205.40s Tap Any (First Match)
+    t =   205.40s     Wait for com.apple.mobilesafari to idle
+    t =   205.45s     Find the Any (First Match)
+    t =   205.89s     Check for interrupting elements affecting "Gewicht" Button
+    t =   206.08s     Synthesize event
+    t =   206.63s     Wait for com.apple.mobilesafari to idle
+    t =   223.58s Added attachment named '06 Neu Plus Gewicht'
+    t =   223.58s Requesting snapshot of accessibility hierarchy for app with pid 51264
+    t =   229.97s Requesting snapshot of accessibility hierarchy for app with pid 51264
+    t =   230.14s Added attachment named '99 Neu Plus Gewicht'
+    t =   230.14s Waiting 5.0s for TextField (First Match) to exist
+    t =   231.21s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   231.21s         Checking existence of `TextField (First Match)`
+    t =   231.47s Type '41' into TextField (First Match)
+    t =   231.47s     Wait for com.apple.mobilesafari to idle
+    t =   231.48s     Find the TextField (First Match)
+    t =   231.67s     Check for interrupting elements affecting "Wie schwer? g" TextField
+    t =   231.91s     Synthesize event
+    t =   232.35s     Wait for com.apple.mobilesafari to idle
+    t =   237.93s Added attachment named '07 Neu Plus Gewicht getippt'
+    t =   237.93s Waiting 5.0s for Any (First Match) to exist
+    t =   238.99s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   238.99s         Checking existence of `Any (First Match)`
+    t =   239.22s Tap Any (First Match)
+    t =   239.22s     Wait for com.apple.mobilesafari to idle
+    t =   239.23s     Find the Any (First Match)
+    t =   239.59s     Check for interrupting elements affecting "Fertig" Button
+    t =   239.78s     Synthesize event
+    t =   240.14s     Wait for com.apple.mobilesafari to idle
+    t =   257.75s Added attachment named '08 Neu Plus Gewicht Tastatur zu'
+    t =   257.75s Checking existence of `Button (First Match)`
+    t =   258.21s Checking existence of `Any (First Match)`
+    t =   258.61s Tap Any (First Match)
+    t =   258.61s     Wait for com.apple.mobilesafari to idle
+    t =   258.63s     Find the Any (First Match)
+    t =   259.17s     Check for interrupting elements affecting "Schließen" Button
+    t =   259.66s     Synthesize event
+    t =   260.29s     Wait for com.apple.mobilesafari to idle
+    t =   270.37s Checking existence of `Button (First Match)`
+    t =   271.07s Checking existence of `Any (First Match)`
+    t =   271.40s Tap Any (First Match)
+    t =   271.40s     Wait for com.apple.mobilesafari to idle
+    t =   271.41s     Find the Any (First Match)
+    t =   272.29s     Check for interrupting elements affecting "Etwas eintragen" Button
+    t =   272.86s     Synthesize event
+    t =   273.35s     Wait for com.apple.mobilesafari to idle
+    t =   284.80s Checking existence of `Button (First Match)`
+    t =   285.25s Checking existence of `Any (First Match)`
+    t =   285.91s Tap Any (First Match)
+    t =   285.91s     Wait for com.apple.mobilesafari to idle
+    t =   285.92s     Find the Any (First Match)
+    t =   286.64s     Check for interrupting elements affecting "Klima" Button
+    t =   287.33s     Synthesize event
+    t =   288.09s     Wait for com.apple.mobilesafari to idle
+    t =   297.57s Waiting 5.0s for TextView (First Match) to exist
+    t =   298.62s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =   298.63s         Checking existence of `TextView (First Match)`
+    t =   299.24s Tap TextView (First Match)
+    t =   299.24s     Wait for com.apple.mobilesafari to idle
+    t =   299.26s     Find the TextView (First Match)
+    t =   299.89s     Check for interrupting elements affecting "zum Beispiel: nach dem Beregnen" TextView
+    t =   300.51s     Synthesize event
+    t =   301.74s     Wait for com.apple.mobilesafari to idle
+    t =   321.39s Added attachment named '09 Neu Plus Klima Notiz'
+    t =   321.39s Requesting snapshot of accessibility hierarchy for app with pid 51264
+    t =   325.27s Requesting snapshot of accessibility hierarchy for app with pid 51264
+    t =   325.73s Added attachment named '99 Neu Plus Klima Notiz'
+    t =   325.73s Waiting 5.0s for Any (First Match) to exist
+    t =   326.80s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   326.80s         Checking existence of `Any (First Match)`
+    t =   327.22s Tap Any (First Match)
+    t =   327.22s     Wait for com.apple.mobilesafari to idle
+    t =   327.23s     Find the Any (First Match)
+    t =   327.43s     Check for interrupting elements affecting "Fertig" Button
+    t =   327.91s     Synthesize event
+    t =   328.50s     Wait for com.apple.mobilesafari to idle
+    t =   348.19s Added attachment named '10 Neu Plus Klima Tastatur zu'
+    t =   348.20s Checking existence of `Button (First Match)`
+    t =   348.68s Checking existence of `Any (First Match)`
+    t =   349.33s Tap Any (First Match)
+    t =   349.33s     Wait for com.apple.mobilesafari to idle
+    t =   349.36s     Find the Any (First Match)
+    t =   350.27s     Check for interrupting elements affecting "Schließen" Button
+    t =   350.58s     Synthesize event
+    t =   351.51s     Wait for com.apple.mobilesafari to idle
+    t =   362.30s Checking existence of `Button (First Match)`
+    t =   362.94s Checking existence of `Any (First Match)`
+    t =   363.68s Tap Any (First Match)
+    t =   363.69s     Wait for com.apple.mobilesafari to idle
+    t =   363.70s     Find the Any (First Match)
+    t =   364.45s     Check for interrupting elements affecting "Tokeh" Button
+    t =   364.87s     Synthesize event
+    t =   365.39s     Wait for com.apple.mobilesafari to idle
+    t =   376.50s Checking existence of `Button (First Match)`
+    t =   437.93s Checking existence of `Button (First Match)` (retry 1)
+    t =   499.12s Checking existence of `Button (First Match)` (retry 2)
+    t =   560.00s Checking existence of `Any (First Match)`
+    t =   621.24s Checking existence of `Any (First Match)` (retry 1)
+    t =   682.41s Checking existence of `Any (First Match)` (retry 2)
+    t =   742.83s Waiting 5.0s for Any (First Match) to exist
+    t =   743.87s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   743.88s         Checking existence of `Any (First Match)`
+    t =   748.12s         Capturing element debug description
+    t =   748.14s     Checking existence of `Any (First Match)`
+    t =   814.68s     Checking existence of `Any (First Match)` (retry 1)
+    t =   829.09s Tap Any (First Match)
+    t =   829.09s     Wait for com.apple.mobilesafari to idle
+    t =   829.14s     Find the Any (First Match)
+    t =   829.49s     Check for interrupting elements affecting "Wachstum" Button
+    t =   829.73s     Synthesize event
+    t =   830.16s     Wait for com.apple.mobilesafari to idle
+    t =   838.73s Added attachment named '11 Neu Wachstum'
+    t =   838.74s Checking existence of `Button (First Match)`
+    t =   838.93s Checking existence of `Any (First Match)`
+    t =   839.10s Tap Any (First Match)
+    t =   839.10s     Wait for com.apple.mobilesafari to idle
+    t =   839.11s     Find the Any (First Match)
+    t =   839.35s     Check for interrupting elements affecting "Gewicht" Button
+    t =   839.49s     Synthesize event
+    t =   839.97s     Wait for com.apple.mobilesafari to idle
+    t =   856.50s Added attachment named '12 Neu Wachstum Gewicht'
+    t =   856.50s Requesting snapshot of accessibility hierarchy for app with pid 51264
+    t =   859.04s Requesting snapshot of accessibility hierarchy for app with pid 51264
+    t =   859.37s Added attachment named '99 Neu Wachstum Gewicht'
+    t =   859.37s Tear Down
+Test Case '-[GeckoPruefung.Netz test2Neu]' passed (866.477 seconds).
+Test Suite 'Netz' failed at 2027-01-02 10:08:43.315.
+	 Executed 2 tests, with 1 failure (1 unexpected) in 1383.663 (1383.682) seconds
+Test Suite 'GeckoPruefung.xctest' failed at 2027-01-02 10:08:43.319.
+	 Executed 2 tests, with 1 failure (1 unexpected) in 1383.663 (1383.687) seconds
+Test Suite 'Selected tests' failed at 2027-01-02 10:08:43.321.
+	 Executed 2 tests, with 1 failure (1 unexpected) in 1383.663 (1383.691) seconds
+2027-01-02 10:08:45.225 xcodebuild[45994:132978] [MT] IDETestOperationsObserverDebug: 1439.287 elapsed -- Testing started completed.
+2027-01-02 10:08:45.227 xcodebuild[45994:132978] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 10:08:45.227 xcodebuild[45994:132978] [MT] IDETestOperationsObserverDebug: 1439.287 sec, +1439.287 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpx11nvnca/Netz-2.xcresult
+
+Failing tests:
+	Netz.test1Jetzt()
+
+** TEST EXECUTE FAILED **
+
+Testing started
