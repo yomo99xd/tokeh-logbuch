@@ -1,79 +1,31 @@
-09:14:15 xcodebuild -version
-09:14:21 sw_vers
-09:14:21 uname -m
-09:14:21 /usr/local/opt/python@3.14/bin/python3.14 /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/bauen.py
-09:14:22 sudo systemsetup -settimezone Africa/Algiers
-09:14:22 xcrun simctl list devices available --json
-10:16:53 xcrun simctl create iPhone 11 com.apple.CoreSimulator.SimDeviceType.iPhone-11 com.apple.CoreSimulator.SimRuntime.iOS-26-5
-Simulator: iPhone 11 com.apple.CoreSimulator.SimRuntime.iOS-26-5
-10:16:54 xcodebuild build-for-testing -project Gecko.xcodeproj -scheme Gecko
-2027-01-02 10:28:52.204 appintentsmetadataprocessor[14885:51275] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2027-01-02 10:29:06.765 appintentsmetadataprocessor[15393:52416] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+11:03:49 xcodebuild -version
+11:03:49 sw_vers
+11:03:49 uname -m
+11:03:49 /usr/local/opt/python@3.14/bin/python3.14 /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/bauen.py
+11:03:50 sudo systemsetup -settimezone Africa/Algiers
+11:03:50 xcrun simctl list devices available --json
+12:03:54 xcrun simctl create iPhone 14 com.apple.CoreSimulator.SimDeviceType.iPhone-14 com.apple.CoreSimulator.SimRuntime.iOS-26-5
+Simulator: iPhone 14 com.apple.CoreSimulator.SimRuntime.iOS-26-5
+12:03:55 xcodebuild build -project Gecko.xcodeproj -scheme Gecko
+2027-01-02 12:14:51.668 appintentsmetadataprocessor[10609:39827] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+** BUILD SUCCEEDED **
+12:14:53 xcodebuild build-for-testing -project Gecko.xcodeproj -scheme Gecko
+2027-01-02 12:17:29.333 appintentsmetadataprocessor[15559:51631] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2027-01-02 12:17:39.486 appintentsmetadataprocessor[15806:52225] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 ** TEST BUILD SUCCEEDED **
-10:29:20 xcrun simctl bootstatus 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 -b
-10:29:34 xcrun simctl ui 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 appearance light
-10:29:35 xcrun simctl status_bar 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 override --time
-10:29:37 xcrun simctl get_app_container 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 com.apple.DocumentsApp groups
-10:29:39 sips -s format jpeg /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/Assets.xcassets/Krone.appiconset/symbol.png --out
-10:29:39 xcrun simctl addmedia 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgojvte3w/gecko.jpg
-10:30:27 xcrun simctl uninstall 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 io.github.yomo99xd.geckologbuch
-10:30:31 xcrun simctl install 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgojvte3w/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
-10:30:54 xcrun simctl get_app_container 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 io.github.yomo99xd.geckologbuch data
-10:31:00 xcrun simctl launch 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 io.github.yomo99xd.geckologbuch
-Erster Start: nach 40 s fertig
-Auslastung: 309 396 314
-10:31:43 xcrun simctl uninstall 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 io.github.yomo99xd.geckologbuch
-10:31:52 xcrun simctl install 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgojvte3w/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
-10:31:57 xcrun simctl get_app_container 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 io.github.yomo99xd.geckologbuch data
-10:32:00 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
-Test Case '-[GeckoPruefung.ErsterStart test1Geckoart]' passed (165.191 seconds).
-/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:319: error: -[GeckoPruefung.ErsterStart test2Eintragen] : failed: caught error: "Nicht gefunden: 41 g"
-Test Case '-[GeckoPruefung.ErsterStart test2Eintragen]' failed (817.117 seconds).
-Test Case '-[GeckoPruefung.ErsterStart test3Sicherung]' passed (214.578 seconds).
-Executed 3 tests, with 1 failure (1 unexpected) in 1196.887 (1196.896) seconds
-Executed 3 tests, with 1 failure (1 unexpected) in 1196.887 (1196.898) seconds
-Executed 3 tests, with 1 failure (1 unexpected) in 1196.887 (1196.901) seconds
-** TEST EXECUTE FAILED **
-10:54:14 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgojvte3w/ErsterStart.xcresult
-10:54:28 xcrun simctl get_app_container 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 com.apple.DocumentsApp groups
-10:54:34 xcrun simctl uninstall 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 io.github.yomo99xd.geckologbuch
-10:54:35 xcrun simctl install 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgojvte3w/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
-10:54:37 xcrun simctl get_app_container 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 io.github.yomo99xd.geckologbuch data
-10:54:38 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
-Test Case '-[GeckoPruefung.ErsterStart test1Geckoart]' passed (94.980 seconds).
-/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:319: error: -[GeckoPruefung.ErsterStart test2Eintragen] : failed: caught error: "Nicht gefunden: 41 g"
-Test Case '-[GeckoPruefung.ErsterStart test2Eintragen]' failed (343.851 seconds).
-Test Case '-[GeckoPruefung.ErsterStart test3Sicherung]' passed (105.199 seconds).
-Executed 3 tests, with 1 failure (1 unexpected) in 544.031 (544.036) seconds
-Executed 3 tests, with 1 failure (1 unexpected) in 544.031 (544.043) seconds
-Executed 3 tests, with 1 failure (1 unexpected) in 544.031 (544.049) seconds
-** TEST EXECUTE FAILED **
-11:04:24 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgojvte3w/ErsterStart-2.xcresult
-11:04:37 xcrun simctl get_app_container 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 com.apple.DocumentsApp groups
-11:05:31 xcrun simctl uninstall 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 io.github.yomo99xd.geckologbuch
-11:05:33 xcrun simctl install 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgojvte3w/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
-11:05:35 xcrun simctl get_app_container 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 io.github.yomo99xd.geckologbuch data
-11:05:36 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
-/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:319: error: -[GeckoPruefung.Netz test1Jetzt] : failed: caught error: "Nicht gefunden: Welche Geckoart"
-Test Case '-[GeckoPruefung.Netz test1Jetzt]' failed (438.542 seconds).
-/Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/GeckoPruefung/Pruefung.swift:221: error: -[GeckoPruefung.Netz test2Neu] : Application 'com.apple.mobilesafari' does not have a process ID
-Test Case '-[GeckoPruefung.Netz test2Neu]' failed (162.995 seconds).
-Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
-Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
-Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.006) seconds
-** TEST EXECUTE FAILED **
-11:17:24 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgojvte3w/Netz.xcresult
-11:17:53 xcrun simctl get_app_container 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 com.apple.DocumentsApp groups
-11:17:57 xcrun simctl uninstall 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 io.github.yomo99xd.geckologbuch
-11:18:05 xcrun simctl install 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgojvte3w/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
-11:18:15 xcrun simctl get_app_container 52B6A27E-46C8-45F2-A9B6-91C3002E5B07 io.github.yomo99xd.geckologbuch data
-11:18:20 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
-} (error = Error Domain=FBSOpenApplicationServiceErrorDomain Code=1 "Simulator device failed to launch io.github.yomo99xd.geckologbuch.pruefung.xctrunner." UserInfo={NSLocalizedDescription=Simulator device failed to launch io.github.yomo99xd.geckologbuch.pruefung.xctrunner., NSUnderlyingError=0x60000392b600 {Error Domain=FBSOpenApplicationServiceErrorDomain Code=1 "The request to open "io.github.yomo99xd.geckologbuch.pruefung.xctrunner" failed." UserInfo={BSErrorCodeDescription=RequestDenied, NSLocalizedDescription=The request to open "io.github.yomo99xd.geckologbuch.pruefung.xctrunner" failed., NSUnderlyingError=0x60000392bc60 {Error Domain=FBSOpenApplicationErrorDomain Code=6 "Application failed preflight checks" UserInfo={BSErrorCodeDescription=Busy, NSLocalizedFailureReason=Application failed preflight checks}}, FBSOpenApplicationRequestID=0x58f4, NSLocalizedFailureReason=The request was denied by service delegate (SBMainWorkspace) for reason: Busy ("Application failed preflight checks").}}, NSLocalizedFailureReason=The request was denied by service delegate (SBMainWorkspace) for reason: Busy ("Application failed preflight checks")., FBSOpenApplicationRequestID=0x58f4, SimCallingSelector=launchApplicationWithID:options:pid:error:, BSErrorCodeDescription=RequestDenied})
-2027-01-02 11:18:54.048 xcodebuild[61550:172184] [MT] IDELaunchReport: 309e54d507131080:309e54d507131080: Finished with error: Simulator device failed to launch io.github.yomo99xd.geckologbuch.pruefung.xctrunner.
-SimCallingSelector = "launchApplicationWithID:options:pid:error:";
-** TEST EXECUTE FAILED **
-11:18:54 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgojvte3w/Netz-2.xcresult
-Nur ErsterStart, Netz. Nicht geklappt: ErsterStart, Sicherung fehlt oder ist leer, Netz
+12:17:45 xcrun simctl bootstatus 759AC357-2027-4109-B319-CDF25380182D -b
+12:17:57 xcrun simctl ui 759AC357-2027-4109-B319-CDF25380182D appearance light
+12:17:58 xcrun simctl status_bar 759AC357-2027-4109-B319-CDF25380182D override --time
+12:18:03 xcrun simctl get_app_container 759AC357-2027-4109-B319-CDF25380182D com.apple.DocumentsApp groups
+12:18:07 sips -s format jpeg /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/Assets.xcassets/Krone.appiconset/symbol.png --out
+12:18:07 xcrun simctl addmedia 759AC357-2027-4109-B319-CDF25380182D /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpynjwdtd7/gecko.jpg
+12:18:09 xcrun simctl uninstall 759AC357-2027-4109-B319-CDF25380182D io.github.yomo99xd.geckologbuch
+12:18:30 xcrun simctl install 759AC357-2027-4109-B319-CDF25380182D /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpynjwdtd7/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+12:20:38 xcrun simctl get_app_container 759AC357-2027-4109-B319-CDF25380182D io.github.yomo99xd.geckologbuch data
+12:20:43 xcrun simctl launch 759AC357-2027-4109-B319-CDF25380182D io.github.yomo99xd.geckologbuch
+Erster Start: nach 38 s fertig
+Auslastung: 143 222 222
+Nur Bau. Alles hat geklappt.
 
 66 Dateien, 4.2 MB in /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/www
 Xcode 26.6
