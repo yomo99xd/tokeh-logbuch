@@ -8,7 +8,7 @@ Die App zeigt dieselben Seiten wie die Web-App und bringt mit, was nur eine App 
 2. In `Angaben.xcconfig` die `MARKETING_VERSION` erhöhen.
 3. GitHub, Actions, iPhone-App, „Run workflow“: erst „Probe“, dann „Zu Apple hochladen“.
 
-Die Probe baut die App, klickt sie im Simulator durch und legt Bilder und Protokoll in den Zweig `probe`. Sie startet auch bei jeder Änderung am Zweig `app-store`.
+Die Probe baut die App, klickt sie im Simulator durch und legt Bilder und Protokoll in den Zweig `probe`. Sie startet auch bei jeder Änderung am Zweig `app-store`. Auf einem Intel-Mac dauert sie eine knappe Stunde, auf einem mit Apple-Chip ginge es schneller, nur ist oft keiner frei.
 
 ## Was wo liegt
 
