@@ -16,7 +16,7 @@ Die Probe baut die App, klickt sie im Simulator durch und legt Bilder und Protok
 | --- | --- |
 | `Angaben.xcconfig` | Name, Kontakt, Version und Kennung der App |
 | `bauen.py` | macht aus der Web-App und `iphone/` den Ordner `Gecko/www` und schreibt `datenschutz.html` und `hilfe.html` |
-| `iphone/` | was in der iPhone-App anders ist: Speicher, Erinnerungen, die Zeilen „Auf dem iPhone“ in den Einstellungen |
+| `iphone/` | was in der iPhone-App anders ist: Speicher, Erinnerungen, Tastatur, die Zeilen „Auf dem iPhone“ in den Einstellungen |
 | `texte/` | Datenschutz und Hilfe, für die App und fürs Internet |
 | `Gecko/` | die App in Swift, ohne fremde Bausteine |
 | `GeckoPruefung/` | einmal durch die App, wie ein Mensch es täte |
