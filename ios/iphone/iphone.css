@@ -6,3 +6,9 @@
 .symbole button{display:grid;justify-items:center;align-content:start;gap:8px;font-size:14px;line-height:1.2}
 .symbole img{display:block;width:100%;height:auto;border-radius:22.5%;outline:3px solid transparent;outline-offset:3px;transition:outline-color .2s;pointer-events:none}
 .symbole [aria-pressed=true] img{outline-color:var(--n8)}.symbole [aria-pressed=true]{font-weight:700}
+/* Tastatur: --tastatur ist, wie viel sie unten verdeckt. Der Schatten füllt die Lücke unter dem Fenster, solange es sich bewegt */
+#blatt{box-shadow:0 200px var(--b14),0 400px var(--b14);scroll-padding:76px 0 20px}
+.tippt #blatt{max-height:calc(100% - var(--st) - 10px);scroll-padding-bottom:calc(var(--tastatur) + 20px)}
+.tippt .blatt{padding-bottom:calc(var(--tastatur) + 16px)}
+.tippt #main{scroll-padding-bottom:calc(var(--tastatur) + 12px)}.tippt #main>section{padding-bottom:calc(var(--tastatur) + 28px)}
+.tippt #toast{bottom:calc(var(--tastatur) + 8px)}

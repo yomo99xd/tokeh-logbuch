@@ -54,8 +54,10 @@ final class ErsterStart: Mensch {
         ruhe()
         feld.typeText("41")
         bild("Gewicht")
-        falls(["Fertig", "Done"]) // die Tastatur weg, sie verdeckt den Knopf
-        try tipp("Eintragen", genau: true)
+        let tasten = app.keyboards.firstMatch
+        guard da(tasten), feld.frame.maxY <= tasten.frame.minY else { throw fehlt("Feld über der Tastatur") }
+        try gezeichnet("Gewicht")
+        try tipp("Eintragen", genau: true) // die Tastatur ist noch offen, der Knopf liegt darüber
         try erwarte("41\u{a0}g") // in der Liste hält ein geschütztes Leerzeichen beides zusammen
         oeffnen("seite:futter")
         try erwarte("41\u{a0}g")
@@ -116,7 +118,7 @@ final class Alltag: Mensch {
     func test3Foto() throws {
         oeffnen("blatt:moment")
         try tipp("Foto wählen")
-        try vonIOS("Fotomediathek", "Photo Library", bild: "Foto wählen")
+        try vonIOS("Fotomediathek", "Photo Library", bild: "Foto wählen") { try gezeichnet("Foto oder Meilenstein") }
         let foto = app.images.matching(NSPredicate(format: "identifier CONTAINS 'PXGGridLayout' OR label BEGINSWITH 'Foto,' OR label BEGINSWITH 'Photo,'")).firstMatch
         // Dieses Fenster gehört iOS. Heißen die Bilder dort einmal anders, dann auf die Stelle, an der eins liegt
         let stelle = da(foto, frist: 60) ? foto.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)) : app.coordinate(withNormalizedOffset: CGVector(dx: 0.17, dy: 0.6))
@@ -156,127 +158,11 @@ final class Alltag: Mensch {
     }
 }
 
-// MARK: - Lupe, nur für die Fehlersuche
-
-class Blick: Mensch {
-    func b(_ name: String) {
-        let uhr = DateFormatter()
-        uhr.dateFormat = "HH.mm.ss"
-        bild(uhr.string(from: Date()) + " " + name, sofort: true)
-    }
-
-    func knopf(_ text: String) -> XCUIElement {
-        app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", text)).firstMatch
-    }
-
-    func reihe(_ name: String, _ n: Int = 5) { for i in 1...n { b("\(name) \(i)"); usleep(1_500_000) } }
-
-    func gewicht(_ name: String) throws {
-        let feld = app.webViews.textFields.firstMatch
-        guard da(feld) else { throw fehlt("Feld") }
-        b(name + " davor")
-        feld.tap()
-        reihe(name + " Feld")
-        ruhe()
-        b(name + " in Ruhe")
-        feld.typeText("41")
-        ruhe()
-        b(name + " getippt")
-    }
-
-    func foto(_ name: String) throws {
-        let w = knopf("Foto wählen")
-        guard da(w) else { throw fehlt("Foto wählen") }
-        b(name + " davor")
-        w.tap()
-        reihe(name + " Menü", 3)
-        ruhe()
-        b(name + " in Ruhe")
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.93)).tap()
-        ruhe()
-        b(name + " Menü wieder zu")
-    }
-}
-
-/// So, wie die App ist
-final class Lupe: Blick {
-    func test1Gewicht() throws {
-        oeffnen("seite:futter", "-lupe", "1")
-        try tipp("Etwas eintragen")
-        b("Eintragen")
-        knopf("Gewicht").tap()
-        reihe("Gewicht offen")
-        ruhe()
-        b("Gewicht in Ruhe")
-        try gewicht("Gewicht")
-        falls(["Fertig", "Done"])
-        b("Tastatur weg")
-    }
-
-    func test2Foto() throws {
-        oeffnen("blatt:moment", "-lupe", "1")
-        try foto("Foto")
-    }
-
-    /// Die Web-App, wie sie im Netz steht, im Safari des Simulators
-    func test3Safari() throws {
-        app = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
-        app.launch()
-        ruhe()
-        b("Safari")
-        XCUIDevice.shared.system.open(URL(string: "https://yomo99xd.github.io/tokeh-logbuch/")!)
-        sleep(10)
-        ruhe(voll: true)
-        b("Seite")
-        try tipp("Fertig")
-        b("Füttern")
-        try tipp("Etwas eintragen")
-        b("Eintragen")
-        knopf("Gewicht").tap()
-        reihe("Safari Gewicht offen", 3)
-        try gewicht("Safari")
-        falls(["Fertig", "Done"])
-        b("Safari Tastatur weg")
-        try tipp("Schließen")
-        try tipp("Etwas eintragen")
-        knopf("Foto").tap()
-        ruhe()
-        try foto("Safari Foto")
-    }
-}
-
-/// Dasselbe mit kleinen Änderungen, um die Ursache einzukreisen
-final class Varianten: Blick {
-    private let alle: [(String, [String])] = [
-        ("A wie bisher", []),
-        ("B kein Rollen", ["-stil", "dialog{overflow:hidden!important}"]),
-        ("C keine Bewegung", ["-stil", "dialog,dialog::backdrop,dialog *{animation:none!important;transition:none!important}"]),
-        ("D Kopf klebt nicht", ["-stil", ".blatt>header{position:relative!important}"]),
-        ("E ohne Rundung", ["-stil", "dialog{border-radius:0!important}"]),
-        ("F deckend", ["-dicht", "1"]),
-        ("G Kanten", ["-kanten", "1"]),
-        ("H Platz", ["-platz", "1"]),
-        ("I ohne Knöpfe", ["-stil", "dialog .seg,dialog textarea{display:none!important}"])
-    ]
-
-    private func los(_ ziel: String, _ tu: (String) throws -> Void) throws {
-        for (name, stil) in alle {
-            app.launchArguments = ["-ziel", ziel] + stil.map { $0.contains("{") ? "\"" + $0 + "\"" : $0 }
-            app.launch()
-            ruhe(voll: true)
-            try? tu(name)
-        }
-    }
-
-    func test1Gewicht() throws { try los("blatt:weight", gewicht) }
-    func test2Foto() throws { try los("blatt:moment", foto) }
-}
-
 // MARK: - Werkzeug
 
 @MainActor
 class Mensch: XCTestCase {
-    var app = XCUIApplication()
+    let app = XCUIApplication()
     let iOS = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private static var nummer = 0
 
@@ -337,13 +223,14 @@ class Mensch: XCTestCase {
     }
 
     /// Ein Fenster von iOS: erst ein Bild, dann der Knopf. Mal gehört er zur App, mal zum Home-Bildschirm.
-    func vonIOS(_ namen: String..., bild name: String) throws {
+    func vonIOS(_ namen: String..., bild name: String, davor: () throws -> Void = {}) throws {
         let ende = Date() + 120
         repeat {
             for wo in [app, iOS] {
                 let knopf = wo.descendants(matching: .any).matching(heisst(namen)).firstMatch
                 guard knopf.exists else { continue }
                 bild(name)
+                try davor()
                 knopf.tap()
                 return ruhe()
             }
@@ -373,16 +260,34 @@ class Mensch: XCTestCase {
         }
     }
 
-    /// Was gerade auf dem Schirm ist, klein und in Grau, ohne die Statusleiste
-    private func blick() -> [Int] {
-        let b = 66, h = 143
+    /// Ist ein Eingabefenster auch gezeichnet und nicht nur da? Sein Kopf ist bei jeder Geckoart hell, die abgedunkelte Seite dahinter nicht.
+    func gezeichnet(_ titel: String) throws {
+        let zeile = app.webViews.staticTexts.matching(enthaelt(titel)).firstMatch // genauso heißt auch das ganze Fenster
+        guard da(zeile) else { throw fehlt(titel) }
+        // Gemessen wird gleich rechts neben der Schrift
+        let r = CGRect(x: zeile.frame.maxX + 12, y: zeile.frame.minY, width: 60, height: zeile.frame.height)
+        let punkte = blick(ab: 0), f = CGFloat(breite) / app.frame.width
+        let hell = stride(from: Int(r.minY * f), through: Int(r.maxY * f), by: 1).flatMap { y in
+            stride(from: Int(r.minX * f), through: Int(r.maxX * f), by: 1).compactMap { x in
+                let i = y * breite + x
+                return x >= 0 && x < breite && punkte.indices.contains(i) ? punkte[i] : nil
+            }
+        }
+        if hell.isEmpty || hell.reduce(0, +) / hell.count < 100 { throw fehlt("gezeichnetes Fenster " + titel) }
+    }
+
+    private let breite = 66
+
+    /// Was gerade auf dem Schirm ist, klein und in Grau. Von Anfang an ohne die Statusleiste
+    private func blick(ab zeile: Int = 12) -> [Int] {
+        let b = breite, h = 143
         var punkte = [UInt8](repeating: 0, count: b * h)
         punkte.withUnsafeMutableBytes { p in
             guard let c = CGContext(data: p.baseAddress, width: b, height: h, bitsPerComponent: 8, bytesPerRow: b, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0),
                   let s = XCUIScreen.main.screenshot().image.cgImage else { return }
             c.draw(s, in: CGRect(x: 0, y: 0, width: b, height: h))
         }
-        return punkte[(b * 12)...].map(Int.init)
+        return punkte[(b * zeile)...].map(Int.init)
     }
 
     func bild(_ name: String, sofort: Bool = false) {

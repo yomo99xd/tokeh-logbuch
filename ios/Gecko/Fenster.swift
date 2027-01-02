@@ -7,6 +7,7 @@ final class Fenster: UIViewController, WKNavigationDelegate {
     private lazy var bruecke = Bruecke(speicher: speicher)
     private var web: WKWebView!
     private var farbe: NSKeyValueObservation?
+    private var tasten: (any NSObjectProtocol)?
     private var hell = false
 
     init(speicher: Speicher) {
@@ -41,9 +42,7 @@ final class Fenster: UIViewController, WKNavigationDelegate {
         if #available(iOS 16.4, *) { web.isInspectable = true }
         #endif
         view.addSubview(web)
-        #if DEBUG
-        lupe(k)
-        #endif
+        tastatur()
         faerben(UIColor(named: "Start"))
         farbe = web.observe(\.themeColor) { [weak self] web, _ in
             MainActor.assumeIsolated { self?.faerben(web.themeColor) }
@@ -63,6 +62,28 @@ final class Fenster: UIViewController, WKNavigationDelegate {
         guard neu.getRed(&r, green: &g, blue: &b, alpha: nil) else { return }
         let h = 0.299 * r + 0.587 * g + 0.114 * b > 0.55
         if h != hell { hell = h; setNeedsStatusBarAppearanceUpdate() }
+    }
+
+    /// Die Seite rückt ihr Eingabefenster selbst über die Tastatur. WebKit würde sonst die ganze Seite verschieben
+    /// und dabei manchmal das Feld verdeckt lassen, deshalb bekommt es von der Tastatur nichts mehr mit.
+    private func tastatur() {
+        let post = NotificationCenter.default
+        for name in [UIResponder.keyboardWillShowNotification, UIResponder.keyboardWillHideNotification,
+                     UIResponder.keyboardWillChangeFrameNotification, UIResponder.keyboardDidChangeFrameNotification] {
+            post.removeObserver(web!, name: name, object: nil)
+        }
+        tasten = post.addObserver(forName: UIResponder.keyboardWillChangeFrameNotification, object: nil, queue: .main) { [weak self] n in
+            let ort = n.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect
+            let dauer = n.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? Double
+            MainActor.assumeIsolated {
+                guard let self, let ort, let schirm = self.view.window?.screen else { return }
+                let oben = self.view.convert(ort, from: schirm.coordinateSpace).minY
+                // Ohne Höhe ist sie weg, so meldet iOS es bei „Überblenden bevorzugen“. Und schreibt man in einem Fenster von iOS,
+                // zum Beispiel in „Dateien“, geht das die Seite dahinter nichts an.
+                let verdeckt = ort.height > 0 && self.presentedViewController == nil ? max(0, self.view.bounds.maxY - oben) : 0
+                self.web.evaluateJavaScript("IPHONE.tastatur(\(Int(verdeckt.rounded())),\(dauer ?? 0.25))", completionHandler: nil)
+            }
+        }
     }
 
     /// Kurzbefehl am App-Symbol oder angetippte Mitteilung
@@ -108,72 +129,6 @@ final class Fenster: UIViewController, WKNavigationDelegate {
     /// iOS hat die Seite beendet, weil es den Speicher brauchte: einfach neu öffnen, alles Eingetragene ist längst gesichert
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { oeffnen() }
 }
-
-#if DEBUG
-extension Fenster {
-    /// Vorübergehend, nur für die Fehlersuche: andere Stile ausprobieren und mitschreiben, was WebKit gerade zeichnet
-    private func lupe(_ k: WKWebViewConfiguration) {
-        let d = UserDefaults.standard
-        if let stil = d.string(forKey: "stil"), let j = try? JSONSerialization.data(withJSONObject: [stil]) {
-            k.userContentController.addUserScript(WKUserScript(source: "{const s=document.createElement('style');s.textContent=\(String(decoding: j, as: UTF8.self))[0];document.head.append(s)}", injectionTime: .atDocumentEnd, forMainFrameOnly: true))
-        }
-        if d.bool(forKey: "dicht") { web.isOpaque = true }
-        if d.bool(forKey: "kanten"), #available(iOS 26.0, *) {
-            web.scrollView.topEdgeEffect.isHidden = false
-            web.scrollView.bottomEdgeEffect.isHidden = false
-        }
-        if d.bool(forKey: "platz") {
-            NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillChangeFrameNotification, object: nil, queue: .main) { [weak self] n in
-                let bis = n.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect
-                MainActor.assumeIsolated {
-                    guard let self, let bis, let w = self.view.window else { return }
-                    let oben = self.view.convert(bis, from: w.screen.coordinateSpace).minY
-                    self.web.frame = CGRect(x: 0, y: 0, width: self.view.bounds.width, height: min(self.view.bounds.height, max(oben, 200)))
-                }
-            }
-        }
-        guard d.bool(forKey: "lupe") else { return }
-        let datei = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("lupe.txt")
-        let js = "(()=>{const b=document.getElementById('blatt'),q=b.getBoundingClientRect(),s=getComputedStyle(b),v=visualViewport,a=document.activeElement,f=b.querySelector('input'),e=f&&f.getBoundingClientRect();return JSON.stringify({offen:b.open,blatt:[q.x,q.y,q.width,q.height].map(Math.round),feld:e&&[e.x,e.y,e.width,e.height].map(Math.round),stil:[s.transform,s.opacity,s.visibility,s.display,s.overflowY],vv:[v.width,v.height,v.offsetTop,v.pageTop,v.scale].map(x=>Math.round(x*100)/100),innen:[innerWidth,innerHeight,scrollX,scrollY],hat:document.hasFocus(),fokus:a&&a.tagName+'#'+(a.id||a.name||''),bewegt:document.getAnimations().map(x=>(x.animationName||'waapi')+':'+x.playState+':'+(x.effect&&x.effect.target&&(x.effect.target.id||x.effect.target.className))).slice(0,12)})})()"
-        Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated {
-                guard let self else { return }
-                let baum = Self.baum(self.web.layer, 0)
-                self.web.evaluateJavaScript(js) { r, f in
-                    let neu = "\(r.map { "\($0)" } ?? "\(String(describing: f))")\n" + baum
-                    if neu == Self.alt { return }
-                    Self.alt = neu
-                    let uhr = DateFormatter()
-                    uhr.dateFormat = "HH:mm:ss.SSS"
-                    let daten = Data(("\n######## " + uhr.string(from: Date()) + "\n" + neu).utf8)
-                    if let h = try? FileHandle(forWritingTo: datei) { h.seekToEndOfFile(); h.write(daten); h.closeFile() } else { try? daten.write(to: datei) }
-                }
-            }
-        }
-    }
-
-    private static var alt = ""
-
-    private static func baum(_ l: CALayer, _ t: Int) -> String {
-        func zahl(_ x: CGFloat) -> String { x.isFinite ? String(Int(x.rounded())) : "?" }
-        let f = l.convert(l.bounds, to: nil)
-        var z = String(repeating: " ", count: t) + ((l.delegate as? UIView).map { String(describing: type(of: $0)) } ?? String(describing: type(of: l)))
-        if let n = l.name { z += " „\(n)“" }
-        z += " \(zahl(f.minX)),\(zahl(f.minY)) \(zahl(f.width))x\(zahl(f.height))"
-        if let p = l.presentation(), abs(p.position.y - l.position.y) > 1 || abs(p.opacity - l.opacity) > 0.05 { z += " zeigt(y\(zahl(p.position.y - l.position.y)) op\(p.opacity))" }
-        if l.isHidden { z += " VERSTECKT" }
-        if l.opacity < 1 { z += " op=\(l.opacity)" }
-        if !CATransform3DIsIdentity(l.transform) { z += " t=(\(zahl(l.transform.m41)),\(zahl(l.transform.m42)) x\(l.transform.m11))" }
-        if l.masksToBounds { z += " schneidet" }
-        if l.cornerRadius > 0 { z += " r=\(zahl(l.cornerRadius))" }
-        if l.mask != nil { z += " Maske" }
-        if let c = l.contents { z += " Bild(\(String(describing: type(of: c)).prefix(18)))" }
-        if let c = l.backgroundColor, c.alpha > 0 { z += " Farbe(\((c.components ?? []).map { String(format: "%.2f", $0) }.joined(separator: " ")))" }
-        if let k = l.animationKeys(), !k.isEmpty { z += " bewegt\(k)" }
-        return z + "\n" + (l.sublayers ?? []).map { baum($0, t + 1) }.joined()
-    }
-}
-#endif
 
 /// Wohin die App als Nächstes springen soll: { seite: "tafel" } oder { blatt: "climate" }, dazu vielleicht { art: "krone" }
 @MainActor

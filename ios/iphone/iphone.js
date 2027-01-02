@@ -55,6 +55,14 @@ IPHONE.springe=async z=>{
   g.zu(true);if(z.blatt)g.auf(z.blatt,{});else if(z.seite&&z.seite!==g.T.tab)g.wechsel(()=>{if(g.ziel_(z.seite)){g.$('#main').scrollTop=0;g.zeigen()}});
 };
 
+/* ---------- Tastatur ---------- */
+// Fenster.swift meldet, wie viel sie vom unteren Rand verdeckt. Das Eingabefenster gleitet mit nach oben, und das Feld bleibt im Bild
+const imBild=()=>{const f=document.activeElement;if(f&&f.matches('input,textarea')&&document.documentElement.classList.contains('tippt'))f.scrollIntoView({block:'nearest'})};
+IPHONE.tastatur=(h,dauer)=>{const w=document.documentElement,b=document.getElementById('blatt'),oben=()=>b.open?b.getBoundingClientRect().top:0,vorher=oben();
+  w.style.setProperty('--tastatur',h+'px');w.classList.toggle('tippt',h>0);imBild();
+  const weg=vorher-oben();if(Math.abs(weg)>1&&dauer>0&&!matchMedia('(prefers-reduced-motion:reduce)').matches)b.animate([{translate:`0 ${weg}px`},{translate:'0 0'}],{duration:dauer*1000,easing:'cubic-bezier(.38,.7,.125,1)'})};
+document.addEventListener('focusin',()=>setTimeout(imBild)); // auch beim Sprung ins nächste Feld
+
 /* ---------- Spürbar ---------- */
 IPHONE.geschafft=text=>fuehle(/gelöscht/i.test(text)?'stups':'fertig'); // zu jedem Hinweis mit „Rückgängig“
 const WAHL=new Set('tab kachel num inc dec teil pulver via ate wann sex vorratart zweckblatt kalart monat kaltag filter reif tierhoch artwahl vorschlag stueck'.split(' '));
