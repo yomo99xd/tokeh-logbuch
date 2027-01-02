@@ -35,7 +35,7 @@ jobs:
     name: Probe
     if: inputs.was != 'Zu Apple hochladen'
     runs-on: ${{ (inputs.mac == 'Apple' || contains(github.event.head_commit.message, 'macos-15')) && 'macos-15' || contains(github.event.head_commit.message, 'macos-26') && 'macos-26' || 'macos-26-intel' }}
-    timeout-minutes: 90
+    timeout-minutes: 150
     permissions:
       contents: write
     steps:
