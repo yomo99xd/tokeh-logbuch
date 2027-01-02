@@ -1,31 +1,104 @@
-11:03:49 xcodebuild -version
-11:03:49 sw_vers
-11:03:49 uname -m
-11:03:49 /usr/local/opt/python@3.14/bin/python3.14 /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/bauen.py
-11:03:50 sudo systemsetup -settimezone Africa/Algiers
-11:03:50 xcrun simctl list devices available --json
-12:03:54 xcrun simctl create iPhone 14 com.apple.CoreSimulator.SimDeviceType.iPhone-14 com.apple.CoreSimulator.SimRuntime.iOS-26-5
+10:35:43 xcodebuild -version
+10:35:48 sw_vers
+10:35:48 uname -m
+10:35:48 /usr/local/opt/python@3.14/bin/python3.14 /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/bauen.py
+10:35:48 sudo systemsetup -settimezone Africa/Algiers
+10:35:48 xcrun simctl list devices available --json
+11:35:59 xcrun simctl create iPhone 14 com.apple.CoreSimulator.SimDeviceType.iPhone-14 com.apple.CoreSimulator.SimRuntime.iOS-26-5
 Simulator: iPhone 14 com.apple.CoreSimulator.SimRuntime.iOS-26-5
-12:03:55 xcodebuild build -project Gecko.xcodeproj -scheme Gecko
-2027-01-02 12:14:51.668 appintentsmetadataprocessor[10609:39827] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+11:35:59 xcodebuild build -project Gecko.xcodeproj -scheme Gecko
+2027-01-02 11:45:40.630 appintentsmetadataprocessor[8156:33751] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 ** BUILD SUCCEEDED **
-12:14:53 xcodebuild build-for-testing -project Gecko.xcodeproj -scheme Gecko
-2027-01-02 12:17:29.333 appintentsmetadataprocessor[15559:51631] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2027-01-02 12:17:39.486 appintentsmetadataprocessor[15806:52225] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+11:45:42 xcodebuild build-for-testing -project Gecko.xcodeproj -scheme Gecko
+2027-01-02 11:47:54.986 appintentsmetadataprocessor[13217:46001] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2027-01-02 11:48:03.450 appintentsmetadataprocessor[13538:46726] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 ** TEST BUILD SUCCEEDED **
-12:17:45 xcrun simctl bootstatus 759AC357-2027-4109-B319-CDF25380182D -b
-12:17:57 xcrun simctl ui 759AC357-2027-4109-B319-CDF25380182D appearance light
-12:17:58 xcrun simctl status_bar 759AC357-2027-4109-B319-CDF25380182D override --time
-12:18:03 xcrun simctl get_app_container 759AC357-2027-4109-B319-CDF25380182D com.apple.DocumentsApp groups
-12:18:07 sips -s format jpeg /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/Assets.xcassets/Krone.appiconset/symbol.png --out
-12:18:07 xcrun simctl addmedia 759AC357-2027-4109-B319-CDF25380182D /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpynjwdtd7/gecko.jpg
-12:18:09 xcrun simctl uninstall 759AC357-2027-4109-B319-CDF25380182D io.github.yomo99xd.geckologbuch
-12:18:30 xcrun simctl install 759AC357-2027-4109-B319-CDF25380182D /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpynjwdtd7/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
-12:20:38 xcrun simctl get_app_container 759AC357-2027-4109-B319-CDF25380182D io.github.yomo99xd.geckologbuch data
-12:20:43 xcrun simctl launch 759AC357-2027-4109-B319-CDF25380182D io.github.yomo99xd.geckologbuch
-Erster Start: nach 38 s fertig
-Auslastung: 143 222 222
-Nur Bau. Alles hat geklappt.
+11:48:04 xcrun simctl bootstatus D9A59926-695C-4C2F-AEF9-0E0984514B2D -b
+11:48:31 xcrun simctl ui D9A59926-695C-4C2F-AEF9-0E0984514B2D appearance light
+11:48:32 xcrun simctl status_bar D9A59926-695C-4C2F-AEF9-0E0984514B2D override --time
+11:48:33 xcrun simctl get_app_container D9A59926-695C-4C2F-AEF9-0E0984514B2D com.apple.DocumentsApp groups
+11:48:36 sips -s format jpeg /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/Assets.xcassets/Krone.appiconset/symbol.png --out
+11:48:36 xcrun simctl addmedia D9A59926-695C-4C2F-AEF9-0E0984514B2D /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/gecko.jpg
+11:48:40 xcrun simctl uninstall D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch
+11:48:49 xcrun simctl install D9A59926-695C-4C2F-AEF9-0E0984514B2D /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+11:49:19 xcrun simctl get_app_container D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch data
+11:49:22 xcrun simctl launch D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch
+Erster Start: nach 61 s fertig
+Auslastung: 247 285 238
+11:50:25 xcrun simctl uninstall D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch
+11:50:29 xcrun simctl install D9A59926-695C-4C2F-AEF9-0E0984514B2D /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+11:50:32 xcrun simctl get_app_container D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch data
+11:50:34 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
+Test Case '-[GeckoPruefung.Umzug testSicherungEinlesen]' passed (301.952 seconds).
+Executed 1 test, with 0 failures (0 unexpected) in 301.952 (301.955) seconds
+Executed 1 test, with 0 failures (0 unexpected) in 301.952 (301.957) seconds
+Executed 1 test, with 0 failures (0 unexpected) in 301.952 (301.959) seconds
+** TEST EXECUTE SUCCEEDED **
+11:56:25 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/Umzug.xcresult
+11:56:37 xcrun simctl uninstall D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch
+11:56:40 xcrun simctl install D9A59926-695C-4C2F-AEF9-0E0984514B2D /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+11:56:44 xcrun simctl get_app_container D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch data
+11:56:45 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
+Test Case '-[GeckoPruefung.ErsterStart test1Geckoart]' passed (134.931 seconds).
+Test Case '-[GeckoPruefung.ErsterStart test2Eintragen]' passed (550.587 seconds).
+Test Case '-[GeckoPruefung.ErsterStart test3Sicherung]' passed (126.242 seconds).
+Executed 3 tests, with 0 failures (0 unexpected) in 811.761 (811.781) seconds
+Executed 3 tests, with 0 failures (0 unexpected) in 811.761 (811.787) seconds
+Executed 3 tests, with 0 failures (0 unexpected) in 811.761 (811.791) seconds
+** TEST EXECUTE SUCCEEDED **
+12:11:11 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/ErsterStart.xcresult
+12:11:18 xcrun simctl get_app_container D9A59926-695C-4C2F-AEF9-0E0984514B2D com.apple.DocumentsApp groups
+12:11:23 xcrun simctl uninstall D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch
+12:11:25 xcrun simctl install D9A59926-695C-4C2F-AEF9-0E0984514B2D /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+12:11:28 xcrun simctl get_app_container D9A59926-695C-4C2F-AEF9-0E0984514B2D io.github.yomo99xd.geckologbuch data
+12:11:29 xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko
+Test Case '-[GeckoPruefung.Alltag test1Erinnerungen]' passed (269.653 seconds).
+Test Case '-[GeckoPruefung.Alltag test2Symbol]' passed (44.865 seconds).
+Test Case '-[GeckoPruefung.Alltag test3Foto]' passed (350.967 seconds).
+Test Case '-[GeckoPruefung.Alltag test4Datenschutz]' passed (38.425 seconds).
+Test Case '-[GeckoPruefung.Alltag test5Kurzbefehl]' passed (233.885 seconds).
+Executed 5 tests, with 0 failures (0 unexpected) in 937.795 (937.805) seconds
+Executed 5 tests, with 0 failures (0 unexpected) in 937.795 (937.807) seconds
+Executed 5 tests, with 0 failures (0 unexpected) in 937.795 (937.811) seconds
+** TEST EXECUTE SUCCEEDED **
+12:27:41 xcrun xcresulttool export attachments --path /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/Alltag.xcresult
+12:27:58 xcrun simctl shutdown D9A59926-695C-4C2F-AEF9-0E0984514B2D
+12:28:42 xcrun simctl list devices available --json
+Simulator: iPhone 17 Pro Max com.apple.CoreSimulator.SimRuntime.iOS-26-5
+12:28:47 xcrun simctl bootstatus 0AA1F280-BBF7-4AF3-B47D-5C7929129639 -b
+12:33:13 xcrun simctl ui 0AA1F280-BBF7-4AF3-B47D-5C7929129639 appearance light
+12:35:06 xcrun simctl status_bar 0AA1F280-BBF7-4AF3-B47D-5C7929129639 override --time
+12:35:16 xcrun simctl uninstall 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+12:35:21 xcrun simctl install 0AA1F280-BBF7-4AF3-B47D-5C7929129639 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+12:36:05 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch data
+12:36:13 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+Erster Start: nach 105 s fertig
+Auslastung: 923 681 471
+12:38:02 xcrun simctl uninstall 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+12:38:11 xcrun simctl install 0AA1F280-BBF7-4AF3-B47D-5C7929129639 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/simulator/Build/Products/Debug-iphonesimulator/Gecko.app
+12:38:23 xcrun simctl get_app_container 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch data
+12:38:26 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+12:38:28 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+1-fuettern: nach 125 s fertig
+12:40:35 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+12:40:38 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+2-arten: nach 74 s fertig
+12:41:54 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+12:41:55 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+3-kalender: nach 34 s fertig
+12:42:32 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+12:42:33 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+4-terrarium: nach 13 s fertig
+12:42:47 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+12:42:48 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+5-wachstum: nach 15 s fertig
+12:43:05 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+12:43:06 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+6-einstellungen: nach 12 s fertig
+12:43:20 xcrun simctl terminate 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch
+12:43:21 xcrun simctl launch 0AA1F280-BBF7-4AF3-B47D-5C7929129639 io.github.yomo99xd.geckologbuch -ziel
+7-steckbrief: nach 13 s fertig
+Alles hat geklappt.
 
 66 Dateien, 4.2 MB in /Users/runner/work/tokeh-logbuch/tokeh-logbuch/ios/Gecko/www
 Xcode 26.6

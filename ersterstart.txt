@@ -1,0 +1,236 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Gecko.xcodeproj -scheme Gecko -destination id=D9A59926-695C-4C2F-AEF9-0E0984514B2D -derivedDataPath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/simulator -resultBundlePath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/ErsterStart.xcresult -collect-test-diagnostics never "-only-testing:GeckoPruefung/ErsterStart"
+
+Writing result bundle at path:
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/ErsterStart.xcresult
+
+2027-01-02 11:56:57.987061+0100 GeckoPruefung-Runner[23417:75749] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 11:57:01.547.
+Test Suite 'GeckoPruefung.xctest' started at 2027-01-02 11:57:01.550.
+Test Suite 'ErsterStart' started at 2027-01-02 11:57:01.552.
+Test Case '-[GeckoPruefung.ErsterStart test1Geckoart]' started.
+    t =     0.01s Start Test at 2027-01-02 11:57:01.563
+    t =     0.15s Set Up
+    t =     0.16s Open io.github.yomo99xd.geckologbuch
+    t =     0.18s     Launch io.github.yomo99xd.geckologbuch
+2027-01-02 11:57:01.905 xcodebuild[22896:74236] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 11:57:01.906 xcodebuild[22896:74236] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    13.41s         Setting up automation session
+    t =    17.94s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    21.01s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =    49.38s Waiting 5.0s for Any (First Match) to exist
+    t =    50.43s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    50.43s         Checking existence of `Any (First Match)`
+    t =    61.91s Added attachment named '01 Geckoart wählen'
+    t =    61.94s Checking existence of `Any (First Match)`
+    t =    63.95s Tap Any (First Match)
+    t =    63.95s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    63.96s     Find the Any (First Match)
+    t =    65.37s     Check for interrupting elements affecting "Kronengecko Correlophus ciliatus" Switch
+    t =    65.87s     Synthesize event
+    t =    67.10s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    88.11s Added attachment named '02 Kronengecko gewählt'
+    t =    88.12s Checking existence of `Any (First Match)`
+    t =    92.12s Tap Any (First Match)
+    t =    92.12s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    92.13s     Find the Any (First Match)
+    t =    96.19s     Check for interrupting elements affecting "Fertig" Button
+    t =    97.16s     Synthesize event
+    t =    97.86s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   110.26s Waiting 5.0s for Any (First Match) to exist
+    t =   111.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   111.31s         Checking existence of `Any (First Match)`
+    t =   115.53s         Capturing element debug description
+    t =   115.54s     Checking existence of `Any (First Match)`
+    t =   130.32s Added attachment named '03 Füttern'
+    t =   130.33s Tear Down
+Test Case '-[GeckoPruefung.ErsterStart test1Geckoart]' passed (134.931 seconds).
+Test Case '-[GeckoPruefung.ErsterStart test2Eintragen]' started.
+    t =     0.00s Start Test at 2027-01-02 11:59:16.497
+    t =     0.04s Set Up
+    t =     0.05s Open io.github.yomo99xd.geckologbuch
+    t =     0.05s     Launch io.github.yomo99xd.geckologbuch
+    t =     0.05s         Terminate io.github.yomo99xd.geckologbuch:23631
+2027-01-02 11:59:19.874 xcodebuild[22896:74236] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 11:59:19.874 xcodebuild[22896:74236] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    24.28s         Setting up automation session
+    t =    44.88s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    47.68s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =    61.62s Checking existence of `Any (First Match)`
+    t =    62.49s Tap Any (First Match)
+    t =    62.49s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    62.51s     Find the Any (First Match)
+    t =    64.31s     Check for interrupting elements affecting "Etwas eintragen" Button
+    t =    64.84s     Synthesize event
+    t =    65.41s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    81.19s Added attachment named '04 Etwas eintragen'
+    t =    81.19s Checking existence of `Any (First Match)`
+    t =    81.48s Tap Any (First Match)
+    t =    81.48s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    81.51s     Find the Any (First Match)
+    t =    82.67s     Check for interrupting elements affecting "Gewicht" Button
+    t =    83.57s     Synthesize event
+    t =    85.34s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    94.86s Waiting 5.0s for TextField (First Match) to exist
+    t =    95.95s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    95.95s         Checking existence of `TextField (First Match)`
+    t =   100.17s         Capturing element debug description
+    t =   100.17s     Checking existence of `TextField (First Match)`
+    t =   107.36s Tap TextField (First Match)
+    t =   107.36s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   107.37s     Find the TextField (First Match)
+    t =   111.54s     Check for interrupting elements affecting "Wie schwer? g" TextField
+    t =   112.61s     Synthesize event
+    t =   113.30s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   120.83s Type '41' into "Wie schwer? g" TextField
+    t =   120.83s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   120.84s     Find the "Wie schwer? g" TextField
+    t =   127.53s     Check for interrupting elements affecting "Wie schwer? g" TextField
+    t =   130.05s     Synthesize event
+    t =   130.48s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   141.12s Added attachment named '05 Gewicht'
+    t =   141.12s Waiting 5.0s for Keyboard (First Match) to exist
+    t =   142.16s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =   142.16s         Checking existence of `Keyboard (First Match)`
+    t =   144.05s Find the "Wie schwer? g" TextField
+    t =   151.08s Find the Keyboard (First Match)
+    t =   151.77s Waiting 5.0s for StaticText (First Match) to exist
+    t =   152.83s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   152.83s         Checking existence of `StaticText (First Match)`
+    t =   153.82s Find the StaticText (First Match)
+    t =   156.41s Find the "Gewicht" StaticText
+    t =   163.64s Find the "Gewicht" StaticText
+    t =   176.22s Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   176.95s Checking existence of `Any (First Match)`
+    t =   188.60s Tap Any (First Match)
+    t =   188.61s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   188.62s     Find the Any (First Match)
+    t =   192.36s     Check for interrupting elements affecting "Eintragen" Button
+    t =   192.78s     Synthesize event
+    t =   193.28s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   253.33s App animations complete notification not received, will attempt to continue.
+    t =   258.34s Waiting 5.0s for Any (First Match) to exist
+    t =   259.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   259.48s         Checking existence of `Any (First Match)`
+    t =   263.80s         Capturing element debug description
+    t =   263.81s     Checking existence of `Any (First Match)`
+    t =   294.85s     Checking existence of `Any (First Match)` (retry 1)
+    t =   325.88s     Checking existence of `Any (First Match)` (retry 2)
+    t =   355.91s Collecting debug information to assist test failure triage
+    t =   355.91s     Requesting snapshot of accessibility hierarchy for app with pid 24312
+    t =   415.92s Waiting 5.0s for Any (First Match) to exist
+    t =   416.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   416.93s         Checking existence of `Any (First Match)`
+    t =   421.18s         Capturing element debug description
+    t =   421.18s     Checking existence of `Any (First Match)`
+    t =   452.22s     Checking existence of `Any (First Match)` (retry 1)
+    t =   462.04s Open io.github.yomo99xd.geckologbuch
+    t =   462.11s     Launch io.github.yomo99xd.geckologbuch
+    t =   462.11s         Terminate io.github.yomo99xd.geckologbuch:24312
+2027-01-02 12:07:00.782 xcodebuild[22896:74236] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 12:07:00.782 xcodebuild[22896:74236] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   488.56s         Setting up automation session
+    t =   493.88s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   496.74s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =   507.51s Waiting 5.0s for Any (First Match) to exist
+    t =   508.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   508.56s         Checking existence of `Any (First Match)`
+    t =   522.70s Added attachment named '06 Nach dem Neustart'
+    t =   522.76s Press Target Application 'io.github.yomo99xd.geckologbuch'[0.90, 0.42] for 0.1 seconds, then drag to Target Application 'io.github.yomo99xd.geckologbuch'[0.10, 0.42] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   522.80s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   522.86s     Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   523.77s     Check for interrupting elements affecting "Gecko" Application
+    t =   524.35s     Synthesize event
+    t =   524.76s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   525.24s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   525.72s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   526.63s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   527.32s         Find the Target Application 'io.github.yomo99xd.geckologbuch'
+    t =   528.79s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   537.01s Added attachment named '07 Nach dem Wischen'
+    t =   537.02s Tear Down
+Test Case '-[GeckoPruefung.ErsterStart test2Eintragen]' passed (550.587 seconds).
+Test Case '-[GeckoPruefung.ErsterStart test3Sicherung]' started.
+    t =     0.00s Start Test at 2027-01-02 12:08:27.091
+    t =     0.95s Set Up
+    t =     0.95s Open io.github.yomo99xd.geckologbuch
+    t =     0.95s     Launch io.github.yomo99xd.geckologbuch
+    t =     0.95s         Terminate io.github.yomo99xd.geckologbuch:28882
+2027-01-02 12:08:29.166 xcodebuild[22896:74236] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 12:08:29.166 xcodebuild[22896:74236] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    22.48s         Setting up automation session
+    t =    34.16s         Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    38.22s Wait for io.github.yomo99xd.geckologbuch to become Running Foreground
+    t =    43.60s Checking existence of `Any (First Match)`
+    t =    43.85s Tap Any (First Match)
+    t =    43.85s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    43.86s     Find the Any (First Match)
+    t =    44.01s     Check for interrupting elements affecting "Daten sichern noch keine Sicherung gespeichert" Button
+    t =    44.11s     Synthesize event
+    t =    44.44s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    52.11s Checking existence of `Any (First Match)`
+    t =    52.29s Tap Any (First Match)
+    t =    52.29s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    52.30s     Find the Any (First Match)
+    t =    52.49s     Check for interrupting elements affecting "Sicherung speichern noch nie gespeichert" Button
+    t =    52.59s     Synthesize event
+    t =    53.04s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    72.37s Checking existence of `Any (First Match)`
+    t =    76.30s Added attachment named '08 Sicherung teilen'
+    t =    76.31s Tap Any (First Match)
+    t =    76.31s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    76.31s     Find the Any (First Match)
+    t =    76.52s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =    76.71s     Synthesize event
+    t =    77.02s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =    80.63s Checking existence of `Any (First Match)`
+    t =    80.85s Checking existence of `Any (First Match)`
+    t =    82.79s Checking existence of `Any (First Match)`
+    t =    83.02s Checking existence of `Any (First Match)`
+    t =    83.60s Checking existence of `Any (First Match)`
+    t =    83.84s Checking existence of `Any (First Match)`
+    t =    84.46s Checking existence of `Any (First Match)`
+    t =    84.69s Checking existence of `Any (First Match)`
+    t =    85.29s Checking existence of `Any (First Match)`
+    t =    85.58s Checking existence of `Any (First Match)`
+    t =    86.39s Checking existence of `Any (First Match)`
+    t =    86.94s Checking existence of `Any (First Match)`
+    t =    87.57s Checking existence of `Any (First Match)`
+    t =    88.12s Checking existence of `Any (First Match)`
+    t =    88.71s Checking existence of `Any (First Match)`
+    t =    89.06s Checking existence of `Any (First Match)`
+    t =    89.64s Checking existence of `Any (First Match)`
+    t =    90.08s Checking existence of `Any (First Match)`
+    t =    90.68s Checking existence of `Any (First Match)`
+    t =    91.24s Checking existence of `Any (First Match)`
+    t =    91.92s Checking existence of `Any (First Match)`
+    t =   106.92s Added attachment named '09 In Dateien sichern'
+    t =   106.92s Tap Any (First Match)
+    t =   106.92s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   106.94s     Find the Any (First Match)
+    t =   107.48s     Check for interrupting elements affecting "Sichern" Button
+    t =   107.86s     Synthesize event
+    t =   108.31s     Wait for io.github.yomo99xd.geckologbuch to idle
+    t =   119.74s Waiting 5.0s for Any (First Match) to exist
+    t =   120.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   120.75s         Checking existence of `Any (First Match)`
+    t =   125.07s Added attachment named '10 Gesichert'
+    t =   125.08s Tear Down
+Test Case '-[GeckoPruefung.ErsterStart test3Sicherung]' passed (126.242 seconds).
+Test Suite 'ErsterStart' passed at 2027-01-02 12:10:33.333.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 811.761 (811.781) seconds
+Test Suite 'GeckoPruefung.xctest' passed at 2027-01-02 12:10:33.337.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 811.761 (811.787) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 12:10:33.338.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 811.761 (811.791) seconds
+2027-01-02 12:11:06.577 xcodebuild[22896:74236] [MT] IDETestOperationsObserverDebug: 853.765 elapsed -- Testing started completed.
+2027-01-02 12:11:06.578 xcodebuild[22896:74236] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 12:11:06.578 xcodebuild[22896:74236] [MT] IDETestOperationsObserverDebug: 853.765 sec, +853.765 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmpgpix5kfx/ErsterStart.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
